@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-054",
+  "spec": "RN-054.spec.mjs",
+  "sourceSpec": "test/specs/ROW-319.spec.mjs",
+  "expected": [
+    "装入 20000 后待洗余额正确，每完成 10000 切片入账 5000 存款，进度与余额一致"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "每条用例独立构造场景、GM 前置与产品钱包 oracle，前置动作全部记录证据",
+      "kind": "hard",
+      "oracle": "android/flows/economy-case.mjs prepareEconomySetup/readEconomySnapshot + QA /__qa/status",
+      "op": "verified",
+      "evidence": "game/src/core/state.ts:132-160 PlayerState；GM 命令映射 game/server/gamesvr/room.ts:7460-7483；无 GM 时不整条 skip"
+    },
+    {
+      "id": "A2",
+      "expected": "装入 20000 后待洗余额正确，每完成 10000 切片入账 5000 存款，进度与余额一致",
+      "kind": "hard",
+      "oracle": "device/product-state.mjs PlayerState deposit + LennyAccount.launder.remaining/credited",
+      "op": "verified",
+      "evidence": "game/src/core/data/laundering.ts:5-12 lennySlot cap/slice/cleanRatio；game/src/core/systems/economy/portableLaundering.ts:23-25,117-200"
+    },
+    {
+      "id": "A3",
+      "expected": "收尾恢复运行前身份基线并回读确认",
+      "kind": "hard",
+      "oracle": "QA /__qa/status player.identity + Admin identity restore",
+      "op": "verified",
+      "evidence": "android/flows/city-case-runtime.mjs restoreIdentityBaseline() 与 cleanup hook；GM 物品/身份前后记录 gmActions"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "PC 参考 ROW-319 的洗钱轮；移动端用 economy.loadLaunderer 与有界轮询切片结算，超时 300s 由合同保留为环境失败而非跳过",
+    "steps": [
+      {
+        "name": "进入场景并构造经济前置",
+        "evidenceRefs": [
+          "S1",
+          "S2",
+          "gates.entry",
+          "gates.onFoot",
+          "gates.setup"
+        ]
+      },
+      {
+        "name": "莱尼固定代洗槽分批洗钱",
+        "evidenceRefs": [
+          "S3",
+          "gates.washSlice"
+        ]
+      },
+      {
+        "name": "恢复测试前身份与状态",
+        "evidenceRefs": [
+          "S4",
+          "gates.restore"
+        ]
+      }
+    ],
+    "shots": [
+      {
+        "name": "01-economy-ready.png",
+        "label": "经济用例场景就绪",
+        "requires": {
+          "entry": "verified",
+          "onFoot": "verified"
+        }
+      },
+      {
+        "name": "02-economy-result.png",
+        "label": "切片结算后存款按 2:1 增加",
+        "requires": {
+          "washSlice": "verified"
+        }
+      },
+      {
+        "name": "03-state-restored.png",
+        "label": "测试状态恢复完成",
+        "requires": {
+          "restore": "verified"
+        }
+      }
+    ]
+  }
+}

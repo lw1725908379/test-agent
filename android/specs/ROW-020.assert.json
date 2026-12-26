@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "research": {
+    "experienceRefs": [
+      "docs/redname-workflow/经验与迭代.md:109",
+      "docs/redname-workflow/经验与迭代.md:1570"
+    ],
+    "pcSpec": "test/specs/ROW-020.spec.mjs:210-340",
+    "productSources": [
+      "game/src/core/systems/talks.ts:131-139",
+      "game/src/ui-mobile/panels/dialogue.ts:235-261",
+      "game/src/ui-shared/prefs.ts:577",
+      "game/src/core/systems/guide.ts:216"
+    ],
+    "oracle": "QA guide.done 含 lenny_talk（等价 guideFlag lennyStart>0）+ dialogue.open/typing/optionsVisible/语义答案 id+rect；advances>=3",
+    "actionChannel": "真实 ADB tap 打开对话并逐段推进；两阶段状态机有界轮询等答案就绪与消费，不写页面状态",
+    "fallbackPolicy": "CDP DOM 只提供答案 rect 兜底；文本只作 textInfo，不做硬校验；固定 sleep 猜打字机时长禁止",
+    "primaryChannel": "qa-or-product-state",
+    "knownPitfalls": [
+      "打字机 optionsVisible=st.settled，默认 15ms/字（slow 28ms/字），固定 700ms 等待会撞上隐藏窗口",
+      "QA 当前不暴露 guide.flags.lennyStart，显式记 oracle-invalid: lenny-start-unexposed",
+      "PC 用 __rnDeterministicUi + 1100ms 规避，移动端不写页面状态"
+    ],
+    "pcPractices": [
+      {
+        "source": "test/specs/ROW-020.spec.mjs:210-340",
+        "adopted": "对话逐段推进与 guide.done 终态判据，文本只作 info"
+      },
+      {
+        "source": "test/flows/tp.mjs:64-137",
+        "adopted": "交互站位 requireMenu 口径与 QA 状态等价"
+      }
+    ]
+  },
+  "caseId": "ROW-020",
+  "spec": "ROW-020.spec.mjs",
+  "sourceSpec": "test/specs/ROW-020.spec.mjs",
+  "expected": [
+    "RESET_LENNY 后直达火烈鸟礁起点，真实步行并面向莱尼，真实触控打开对话逐段推进，最终 guide.done 含 lenny_talk 且对话关闭、无副作用"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "RESET_LENNY 后 motel 起点归一且 guide 无 lenny_talk",
+      "kind": "hard",
+      "oracle": "QA /__qa/status + Admin RESET_LENNY ACK",
+      "op": "verified",
+      "evidence": "Admin resetLennyViaAdmin(ACK + seat 回读) + enterMotelDirectly + verifyLennyResetReadback；lennyStart 字段 QA 未暴露，显式记 oracle-invalid: lenny-start-unexposed"
+    },
+    {
+      "id": "A2",
+      "expected": "真实触控步行到莱尼停点、面向莱尼且可交互",
+      "kind": "hard",
+      "oracle": "QA /__qa/stand + /__qa/path + walk-coach + /__qa/entities",
+      "op": "verified",
+      "evidence": "runQaWalkToTarget(targetId=lenny, expectedScene=motel, expectedRealmScene=tavern) arrived + live canInteractNow=true；alignLennyFacing actorAligned；/__qa/entities id=lenny canInteractNow=true"
+    },
+    {
+      "id": "A3",
+      "expected": "真实触控打开莱尼对话并逐段推进答案",
+      "kind": "hard",
+      "oracle": "QA /__qa/ui hudMenu/dialogue + 场景 CDP 只读 DOM rect",
+      "op": "verified",
+      "evidence": "evaluateLennyMenu(hudMenu.id=inter:lenny + 语义选项) + flows/lenny-dialogue.mjs：DOM speak rect 真实 tap、first-enabled 答案真实 tap、文本仅 textInfo；dialogue-events.jsonl"
+    },
+    {
+      "id": "A4",
+      "expected": "guide.done 含 lenny_talk、对话关闭、菜单仍可用且无面板/载具副作用",
+      "kind": "hard",
+      "oracle": "QA /__qa/status guide.done + /__qa/ui dialogue/panelsOpen",
+      "op": "verified",
+      "evidence": "产品 guide.ts:216：lenny_talk done 等价于 guideFlag lennyStart>0（PC A6/A7 的 QA 等价判据）；evaluateLennyOutcome 校验 dialogue.open=false、panelsOpen=false、inVehicle=false、hudMenu.options>0；lennyStart 未暴露记 oracle-invalid 证据，不猜测"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "PC 冒烟 test/specs/ROW-020.spec.mjs 的中文业务步骤与业务截图标签；移动端以只读 QA 实体/交互菜单/DOM rect 与 guide.done 权威状态推进，显示文案只作为 textInfo。",
+    "steps": [
+      {
+        "name": "剧情前置：重置莱尼并进入火烈鸟礁",
+        "evidenceRefs": [
+          "S0",
+          "S1",
+          "gates.reset",
+          "gates.entry",
+          "gates.start"
+        ]
+      },
+      {
+        "name": "真实步行并面向莱尼",
+        "evidenceRefs": [
+          "S2",
+          "S2b",
+          "gates.walk",
+          "gates.face",
+          "gates.lenny"
+        ]
+      },
+      {
+        "name": "真实触控打开莱尼对话并逐段推进",
+        "evidenceRefs": [
+          "S3",
+          "gates.dialogue",
+          "dialogue-events.jsonl"
+        ]
+      },
+      {
+        "name": "校验对话关闭、任务推进与无副作用",
+        "evidenceRefs": [
+          "S4",
+          "gates.task",
+          "gates.sideEffects"
+        ]
+      }
+    ],
+    "shots": [
+      {
+        "name": "01-start.png",
+        "label": "场景就绪（火烈鸟礁起点）",
+        "requires": {
+          "start": "verified"
+        }
+      },
+      {
+        "name": "03-dialogue.png",
+        "label": "莱尼对话逐段推进",
+        "requires": {
+          "dialogue": "verified"
+        }
+      },
+      {
+        "name": "04-lenny-menu.png",
+        "label": "对话结束停在莱尼菜单",
+        "requires": {
+          "task": "verified"
+        }
+      }
+    ]
+  }
+}

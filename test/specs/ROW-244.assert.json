@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-244",
+  "spec": "ROW-244.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0243：承受致命伤害后角色进入倒地状态；倒地瞬间按 W 无位移；约 1 秒后按 W 可爬行",
+    "RN-1127-0244：倒地超过 1 秒按 F（上车键）响应，进入放弃倒地流程并出现放弃确认或直接进入死亡",
+    "RN-1127-0247：出现救援进度显示、进度推进至完成、倒地角色起身且 HP 恢复为正值（需队友正在救援）",
+    "证据截图完整且每张大于 1KB"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "action.kind",
+      "op": "eq",
+      "value": "downed",
+      "specLocation": "ROW-244.spec.mjs:279",
+      "evidence": "readCombatState().action.kind；waitForCombatState 等 downed===true && action.kind==='downed'（downed.ts:177-181）"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "action.walk.dist",
+      "op": "near",
+      "value": {
+        "expectedMeters": 0,
+        "toleranceMeters": 0.3
+      },
+      "specLocation": "ROW-244.spec.mjs:280",
+      "evidence": "holdKeyMeasure('w',300).metrics.dist，|位移| < 0.3 米（S11 噪声下限）；ROW-244-243-early-w.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "action.move.dist",
+      "op": "gt",
+      "value": 0.05,
+      "specLocation": "ROW-244.spec.mjs:281",
+      "evidence": "crawlEnabled===true 后 holdKeyMeasure('w',700).metrics.dist > 0.05 米（0.65 米/秒 × 0.7 秒）；ROW-244-243-crawl.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "hp",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-244.spec.mjs:284",
+      "evidence": "giveUpDowned 长按 1.8 秒 → kill(source:'give_up')，combat.ts:585-604 置 hp=0 / alive=false / deadT"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "action.gone",
+      "op": "eq",
+      "value": null,
+      "specLocation": "ROW-244.spec.mjs:285",
+      "evidence": "clearDown / haltDead 后 readCombatState().action 为 null；ROW-244-244-giveup-after.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-244.spec.mjs:273",
+      "evidence": "result.json shots 逐张 >1KB 且与 evidence.screenshots 一一对应"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "info",
+      "oracle": "action.label",
+      "op": "eq",
+      "value": "倒地流血中/你放弃了，流血而死",
+      "specLocation": "ROW-244.spec.mjs:288",
+      "evidence": "text-check annotation：倒地面板标题、按键/按住时长、放弃后动作；文案按 S15 只记 info，容忍新旧文案"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "info",
+      "oracle": "action.t",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-244.spec.mjs:259",
+      "evidence": "text-check annotation + ROW-244-247-rescue.png：AI 同僚救援读条进度采样（info 记录实际进度）"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "action.kind",
+      "op": "eq",
+      "value": "heal",
+      "specLocation": "ROW-244.spec.mjs:288",
+      "evidence": "观察 AI 同僚角色 action.kind=heal（无 item）且 dur>0"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "action.t",
+      "op": "gt",
+      "value": 0.3,
+      "specLocation": "ROW-244.spec.mjs:289",
+      "evidence": "救援读条 t 推进 > 起点+0.3s"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "action.kind",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-244.spec.mjs:290",
+      "evidence": "读条完成后角色起身（alive=true、downed=false）"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "hp",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-244.spec.mjs:291",
+      "evidence": "被救起后 HP=REVIVE_HP>0"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-244.spec.mjs:294",
+      "evidence": "三行 rows 均须 status=executed"
+    }
+  ],
+  "skip": [],
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/systems/downed.ts",
+    "game/src/core/world/combat.ts",
+    "game/src/core/systems/controls.ts",
+    "game/src/core/data/controls.ts",
+    "game/src/render/input.ts",
+    "test/flows/g1-dev-g1-09.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-244-summary + result.json（中文 steps/shots）",
+    "screenshots": [
+      "ROW-244-00-env.png",
+      "ROW-244-243-down.png",
+      "ROW-244-243-early-w.png",
+      "ROW-244-243-crawl.png",
+      "ROW-244-244-giveup-before.png",
+      "ROW-244-244-giveup-after.png",
+      "ROW-244-247-rescue.png",
+      "ROW-244-cleanup.png"
+    ],
+    "logs": [
+      "[chain]",
+      "[poll]"
+    ]
+  },
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

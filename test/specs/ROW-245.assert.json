@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-245",
+  "spec": "ROW-245.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "无人救援计时结束后死亡并出现死亡面板",
+    "记录死亡前后背包件数（不预设清空或保留）",
+    "车内致命伤进入倒地或死亡，并记录是否移出车外",
+    "证据截图完整且每张大于 1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "hp",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-245.spec.mjs:153",
+      "evidence": "screenshot:248-dead.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "overlay",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-245.spec.mjs:154",
+      "evidence": "screenshot:248-dead.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "inv.counts",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-245.spec.mjs:158",
+      "evidence": "screenshot:250-after.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "vehicle.inCar",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-245.spec.mjs:162",
+      "evidence": "screenshot:251-after.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "vehicle.inCar",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-245.spec.mjs:163",
+      "evidence": "screenshot:251-after.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-245.spec.mjs:169",
+      "evidence": "screenshot:z-cleanup.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-245.spec.mjs:166",
+      "evidence": "三行 rows 均须 status=executed"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "250-before.png",
+      "250-after.png",
+      "248-downed.png",
+      "248-dead.png",
+      "251-incar.png",
+      "251-after.png",
+      "z-cleanup.png"
+    ],
+    "logs": []
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "test/flows/g1-dev-g1-10.mjs",
+    "D:\\codes\\redname\\game\\src\\core\\systems\\downed.ts"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

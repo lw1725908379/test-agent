@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-329",
+  "spec": "ROW-329.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0540 同时点击同一容器：A/B 两真人同联机迈阿密分片、同为红名，站到同一 city_container 前并发按 E；公共 inter.data.busyBy 只出现一个 ownerId 且仅一方持有（claimLoot 原子占用），落败端菜单被「容器正被其他人搜索」拦截，非单账号占位 skip",
+    "RN-1127-0541 距离改变后占用释放：持有者用产品合法落点 TP 离开交互/keep 半径（实测距目标 >3.2），current() 清 owner 使 busyBy 归零；另一端按 E 成功 claimLoot 并逐件揭示（mirrorBox.pending=0，key=city:<id>）",
+    "RN-1127-0542 同一已揭示物品只有一份入库：双端并发发 player.transfer（与 UI 双击同一权威命令，带 expected stack），只有一端背包增加、总增量精确等于取走数量、无复制；三行均 executed、截图 00/01/02/03/04/05/99 齐全 >1KB、skippedRows=[]，finally 恢复身份/锁血/小队并关闭 B context"
+  ],
+  "assertions": [
+    { "id": "A1", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-329.spec.mjs:464", "evidence": "screenshot:00-env-roam.png" },
+    { "id": "A2", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-329.spec.mjs:465", "evidence": "screenshot:00-env-roam.png" },
+    { "id": "A3", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-329.spec.mjs:466", "evidence": "screenshot:01-b-roam.png" },
+    { "id": "A4", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-329.spec.mjs:467", "evidence": "screenshot:01-b-roam.png" },
+    { "id": "A5", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": ["criminal", "criminal"], "specLocation": "ROW-329.spec.mjs:468", "evidence": "steps" },
+    { "id": "A6", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-329.spec.mjs:469", "evidence": "screenshot:02-a-race.png" },
+    { "id": "A7", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-329.spec.mjs:470", "evidence": "screenshot:03-b-busy.png" },
+    { "id": "A8", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": "容器正被其他人搜索", "specLocation": "ROW-329.spec.mjs:471", "evidence": "screenshot:03-b-busy.png" },
+    { "id": "A9", "expectedIndex": 1, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-329.spec.mjs:472", "evidence": "steps" },
+    { "id": "A10", "expectedIndex": 1, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-329.spec.mjs:473", "evidence": "screenshot:04-b-reclaim.png" },
+    { "id": "A11", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "eq", "value": 1, "specLocation": "ROW-329.spec.mjs:474", "evidence": "screenshot:05-unique-item.png" },
+    { "id": "A12", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "eq", "value": false, "specLocation": "ROW-329.spec.mjs:475", "evidence": "screenshot:05-unique-item.png" },
+    { "id": "A13", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-329.spec.mjs:476", "evidence": "steps" },
+    { "id": "A14", "expectedIndex": 2, "kind": "hard", "oracle": "steps", "op": "eq", "value": ["executed", "executed", "executed"], "specLocation": "ROW-329.spec.mjs:477", "evidence": "steps" },
+    { "id": "A15", "expectedIndex": 2, "kind": "hard", "oracle": "steps", "op": "eq", "value": [], "specLocation": "ROW-329.spec.mjs:478", "evidence": "screenshot:99-restored.png" },
+    { "id": "A16", "expectedIndex": 2, "kind": "hard", "oracle": "steps", "op": "eq", "value": ["00-env-roam.png", "01-b-roam.png", "02-a-race.png", "03-b-busy.png", "04-b-reclaim.png", "05-unique-item.png", "99-restored.png"], "specLocation": "ROW-329.spec.mjs:479", "evidence": "steps" },
+    { "id": "A17", "expectedIndex": 2, "kind": "hard", "oracle": "steps", "op": "eq", "value": [], "specLocation": "ROW-329.spec.mjs:480", "evidence": "steps" },
+    { "id": "A18", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-329.spec.mjs:481", "evidence": "screenshot:99-restored.png" }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env-roam.png",
+      "01-b-roam.png",
+      "02-a-race.png",
+      "03-b-busy.png",
+      "04-b-reclaim.png",
+      "05-unique-item.png",
+      "99-restored.png"
+    ],
+    "logs": ["run.log"]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0540/0541/0542）",
+    "game/src/core/systems/city/lootSession.ts:102-108（usable 要求 inLootSessionReach/keep）、112-127（current() 清 owner）、129-143（lootOwnerId/lootBusy/claimLoot：「容器正被其他人搜索」）、163-173（releaseLoot/ownsLoot）",
+    "game/src/net/host.ts:886-912（公共 inter 快照 data.busyBy=ownerId 同步到各客户端）",
+    "game/src/core/systems/city/index.ts:707-733（lootBlocked 非 criminal 拒绝 + busy 文案）、1076-1124（city_container registerInteraction menu/begin→claimLoot）、1189（cancel:releaseLoot）、819-838（openLoot 要求 ownsLoot）、995-1029（openBox city:<id>）",
+    "game/src/core/systems/city/studioLootRules.ts:1708-1747（menu blocked=role??busy）、2062-2068（grid_search claimLoot）",
+    "game/src/core/systems/boxes.ts:76-98（reachBox 要求 ch.box===key）；game/src/core/systems/boxCommands.ts:61-144（player.transfer 权威单命令、expected 校验、原子 removeStackAmount）",
+    "game/server/gateway.ts:285-309（pickCityZone 队友同城分片亲和）、117-131（onExecuteEnterCity forceTravel 组队进城）；game/src/net/gen/contract.gen.ts:563-620（party.accept/party.invite/party.leave API 别名）",
+    "game/src/net/party.ts:194-198,579-583（isRosterLocked 主城/红名号禁止邀请）、net/gen/errors.gen.ts:213（40101 lobby.squad_locked「请全队返回安全地点后调整小队」）；536-537,741-745（party.auto enterCity 自动随队）、749-787（proposeEnterCity 整队进城）、core/systems/party.ts:34-38（全员须在 map/motel）；game/src/net/realmClient.ts:1484-1495（州地图 travel.go→route.enter）、2143-2151（waitForGroupSeat）；game/src/net/host.ts:1459-1465（城内 travel.go 交给 proposeEnterCity）；实测 lane-a run-2026-12-19T16-19-15-449Z-329 converge.inviteCode=40101、run-2026-12-19T16-27-06-711Z-329 城内整队分支未转房，故改走州地图 route.enter",
+    "test/flows/g5-dev-g5-12.mjs:369-426（provisionSecondPartyAccount 按 profile.view realm/epoch/prison_cleared 探活账号池、跳过租约账号）；game/src/net/realmClient.ts:120-127（Profile 字段）；实测 lane-b run-2026-12-19T08-24-00-496Z-329 前 8 个候选均 realm3/epoch4 或 intro，第 9 个 rn_qa_221 是 realm4/epoch2+cleared",
+    "game/src/backend/remote/gm.ts:303（GM switchIdentity）；test/flows/g5-dev-g5-12.mjs:339-452（provisionSecondPartyAccount：账号池登录→隔离 context 注 session→enterScene）",
+    "test/flows/loot-interact.mjs（listCityLootTargets/prepareCityLootStand/pressInteractE/readLootMenu/tpAwayFromTarget）、test/flows/loot-state.mjs:21-118,223-230（readLootState/dispatch）",
+    "旧口径更正：旧 spec 以「单账号无法覆盖双端（identity）」全 skip；产品已有账号池双号 + 同城分片/组队汇聚 + GM 身份/TP 前置能力，按当前源码改为真实双端 E2E，零 test.skip、零放宽断言；RN-1127-0541 旧 CSV 步骤写「B 伤害 A」而标题为「距离改变后占用释放」，源码两条路径都释放占用，本次按标题用产品合法落点 TP 构造离距"
+  ]
+}

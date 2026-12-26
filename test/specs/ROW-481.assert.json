@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-481",
+  "spec": "ROW-481.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0111 住宅门进入验证：红名按 E 选择可用开启路径打开门，进入住宅室内 zone，室内容器可搜刮（存在未搜刮容器且产品菜单可打开）",
+    "RN-1127-0112 仓库门进入验证：红名按 E 选择可用开启路径（含 RoomKey 开锁）打开仓库类房间门，进入室内 zone，室内货位/容器可交互（存在可交互目标且菜单可打开），钥匙开锁消耗正确",
+    "两行均实际执行（executed），无差异（mismatches 为空）"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-481.spec.mjs:344",
+      "evidence": "screenshot:111-open.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-481.spec.mjs:345",
+      "evidence": "screenshot:111-open.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "zone.entered",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-481.spec.mjs:346",
+      "evidence": "screenshot:111-inside.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "items.count",
+      "op": "gte",
+      "value": 1,
+      "specLocation": "ROW-481.spec.mjs:347",
+      "evidence": "screenshot:111-inside.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "loot.menuReady",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-481.spec.mjs:348",
+      "evidence": "screenshot:111-inside.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-481.spec.mjs:349",
+      "evidence": "screenshot:112-open.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-481.spec.mjs:350",
+      "evidence": "screenshot:112-open.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "zone.entered",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-481.spec.mjs:351",
+      "evidence": "screenshot:112-inside.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "items.count",
+      "op": "gte",
+      "value": 1,
+      "specLocation": "ROW-481.spec.mjs:352",
+      "evidence": "screenshot:112-inside.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "loot.menuReady",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-481.spec.mjs:353",
+      "evidence": "screenshot:112-inside.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "inv.counts",
+      "op": "eq",
+      "value": -1,
+      "specLocation": "ROW-481.spec.mjs:355",
+      "evidence": "screenshot:112-open.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-481.spec.mjs:356",
+      "evidence": "screenshot:00-env.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-481.spec.mjs:356",
+      "evidence": "screenshot:112-inside.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "111-menu.png",
+      "111-open.png",
+      "111-inside.png",
+      "112-menu.png",
+      "112-open.png",
+      "112-inside.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/world/location.ts:365,724-745,1917,2545-2554,2586-2646（Door 状态、door 交互物、openDoor、faceInteractYaw、zoneAt）",
+    "game/src/core/systems/drops.ts:627-800（门菜单：ordinary force/silent/lockpick；RoomKey/VipKey key 需钥匙 blocked/missingTool；done openDoor 方法）",
+    "game/src/core/locations/miami-gameplay.gen.json（residence 4 栋门 zoneType=residence 含 city_container 3–7；房间 miami_12_RoomKey4 军械库房与卸货间 city_safe×2+city_cargo×2；miami_10_RoomKey3 重型军械库房 city_safe×4+city_cargo×2 等）",
+    "test/flows/door.mjs（pickDoor/standAtDoor/enterThroughDoor/readZoneAt/readDoorEvents/resolveKeyIdForLock）；test/flows/loot-interact.mjs（listCityLootTargets/prepareCityLootStand）",
+    "说明：断言复用 check-assertions.mjs 已注册 oracle（door.state/zone.entered/items.count/loot.menuReady/inv.counts/steps），真实字段写入 result.json summary"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

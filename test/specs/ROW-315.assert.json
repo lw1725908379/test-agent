@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-315",
+  "spec": "ROW-315.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0348 旧存档车辆加载后四轮可见：联机 roam 取得/复用名下自有车辆（产品停车终端 summon/rent，不 GM 刷车；最近终端站位 tp-rejected 时按当前位置遍历其余停车终端重试最多 8 个）并记录旧存档 hp/panelDamage/shotDamage → 整页刷新续档回到 roam（loading 清）→ 车辆仍在场或产品终端召回 → 站到车旁 → 渲染场景图核对 vehModel 根与 wheel_fl/fr/rl/rr 四个车轮节点全部存在且可见、世界坐标互异、模型名一致",
+    "旧存档枪损与开关：记录 SHOT_PANEL_DAMAGE/COLLISION_PANEL_DAMAGE 与名下/场景车辆枪损位；无枪损位（开关 false 或账号无旧枪损）时写 limitation（不伪造）；旧存档保留槽 17–20 不映射 wheel_*（vehicleShotParts.ts:1-16），wheel_* 不因车身磨损/枪击隐藏",
+    "单行 executed、problems=[]、reload.ok=true、四轮 presentCount=4/visibleCount=4/allDistinct=true；截图成对且 >1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-315.spec.mjs:281",
+      "evidence": "screenshot:02-wheels-view.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-315.spec.mjs:282",
+      "evidence": "screenshot:01-vehicle-after-reload.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-315.spec.mjs:283",
+      "evidence": "screenshot:01-vehicle-after-reload.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 4,
+      "specLocation": "ROW-315.spec.mjs:284",
+      "evidence": "screenshot:02-wheels-view.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 4,
+      "specLocation": "ROW-315.spec.mjs:285",
+      "evidence": "screenshot:02-wheels-view.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-315.spec.mjs:286",
+      "evidence": "screenshot:02-wheels-view.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-315.spec.mjs:287",
+      "evidence": "screenshot:02-wheels-view.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-315.spec.mjs:296",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-315.spec.mjs:297",
+      "evidence": "screenshot:02-wheels-view.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-315.spec.mjs:298",
+      "evidence": "screenshot:99-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env-roam.png",
+      "01-vehicle-after-reload.png",
+      "02-wheels-view.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0348，excelRow 349）",
+    "game/src/core/data/vehicleShotParts.ts:1-16（SHOT_PARTS 0–16；旧存档 slots 17–20 为车轮保留位；WHEEL_SURFACE=31 轮胎表面总挡弹；shotPartLevel 按 SHOT_PARTS 权重取位）",
+    "game/src/core/world/vehiclePanels.ts:12-48（bodyWear 对 wheel_* 恒 0；SHOT_PANEL_DAMAGE=false、COLLISION_PANEL_DAMAGE=false）；render/vehiclePanelDamage.ts:37-48（showPanelDamage 只遍历 SHOT_PARTS）；render/actors.ts:4901-4935,5062-5110,5145-5190（vehModel 根、VEH_NODES.wheels=wheel_fl/fr/rl/rr 绑定 spinner、panelMask/shotMask 受开关门控为 0）",
+    "game/src/core/systems/garage.ts:171-209,470-520（spawnOwnedVehicle 按 OwnedVehicle hp/panelDamage/shotDamage 生成，缺省 0；召回未毁保留 hp=max(20,hp)/shotDamage，被毁清零）",
+    "flows/g2-dev-g2-04.mjs ensureOwnedRentalLive（停车终端 summon/rent 产品路径）；flows/g2-dev-g2-06.mjs standInFrontOfVehicle/readPanelDamageSwitches；flows/vehicle-case.mjs readVehicleCaseState；flows/start.mjs waitSceneReady；flows/pending.mjs waitPendingClear",
+    "2026-12-18 实机环境构造：最近停车终端 miami_props:meter@-292.6,41.5 候选站位被服务端碰撞顶出（tp-rejected dx=14.5,dz=3.3），共享 g2-dev-g2-04#ensureOwnedRentalLive 只试最近一个终端；独占 flow g5-dev-g5-05#ensureVehicleLiveAfterReload 在失败后按当前玩家位置遍历其余停车终端（产品 ctl.interact summon/rent，最多 8 个）构造名下车辆，不 GM 刷车"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

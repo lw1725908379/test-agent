@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-025",
+  "spec": "RN-025.spec.mjs",
+  "sourceSpec": "test/specs/ROW-121.spec.mjs",
+  "expected": [
+    "开始搜刮后物品逐格揭示；拾取揭示物品后背包增加对应物品，容器剩余数量减少"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "产品容器格显示 scan/open 逐格揭示状态并完成揭示",
+      "kind": "hard",
+      "oracle": "真实 city_container 触控 + scene-dom itemGrids.kind=container slots[].reveal/state",
+      "op": "verified",
+      "evidence": "PC ROW-121 的 mirrorBox.pending 口径；Android 用产品 mobileInventory.ts:410-454/503-658 更新的 rv-close/rv-scan/rv-open 格位语义，经 scene-dom.mjs itemGrids 投影观察。item ID 不参与揭示判定"
+    },
+    {
+      "id": "A2",
+      "expected": "双击已揭示物品后，唯一匹配的产品名称对应数量进入玩家背包",
+      "kind": "hard",
+      "oracle": "实际槽位双触 + scene-dom 同会话容器/背包 label/count delta + 唯一产品字典名称映射",
+      "op": "verified",
+      "evidence": "用户暂时绕过 itemId 投影缺口：先用只读产品字典确认可见名称唯一，再要求源容器数量减少与背包同名数量增加完全相等。scene-dom 不会声称返回 itemId；这是当前 Android 可见面和产品字典的临时关联口径"
+    },
+    {
+      "id": "A3",
+      "expected": "同一容器来源格数量减少，背包唯一同名产品数量按相同件数增加",
+      "kind": "hard",
+      "oracle": "scene-dom 源格与玩家背包可见数量前后差分，产品字典可见名称唯一",
+      "op": "verified",
+      "evidence": "city/index.ts:817-834 与 boxCommands.ts player.transfer 是产品结算链；itemId 不在 Android DOM snapshot 中，按用户暂时授权使用唯一字典名称及同数量差分，不将其描述成 QA 原始 itemId"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "原始冒烟 RN-025；PC 对应 ROW-121（逐格揭示），拾取与守恒对应 ROW-122-134 的容器迁移。产品依据 city/index.ts:817-834/:1037/:1090-1204、city/lootSession.ts:248-275、ui-mobile/panels/mobileInventory.ts:410-454/:503-658。按用户暂时绕过 itemId 投影缺口：只有 visible label 唯一映射到当前产品字典，且容器数量减少=背包同名数量增加时才记通过；报告明确这是 surface identity，而非 QA 原始 itemId。",
+    "steps": [
+      {"name": "进城并核对背包可容纳揭示物品", "evidenceRefs": ["S1", "gates.entry", "gates.criminal"]},
+      {"name": "打开动态容器并观察物品逐格揭示", "evidenceRefs": ["S2", "gates.containerTarget", "gates.containerOpened", "gates.revealComplete"]},
+      {"name": "触控拾取并对比容器与背包格位", "evidenceRefs": ["S3", "gates.containerDelta", "gates.bagDelta", "gates.itemIdentity"]}
+    ],
+    "shots": [
+      {"name": "01-container-reveal.png", "label": "容器物品逐格揭示完成", "requires": {"containerTarget": "verified", "containerOpened": "verified", "revealComplete": "verified"}}
+    ]
+  }
+}

@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-323",
+  "spec": "ROW-323.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "联机火烈鸟礁 motel（remote=true）真实按 P 打开小队面板；RN-0523 输入 5 位数字 12345 点邀请：输入框保留原文、客户端格式校验拒绝并显示当前源码「玩家 ID 格式不正确」、aria-invalid=true、不发送邀请（outgoingInvites 增量 0、partyId 不变）；旧 CSV「未找到该玩家」记 legacyCsvDiff",
+    "RN-0524 输入 7 位数字 1234567 点邀请：输入框保留原文、显示「玩家 ID 格式不正确」、aria-invalid=true、不发送邀请（outgoingInvites 增量 0、partyId 不变）",
+    "RN-0525 未组队单人面板：成员列表仅自己 1 人（isMe/状态「未组队」）、2 个空槽、partyId=null、outgoingInvites=[]、无 incoming banner、首 tab 文案「小队」",
+    "记录完整性：三行均 executed、skippedRows=[]、截图 00/01/02/03/99 齐全 >1KB"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(motel) 失败/非联机火烈鸟礁（scene：场景/交互点 locId）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败；openPartyPanel 失败；输入框 fill 未生效或邀请按钮禁用/未命中（input：焦点/输入框/menu/option）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "残留小队/待回应邀请无法清除、本人 ID 不可读（state：一次性前置/identity）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-323.spec.mjs:301",
+      "evidence": "screenshot:00-solo-party-panel.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-323.spec.mjs:302",
+      "evidence": "screenshot:00-solo-party-panel.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "motel",
+      "specLocation": "ROW-323.spec.mjs:303",
+      "evidence": "screenshot:00-solo-party-panel.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-323.spec.mjs:304",
+      "evidence": "screenshot:00-solo-party-panel.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-323.spec.mjs:305",
+      "evidence": "screenshot:00-solo-party-panel.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "12345",
+      "specLocation": "ROW-323.spec.mjs:306",
+      "evidence": "screenshot:01-5digit-rejected.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "match",
+      "value": "玩家 ID 格式不正确",
+      "specLocation": "ROW-323.spec.mjs:307",
+      "evidence": "screenshot:01-5digit-rejected.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-323.spec.mjs:308",
+      "evidence": "screenshot:01-5digit-rejected.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-323.spec.mjs:309",
+      "evidence": "steps"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-323.spec.mjs:310",
+      "evidence": "screenshot:01-5digit-rejected.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "1234567",
+      "specLocation": "ROW-323.spec.mjs:311",
+      "evidence": "screenshot:02-7digit-rejected.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "match",
+      "value": "玩家 ID 格式不正确",
+      "specLocation": "ROW-323.spec.mjs:312",
+      "evidence": "screenshot:02-7digit-rejected.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-323.spec.mjs:313",
+      "evidence": "screenshot:02-7digit-rejected.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-323.spec.mjs:314",
+      "evidence": "steps"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-323.spec.mjs:315",
+      "evidence": "screenshot:02-7digit-rejected.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-323.spec.mjs:316",
+      "evidence": "screenshot:03-solo-only-self.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-323.spec.mjs:317",
+      "evidence": "screenshot:03-solo-only-self.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "未组队",
+      "specLocation": "ROW-323.spec.mjs:318",
+      "evidence": "screenshot:03-solo-only-self.png"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 2,
+      "specLocation": "ROW-323.spec.mjs:319",
+      "evidence": "screenshot:03-solo-only-self.png"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-323.spec.mjs:320",
+      "evidence": "screenshot:03-solo-only-self.png"
+    },
+    {
+      "id": "A21",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-323.spec.mjs:321",
+      "evidence": "steps"
+    },
+    {
+      "id": "A22",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-323.spec.mjs:322",
+      "evidence": "screenshot:03-solo-only-self.png"
+    },
+    {
+      "id": "A23",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "match",
+      "value": "^小队$",
+      "specLocation": "ROW-323.spec.mjs:323",
+      "evidence": "screenshot:03-solo-only-self.png"
+    },
+    {
+      "id": "A24",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "executed",
+        "executed",
+        "executed"
+      ],
+      "specLocation": "ROW-323.spec.mjs:324",
+      "evidence": "steps"
+    },
+    {
+      "id": "A25",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-323.spec.mjs:325",
+      "evidence": "steps"
+    },
+    {
+      "id": "A26",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-323.spec.mjs:326",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A27",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-solo-party-panel.png",
+        "01-5digit-rejected.png",
+        "02-7digit-rejected.png",
+        "03-solo-only-self.png",
+        "99-restored.png"
+      ],
+      "specLocation": "ROW-323.spec.mjs:327",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-solo-party-panel.png",
+      "01-5digit-rejected.png",
+      "02-7digit-rejected.png",
+      "03-solo-only-self.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0523/0524/0525，excelRows 524-526）",
+    "game/src/core/openid.ts:1-15（OPENID_LENGTH=32，/^[0-9a-f]{32}$/，normalizeOpenId）；game/src/backend/partyHud.ts:257-289 validatePartyInviteInput（!isValidOpenId→「玩家 ID 格式不正确」，不发送邀请）",
+    "game/src/ui/panels/party.ts:246-255,288-295,329-340（onIdDraftChange 清 idError；onSubmitInviteId 校验失败 idError=tr(check.error); sync(); return；inviteDisabledReason；未组队 showInviteBox=true）",
+    "game/src/ui-components/web/social/party-modal-view/index.ts:218-232,300-330；controls.ts:67-100,235-325（.rn-pc-pm-reason 错误/占位文案、aria-invalid=true、按钮非空可点）",
+    "game/src/ui/panels/partyData.ts memberStatusLabel（!st.partyId→「未组队」）；buildPartySlots（PARTY_SLOTS 长度 3 → 未组队 1 member + 2 empty，cta「邀请队友」）；buildPartyFooter（!st.partyId→null）；tab label 未组队「小队」",
+    "services/lobby/internal/service/social.go:135-230（ErrLobbySocialTarget「找不到该玩家」为旧 6 位 ID 服务端口径，当前 5/7 位数字客户端校验即拒 → legacyCsvDiff，不伪造旧文案）",
+    "test/flows/g5-dev-g5-12.mjs（ROW-322/323/324 共用）"
+  ]
+}

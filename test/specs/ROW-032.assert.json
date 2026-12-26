@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-032",
+  "spec": "ROW-032.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-032/case.json",
+  "expectedSource": "expected+successCriteria",
+  "expected": [
+    "全程真实驾驶：A* 途径点 + 横track ≤1m，无长时间卡死",
+    "到达桥中段并冲过桥线，出现州地图",
+    "州地图存在 kind-roam「迈亚港」pin，点击后出现「E 进入」",
+    "进入后 locId=roam、locName=迈阿密海滨特区、guideDone 含 enter_miami",
+    "任务卡从「驾车前往迈阿密」切到「找地方躲好，戴上面具红名开播」（仅当起始任务为该任务时断言）"
+  ],
+  "skip": [
+    {
+      "when": "locId !== motel",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "activeStep !== enter_miami（当前任务不是「驾车前往迈阿密」）",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "vehicles.length === 0（场景没有车辆）",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "ensureInput !ok",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "findVehicleStandFor !ok（找不到车门站位）",
+      "reason": "data-precondition",
+      "kind": "input"
+    }
+  ],
+  "debug": {
+    "skipAlreadyComplete": false,
+    "assertions": [
+      {
+        "id": "D1",
+        "oracle": "locId",
+        "kind": "hard"
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "drive.plan",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-032.spec.mjs:256",
+      "evidence": "steps"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "drive.ok",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-032.spec.mjs:259",
+      "evidence": "steps"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "drive.crossTrack",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-032.spec.mjs:508",
+      "evidence": "steps"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "realm.open",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-032.spec.mjs:311",
+      "evidence": "screenshot:realm.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "realm.pin",
+      "op": "eq",
+      "value": "true",
+      "specLocation": "ROW-032.spec.mjs:332",
+      "evidence": "screenshot:realm-selected.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "realm.enter",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-032.spec.mjs:356",
+      "evidence": "screenshot:realm-selected.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "roam",
+      "specLocation": "ROW-032.spec.mjs:510",
+      "evidence": "screenshot:miami.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "loc.name",
+      "op": "eq",
+      "value": "迈阿密海滨特区",
+      "specLocation": "ROW-032.spec.mjs:511",
+      "evidence": "steps"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "guideDone",
+      "op": "includes",
+      "value": "enter_miami",
+      "specLocation": "ROW-032.spec.mjs:512",
+      "evidence": "steps"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "loading",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-032.spec.mjs:513",
+      "evidence": "steps"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 0,
+      "kind": "info",
+      "oracle": "drive.rec",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-032.spec.mjs:470",
+      "evidence": "steps"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 0,
+      "kind": "info",
+      "oracle": "drive.waypoints",
+      "op": "gte",
+      "value": 2,
+      "specLocation": "ROW-032.spec.mjs:516",
+      "evidence": "steps"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 0,
+      "kind": "info",
+      "oracle": "drive.hits",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-032.spec.mjs:471",
+      "evidence": "steps"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 4,
+      "kind": "info",
+      "oracle": "quest",
+      "op": "match",
+      "value": "/找地方躲好|戴上面具/",
+      "specLocation": "ROW-032.spec.mjs:517",
+      "evidence": "steps"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "route.location",
+      "op": "eq",
+      "value": "roam",
+      "specLocation": "ROW-032.spec.mjs:391",
+      "evidence": "steps"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "loading",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-032.spec.mjs:386",
+      "evidence": "steps"
+    }
+  ],
+  "stateFields": [
+    "locId",
+    "locName",
+    "pos",
+    "panelIds",
+    "pausePanels",
+    "promptTitle",
+    "menuActions",
+    "quest",
+    "guideDone",
+    "vehicles",
+    "garage",
+    "inCar",
+    "subs",
+    "clockLeftH",
+    "stats",
+    "camera",
+    "hudDrive",
+    "hudKeys",
+    "realmOpen",
+    "loading",
+    "terminals",
+    "activeStep"
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "start.png",
+      "bridge.png",
+      "realm.png",
+      "miami.png",
+      "realm-selected.png"
+    ],
+    "logs": [
+      "plan-bridge.json",
+      "coach-bridge.log",
+      "plan-near.json",
+      "coach-near.log"
+    ]
+  },
+  "oracleSources": [
+    "case-packs/red_name_rows-032/impl/ROW-032.mjs:150-235",
+    "case-packs/red_name_rows-032/points/ROW-032/verifier.md",
+    "case-packs/red_name_rows-032/points/ROW-032/success.md",
+    "tools/recorder/lumine2/drive-planner.mjs",
+    "tools/recorder/lumine2/drive-coach.mjs",
+    "game/src/ui/panels/realmUi.ts:128",
+    "game/src/ui/panels/map.ts:1449,1460",
+    "game/src/core/world/vehicle.ts:227,436,505,554",
+    "test/flows/drive.mjs",
+    "test/flows/vehicle-stand.mjs",
+    "test/flows/vehicle-state.mjs",
+    "game/src/core/systems/guide.ts:223,380",
+    "game/src/core/systems/garage.ts:63,84"
+  ]
+}

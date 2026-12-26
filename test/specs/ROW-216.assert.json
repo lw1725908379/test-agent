@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-216",
+  "spec": "ROW-216.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0257：普通游客在前台时「开始执勤」选项可用（文本含「开始执勤」且无 blocked）；真实选择后打开 policeEquip 面板且视图可见，免费巡警 patrol 列 state=ready、picked=true，确认按钮可见未禁用；真实点击确认后落地 identity=police、shift.preset=patrol、shift.stage 为整数；装备 5 槽与 PATROL_STAGES[stage].gear 精确一致、执勤背包计数与 kit 精确一致（无私人残留）、配车 shift.car 对应警车 defId=patrol 且 owner=police",
+    "RN-1127-0261：执勤中前台「选择装备」打开面板，选 sergeant_1 确认（无付费切换警告）后落地 shift.preset=sergeant_1，装备/补给整体替换为 sergeant_1 预设 gear/kit 且旧档补给不残留/不叠加；扣 1 枚 tier1 警徽（2→1），tier2 警徽不变，配车仍为 patrol 有效",
+    "RN-1127-0262：持有 tier2 警徽时装备面板 lieutenant_2 列 state=ready，费用显示持有数 / 需要 /1；选中并真实确认（付费→付费出现「当前装备和警徽将会丢失」两步确认警告）后落地 shift.preset=lieutenant_2、装备/补给精确应用；扣 1 枚 tier2 警徽（2→1）且 tier1 不变",
+    "证据截图完整且 >1KB：00-desk-civilian.png、01-equip-join.png、02-duty-patrol.png、03-equip-duty.png、04-gear-ser1.png、05-pay-selected.png、06-pay-warning.png、07-pay-swapped.png"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(roam) 失败/无法进入 roam 城市场景（场景/剧情初始化失败）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败；preparePoliceDeskMenu 前台世界菜单/站位未就绪；真实点击开始执勤/选择/确认失败（input：焦点/菜单/站位）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "初始执勤奖励/罚没箱无法产品领薪清零；GM 发警徽失败或基线已持有对应档位警徽（equip 档位不可用）；入职或换装未落库（identity/shift 不满足）；装备面板 menu 列不可选或确认不可用",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-216.spec.mjs:500",
+      "evidence": "screenshot:01-equip-join.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-216.spec.mjs:501",
+      "evidence": "screenshot:02-duty-patrol.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-216.spec.mjs:502",
+      "evidence": "screenshot:02-duty-patrol.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-216.spec.mjs:505",
+      "evidence": "screenshot:04-gear-ser1.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-216.spec.mjs:506",
+      "evidence": "screenshot:04-gear-ser1.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-216.spec.mjs:509",
+      "evidence": "screenshot:05-pay-selected.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-216.spec.mjs:510",
+      "evidence": "screenshot:06-pay-warning.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-216.spec.mjs:511",
+      "evidence": "screenshot:07-pay-swapped.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-216.spec.mjs:512",
+      "evidence": "screenshot:07-pay-swapped.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-216.spec.mjs:523",
+      "evidence": "steps"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-desk-civilian.png",
+        "01-equip-join.png",
+        "02-duty-patrol.png",
+        "03-equip-duty.png",
+        "04-gear-ser1.png",
+        "05-pay-selected.png",
+        "06-pay-warning.png",
+        "07-pay-swapped.png"
+      ],
+      "specLocation": "ROW-216.spec.mjs:524",
+      "evidence": "screenshot:07-pay-swapped.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-desk-civilian.png",
+      "01-equip-join.png",
+      "02-duty-patrol.png",
+      "03-equip-duty.png",
+      "04-gear-ser1.png",
+      "05-pay-selected.png",
+      "06-pay-warning.png",
+      "07-pay-swapped.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/core/systems/police/index.ts:618-742,2525-2584,2773-2830（presetBlock/presetOffer/selectPreset/payBadge/deskOptions/joinPolice/startDuty；presetSwitchWarning 仅付费→另一付费返回 PAID_SWITCH_WARNING）",
+    "D:/codes/redname/core/data/police.ts:239-249,291-420（DESK_ROWS、PATROL_STAGES、PRESETS、CAR_OF）",
+    "D:/codes/redname/shared/dictionaries/police-identity-rules.json:85-87（badge_sergeant/badge_lieutenant/badge_captain）",
+    "D:/codes/redname/ui/panels/policeEquip.ts:178-310; ui-components/web/police/police-equip-view/{index,column,controls}.ts（computeEquipModel/confirmPreset/executeChoose、article.rn-pc-pe-col[data-preset][data-state][data-picked]、.rn-pc-pe-cost-main/.cost-need、button[data-role=confirm]、.rn-pc-pe-warn）",
+    "test/flows/b04-dev-b04-01.mjs（readPoliceState/readEquipPanel/expectedLoadout/equipMatchesGear/kitDiff/badgeOwned/giveGmItemsClaimed/cleanupPoliceDuty）",
+    "test/flows/b04-dev-b04-02.mjs（selectPresetAndAwait）"
+  ]
+}

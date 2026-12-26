@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-411",
+  "spec": "ROW-411.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0404 黑市货源树可读：标题/8 分支页签顺序正确；节点状态与脚本 g.p.tree 对应、门槛标签为「基础」或「需N级据点」；搜索仅命中目标；仅看可解锁筛选只保留 ready 节点并可恢复",
+    "RN-1127-0405 解锁商品节点后再到黑市购买：确认弹窗后节点写入 g.p.tree 且展示舱显示已解锁；扣款按 spendDirtyCash 顺序逐源一致、deposit 不变；黑市找到对应商品并单独购买、背包 +1、买价单独从随身现金/寄存扣除",
+    "RN-1127-0406 从黑市购买已解锁商品：黑市打开、已解锁商品卡 state=buy 可见、再次购买背包 +1 且单独扣款、deposit 不变",
+    "三行业务均实际执行（skippedRows=[]）、证据截图完整且研究树快照可读"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-411.spec.mjs:483",
+      "evidence": "screenshot:01-tree-open.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-411.spec.mjs:484",
+      "evidence": "screenshot:01-tree-open.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-411.spec.mjs:485",
+      "evidence": "screenshot:03-0404-search.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-411.spec.mjs:486",
+      "evidence": "screenshot:02-ready-filter.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-411.spec.mjs:487",
+      "evidence": "screenshot:04-0405-unlocked.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-411.spec.mjs:488",
+      "evidence": "screenshot:04-0405-unlocked.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-411.spec.mjs:489",
+      "evidence": "screenshots:05-0405-shop.png,06-0405-bought.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-411.spec.mjs:490",
+      "evidence": "screenshots:07-0406-shop.png,08-0406-bought.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-411.spec.mjs:491",
+      "evidence": "screenshot:09-restored.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-411.spec.mjs:493",
+      "evidence": "screenshot:09-restored.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "items.count",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-411.spec.mjs:494",
+      "evidence": "screenshot:01-tree-open.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "01-tree-open.png",
+      "02-ready-filter.png",
+      "03-0404-search.png",
+      "04-0405-unlocked.png",
+      "05-0405-shop.png",
+      "06-0405-bought.png",
+      "07-0406-shop.png",
+      "08-0406-bought.png",
+      "09-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/ui/panels/econ.ts:145-156,230-330,342-390,475-611（黑市货源 8 分支、节点状态/门槛、showcase 禁用原因与解锁/已拥有 CTA、registerPanel/registerMenu tree）",
+    "game/src/ui-components/web/navigation/supply-tree-view/graph.ts:82-200,301-345 & showcase.ts:113-290（tab data-branch、节点 data-node/is-st-*/is-dim/is-match/is-ready-pay/is-price-short、搜索/筛选、解锁/已拥有 CTA）",
+    "game/src/core/data/tree.ts:48-260（节点 id/branch/gives/research/level/requires；lockpick research=4000）",
+    "shared/dictionaries/items-weapons.json（候选商品 name/price/cat）",
+    "game/src/core/systems/economy/research.ts:47-52,54-115,135-210（researchPrice/canResearch/treeNodeState/dirtyCashBreakdown/spendDirtyCash 扣款顺序/research）",
+    "game/src/ui-shared/supplyUnlock.ts:75-125 & game/src/ui/panels/confirmDialog.ts:90-99（解锁确认弹窗 confirm + ESC 取消）",
+    "game/src/core/systems/economy/shops.ts:116-160,210-240,260-310（shopCatalog 已解锁商品、spendShopCash 现金→寄存、buyFromShop）",
+    "game/src/ui/panels/market.ts:110-170,260-320,536-590,660-840 & ui-components/web/economy/market-trade-view/{catalog,chrome,index}.ts（shop 面板、[data-offer][data-state]、搜索、主按钮、tree 入口）"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP / 产品入口构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

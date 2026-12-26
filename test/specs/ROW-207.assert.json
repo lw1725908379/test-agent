@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-207",
+  "spec": "ROW-207.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127_coverage.csv",
+  "expected": [
+    "中断后保险箱保持锁定（unlocked=false）",
+    "中断后保险箱保持关闭（opened=false）",
+    "中断不提前给背包奖励（无新增物品）",
+    "返回后可重新开始架设",
+    "按 E 后出现架设钻机读条"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "loot.menuReady",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-207.spec.mjs:161",
+      "evidence": "unlocked=false（中断不结算）"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "loot.menuReady",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-207.spec.mjs:162",
+      "evidence": "opened=false（中断不结算）"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "items.count",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-207.spec.mjs:163",
+      "evidence": "背包新增物品数为 0"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-207.spec.mjs:169",
+      "evidence": "返回后 prepareCityLootStand 成功（drill 选项可用）"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-207.spec.mjs:173",
+      "evidence": "截图完整（存在且 >1KB）"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "action.kind",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-207.spec.mjs:150",
+      "evidence": "按 E 后动作读条进行中（action.kind=drill，t 在 0..dur）"
+    }
+  ],
+  "skip": [],
+  "oracleSources": [
+    "shared/dictionaries/loot-blueprints.json",
+    "game/src/core/systems/city/studioLootRules.ts:791-803,1934-1947,2114-2120"
+  ],
+  "evidence": {
+    "attach": "ROW-207-summary + result.json",
+    "screenshots": [
+      "00-env.png",
+      "207-interrupt.png",
+      "207-redo.png"
+    ],
+    "logs": [
+      "[chain]"
+    ]
+  },
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

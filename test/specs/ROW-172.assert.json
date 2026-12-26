@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-172",
+  "spec": "ROW-172.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "设置界面打开（U 打开设置进入控制设置键位表）",
+    "蹲下键位修改保存且键帽显示 V",
+    "回游戏按 C 不再蹲下",
+    "按 V 触发蹲下",
+    "尝试把动作键设为 Esc：Esc 取消改键捕获（界面提示 Esc 取消，记录实际提示）",
+    "尝试设为 Esc 后原键位未改变",
+    "尝试把动作键绑定为 F6 语音 HUD：界面提示 F6 已被占用/保留键不可绑定（记录实际提示）",
+    "尝试绑定 F6 后原键位未改变"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-172.spec.mjs:444",
+      "evidence": "screenshot:01-settings-controls.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "hud.keys",
+      "op": "eq",
+      "value": "V",
+      "specLocation": "ROW-172.spec.mjs:445",
+      "evidence": "screenshot:02-crouch-rebind-v.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "hud.keys",
+      "op": "eq",
+      "value": "KeyV",
+      "specLocation": "ROW-172.spec.mjs:446",
+      "evidence": "screenshot:02-crouch-rebind-v.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "action.crouch.crouched",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-172.spec.mjs:447",
+      "evidence": "screenshot:03-after-c.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "action.crouch.crouched",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-172.spec.mjs:448",
+      "evidence": "screenshot:04-after-v.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "hud.keys",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-172.spec.mjs:449",
+      "evidence": "screenshot:06-esc-result.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 4,
+      "kind": "info",
+      "oracle": "panel.text",
+      "op": "match",
+      "value": "Esc",
+      "specLocation": "ROW-172.spec.mjs:332",
+      "evidence": "steps"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "hud.keys",
+      "op": "eq",
+      "value": "Space",
+      "specLocation": "ROW-172.spec.mjs:450",
+      "evidence": "screenshot:06-esc-result.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "hud.keys",
+      "op": "eq",
+      "value": null,
+      "specLocation": "ROW-172.spec.mjs:451",
+      "evidence": "screenshot:06-esc-result.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 6,
+      "kind": "hard",
+      "oracle": "hud.keys",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-172.spec.mjs:452",
+      "evidence": "screenshot:07-f6-result.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 6,
+      "kind": "hard",
+      "oracle": "toasts",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-172.spec.mjs:453",
+      "evidence": "screenshot:07-f6-result.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 6,
+      "kind": "info",
+      "oracle": "toasts",
+      "op": "match",
+      "value": "保留键|不可修改|占用",
+      "specLocation": "ROW-172.spec.mjs:377",
+      "evidence": "steps"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 7,
+      "kind": "hard",
+      "oracle": "hud.keys",
+      "op": "eq",
+      "value": "X",
+      "specLocation": "ROW-172.spec.mjs:454",
+      "evidence": "screenshot:07-f6-result.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 7,
+      "kind": "hard",
+      "oracle": "hud.keys",
+      "op": "eq",
+      "value": null,
+      "specLocation": "ROW-172.spec.mjs:455",
+      "evidence": "screenshot:07-f6-result.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "01-settings-controls.png",
+      "02-crouch-rebind-v.png",
+      "03-after-c.png",
+      "04-after-v.png",
+      "05-esc-capture.png",
+      "06-esc-result.png",
+      "07-f6-result.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/data/controls.ts:50-135（crouch=KeyC、melee=KeyV、jump=Space、shoulder=KeyX、RESERVED_CODES 含 Escape/F6、menu.settings=KeyU）",
+    "game/src/ui-shared/keymap.ts:8,162-322（robrun.keymap.v1、rebind 冲突/保留键/force、resetAll、cap/isDefault）",
+    "game/src/ui-shared/controlBindings.ts:7-33（editKeyBinding 冲突 confirmDialog、reserved toast「该按键为系统保留键，不可修改」）",
+    "game/src/ui/panels/controls.ts:131-190（buildKeybindTableOptions）",
+    "game/src/ui-components/web/forms/keybind-table/index.ts:139-168,269-315,317-434（data-action-id/data-capturing、Esc 取消捕获、reset-all）",
+    "game/src/ui-components/web/forms/settings-panel-view + tab-bar（data-panel=settings、role=tab/data-tab=controls）",
+    "game/src/render/input.ts:915-935,1186-1190（typing/面板停用、crouch 切换）；game/src/core/world/movement.ts:468-469（crouched 同步）",
+    "game/src/ui/subtitles.ts:30-90（HUD 短字幕 window.__loop.hud.feed.subtitles.lines）",
+    "说明：assertions 复用 check-assertions.mjs 既有 oracle 白名单名（panels/hud.keys/action.crouch.crouched/toasts/panel.text），未直接修改共享文件"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

@@ -1,0 +1,1 @@
+现在点击一次绿色矩形「任务 · 行吧……」，推进当前烙印经纪人的对话。脚本已确认它是唯一可点击回答。用数字键 One 作为点击这个绿色候选的标记：第一段只填 One，后五段留空，鼠标 dx、dy 和滚轮为零。请输出动作，不要等待或移动。参考格式：<|action_start|>0 0 0<|action_sep|>One<|action_sep|><|action_sep|><|action_sep|><|action_sep|><|action_sep|><|action_end|>

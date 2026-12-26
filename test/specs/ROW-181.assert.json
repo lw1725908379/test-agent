@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-181",
+  "spec": "ROW-181.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0001：隔离 incognito 页面打开 legacy 联机入口 `/game/?online&backend=local`（当前产品唯一可见主菜单的联机路径：main.ts:264,300,1148-1149 非 realmMode → waitForStartMenu；realm `?realm-online=1` 直接 startRealmClient 登录框无主菜单）加载结束停在主菜单：可见面板包含 mainMenu，main-menu-view 可见、「出发」按钮可见且文本含「出发」；开局循环视频 video.mm-open-video 存在且 muted/loop、进入播放态 is-playing（paused=false）、src 含 main-menu-open",
+    "RN-1127-0002：主菜单真实点击「出发」进入 onlineOnboard 建角页（legacy non-realm 建角页为纯客户端校验，无需账号；若一次性已激活 realm dev 账号可用则优先 realm 会话路径，否则回退 legacy 无账号已记录 accountPath/accountNote）：可见面板包含 onlineOnboard，profile-onboard-view 可见，角色名输入（aria-label=角色名）可见，可见字段标签含「角色代号」「角色性别」，出发按钮可见且文本含「出发」；旧 CSV 的「服务器大区」与默认 Drifter 差异仅记 legacyCsvDiff info（当前源码 servers.ts:701,745 regionOptions:[] 无大区控件）",
+    "RN-1127-0003：主菜单按 Esc 无跳转：仍停留主菜单、无 onlineOnboard、加载页不可见、locId 为空、URL 未变化",
+    "证据截图完整且 >1KB：00-mainmenu.png、01-after-esc.png、02-create-page.png；skippedRows 为空（全 skip 零容忍：缺口由末尾 hard 断言判失败，禁止 test.skip 落地）"
+  ],
+  "skip": [
+    {
+      "when": "隔离 incognito context 创建失败 / legacy 入口加载失败或主菜单 scene 未可见（页面场景资源未就绪）/ 页面出现致命错误",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "主菜单按 Esc 或真实点击「出发」未命中（菜单遮挡/焦点未就绪/input 被阻断）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "点击出发后未进入建角页（state：面板/菜单/输入框未出现；realm 身份账号路径不可用不阻塞 legacy 建角页）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "includes",
+      "value": "mainMenu",
+      "specLocation": "ROW-181.spec.mjs:303",
+      "evidence": "screenshot:00-mainmenu.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-181.spec.mjs:304",
+      "evidence": "screenshot:00-mainmenu.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-181.spec.mjs:305",
+      "evidence": "screenshot:00-mainmenu.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-181.spec.mjs:308",
+      "evidence": "screenshot:01-after-esc.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "includes",
+      "value": "onlineOnboard",
+      "specLocation": "ROW-181.spec.mjs:311",
+      "evidence": "screenshot:02-create-page.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-181.spec.mjs:312",
+      "evidence": "screenshot:02-create-page.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "info",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-181.spec.mjs:313",
+      "evidence": "steps"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-181.spec.mjs:324",
+      "evidence": "steps"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-mainmenu.png",
+        "01-after-esc.png",
+        "02-create-page.png"
+      ],
+      "specLocation": "ROW-181.spec.mjs:325",
+      "evidence": "screenshot:02-create-page.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-mainmenu.png",
+      "01-after-esc.png",
+      "02-create-page.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/main.ts:264,300,1148-1149（onlineLobby=bootQuery.has(\"online\")；realmMode 跳过 waitForStartMenu；非 realmMode 才 waitForStartMenu）; game/src/backend/factory.ts:14-23（?backend=local 强制 local，?realm-online=1 强制 remote）",
+    "game/src/net/realmClient.ts:1697-1730（realmMode 未登录打开 onlineOnboard realmSignIn 登录框，无主菜单）",
+    "game/src/ui/panels/servers.ts:102-106,562-592,689-742（mainMenu modalFor=args、mountHomeShell；legacy non-realm onlineOnboard：角色代号/角色性别/出发 + 存档恢复码链接，regionOptions:[]）",
+    "game/src/ui-components/web/launch/main-menu-view/index.ts:296-320; rightColumn.ts:239-259（main-menu-view / .rn-pc-main-menu-run-btn「出发」）",
+    "game/src/ui/openingVideo.ts:6-10,63-91,119-176（video.mm-open-video、muted/loop、is-playing、src=main-menu-open.mp4）",
+    "game/src/render/input.ts:916-949; game/src/ui/panels.ts:783-790（Esc 调 panels.close() 无 id 且 modal 时不关闭）",
+    "game/src/ui-components/web/launch/profile-onboard-view/index.ts:240-267,372-380; stage.ts:60-135（profile-onboard-view/input.rn-pc-profile-onboard-input/[role=group]/[data-role=run]）",
+    "backdrop 账号路径：/api/realm/login 新建账号 activated=false、require_activation=true（lobby.pb RequireActivation；account.activate 需 invite_code）→ 本次 2026-12-18 实测返回 activation-required，故建角页回退 legacy 无账号路径（不改产品/不伪造激活账号）",
+    "test/flows/b02-dev-b02-01.mjs（legacyMenuEntryUrl/隔离 context/主菜单/建角页读取、真实点击与输入、一次性 dev 账号与内存注入、legacyCsvDiff、prepareIsolatedOnboard allowLegacyNoAccount）"
+  ]
+}

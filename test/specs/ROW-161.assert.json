@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-161",
+  "spec": "ROW-161.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "首次菜单展示唯一可用「破解」选项",
+    "首次破解完成并写入个人冷却",
+    "冷却期菜单保留「破解」option 且 blocked 为冷却提示",
+    "冷却期再次按 E 不启动 hack、不增加充能、不重置冷却"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "loot.firstOptionReady",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-161.spec.mjs:70",
+      "evidence": "city_computer menu 唯一 option use/破解 且 blocked=null"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "loot.usbCooldown",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-161.spec.mjs:100",
+      "evidence": "首次 done 写 setUsbCooldown(600s) 并同步 run.usbCooldowns"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "loot.repeatBlockedIsCooldown",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-161.spec.mjs:117",
+      "evidence": "computerRoleBlock 返回冷却提示文案，city_computer 保留 option"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "loot.repeatNoSideEffect",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-161.spec.mjs:140",
+      "evidence": "blocked 选项在输入层被拦截，不进入 begin/done，不改 fill/冷却"
+    }
+  ],
+  "skip": [
+    { "kind": "scene", "when": "initTestEnv(roam) 失败或 ensureScene 当前 locId !== roam" },
+    { "kind": "inventory", "when": "背包没有可充能 USB 且 GM 发放失败/背包无空位，或所有 USB 槽已满" },
+    { "kind": "state", "when": "没有新鲜 city_computer 的 menu option 或 city run oracle 不可用" },
+    { "kind": "input", "when": "目标站位/菜单未就绪，或首次按 E 未进入 hack 读条" },
+    { "kind": "oracle", "when": "inReach/live inter 或 menu 模型 oracle-invalid" }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/city/index.ts",
+    "game/src/core/world/location.ts",
+    "shared/dictionaries/heist-event-rules.json",
+    "test/flows/loot-interact.mjs",
+    "test/flows/gm.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-161-summary + result.json",
+    "screenshots": [
+      "ROW-161-first-menu.png",
+      "ROW-161-after-first.png",
+      "ROW-161-repeat-menu.png",
+      "ROW-161-repeat-sample.png",
+      "ROW-161-cleanup.png"
+    ],
+    "logs": ["[chain]"]
+  }
+}

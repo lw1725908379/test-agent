@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-153",
+  "spec": "ROW-153.spec.mjs",
+  "caseSource": "case-packs/red_name_RN-1127-0130-0136/plan.md",
+  "expected": [
+    "摄像头覆盖容器真实搜索完成",
+    "搜索后的报警观察窗口完整无断档",
+    "动作前后可读取权威报警快照",
+    "动作前后可读取 alarmSources 来源列表",
+    "动作后 run 权威状态可读"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "security.searchResult",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-153.spec.mjs:64",
+      "evidence": "在摄像头覆盖站位对合法容器完成一次真实搜索（summary.ok=true）"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "security.observerComplete",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-153.spec.mjs:65",
+      "evidence": "搜索后 12s 观察窗口无断档"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "security.alarmStateReadable",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-153.spec.mjs:66",
+      "evidence": "动作前后 readAlarmBaseline/finishObservation.after 均为非空权威快照"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "security.alarmSourceList",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-153.spec.mjs:67",
+      "evidence": "动作前后 sources 均为数组，可按同组 alarmIds/zone 过滤"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "security.alarmAfterReadable",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-153.spec.mjs:68",
+      "evidence": "动作后 finishObservation.after.run 非空，记录实际 pending/ringing/HUD，不凭先后推断因果"
+    }
+  ],
+  "skip": [
+    {
+      "kind": "scene",
+      "when": "initTestEnv(roam) 失败或 ensureScene 当前 locId !== roam"
+    },
+    {
+      "kind": "state",
+      "when": "没有启用电箱+同店摄像头+新鲜容器的商店候选，或找不到摄像头覆盖的合法容器站位"
+    },
+    {
+      "kind": "input",
+      "when": "摄像头覆盖站位未就绪（stand/站位校验失败）"
+    },
+    {
+      "kind": "oracle",
+      "when": "observer 不可用或 alarmSources/run oracle-invalid"
+    }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/city/security.ts",
+    "game/src/core/systems/city/securityState.ts",
+    "game/src/core/systems/city/alarmPanels.ts",
+    "test/flows/security-case.mjs",
+    "test/flows/security-observe.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-153-summary + result.json",
+    "screenshots": [
+      "ROW-153-camera-alarm-before.png",
+      "ROW-153-camera-alarm-after.png",
+      "ROW-153-cleanup.png"
+    ],
+    "logs": [
+      "[chain]"
+    ]
+  }
+}

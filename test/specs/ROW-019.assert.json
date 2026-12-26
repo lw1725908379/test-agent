@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-019",
+  "spec": "ROW-019.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-019/case.json",
+  "expectedSource": "expected+successCriteria",
+  "expected": [
+    "到达莱尼停点附近并可交互（X 110.9±2、Z 281.8±2.5、Y≈2.1）",
+    "出现「莱尼 / 交谈」提示",
+    "任务卡仍「和莱尼谈谈」",
+    "lennyStart=0 且未完成 lenny_talk",
+    "未打开对话/黑市/暂停，关键 stats 未变"
+  ],
+  "skip": [
+    {
+      "when": "locId !== 'motel'",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "!hasInter('lenny')",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "guideFlags.lennyStart !== 0",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "guideDone.includes('lenny_talk')",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "quest 不匹配 /和莱尼谈谈/",
+      "reason": "data-precondition",
+      "kind": "ui"
+    },
+    {
+      "when": "ensureInput !ok（overlay/loading/焦点）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "ensureStart !ok（scene-not-ready/no-scene/teleport-fail/tp-rejected）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "!hasLiveInter 或 inReach ∈ {no-live-inter,eval-error,block-err,eval-err}",
+      "reason": "oracle-invalid",
+      "kind": "oracle"
+    }
+  ],
+  "debug": {
+    "skipAlreadyComplete": false,
+    "assertions": [
+      {
+        "id": "D1",
+        "oracle": "walk.done",
+        "kind": "soft"
+      },
+      {
+        "id": "D2",
+        "oracle": "inReach",
+        "kind": "hard"
+      },
+      {
+        "id": "D3",
+        "oracle": "prompt.title",
+        "kind": "hard"
+      },
+      {
+        "id": "D4",
+        "oracle": "prompt.options",
+        "kind": "soft"
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "hasLiveInter",
+      "op": "eq",
+      "value": true,
+      "timeoutMs": 5000,
+      "specLocation": "ROW-019.spec.mjs:222",
+      "evidence": "steps"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "inReach",
+      "op": "eq",
+      "value": null,
+      "timeoutMs": 40000,
+      "specLocation": "ROW-019.spec.mjs:298",
+      "evidence": "steps"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "soft",
+      "oracle": "pos",
+      "op": "near",
+      "value": {
+        "x": 110.9,
+        "z": 281.8,
+        "tolX": 2,
+        "tolZ": 2.5
+      },
+      "specLocation": "ROW-019.spec.mjs:309",
+      "evidence": "screenshot:path.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "prompt.title",
+      "op": "eq",
+      "value": "莱尼",
+      "timeoutMs": 40000,
+      "specLocation": "ROW-019.spec.mjs:299",
+      "evidence": "screenshot:path.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "prompt.options",
+      "op": "includes",
+      "value": "交谈",
+      "specLocation": "ROW-019.spec.mjs:300",
+      "evidence": "steps"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "soft",
+      "oracle": "quest",
+      "op": "match",
+      "value": "/和莱尼谈谈/",
+      "specLocation": "ROW-019.spec.mjs:312",
+      "evidence": "steps"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "guideFlags.lennyStart",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-019.spec.mjs:302",
+      "evidence": "steps"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "guideDone",
+      "op": "notIncludes",
+      "value": "lenny_talk",
+      "specLocation": "ROW-019.spec.mjs:301",
+      "evidence": "steps"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "dialog",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-019.spec.mjs:303",
+      "evidence": "steps"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-019.spec.mjs:304",
+      "evidence": "steps"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "stats",
+      "op": "unchanged",
+      "value": [
+        "prison_spit",
+        "prison_escaped",
+        "visit_motel"
+      ],
+      "specLocation": "ROW-019.spec.mjs:305",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "start.png",
+      "path.png"
+    ],
+    "logs": [
+      "walk.log"
+    ]
+  },
+  "oracleSources": [
+    "case-packs/red_name_rows-019/impl/ROW-019.mjs:73-78,92",
+    "case-packs/red_name_rows-019/points/ROW-019/verifier.md",
+    "game/src/core/locations/motel.ts:39",
+    "game/src/core/world/location.ts:2656-2690",
+    "game/src/core/systems/guide.ts:209",
+    "game/src/ui/hud.ts:505,2300,2304",
+    "packages/precise-interact/index.mjs:41-49",
+    "tools/recorder/lumine2/unblock.mjs:19-27",
+    "tools/recorder/lumine2/dismiss-policy.mjs:21"
+  ]
+}

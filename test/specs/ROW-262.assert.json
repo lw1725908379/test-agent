@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-262",
+  "spec": "ROW-262.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "巡逻车名为海湾警务巡逻车、模型 car_police_cruiser（CSV 道琦 Charger）",
+    "侧倾按键行：记录按键前后实测侧倾，按键后四轮着地（联机远端无翻车 GM，记录实际姿态）",
+    "记录重撞后镜头状态（截图不算弹簧通过）",
+    "三行业务均执行（无行跳过）",
+    "证据截图完整且每张大于 1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "vehicle.name",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-262.spec.mjs:155",
+      "evidence": "screenshot:357-after.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "vehicle.defId",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-262.spec.mjs:156",
+      "evidence": "screenshot:357-after.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "vehicle.hp",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-262.spec.mjs:159",
+      "evidence": "screenshot:358-after.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "vehicle.hp",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-262.spec.mjs:160",
+      "evidence": "screenshot:358-after.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "camera.mode",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-262.spec.mjs:163",
+      "evidence": "screenshot:359-after.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-262.spec.mjs:166",
+      "evidence": "三行 rows 均 executed"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-262.spec.mjs:169",
+      "evidence": "screenshot:z-cleanup.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "357-after.png",
+      "358-after.png",
+      "359-after.png",
+      "z-cleanup.png"
+    ],
+    "logs": []
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "test/flows/g2-dev-g2-12.mjs",
+    "D:\\codes\\redname\\game\\src\\core\\data\\vehicles.ts"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

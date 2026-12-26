@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-041",
+  "spec": "ROW-041.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-041/case.json",
+  "expectedSource": "expected+successCriteria",
+  "expected": [
+    "角色切换为蹲姿",
+    "镜头高度下降",
+    "恢复站立姿态且镜头高度回升"
+  ],
+  "skip": [
+    {
+      "when": "地图加载中/pending（场景/地图未就绪：no-loc / player-not-ready / grid-not-ready / pendingH>0 / loading-visible）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "找不到开阔地点（场景/站位 open-spot 未命中）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "起点 TP 失败（场景/起点归一 tpToPoint reason=...）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "遮挡未清（environment：layout-overlay / 世界菜单 / 面板栈）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "ensureInput !ok（输入被阻塞）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "输入未激活（environment：焦点/输入链路无响应）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "姿态归一失败（environment：焦点/输入链路无响应，仍为蹲姿）",
+      "reason": "data-precondition",
+      "kind": "input"
+    }
+  ],
+  "debug": {
+    "skipAlreadyComplete": false,
+    "assertions": [
+      {
+        "id": "D1",
+        "oracle": "action.crouch.crouched",
+        "kind": "hard"
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "action.crouch.crouched",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-041.spec.mjs:187",
+      "evidence": "screenshot:crouch-after.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "action.crouch.camDrop",
+      "op": "gt",
+      "value": 0.1,
+      "specLocation": "ROW-041.spec.mjs:188",
+      "evidence": "steps"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "action.stand.crouched",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-041.spec.mjs:189",
+      "evidence": "screenshot:stand-after.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "action.stand.camRise",
+      "op": "gt",
+      "value": 0.1,
+      "specLocation": "ROW-041.spec.mjs:190",
+      "evidence": "steps"
+    }
+  ],
+  "stateFields": [
+    "locId",
+    "pos",
+    "panels",
+    "pausePanels",
+    "quest",
+    "guideDone",
+    "vehicles",
+    "inCar"
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "crouch-before.png",
+      "crouch-after.png",
+      "stand-before.png",
+      "stand-after.png"
+    ],
+    "logs": []
+  },
+  "oracleSources": [
+    "case-packs/red_name_rows-041/case.json",
+    "case-packs/red_name_rows-041/points/ROW-041/verifier.md",
+    "tools/recorder/lumine2/input-checks.mjs",
+    "test/flows/action-prep.mjs",
+    "test/flows/input.mjs",
+    "test/flows/open-spot.mjs",
+    "test/flows/start.mjs"
+  ]
+}

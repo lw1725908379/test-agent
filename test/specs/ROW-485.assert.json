@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-485",
+  "spec": "ROW-485.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "拿起货物后手上持有货物（静态货位 cargo 固定值；动态随机占位以实际 ch.cargo 非空为准），并记录手持期武器状态（只读记录，不推断未说明规则）",
+    "按反引号放下货物出现 cargoPutdown 动作，放下后 ch.cargo=null、地面货物 +1，并记录放下后武器状态恢复情况",
+    "保持手持货物撤离切图后仍离开 roam 城市场景、手上仍持有同一件货物且新场景无复制落地货物"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(roam) 失败或切图后新场景不可读（场景超时）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureCriminal 失败、无可用 city_cargo 货物容器或未拿到货物",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "ensureInput !ok、货物站位/菜单未就绪、撤离点站位/离开选项未就绪或无可用 exit 撤离点",
+      "reason": "data-precondition",
+      "kind": "input"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "cargo",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-485.spec.mjs:267",
+      "evidence": "screenshot:154-holding.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "weapon.active",
+      "op": "match",
+      "value": "/^-?\\d+$/",
+      "specLocation": "ROW-485.spec.mjs:269",
+      "evidence": "screenshot:154-holding.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "action.kind",
+      "op": "eq",
+      "value": "cargoPutdown",
+      "specLocation": "ROW-485.spec.mjs:292",
+      "evidence": "screenshot:154-dropped.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "cargo",
+      "op": "eq",
+      "value": null,
+      "specLocation": "ROW-485.spec.mjs:294",
+      "evidence": "screenshot:154-dropped.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "cargo.ground",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-485.spec.mjs:296",
+      "evidence": "screenshot:154-dropped.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "weapon.active",
+      "op": "match",
+      "value": "/^-?\\d+$/",
+      "specLocation": "ROW-485.spec.mjs:298",
+      "evidence": "screenshot:154-dropped.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "notIncludes",
+      "value": "roam",
+      "specLocation": "ROW-485.spec.mjs:405",
+      "evidence": "screenshot:155-after-switch.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "cargo",
+      "op": "eq",
+      "value": "cargoId",
+      "specLocation": "ROW-485.spec.mjs:407",
+      "evidence": "screenshot:155-after-switch.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "cargo.ground",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-485.spec.mjs:409",
+      "evidence": "screenshot:155-after-switch.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "154-holding.png",
+      "154-dropped.png",
+      "155-holding.png",
+      "155-after-switch.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/systems/drops.ts",
+    "game/src/core/world/location.ts",
+    "game/src/core/data/bodyActions.ts"
+  ]
+}

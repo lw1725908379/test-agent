@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-275",
+  "spec": "ROW-275.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0443 背包无建筑件（bld_* 计数=0）时按 B 可打开土地规划/建造面板：plot-scheme-view 可见、槽位覆盖 main/wall/left/right、建筑件统计=0、无可用安装主按钮、空提示非空（记录实际文案）",
+    "RN-1127-0445 光刻机（旧反应器）投料：车辆货物栏硅片盒（reagents_1）消耗 1 件、生成 1 个 react job（input=reagents_1、output=soft_crystal_*、初始 remaining>0），服务器时钟推进后批次完成（remaining→0）",
+    "RN-1127-0445 领取批次：job 消失、建筑货仓显影片（soft_crystal_* 旧浓缩液）总数净增 1（仅消耗一次试剂、产出一次、无残留 job、无问题）",
+    "RN-1127-0446 第二次投入硅片盒并推进服务器时钟 60s：job 生成且车辆硅片盒 1→0，remaining 按服务器时钟减少且仍进行中，无提前产物、无问题",
+    "证据截图齐全且 >1KB；三行均真实执行（skippedRows=[]）"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(motel) 失败或进入自有聚落场景失败（scene：场景/站位）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败、真实按 B 未打开土地规划面板或工作台面板/按钮/搬出/装车/车尾菜单未命中（input：菜单/按钮/option）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "自有地块/住宅无法准备（GM rent1 租地未同步）、背包仍有建筑件、芯片车间或光刻机无法准备（GM 物品未落袋/无空附属槽/安装未投影）、无法获得自有车辆、红名切换失败、GM camp1 货物未入库、realm 时钟不可用/推进未反映或缺少试剂（state：一次性前置/租地）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-275.spec.mjs:481",
+      "evidence": "screenshot:00-no-building-items-panel.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-275.spec.mjs:482",
+      "evidence": "screenshot:00-no-building-items-panel.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": ["plot:left", "plot:main", "plot:right", "plot:wall"],
+      "specLocation": "ROW-275.spec.mjs:483",
+      "evidence": "screenshot:00-no-building-items-panel.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "0",
+      "specLocation": "ROW-275.spec.mjs:484",
+      "evidence": "screenshot:00-no-building-items-panel.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-275.spec.mjs:485",
+      "evidence": "screenshot:00-no-building-items-panel.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-275.spec.mjs:486",
+      "evidence": "screenshot:00-no-building-items-panel.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-275.spec.mjs:487",
+      "evidence": "screenshot:00-no-building-items-panel.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-275.spec.mjs:488",
+      "evidence": "screenshot:01-reactor-batch-started.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "reagents_1",
+      "specLocation": "ROW-275.spec.mjs:489",
+      "evidence": "screenshot:01-reactor-batch-started.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-275.spec.mjs:490",
+      "evidence": "screenshot:01-reactor-batch-started.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-275.spec.mjs:491",
+      "evidence": "screenshot:01-reactor-batch-started.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-275.spec.mjs:492",
+      "evidence": "screenshot:01-reactor-batch-started.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-275.spec.mjs:493",
+      "evidence": "screenshot:02-reactor-batch-done.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-275.spec.mjs:494",
+      "evidence": "screenshot:02-reactor-batch-done.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-275.spec.mjs:495",
+      "evidence": "screenshot:03-reactor-collected.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-275.spec.mjs:496",
+      "evidence": "screenshot:03-reactor-collected.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-275.spec.mjs:497",
+      "evidence": "screenshot:03-reactor-collected.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-275.spec.mjs:498",
+      "evidence": "steps"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-275.spec.mjs:499",
+      "evidence": "screenshot:04-reactor-second-batch.png"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-275.spec.mjs:500",
+      "evidence": "screenshot:04-reactor-second-batch.png"
+    },
+    {
+      "id": "A21",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-275.spec.mjs:501",
+      "evidence": "screenshot:05-reactor-progress.png"
+    },
+    {
+      "id": "A22",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-275.spec.mjs:502",
+      "evidence": "screenshot:04-reactor-second-batch.png,05-reactor-progress.png"
+    },
+    {
+      "id": "A23",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-275.spec.mjs:503",
+      "evidence": "screenshots:00-no-building-items-panel.png,01-reactor-batch-started.png,02-reactor-batch-done.png,03-reactor-collected.png,04-reactor-second-batch.png,05-reactor-progress.png,99-restored.png"
+    },
+    {
+      "id": "A24",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-275.spec.mjs:504",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-no-building-items-panel.png",
+      "01-reactor-batch-started.png",
+      "02-reactor-batch-done.png",
+      "03-reactor-collected.png",
+      "04-reactor-second-batch.png",
+      "05-reactor-progress.png",
+      "99-restored.png"
+    ],
+    "logs": ["run.log"]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/data/controls.ts:82 & ui/panels/base.ts:34-46 & core/systems/base/index.ts:86-92（build=KeyB only place=plot/withinPlotControls）",
+    "game/src/ui/panels/plotScheme.ts:41-43,100-144,206-258,330-440（无建筑件：choices 空/nextEmpty undefined/primary null/emptyNotice）",
+    "game/src/ui/panels/baseBench.ts:288-460 & ui-components/web/base/workbench-view/index.ts:96-170（sharedEstates workbench-view input:*/job:* 与生产/领取命令）",
+    "game/server/gamesvr/estateCommands.ts:78-115 & room.ts:4335-4507 & custody.ts:475-516,897-921（base.produce/base.collect → economy scene.estate）",
+    "redname-server/services/economy/internal/service/estate/workshop.go:247-446（estateStartJob/estateCollectJob：耗料顺序/remaining/done_at/Freight 产物）",
+    "redname-server/services/economy/internal/service/scene/scene.go:120-240（scene.save：当前车辆 Cargo→p.Freight）",
+    "redname-server/services/economy/internal/repo/clock/store.go:31-44 & test/flows/admin-api.mjs:263-272（realm 时钟偏移）",
+    "game/src/core/systems/base/exchange.ts:123-147 & ui/panels/baseSales.ts:155-237 & core/systems/trunk.ts:207-247 & core/systems/garage.ts:1168-1260（货物搬出/车尾装载/停车终端租车/召唤）",
+    "shared/dictionaries/items-weapons.json（bench_reactor_1/batch.sec=750、reagents/soft_crystal 名称与价格）"
+  ]
+}

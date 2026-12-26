@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-158",
+  "spec": "ROW-158.spec.mjs",
+  "caseSource": "case-packs/red_name_RN-1127-0130-0136/plan.md",
+  "expected": [
+    "停用后同一电箱保持 alarm=true",
+    "第二柜动作前为可读新鲜容器",
+    "第二柜到达有效输入路径（face/reach/menu）",
+    "第二柜真实搜索完成",
+    "巡警观察窗口完整无断档"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "alarm.panelDisabled",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-158.spec.mjs:81",
+      "evidence": "真实 E 停用后同一 live city_alarm 保持 alarm=true"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "security.containerFresh",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-158.spec.mjs:82",
+      "evidence": "readContainerFreshState 返回 live=true、opened=false、looted=false"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "security.searchInputPath",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-158.spec.mjs:83",
+      "evidence": "summary.faceOk && summary.reachIn && summary.menuOkay，未发出有效输入不算产品拒绝"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "security.searchResult",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-158.spec.mjs:84",
+      "evidence": "对第二柜真实搜索完成（summary.ok=true）"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "security.observerComplete",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-158.spec.mjs:85",
+      "evidence": "停用后 30s 巡警观察窗口完整无断档"
+    }
+  ],
+  "skip": [
+    {
+      "kind": "scene",
+      "when": "initTestEnv(roam) 失败或 ensureScene 当前 locId !== roam"
+    },
+    {
+      "kind": "state",
+      "when": "没有启用电箱+同店摄像头+至少 2 个新鲜容器的商店，或第二柜动作前不新鲜"
+    },
+    {
+      "kind": "input",
+      "when": "menu 未就绪、真实 E 停用未结算、首次搜索未完成或第二柜输入路径不成立"
+    },
+    {
+      "kind": "oracle",
+      "when": "observer 或 live panel/container oracle-invalid，或巡警观察窗口不完整"
+    }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/city/security.ts",
+    "game/src/core/systems/city/securityState.ts",
+    "game/src/core/systems/city/alarmPanels.ts",
+    "game/src/core/systems/boxes.ts",
+    "test/flows/security-case.mjs",
+    "test/flows/security-panel.mjs",
+    "test/flows/security-observe.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-158-summary + result.json",
+    "screenshots": [
+      "ROW-158-repeat-search-before.png",
+      "ROW-158-repeat-search-result.png",
+      "ROW-158-cleanup.png"
+    ],
+    "logs": [
+      "[chain]"
+    ]
+  }
+}

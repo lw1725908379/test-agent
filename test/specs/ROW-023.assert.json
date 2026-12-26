@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-023",
+  "spec": "ROW-023.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-023/case.json",
+  "expectedSource": "expected+successCriteria",
+  "expected": [
+    "黑市界面打开（data-panel=shop）",
+    "领取前手枪 0 把、弹药 0 发",
+    "出现解锁反馈（toast 已解锁 USP Mk1 供货权 + 第二步横幅）",
+    "出现领取反馈（toast 已领取起步手枪和 28 发弹药）",
+    "领取后手枪 1 把、弹药 28 发",
+    "免费额度用尽（横幅消失、dp9_mk1 卡脚注 $280 且无 is-free）",
+    "状态机：pistol=1",
+    "测试结束后面板栈为空、无暂停层（UI 回退，避免污染后续脚本）"
+  ],
+  "skip": [
+    {
+      "when": "locId !== 'motel'",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "!hasInter('lenny')",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "guideFlags.lennyStart !== 1",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "guideFlags.pistol !== 0",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "inv.dp9_mk1 !== 0 || inv.pistol_ammo_1 !== 0",
+      "reason": "data-precondition",
+      "kind": "inventory"
+    },
+    {
+      "when": "ensureInput !ok（overlay/loading/焦点）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "ensureStart !ok（scene-not-ready/no-scene/teleport-fail/tp-rejected）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "!hasLiveInter 或 inReach ∈ {no-live-inter,eval-error,block-err,eval-err}",
+      "reason": "oracle-invalid",
+      "kind": "oracle"
+    }
+  ],
+  "debug": {
+    "skipAlreadyComplete": false,
+    "assertions": [
+      {
+        "id": "D1",
+        "oracle": "panel.ids",
+        "kind": "hard"
+      },
+      {
+        "id": "D2",
+        "oracle": "flags.pistol",
+        "kind": "hard"
+      },
+      {
+        "id": "D3",
+        "oracle": "inv.dp9_mk1",
+        "kind": "hard"
+      },
+      {
+        "id": "D4",
+        "oracle": "inv.pistol_ammo_1",
+        "kind": "hard"
+      },
+      {
+        "id": "D5",
+        "oracle": "banners",
+        "kind": "hard"
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "hasLiveInter",
+      "op": "eq",
+      "value": true,
+      "timeoutMs": 5000,
+      "specLocation": "ROW-023.spec.mjs:169",
+      "evidence": "steps"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panel.ids",
+      "op": "includes",
+      "value": "shop",
+      "specLocation": "ROW-023.spec.mjs:248",
+      "evidence": "screenshot:market-before.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "inv.dp9_mk1",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-023.spec.mjs:249",
+      "evidence": "steps"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "inv.pistol_ammo_1",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-023.spec.mjs:250",
+      "evidence": "steps"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "info",
+      "oracle": "toasts",
+      "op": "includes",
+      "value": "已解锁 USP Mk1 供货权",
+      "specLocation": "ROW-023.spec.mjs:262",
+      "evidence": "screenshot:unlock-toast.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "info",
+      "oracle": "banners",
+      "op": "match",
+      "value": "/第二步/",
+      "specLocation": "ROW-023.spec.mjs:264",
+      "evidence": "screenshot:unlock-toast.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 3,
+      "kind": "info",
+      "oracle": "toasts",
+      "op": "includes",
+      "value": "已领取起步手枪和 28 发弹药",
+      "specLocation": "ROW-023.spec.mjs:266",
+      "evidence": "screenshot:claimed.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "inv.dp9_mk1",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-023.spec.mjs:253",
+      "evidence": "screenshot:claimed.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "inv.pistol_ammo_1",
+      "op": "eq",
+      "value": 28,
+      "specLocation": "ROW-023.spec.mjs:254",
+      "evidence": "screenshot:claimed.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "banners",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-023.spec.mjs:255",
+      "evidence": "steps"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 5,
+      "kind": "info",
+      "oracle": "card.foot",
+      "op": "eq",
+      "value": "$280",
+      "specLocation": "ROW-023.spec.mjs:267",
+      "evidence": "screenshot:claimed.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 5,
+      "kind": "info",
+      "oracle": "card.cls",
+      "op": "notIncludes",
+      "value": "is-free",
+      "specLocation": "ROW-023.spec.mjs:268",
+      "evidence": "screenshot:claimed.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 6,
+      "kind": "hard",
+      "oracle": "flags.pistol",
+      "op": "eq",
+      "value": 1,
+      "timeoutMs": 5000,
+      "specLocation": "ROW-023.spec.mjs:252",
+      "evidence": "steps"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 7,
+      "kind": "hard",
+      "oracle": "panel.ids",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-023.spec.mjs:299",
+      "evidence": "screenshot:restored.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 7,
+      "kind": "hard",
+      "oracle": "pausePanels",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-023.spec.mjs:300",
+      "evidence": "steps"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 7,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "notIncludes",
+      "value": "tone-system",
+      "specLocation": "ROW-023.spec.mjs:301",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "start.png",
+      "lenny-menu.png",
+      "market-before.png",
+      "unlock-toast.png",
+      "claimed.png",
+      "restored.png"
+    ]
+  },
+  "oracleSources": [
+    "case-packs/red_name_rows-023/impl/ROW-023.mjs:52-108",
+    "case-packs/red_name_rows-023/points/ROW-023/verifier.md",
+    "case-packs/red_name_rows-023/points/ROW-023/success.md",
+    "game/src/core/systems/guide.ts:116,175,211,668-678",
+    "game/src/ui/panels.ts:232",
+    "game/src/ui/hud.ts:2304",
+    "tools/recorder/lumine2/bag-ui.mjs:16-70,118-122",
+    "tools/recorder/lumine2/gm-ui.mjs:108-115",
+    "packages/precise-interact/index.mjs:41-49"
+  ],
+  "stateFields": [
+    "locId",
+    "pos",
+    "hasLiveInter",
+    "inReach",
+    "promptTitle",
+    "promptOptions",
+    "menuActions",
+    "panels",
+    "panelIds",
+    "pausePanels",
+    "shopOpen",
+    "banners",
+    "cards",
+    "toasts",
+    "panelText",
+    "itemRows",
+    "invSource",
+    "inv",
+    "uiCells",
+    "quest",
+    "lennyStart",
+    "pistol",
+    "guideDone"
+  ]
+}

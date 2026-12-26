@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-021",
+  "spec": "ROW-021.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-021/case.json",
+  "expectedSource": "expected+successCriteria",
+  "expected": [
+    "菜单出现「黑市」选项（data-action=market）",
+    "黑市界面打开（data-panel=shop）",
+    "商品列表显示可购买条目（行数 ≥1，USP Mk1 / 免费解锁）",
+    "ESC 后面板栈为空且无暂停层",
+    "回到「莱尼」菜单",
+    "坐标与任务卡不变、状态零副作用（lennyStart / pistol / guide.done 不变）"
+  ],
+  "skip": [
+    {
+      "when": "locId !== 'motel'",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "!hasInter('lenny')",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "guideFlags.lennyStart !== 1",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "!guideDone.includes('lenny_talk')",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "quest 不匹配 /解锁并领取起步手枪/",
+      "reason": "data-precondition",
+      "kind": "ui"
+    },
+    {
+      "when": "ensureInput !ok（overlay/loading/焦点）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "ensureStart !ok（scene-not-ready/no-scene/teleport-fail/tp-rejected）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "!hasLiveInter 或 inReach ∈ {no-live-inter,eval-error,block-err,eval-err}",
+      "reason": "oracle-invalid",
+      "kind": "oracle"
+    }
+  ],
+  "debug": {
+    "skipAlreadyComplete": false,
+    "assertions": [
+      {
+        "id": "D1",
+        "oracle": "panel.ids",
+        "kind": "soft"
+      },
+      {
+        "id": "D2",
+        "oracle": "panel.ids",
+        "kind": "hard"
+      },
+      {
+        "id": "D3",
+        "oracle": "menu.actions",
+        "kind": "soft"
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "hasLiveInter",
+      "op": "eq",
+      "value": true,
+      "timeoutMs": 5000,
+      "specLocation": "ROW-021.spec.mjs:182",
+      "evidence": "steps"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.actions",
+      "op": "includes",
+      "value": "market",
+      "specLocation": "ROW-021.spec.mjs:253",
+      "evidence": "screenshot:menu.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "info",
+      "oracle": "menu.options",
+      "op": "includes",
+      "value": "黑市",
+      "specLocation": "ROW-021.spec.mjs:265",
+      "evidence": "screenshot:menu.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "panel.ids",
+      "op": "includes",
+      "value": "shop",
+      "specLocation": "ROW-021.spec.mjs:254",
+      "evidence": "screenshot:market.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "items.count",
+      "op": "gte",
+      "value": 1,
+      "specLocation": "ROW-021.spec.mjs:255",
+      "evidence": "screenshot:market.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "info",
+      "oracle": "panel.text",
+      "op": "match",
+      "value": "/USP Mk1|免费解锁/",
+      "specLocation": "ROW-021.spec.mjs:266",
+      "evidence": "screenshot:market.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "panel.ids",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-021.spec.mjs:256",
+      "evidence": "screenshot:after-esc.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-021.spec.mjs:239",
+      "evidence": "steps"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "pausePanels",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-021.spec.mjs:239",
+      "evidence": "steps"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "menu.actions",
+      "op": "gte",
+      "value": 1,
+      "specLocation": "ROW-021.spec.mjs:257",
+      "evidence": "screenshot:after-esc.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "flags.pistol",
+      "op": "unchanged",
+      "value": [
+        "lennyStart",
+        "pistol",
+        "guideDone"
+      ],
+      "specLocation": "ROW-021.spec.mjs:258",
+      "evidence": "steps"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 5,
+      "kind": "soft",
+      "oracle": "quest",
+      "op": "match",
+      "value": "/解锁并领取起步手枪/",
+      "specLocation": "ROW-021.spec.mjs:267",
+      "evidence": "steps"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 5,
+      "kind": "soft",
+      "oracle": "pos",
+      "op": "near",
+      "value": {
+        "x": 110.9,
+        "z": 281.8,
+        "tolX": 2,
+        "tolZ": 2.5
+      },
+      "specLocation": "ROW-021.spec.mjs:268",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "start.png",
+      "menu.png",
+      "market.png",
+      "after-esc.png"
+    ]
+  },
+  "oracleSources": [
+    "case-packs/red_name_rows-021/impl/ROW-021.mjs:50-76",
+    "case-packs/red_name_rows-021/points/ROW-021/verifier.md",
+    "case-packs/red_name_rows-021/points/ROW-021/success.md",
+    "game/src/ui/panels.ts:232",
+    "game/src/ui/hud.ts:2304",
+    "game/src/ui/panels/bagDrag.ts:111,245",
+    "game/src/core/systems/guide.ts:116,175,211",
+    "game/src/core/systems/talks.ts:75,133-139",
+    "game/src/core/systems/economy/bank.ts:228-245",
+    "test/flows/dialogue.mjs:17-48",
+    "game/src/ui/panels/dialogue.ts:58-60,140-169",
+    "game/src/core/locations/motel.ts:39",
+    "game/src/core/world/location.ts:2656-2690",
+    "tools/recorder/lumine2/gm-tp.mjs:19-36",
+    "packages/precise-interact/index.mjs:41-49"
+  ],
+  "stateFields": [
+    "locId",
+    "pos",
+    "hasLiveInter",
+    "inReach",
+    "promptTitle",
+    "promptOptions",
+    "menuActions",
+    "panels",
+    "panelIds",
+    "pausePanels",
+    "banners",
+    "cards",
+    "toasts",
+    "panelText",
+    "itemRows",
+    "quest",
+    "lennyStart",
+    "pistol",
+    "guideDone"
+  ]
+}

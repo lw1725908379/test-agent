@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-241",
+  "spec": "ROW-241.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "空仓连点不推进 lastShotT 且不产生虚构弹药",
+    "聊天焦点下开火不射击，输入框留下字符",
+    "半匣换弹弹匣满容且合计 28，越肩切换，游客拒开火（产品 193ce218bd 已移除逗号切人称，记录口径差异且不改变相机模式）",
+    "证据截图完整且每张大于 1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "weapon.lastShotT",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-241.spec.mjs:162",
+      "evidence": "screenshot:235-after.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "pistol.total",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-241.spec.mjs:163",
+      "evidence": "screenshot:235-after.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "focus.shot",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-241.spec.mjs:164",
+      "evidence": "screenshot:235-after.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "chat.value",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-241.spec.mjs:165",
+      "evidence": "screenshot:235-after.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "weapon.ammo",
+      "op": "eq",
+      "value": 14,
+      "specLocation": "ROW-241.spec.mjs:169",
+      "evidence": "screenshot:236-after.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "pistol.total",
+      "op": "eq",
+      "value": 28,
+      "specLocation": "ROW-241.spec.mjs:170",
+      "evidence": "screenshot:236-after.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "camera.mode",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-241.spec.mjs:171",
+      "evidence": "逗号切人称已由产品提交 193ce218bd（2026-12-07）移除；按下逗号后 footCamera.mode 不变（camChanged=false），screenshot:236-after.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "camera.mode",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-241.spec.mjs:172",
+      "evidence": "screenshot:236-after.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "weapon.lastShotT",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-241.spec.mjs:173",
+      "evidence": "screenshot:236-after.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-241.spec.mjs:179",
+      "evidence": "screenshot:z-cleanup.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "235-before.png",
+      "235-after.png",
+      "236-before.png",
+      "236-after.png",
+      "z-cleanup.png"
+    ],
+    "logs": []
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "test/flows/g1-dev-g1-06.mjs",
+    "D:\\codes\\redname\\game\\src\\render\\input.ts",
+    "D:\\codes\\redname\\game\\src\\core\\world\\combat.ts"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

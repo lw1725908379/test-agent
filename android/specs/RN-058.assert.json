@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-058",
+  "spec": "RN-058.spec.mjs",
+  "sourceSpec": "test/specs/ROW-412.spec.mjs",
+  "expected": [
+    "脏钱足够时扣款并解锁节点，红名热度不足或脏钱不足时被拒且状态不变"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "每条用例独立构造场景、GM 前置与产品钱包 oracle，前置动作全部记录证据",
+      "kind": "hard",
+      "oracle": "android/flows/economy-case.mjs prepareEconomySetup/readEconomySnapshot + QA /__qa/status",
+      "op": "verified",
+      "evidence": "game/src/core/state.ts:132-160 PlayerState；GM 命令映射 game/server/gamesvr/room.ts:7460-7483；无 GM 时不整条 skip"
+    },
+    {
+      "id": "A2",
+      "expected": "脏钱足够时扣款并解锁节点，红名热度不足或脏钱不足时被拒且状态不变",
+      "kind": "hard",
+      "oracle": "device/product-state.mjs PlayerState tree/cash/years + 产品字典节点选择纯函数",
+      "op": "verified",
+      "evidence": "game/src/core/systems/economy/research.ts:32-49,130-162,182-232；shared/dictionaries/tech-tree.json 节点 years/research"
+    },
+    {
+      "id": "A3",
+      "expected": "收尾恢复运行前身份基线并回读确认",
+      "kind": "hard",
+      "oracle": "QA /__qa/status player.identity + Admin identity restore",
+      "op": "verified",
+      "evidence": "android/flows/city-case-runtime.mjs restoreIdentityBaseline() 与 cleanup hook；GM 物品/身份前后记录 gmActions"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "PC 参考 ROW-412 的五源脏钱/热度门禁；移动端用 economy.research 与产品字典选节点，热度不足节点提交后要求钱包与树状态不变",
+    "steps": [
+      {
+        "name": "进入场景并构造经济前置",
+        "evidenceRefs": [
+          "S1",
+          "S2",
+          "gates.entry",
+          "gates.onFoot",
+          "gates.setup"
+        ]
+      },
+      {
+        "name": "研究树消耗脏钱并受红名热度限制",
+        "evidenceRefs": [
+          "S3",
+          "gates.research"
+        ]
+      },
+      {
+        "name": "恢复测试前身份与状态",
+        "evidenceRefs": [
+          "S4",
+          "gates.restore"
+        ]
+      }
+    ],
+    "shots": [
+      {
+        "name": "01-economy-ready.png",
+        "label": "经济用例场景就绪",
+        "requires": {
+          "entry": "verified",
+          "onFoot": "verified"
+        }
+      },
+      {
+        "name": "02-economy-result.png",
+        "label": "研究节点解锁且热度不足被拒",
+        "requires": {
+          "research": "verified"
+        }
+      },
+      {
+        "name": "03-state-restored.png",
+        "label": "测试状态恢复完成",
+        "requires": {
+          "restore": "verified"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-441",
+  "spec": "ROW-441.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "四语切换（zh/en/th/id）均生效并持久化为当前界面语言",
+    "四语均完成设置/HUD/黑市货源/地图界面走查并记录覆盖",
+    "记录空译文、占位符异常和溢出数量（只记录，不判四语通过）"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "i18n.switched",
+      "op": "eq",
+      "value": [
+        "zh",
+        "en",
+        "th",
+        "id"
+      ],
+      "specLocation": "ROW-441.spec.mjs:273",
+      "evidence": "screenshots:lang-zh.png,lang-en.png,lang-th.png,lang-id.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "i18n.coverage",
+      "op": "eq",
+      "value": 4,
+      "specLocation": "ROW-441.spec.mjs:274",
+      "evidence": "screenshots:lang-zh.png,lang-en.png,lang-th.png,lang-id.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "i18n.anomalies",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-441.spec.mjs:275",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-start.png",
+      "lang-zh.png",
+      "lang-en.png",
+      "lang-th.png",
+      "lang-id.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/i18n/common/runtime.ts:43-57,59,241-265（LANGS zh/en/th/id；robrun.lang.v1；setLang 更新 documentElement.lang）",
+    "game/src/ui/panels/settingsView.ts:286-312（界面语言 segmented 字段 lang；其他页签）",
+    "game/src/ui-components/web/forms/segmented-control/index.ts:60-95,127-185（data-option-id / aria-pressed / role=group）",
+    "game/src/ui-components/web/navigation/tab-bar/index.ts:50-78（role=tab、data-tab=other）",
+    "game/src/ui/panels/econ.ts:411-465（黑市货源节点 label/status/ruleTooltip）"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

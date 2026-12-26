@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-147",
+  "spec": "ROW-147.spec.mjs",
+  "caseSource": "case-packs/red_name_RN-1127-0130-0136/plan.md",
+  "expected": [
+    "停用电箱在窗口结束时仍保持 alarm=true",
+    "停用后容器搜索完成",
+    "负向观察窗口完整无断档",
+    "整个窗口目标组未出现 pending/ringing",
+    "整个窗口 HUD 未出现警报条"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "alarm.panelDisabled",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-147.spec.mjs:112",
+      "evidence": "真实 E 停用后同一 live city_alarm alarm=true，窗口结束时仍保持"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "security.searchResult",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-147.spec.mjs:113",
+      "evidence": "停用后真实步行到容器并完成一次搜索（summary.ok=true）"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "security.observerComplete",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-147.spec.mjs:114",
+      "evidence": "从停用清空旧警报后保持的负向窗口无断档"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "security.alarmAbsent",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-147.spec.mjs:115",
+      "evidence": "整个负向窗口目标组 phasesOf pending+ringing 最大值 maxTotal=0"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "security.hudAlarmAbsent",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-147.spec.mjs:116",
+      "evidence": "整个负向窗口 HUD alarmBars 最大值 maxHud=0"
+    }
+  ],
+  "skip": [
+    {
+      "kind": "scene",
+      "when": "initTestEnv(roam) 失败或 ensureScene 当前 locId !== roam"
+    },
+    {
+      "kind": "state",
+      "when": "没有启用电箱+同店摄像头+新鲜容器的商店候选，或停用后旧警报未清空无法区分新倒计时"
+    },
+    {
+      "kind": "input",
+      "when": "menu 未就绪、真实 E 停用未结算、真实步行未到达容器或搜索未完成"
+    },
+    {
+      "kind": "oracle",
+      "when": "observer 不可用或 live panel/alarmSources oracle-invalid"
+    }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/city/security.ts",
+    "game/src/core/systems/city/securityState.ts",
+    "game/src/core/systems/city/alarmPanels.ts",
+    "test/flows/security-panel.mjs",
+    "test/flows/security-case.mjs",
+    "test/flows/security-observe.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-147-summary + result.json",
+    "screenshots": [
+      "ROW-147-alarm-negative-start.png",
+      "ROW-147-alarm-negative-end.png",
+      "ROW-147-cleanup.png"
+    ],
+    "logs": [
+      "[chain]"
+    ]
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-354",
+  "spec": "ROW-354.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0433 卢蒂湾与迈阿密海滨特区结果分账：在线真实入口进入 roam 对五个劫案交互点逐项抽样并独立记录（found=5/menuOk=5），迈阿密结果标注待验收；卢蒂湾（locId=city，仅离线注册、在线路由统一 miami）独立记录为在线不可达并附源码 refs；两城记录分离且不以一城结果替代另一城 → 行 executed（按源码事实记录迈阿密抽样与卢蒂湾不可达，不伪造卢蒂湾）",
+    "RN-1127-0434 棕榈湾同点多人竞争：棕榈湾银行演示仅 ?robberyDemo=1（mode=demo/home=robbery 专用 bank-demo 托管房）非在线真实入口；同点竞争需两名真实玩家（单账号 otherPlayers=0、constructible=false）；记录演示冻结规则与竞争规则源码事实（A 开始后 B 菜单 wait blocked 进行中；claim 仅 ready 一次→done+冷却只结算 1 份）→ 行 executed（按源码/实测事实记录单账号与 demo-only 不可构造）",
+    "行状态：RN-1127-0433/0434 executed，skippedRows=[]",
+    "证据截图齐全 >1KB 且清单一致（固定 9 张）"
+  ],
+  "skip": [],
+  "skipPolicy": "零 skip：两行均按源码/实测口径真实执行并落盘 executed；前置失败按硬失败抛错并保留截图/步骤证据，不得跳过用例",
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "identity",
+      "op": "eq",
+      "value": "criminal",
+      "specLocation": "ROW-354.spec.mjs:315",
+      "evidence": "screenshot:00b-masked.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "masked",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-354.spec.mjs:316",
+      "evidence": "screenshot:00b-masked.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "roam",
+      "specLocation": "ROW-354.spec.mjs:317",
+      "evidence": "screenshot:00-env.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 5,
+      "specLocation": "ROW-354.spec.mjs:318",
+      "evidence": "screenshot:01-bank-menu.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 5,
+      "specLocation": "ROW-354.spec.mjs:319",
+      "evidence": "steps"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-354.spec.mjs:320",
+      "evidence": "steps"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-354.spec.mjs:321",
+      "evidence": "steps"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-354.spec.mjs:322",
+      "evidence": "steps"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-354.spec.mjs:323",
+      "evidence": "steps"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-354.spec.mjs:324",
+      "evidence": "screenshot:06-two-player-single-account.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-354.spec.mjs:325",
+      "evidence": "steps"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-354.spec.mjs:326",
+      "evidence": "steps"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-354.spec.mjs:327",
+      "evidence": "steps"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-354.spec.mjs:328",
+      "evidence": "steps"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-354.spec.mjs:329",
+      "evidence": "steps"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-354.spec.mjs:330",
+      "evidence": "steps"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-354.spec.mjs:331",
+      "evidence": "screenshot:07-restored.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-env.png",
+        "00b-masked.png",
+        "01-bank-menu.png",
+        "02-gold-menu.png",
+        "03-armory-menu.png",
+        "04-egg-menu.png",
+        "05-buletti-menu.png",
+        "06-two-player-single-account.png",
+        "07-restored.png"
+      ],
+      "specLocation": "ROW-354.spec.mjs:332",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "00b-masked.png",
+      "01-bank-menu.png",
+      "02-gold-menu.png",
+      "03-armory-menu.png",
+      "04-egg-menu.png",
+      "05-buletti-menu.png",
+      "06-two-player-single-account.png",
+      "07-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/game/src/core/data/scenePools.ts:5",
+    "D:/codes/redname/game/src/core/locations/lootybay.ts:992",
+    "D:/codes/redname/game/src/net/realmClient.ts:326-333",
+    "D:/codes/redname/game/src/core/systems/travel.ts:178-182",
+    "D:/codes/redname/game/src/core/systems/city/heists.ts:244-262,268-315,320-390",
+    "D:/codes/redname/game/src/core/data/notices.ts:70",
+    "D:/codes/redname/game/src/core/data/robberyDemoRules.ts:1-33",
+    "D:/codes/redname/game/src/main.ts:299-305",
+    "D:/codes/redname/game/src/net/host.ts:1399,2057,2139,2283-2284",
+    "D:/codes/redname/game/src/core/locations/miami-gameplay.gen.json",
+    "test/specs/ROW-177.spec.mjs:12",
+    "test/specs/ROW-191.spec.mjs:8",
+    "test/flows/g6-dev-g6-14.mjs",
+    "test/flows/g6-dev-g6-13.mjs",
+    "test/flows/g6-dev-g6-12.mjs"
+  ]
+}

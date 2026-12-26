@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-022",
+  "spec": "RN-022.spec.mjs",
+  "sourceSpec": "test/specs/ROW-094.spec.mjs",
+  "expected": [
+    "找空地按 T 戴面具：播放戴面具动作/读条，读条完成后转为红名劫匪并提示红名开播，可搜刮与持枪"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "戴面具读条动作激活且时长满足产品 maskUp 口径",
+      "kind": "hard",
+      "oracle": "QA /__qa/ui action {active,kind,t,dur,progress}",
+      "op": "verified",
+      "evidence": "移动端 fire 按钮平民 data-mode=mask，真实长按约 0.4s（MASK_HOLD_MS）触发 tap('maskUp')->player.becomeCriminal；QA action.active=true、kind=maskUp、dur>=1.5s（产品 MASK_UP_SEC=3，player.ts maskAction）"
+    },
+    {
+      "id": "A2",
+      "expected": "读条完成后身份由 civilian 转为 criminal 且动作清空",
+      "kind": "hard",
+      "oracle": "QA /__qa/status player.identity + /__qa/ui action + scene DOM 语义",
+      "op": "verified",
+      "evidence": "location.ts:4197 syncPlayer ch.faction=p.identity；putOnMask done 时 setIdentity(criminal)；QA action 回到 inactive；HUD fire data-mode 离开 mask、武器槽解锁、场内战术按钮 data-role=crim"
+    },
+    {
+      "id": "A3",
+      "expected": "读条完成后记录红名开播提示",
+      "kind": "hard",
+      "oracle": "scene DOM toast 投影（非文案硬断言）",
+      "op": "verified",
+      "evidence": "player.ts maskApplied g.toast('你戴上了面具：红名开播！撤离海岸前无法恢复普通游客身份','warn','tips')；DOM 投影仅校验 toast 存在（toasts.length>0）并记录文本，不写死文案匹配"
+    },
+    {
+      "id": "A4",
+      "expected": "红名可持枪：武器槽解锁且可装备武器（GM 发枪验证，收尾移除）",
+      "kind": "hard",
+      "oracle": "QA /__qa/status player.identity + scene DOM weaponSlots/fire + Admin GM ACK/清理回读",
+      "op": "verified",
+      "evidence": "hud.ts updateWeaponSlot: locked = identity==='civilian'；无武器时 GM economy.gm.apply GM_COMMAND_KIND_WEAPON 发 dp9_mk1 并轮询 DOM 槽位非空/解锁/selected；收尾 scene.sim.apply SIM_COMMAND_KIND_REMOVE_ITEM {item_id,all:true,include_equip:true} 回读武器槽恢复为空"
+    },
+    {
+      "id": "A5",
+      "expected": "红名可搜刮：实时资源点后撤半步面向 TP 后容器菜单存在非 blocked 选项",
+      "kind": "hard",
+      "oracle": "QA /__qa/entities + /__qa/stand?id= + Admin teleport + /__qa/ui hudMenu",
+      "op": "verified",
+      "evidence": "selectResourceTargets 从实时 /__qa/entities 容器列表取候选；computeBackstepStand 以 nearestPoint 为交互点后撤 HALF_STEP_BACK_M=0.5m 并限制在 radius 内；Admin tools.teleport(x,y,z) 落点后真实触控面向 facePoint，校验 hudMenu.id=inter:<id> 且存在 blocked=null/missingTool=false 的选项"
+    },
+    {
+      "id": "A6",
+      "expected": "收尾状态回归：GM 生成武器全部移除、身份恢复基线",
+      "kind": "hard",
+      "oracle": "Admin REMOVE_ITEM/IDENTITY 回执 + QA status/DOM 回读",
+      "op": "verified",
+      "evidence": "finalize 清理顺序：清理 hook → cleanupGmWeapons（移除并回读武器槽为空）→ restoreIdentityBaseline（player.identity=基线 civilian）→ ensureHealRestored；未回读通过则 cleanup 门失败"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "PC ROW-094（按T戴面具经装备中转为红名劫匪）+ ROW-096（读条提示消失）口径；移动端以长按 fire(mask 模式) 替代键盘 T，并以 QA 接口 player.identity 为权威身份判据；新增资源点实时查询后撤半步面向 TP 验证可搜刮，GM 发枪验证可持枪并强制移除。",
+    "steps": [
+      {
+        "name": "进城前置：直达迈阿密并归一为步行开阔点",
+        "evidenceRefs": ["S1", "gates.entry", "gates.onFoot"]
+      },
+      {
+        "name": "找空地长按戴面具开始读条",
+        "evidenceRefs": ["S2", "gates.maskAction"]
+      },
+      {
+        "name": "等待读条完成转为红名劫匪并记录开播提示",
+        "evidenceRefs": ["S3", "gates.maskDone", "gates.prompt"]
+      },
+      {
+        "name": "验证红名可持枪与可搜刮权限",
+        "evidenceRefs": ["S4", "gates.weapon", "gates.loot"]
+      },
+      {
+        "name": "收尾：移除GM武器并恢复基线状态",
+        "evidenceRefs": ["S5", "gates.restore"]
+      }
+    ],
+    "shots": [
+      {
+        "name": "01-start.png",
+        "label": "场景就绪（迈阿密主城步行态）",
+        "requires": {
+          "entry": "verified",
+          "onFoot": "verified"
+        }
+      },
+      {
+        "name": "02-maskup.png",
+        "label": "戴面具读条进行中",
+        "requires": {
+          "maskAction": "verified"
+        }
+      },
+      {
+        "name": "03-criminal.png",
+        "label": "转为红名劫匪",
+        "requires": {
+          "maskDone": "verified"
+        }
+      },
+      {
+        "name": "04-weapon-loot.png",
+        "label": "红名持枪与搜刮权限",
+        "requires": {
+          "weapon": "verified",
+          "loot": "verified"
+        }
+      },
+      {
+        "name": "05-restored.png",
+        "label": "收尾状态回归",
+        "requires": {
+          "restore": "verified"
+        }
+      }
+    ]
+  }
+}

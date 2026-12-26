@@ -1,0 +1,384 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-353",
+  "spec": "ROW-353.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0430 已领奖后重返案点检查：任一奖励劫案（egg 优先/buletti 备选）placement→attempt 消耗 1 工具；作业完成 phase=ready 且奖励物数量仍等于基线（未提前入包）；真实按 E 领取后 phase=done、奖励 +1；领取后离开交互距离再返回案点 phase 仍 done、菜单 wait blocked「已被攻破」且无可用 take；再次真实按 E 后 phase 仍 done、奖励 delta=0、未启动 take/collect 动作（不预设跨场景保留规则）",
+    "RN-1127-0431 迈阿密海滨特区五个劫案交互点抽测：在线真实入口 roam、五工具/卡均持有（GM 仅 setup）；heist_bank/heist_gold（外库锁闭仅 atTarget 不 TP 穿门）/heist_armory/heist_egg/heist_buletti 逐项记录 phase/门/冷却/菜单与阻挡；armory/gold/egg/buletti 中执行一个可达放置阶段（bank 120s 警报作业只记录）；迈阿密结果独立记录并标注待验收、与卢蒂湾分开",
+    "RN-1127-0432 棕榈湾银行金库流程：当前源码棕榈湾=冻结银行演示仅 ?robberyDemo=1（mode=demo/home=robbery 专用 bank-demo 托管房）非在线真实入口、主城统一路由 miami → 记录冻结规则与入口源码事实并按 data-precondition(state) skipped，不伪造架设/完成、不切离线/强进演示",
+    "行状态：RN-1127-0430/0431 executed，RN-1127-0432 skipped(state)，skippedRows=[RN-1127-0432]",
+    "证据截图齐全 >1KB 且清单一致（固定 17 张）"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(roam) 失败/场景未就绪（scene：locId/场景）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "红名身份无法建立；0430 egg/buletti 非 fresh idle 或作业未达 ready/领取失败/离开返回失败；0431 五交互点或菜单读取不全/阶段放置失败；0432 棕榈湾银行演示（?robberyDemo=1）非在线真实入口、门禁不可达（state：身份/阶段/门禁/菜单/option/identity/前置）",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "GM 补齐 drill/idcard_bank/idcard_armory/glasscutter/jammer 失败或未落袋；奖励点/采样缺工具（inventory：背包 工具 库存）",
+      "reason": "data-precondition",
+      "kind": "inventory"
+    },
+    {
+      "when": "ensureInput 失败；站点站位/菜单未就绪；按 E 未启动读条/放置/领取/离开返回（input：ensureInput/overlay/焦点/站位/stand/menu/option/exit）",
+      "reason": "data-precondition",
+      "kind": "input"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "identity",
+      "op": "eq",
+      "value": "criminal",
+      "specLocation": "ROW-353.spec.mjs:625",
+      "evidence": "screenshot:00b-masked.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "masked",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-353.spec.mjs:626",
+      "evidence": "screenshot:00b-masked.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "roam",
+      "specLocation": "ROW-353.spec.mjs:627",
+      "evidence": "screenshot:00-env.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "attempt",
+      "specLocation": "ROW-353.spec.mjs:628",
+      "evidence": "screenshot:02-reward-attempt.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-353.spec.mjs:629",
+      "evidence": "steps"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-353.spec.mjs:630",
+      "evidence": "screenshot:03-reward-ready.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-353.spec.mjs:631",
+      "evidence": "screenshot:03-reward-ready.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-353.spec.mjs:632",
+      "evidence": "screenshot:04-reward-claimed.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-353.spec.mjs:633",
+      "evidence": "screenshot:04-reward-claimed.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-353.spec.mjs:634",
+      "evidence": "screenshot:06-claimed-returned.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "done",
+      "specLocation": "ROW-353.spec.mjs:635",
+      "evidence": "screenshot:06-claimed-returned.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.blocked",
+      "op": "match",
+      "value": "已被攻破",
+      "specLocation": "ROW-353.spec.mjs:636",
+      "evidence": "screenshot:06-claimed-returned.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-353.spec.mjs:637",
+      "evidence": "screenshot:06-claimed-returned.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "done",
+      "specLocation": "ROW-353.spec.mjs:638",
+      "evidence": "screenshot:07-claimed-reinteract.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-353.spec.mjs:639",
+      "evidence": "screenshot:07-claimed-reinteract.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "action.kind",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-353.spec.mjs:640",
+      "evidence": "screenshot:07-claimed-reinteract.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 5,
+      "specLocation": "ROW-353.spec.mjs:641",
+      "evidence": "screenshot:08-bank-menu.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 5,
+      "specLocation": "ROW-353.spec.mjs:642",
+      "evidence": "steps"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-353.spec.mjs:643",
+      "evidence": "steps"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-353.spec.mjs:644",
+      "evidence": "screenshot:14-stage-after.png"
+    },
+    {
+      "id": "A21",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-353.spec.mjs:645",
+      "evidence": "steps"
+    },
+    {
+      "id": "A22",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-353.spec.mjs:646",
+      "evidence": "steps"
+    },
+    {
+      "id": "A23",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "skipped",
+      "specLocation": "ROW-353.spec.mjs:647",
+      "evidence": "steps"
+    },
+    {
+      "id": "A24",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-353.spec.mjs:648",
+      "evidence": "steps"
+    },
+    {
+      "id": "A25",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-353.spec.mjs:649",
+      "evidence": "steps"
+    },
+    {
+      "id": "A26",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "RN-1127-0432"
+      ],
+      "specLocation": "ROW-353.spec.mjs:650",
+      "evidence": "steps"
+    },
+    {
+      "id": "A27",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-353.spec.mjs:651",
+      "evidence": "screenshot:15-restored.png"
+    },
+    {
+      "id": "A28",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-env.png",
+        "00b-masked.png",
+        "01-reward-menu.png",
+        "02-reward-attempt.png",
+        "03-reward-ready.png",
+        "04-reward-claimed.png",
+        "05-claimed-left.png",
+        "06-claimed-returned.png",
+        "07-claimed-reinteract.png",
+        "08-bank-menu.png",
+        "09-gold-menu.png",
+        "10-armory-menu.png",
+        "11-egg-menu.png",
+        "12-buletti-menu.png",
+        "13-stage-before.png",
+        "14-stage-after.png",
+        "15-restored.png"
+      ],
+      "specLocation": "ROW-353.spec.mjs:652",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "00b-masked.png",
+      "01-reward-menu.png",
+      "02-reward-attempt.png",
+      "03-reward-ready.png",
+      "04-reward-claimed.png",
+      "05-claimed-left.png",
+      "06-claimed-returned.png",
+      "07-claimed-reinteract.png",
+      "08-bank-menu.png",
+      "09-gold-menu.png",
+      "10-armory-menu.png",
+      "11-egg-menu.png",
+      "12-buletti-menu.png",
+      "13-stage-before.png",
+      "14-stage-after.png",
+      "15-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/game/src/core/systems/city/heists.ts:131-133,203-220,242-262,268-315,320-390,634-635,740-770,789-830",
+    "D:/codes/redname/game/src/core/data/heists.ts:114-170",
+    "D:/codes/redname/game/src/core/data/notices.ts:70",
+    "D:/codes/redname/shared/dictionaries/heist-event-rules.json",
+    "D:/codes/redname/shared/dictionaries/loot-blueprints.json",
+    "D:/codes/redname/game/src/core/locations/miami-gameplay.gen.json",
+    "D:/codes/redname/game/src/core/world/location.ts:3380-3390",
+    "D:/codes/redname/game/src/core/systems/grandHeist/lifecycle.ts:280-348",
+    "D:/codes/redname/game/src/core/data/robberyDemoRules.ts:1-33",
+    "D:/codes/redname/game/src/core/robberyDemo.ts:50-82,120-170",
+    "D:/codes/redname/game/src/main.ts:299-305",
+    "D:/codes/redname/game/src/net/host.ts:1399,1424,2283-2284",
+    "D:/codes/redname/game/src/core/data/scenePools.ts:5",
+    "D:/codes/redname/game/src/platform/robberyDemoNavigation.ts:1-5",
+    "test/flows/g6-dev-g6-13.mjs",
+    "D:/codes/redname/game/server/gamesvr/room.ts:6136-6143,6996-7010,2369-2419,5961-5977",
+    "D:/codes/redname/game/src/core/inventory.ts:533-535",
+    "D:/codes/redname/game/src/backend/remote/gm.ts:199-214",
+    "test/flows/g6-dev-g6-07.mjs"
+  ]
+}

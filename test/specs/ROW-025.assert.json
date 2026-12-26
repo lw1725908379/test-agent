@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-025",
+  "spec": "ROW-025.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-025/case.json",
+  "expectedSource": "expected+successCriteria",
+  "expected": [
+    "背包界面打开（.iw.iw-bag + data-panel=inventory）",
+    "腰包已装备（.bm-eq[data-gear=4] filled）",
+    "拖入后口袋中恰好 1 件 painkiller（扫描全部口袋槽位，不假设 p0）",
+    "右键菜单有可点项（「放回背包」）",
+    "退回后口袋中不再有 painkiller、关背包后 panels=[]",
+    "操作前后同一份 inv 守恒（背包 + 口袋合计一致）"
+  ],
+  "skip": [
+    {
+      "when": "waitSceneReady !ready（loading/server/player/canvas/loc）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "ensureInput !ok（overlay/loading/焦点）",
+      "reason": "data-precondition",
+      "kind": "input"
+    }
+  ],
+  "skipPolicy": "腰包 belt_4 / painkiller 前置不再 skip：按产品 economy.gm.apply 发放签收 + player.moveEquipment 装备腰包自主构造（game/src/backend/remote/gm.ts:348-356、game/src/ui/panels/bagDrag.ts:264-269、game/src/core/systems/player.ts:502-533），构造失败按真实失败抛出并在 afterEach 按增量恢复基线；A0–A7 硬断言口径不变",
+  "debug": {
+    "skipAlreadyComplete": false,
+    "assertions": [
+      {
+        "id": "D1",
+        "oracle": "bag.window",
+        "kind": "soft"
+      },
+      {
+        "id": "D2",
+        "oracle": "panels",
+        "kind": "hard"
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "bag.window",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-025.spec.mjs:317",
+      "evidence": "screenshot:bag-open.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panel.ids",
+      "op": "includes",
+      "value": "inventory",
+      "specLocation": "ROW-025.spec.mjs:318",
+      "evidence": "screenshot:bag-open.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "gear.belt",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-025.spec.mjs:319",
+      "evidence": "screenshot:bag-open.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "gear.pocket",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-025.spec.mjs:320",
+      "evidence": "screenshot:pocket-in.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "slot.menu",
+      "op": "gte",
+      "value": 1,
+      "specLocation": "ROW-025.spec.mjs:321",
+      "evidence": "screenshot:pocket-menu.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "gear.pocket",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-025.spec.mjs:322",
+      "evidence": "screenshot:pocket-out.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-025.spec.mjs:324",
+      "evidence": "screenshot:bag-closed.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "inv.counts",
+      "op": "unchanged",
+      "value": [
+        "painkiller"
+      ],
+      "specLocation": "ROW-025.spec.mjs:323",
+      "evidence": "steps"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 0,
+      "kind": "info",
+      "oracle": "bag.title",
+      "op": "includes",
+      "value": "背包",
+      "specLocation": "ROW-025.spec.mjs:330",
+      "evidence": "screenshot:bag-open.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 3,
+      "kind": "info",
+      "oracle": "slot.menu.text",
+      "op": "includes",
+      "value": "放回背包",
+      "specLocation": "ROW-025.spec.mjs:331",
+      "evidence": "screenshot:pocket-menu.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 2,
+      "kind": "info",
+      "oracle": "bag.items",
+      "op": "eq",
+      "value": -1,
+      "specLocation": "ROW-025.spec.mjs:333",
+      "evidence": "steps"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 4,
+      "kind": "info",
+      "oracle": "bag.items",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-025.spec.mjs:334",
+      "evidence": "steps"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 5,
+      "kind": "info",
+      "oracle": "bag.items",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-025.spec.mjs:335",
+      "evidence": "steps"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 3,
+      "kind": "info",
+      "oracle": "slot.menu.text",
+      "op": "includes",
+      "value": "放回背包",
+      "specLocation": "ROW-025.spec.mjs:332",
+      "evidence": "steps"
+    }
+  ],
+  "stateFields": [
+    "locId",
+    "pos",
+    "panels",
+    "pausePanels",
+    "panelIds",
+    "inv",
+    "invCounts",
+    "invSource",
+    "uiCells",
+    "equipPrimary",
+    "equipBelt",
+    "bagWindow",
+    "bagTitle",
+    "bagCells",
+    "gear",
+    "hud",
+    "quest",
+    "lennyStart",
+    "pistol",
+    "guideDone",
+    "invSlots"
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "start.png",
+      "bag-open.png",
+      "pocket-in.png",
+      "pocket-menu.png",
+      "pocket-out.png",
+      "bag-closed.png"
+    ]
+  },
+  "oracleSources": [
+    "case-packs/red_name_rows-025/impl/ROW-025.mjs:41-92",
+    "case-packs/red_name_rows-025/points/ROW-025/verifier.md",
+    "case-packs/red_name_rows-025/points/ROW-025/success.md",
+    "game/src/core/systems/player.ts:285,295,309,337",
+    "game/src/ui/panels/inventory.ts:88,153,434,449",
+    "game/src/ui/panels/bagDrag.ts:193,260,263",
+    "game/src/core/data/cargo.ts:48",
+    "tools/recorder/lumine2/bag-ui.mjs:14-16,93-116",
+    "game/src/backend/remote/gm.ts:348-356（GM giveItem/removeItem 走 economy.gm.apply / scene.sim.apply）",
+    "game/src/ui/panels/bagDrag.ts:264-269（背包→装备槽走 player.moveEquipment）",
+    "game/src/core/systems/player.ts:502-533（moveEquipment 权威写入 p.equip[slot]）",
+    "game/src/core/systems/player.ts:276-337（pocketIn/pocketOut 同份 inv）"
+  ]
+}

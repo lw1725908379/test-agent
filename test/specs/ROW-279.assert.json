@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-279",
+  "spec": "ROW-279.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0458 空货仓检查出售入口：寄存架为空且背包无可售产成品时打开走私船坞销售面板：面板/view 可见、寄存架段空提示可见、出售区段空提示可见、寄存架总数=0、无可用出售主按钮；等待后寄存架/热钱/背包完全不变",
+    "RN-1127-0457 按界面可选数量出售成品（当前界面唯一带数量选择的入口=背包产成品整叠出售）：选中 inv:<slot> 整叠报价可见（名称/×n 徽标/整叠金额/主按钮含 ×n 与金额）；单击后该叠扣除 n 件、热钱增加 round(4000×1.1×n)（实际结算与所选数量一致）",
+    "RN-1127-0459 搬出再搬回后点击旧确认框（按源码口径：寄存架直售无 confirmDialog，旧报价以 base.exchangeTake 旧 offer 探针验证）：搬出前报价可见；搬出后手持 soft_crystal_1 且寄存架 -1；搬回后手持空、寄存架恢复 2 件且 exchangeRevision 变化；旧报价确认探针后寄存架/热钱不变、下一件未误售、无 confirmDialog",
+    "证据截图齐全且 >1KB；三行均真实执行（skippedRows=[]）"
+  ],
+  "notes": [
+    "源码证据（redname @ e33eb722bb 只读）：旧 CSV QA-28『走私船坞货仓』= 销售面板寄存架（EXCHANGE_CAPACITY=100；0459 搬出再搬回=base.exchangeTake/exchangePut）；remote/sharedEstates 不展示建筑货仓出售（baseSales.ts:204 + sceneAccess.ts:51-58 canInspectLocalStock=!g.remote；estates.ts 不灌入 cargoBay；economy 无 sell freight RPC，同 ROW-278 方案 A）。",
+    "寄存架 tile stock:<id> 主按钮单击直售 1 件（baseSales.ts:155-178；exchange.ts:139-146 removeExchangeCargo+collectGeneratedCash(saleCargoPrice=round(price×1.1))），无多选/数量步进/confirmDialog（confirmDialog『出售建筑货仓货物』仅本地路径 baseSales.ts:219-228）。",
+    "RN-1127-0457『按界面选择多个成品』：当前 remote 界面带数量选择的出售入口=背包产成品整叠出售（baseSales.ts:43,190-201 PRODUCE=/^(weedbag|crystal|powder)_/；inv:<slot> badge ×n、金额=saleItemPrice=round(sell×1.1×n)；base.sellItem offer{settlement,slot,id,count:n,revision:produceSaleRevision} → settlementMarket.ts:31-42 sellBaseItem 校验 revision/stack.id/n、整叠 takeItemAt、入账、markProduceSold(revision+1)）；无独立数量步进器/多选差异记 legacyCsvDiff.quantityUi。",
+    "RN-1127-0459 旧报价失效：exchange.ts:139-146 校验 a.revision !== stockRevision→『货物清单已更新』、stock[a.index]!==a.id→『货物不存在』；搬出/搬回每次 changed() 使 exchangeRevision+1（settlementMarket.ts:76-82）；旧确认以产品命令探针等价，回执仅辅助，硬断言看权威寄存架/热钱与下一件未误售。",
+    "若实测旧 offer 探针被错误接受并误卖下一件、或整叠 UI 出售因客户端 produceSaleRevision 镜像不同步被拒，保留失败截图与权威读回证据（product-bug/needs-human 候选），不改断言。"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(motel)/进入自有聚落失败（scene：场景/站位）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败；销售面板/tile/主按钮/搬出/存入 UI 未命中（input：菜单/按钮/option）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "自有地块/住宅无法准备（GM rent1 租地未同步）、寄存架非空无法清空（>6 件或清理失败）、背包含产成品、GM 物品/货物未入库、寄存架不足 2 件（state：一次性前置/租地）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-279.spec.mjs:469",
+      "evidence": "screenshot:01-empty-shelf-panel.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-279.spec.mjs:470",
+      "evidence": "screenshot:01-empty-shelf-panel.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-279.spec.mjs:471",
+      "evidence": "screenshot:01-empty-shelf-panel.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-279.spec.mjs:472",
+      "evidence": "screenshot:01-empty-shelf-panel.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-279.spec.mjs:473",
+      "evidence": "screenshot:01-empty-shelf-panel.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-279.spec.mjs:474",
+      "evidence": "screenshot:00-empty-before-open.png,01-empty-shelf-panel.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-279.spec.mjs:475",
+      "evidence": "screenshot:01-empty-shelf-panel.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-279.spec.mjs:476",
+      "evidence": "screenshot:00-empty-before-open.png,01-empty-shelf-panel.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-279.spec.mjs:478",
+      "evidence": "screenshot:02-stack-selected-quote.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-279.spec.mjs:479",
+      "evidence": "screenshot:02-stack-selected-quote.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-279.spec.mjs:480",
+      "evidence": "screenshot:02-stack-selected-quote.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-279.spec.mjs:481",
+      "evidence": "screenshot:02-stack-selected-quote.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-279.spec.mjs:482",
+      "evidence": "screenshot:03-stack-sold.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 1,
+      "specLocation": "ROW-279.spec.mjs:483",
+      "evidence": "screenshot:02-stack-selected-quote.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-279.spec.mjs:484",
+      "evidence": "screenshot:03-stack-sold.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-279.spec.mjs:485",
+      "evidence": "screenshot:03-stack-sold.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-279.spec.mjs:486",
+      "evidence": "screenshot:02-stack-selected-quote.png,03-stack-sold.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-279.spec.mjs:487",
+      "evidence": "screenshot:02-stack-selected-quote.png,03-stack-sold.png"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-279.spec.mjs:489",
+      "evidence": "screenshot:04-carry-quote-before.png"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-279.spec.mjs:490",
+      "evidence": "screenshot:05-carried-out-hand.png"
+    },
+    {
+      "id": "A21",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "soft_crystal_1",
+      "specLocation": "ROW-279.spec.mjs:491",
+      "evidence": "screenshot:05-carried-out-hand.png"
+    },
+    {
+      "id": "A22",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-279.spec.mjs:492",
+      "evidence": "screenshot:06-put-back-restored.png"
+    },
+    {
+      "id": "A23",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-279.spec.mjs:493",
+      "evidence": "screenshot:06-put-back-restored.png"
+    },
+    {
+      "id": "A24",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-279.spec.mjs:494",
+      "evidence": "screenshot:06-put-back-restored.png"
+    },
+    {
+      "id": "A25",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-279.spec.mjs:495",
+      "evidence": "screenshot:07-stale-claim-after.png"
+    },
+    {
+      "id": "A26",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-279.spec.mjs:496",
+      "evidence": "screenshot:07-stale-claim-after.png"
+    },
+    {
+      "id": "A27",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-279.spec.mjs:497",
+      "evidence": "screenshot:04-carry-quote-before.png,07-stale-claim-after.png"
+    },
+    {
+      "id": "A28",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-279.spec.mjs:498",
+      "evidence": "screenshot:04-carry-quote-before.png,05-carried-out-hand.png,06-put-back-restored.png,07-stale-claim-after.png"
+    },
+    {
+      "id": "A29",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-279.spec.mjs:499",
+      "evidence": "screenshots:00-empty-before-open.png,01-empty-shelf-panel.png,02-stack-selected-quote.png,03-stack-sold.png,04-carry-quote-before.png,05-carried-out-hand.png,06-put-back-restored.png,07-stale-claim-after.png,99-restored.png"
+    },
+    {
+      "id": "A30",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-279.spec.mjs:500",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-empty-before-open.png",
+      "01-empty-shelf-panel.png",
+      "02-stack-selected-quote.png",
+      "03-stack-sold.png",
+      "04-carry-quote-before.png",
+      "05-carried-out-hand.png",
+      "06-put-back-restored.png",
+      "07-stale-claim-after.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/ui/panels/baseSales.ts:43,155-237,240-303,320-363（寄存架 stock:<id> 单击直售；PRODUCE=/^(weedbag|crystal|powder)_/ inv:<slot> 整叠报价/出售；blockReason；stats cap；hold tile）",
+    "game/src/core/systems/base/settlementMarket.ts:8,15-53,76-112（EXCHANGE_CAPACITY=100；saleItemPrice=round(sell×1.1×n)；sellBaseItem revision/stack.id+count/isSaleProduce/整叠扣除/入账/markProduceSold；sellCargoPrice；exchangeBlock；removeExchangeCargo/storeExchangeCargo changed()→revision+1）",
+    "game/src/core/systems/base/exchange.ts:105-146（base.exchangePut/base.exchangeTake sell:false 搬出 liftBaseCargo / sell:true 出售 / revision『货物清单已更新』/ 货仓已满）",
+    "game/src/ui-components/web/base/station-board/index.ts:184-193,240-308,340-352（tile badge/state、stats、empty、block DOM）& base-sales-view/index.ts:35-41,116,168（.rn-pc-base-sales-block）& station-panel-shell/index.ts:130-136,163-173（primary disabled when reason）",
+    "game/src/core/systems/base/state.ts:80-95（settlementExchangeState remote 读 p.onlineHomestead.base/exchange）& core/util/fmt.ts:1-4（money 格式）",
+    "shared/dictionaries/items-weapons.json（weedbag_common/epic/legendary sell 4000/6000/8000 stack 10；soft_crystal_1 price 10000 → 售价 11000）",
+    "game/src/core/systems/gmSupplies.ts:95-180（camp1 货物落当前据点寄存架，count 1–99，line.given=storeExchangeCargo 实际入账）"
+  ]
+}

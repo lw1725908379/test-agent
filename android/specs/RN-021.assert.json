@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-021",
+  "spec": "RN-021.spec.mjs",
+  "sourceSpec": "test/specs/ROW-099.spec.mjs",
+  "expected": [
+    "戴面具读条被打断：按 T 开始读条后受击或被中断动作，读条取消、仍为普通游客、未播放完成提示"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "按 T/移动端戴面具按钮进入 maskUp 读条且动作时长满足产品口径",
+      "kind": "hard",
+      "oracle": "QA /__qa/ui action {active,kind,t,dur}",
+      "op": "verified",
+      "evidence": "移动端 fire 按钮平民 data-mode=mask，真实长按约 0.4s 触发 maskUp；QA action.active=true、kind=maskUp、dur>=1.5s（MASK_UP_SEC=3）"
+    },
+    {
+      "id": "A2",
+      "expected": "读条中途 GM 自伤命中并立即打断 maskUp（动作清空、读条消失）",
+      "kind": "hard",
+      "oracle": "Admin SIM_COMMAND_KIND_SELF_DAMAGE + QA /__qa/ui action + /__qa/status hp + scene DOM action",
+      "op": "verified",
+      "evidence": "combat.ts actionInterrupt: maskUp 非致命受击立即中断（受击，戴面具已中断）；QA action inactive、DOM .hud-action.on=false；GM self_damage 走 by=null 调试通道，记录 hpBefore/hpAfter/hpDrop"
+    },
+    {
+      "id": "A3",
+      "expected": "读条取消后仍为普通游客且未播放红名完成提示",
+      "kind": "hard",
+      "oracle": "QA /__qa/status player.identity + scene DOM 语义/toasts",
+      "op": "verified",
+      "evidence": "player.ts 仅在 maskUp done 时 putOnMask→setIdentity(criminal)；中断后 QA player.identity=civilian，DOM fire data-mode 仍为 mask 且武器槽 locked，互记录 toasts 无红名开播完成提示"
+    },
+    {
+      "id": "A4",
+      "expected": "收尾状态回归：GM HEAL 回满生命并恢复基线身份",
+      "kind": "hard",
+      "oracle": "Admin SIM_COMMAND_KIND_HEAL/IDENTITY 回执 + QA status 回读",
+      "op": "verified",
+      "evidence": "finalize 清理顺序：清理 hook → 移除 GM 武器（无）→ restoreIdentityBaseline（player.identity=基线）→ ensureHealRestored（player.hp 回到 maxHp）；未回读通过则 cleanup 门失败"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "PC ROW-099（装备过程中受击打断变身）口径；移动端以真实长按 fire(mask 模式) 替代键盘 T，以 Admin SIM_COMMAND_KIND_SELF_DAMAGE 模拟受击；身份判据用 QA 接口 player.identity，收尾必须 HEAL 回满并回归身份。",
+    "steps": [
+      {
+        "name": "进城前置：直达迈阿密并归一为步行开阔点",
+        "evidenceRefs": ["S1", "gates.entry", "gates.onFoot"]
+      },
+      {
+        "name": "找空地长按戴面具进入读条",
+        "evidenceRefs": ["S2", "gates.maskAction"]
+      },
+      {
+        "name": "读条中 GM 自伤打断读条",
+        "evidenceRefs": ["S3", "gates.interrupt"]
+      },
+      {
+        "name": "校验仍为普通游客且未播放完成提示",
+        "evidenceRefs": ["S3", "gates.stillCivilian"]
+      },
+      {
+        "name": "收尾：回满生命并恢复基线身份",
+        "evidenceRefs": ["S4", "gates.restore"]
+      }
+    ],
+    "shots": [
+      {
+        "name": "01-start.png",
+        "label": "场景就绪（迈阿密主城步行态）",
+        "requires": {
+          "entry": "verified",
+          "onFoot": "verified"
+        }
+      },
+      {
+        "name": "02-maskup.png",
+        "label": "戴面具读条进行中",
+        "requires": {
+          "maskAction": "verified"
+        }
+      },
+      {
+        "name": "03-interrupted.png",
+        "label": "戴面具读条被打断（仍普通游客）",
+        "requires": {
+          "interrupt": "verified",
+          "stillCivilian": "verified"
+        }
+      },
+      {
+        "name": "04-restored.png",
+        "label": "收尾生命与身份状态回归",
+        "requires": {
+          "restore": "verified"
+        }
+      }
+    ]
+  }
+}

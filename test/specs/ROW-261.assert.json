@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-261",
+  "spec": "ROW-261.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "三厢为星澜 S4 / car_sedan（CSV 思域三厢）",
+    "厢货为铁锚 H3 / car_cargo_van（CSV Express）",
+    "肌肉车为炽焰 C8 / car_luxury（CSV 挑战者）",
+    "证据截图完整且每张大于 1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "vehicle.name",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-261.spec.mjs:130",
+      "evidence": "screenshot:solano-after.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "vehicle.defId",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-261.spec.mjs:131",
+      "evidence": "screenshot:solano-after.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "vehicle.name",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-261.spec.mjs:134",
+      "evidence": "screenshot:van-after.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "vehicle.defId",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-261.spec.mjs:135",
+      "evidence": "screenshot:van-after.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "vehicle.name",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-261.spec.mjs:138",
+      "evidence": "screenshot:blaze-after.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "vehicle.defId",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-261.spec.mjs:139",
+      "evidence": "screenshot:blaze-after.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-261.spec.mjs:143",
+      "evidence": "screenshot:z-cleanup.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "solano-after.png",
+      "van-after.png",
+      "blaze-after.png",
+      "z-cleanup.png"
+    ],
+    "logs": []
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "test/flows/g2-dev-g2-11.mjs",
+    "D:\\codes\\redname\\game\\src\\core\\data\\vehicles.ts"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

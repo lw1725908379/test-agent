@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-294",
+  "spec": "ROW-294.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0497 无权限或不在时段时尝试竞标：竞标面板/回执体现「当前不在竞标时段/本轮已关闭」或「没有竞标权限/只有首领和干部可以竞标」，帮派金库/冻结/出价前后不变（未误扣）",
+    "RN-1127-0498 在登记聚落领湾区控制税：到登记聚落讨债车打开「控制税」页签，桌前领取后桌面生成等额现金堆且待领守恒、现金堆位于税桌附近、玩家现金不自动增加",
+    "两行业务均实际执行（skippedRows=[]）、证据截图完整（>1KB）"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(motel) 场景无法建立或前往登记聚落场景失败",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败；ESC 菜单/帮派入口不可达；竞标面板打不开；讨债车站位/交互/据点面板打不开（menu/option/站位）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "无帮派且建帮不可构造（身份/开户/存款前置）；竞标窗口开放且有竞标权限（时段边界不可构造，禁止推进共享时钟）；无待领控制税/未登记领款聚落/无领取权限（一次性身份前置不可构造）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-294.spec.mjs:396",
+      "evidence": "screenshots:01-bid-panel.png,02-bid-after-attempt.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-294.spec.mjs:397",
+      "evidence": "screenshots:03-tax-panel.png,04-tax-claimed.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-294.spec.mjs:403",
+      "evidence": "screenshot:05-restored.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-294.spec.mjs:405",
+      "evidence": "screenshots:00-env.png,01-bid-panel.png,02-bid-after-attempt.png,03-tax-panel.png,04-tax-claimed.png,05-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "01-bid-panel.png",
+      "02-bid-after-attempt.png",
+      "03-tax-panel.png",
+      "04-tax-claimed.png",
+      "05-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/ui-shared/districtBid.ts（districtBidEligibility 权限/成员/扩张/资金/时段 checks 与「须有竞标权限」）",
+    "game/src/core/systems/gangs/bidding.ts:17-55（placeBid/placeDistrictBid：当前不在竞标时段/只有首领和干部可以竞标/至少需要三名成员）",
+    "game/src/core/systems/gangs/territory.ts:24-52（inBidWindow hour%4<2.5、区域 hour<9、districtClaimBlock 无地只能一级区）",
+    "game/src/core/realm.ts:255-275（联机 realmBidWindow 与 round.status 限制）",
+    "game/src/core/systems/gangs/treasury.ts:35-70（claimGangCash：account 权限/定居点/讨债车/payoutSettlement/生成桌面现金堆与待领扣减）",
+    "game/src/ui/panels/pyramidSettlement.ts:97-170（buildProtectorTabSpec：控制税页签、组织登记地点/待领行、「桌前领取」CTA 与 disabledReason）",
+    "game/src/ui-components/web/settlement/settlement-dossier-view/taxSection.ts（tabs `button.rn-pc-sdv-tab[data-tab-id]`、`.rn-pc-sdv-kv[data-row]`、`.rn-pc-sdv-cta`）",
+    "game/src/core/locations/settlement.ts:61-65,79 & settlementDesk.ts（taxvan 交互点、TAX_VAN_REACH=3.2、taxTable 偏移 +1.2/+1.6）",
+    "game/src/core/systems/drops.ts:88-117（spawnCashPiles → loc.inter kind=drop data.cash.n/data.pile/receipt）"
+  ]
+}

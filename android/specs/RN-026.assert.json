@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-026",
+  "spec": "RN-026.spec.mjs",
+  "sourceSpec": "test/specs/ROW-122-134.spec.mjs",
+  "expected": [
+    "背包已占满时尝试拾取被拒绝，提示空间不足，物品保留在原地且背包不变"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "产品背包格位显示 used 等于 capacity，且选定的拾取目标为非武器类物品以排除满包自动装备例外",
+      "kind": "hard",
+      "oracle": "真实触控 HUD bagButton + scene-dom bagViews(mode=inventory).used/capacity + 产品字典 cat!==weapon",
+      "op": "verified",
+      "evidence": "PC ROW-122-134 / RN-1127-0129 满包前置。游客阶段用 GM GIVE 1×1 watch 填满剩余格（避开红名 20011 经济锁），选定非武器类目标避免 boxCommands.ts:118-132 满包武器自动装备例外；清理切回游客后移除本轮 filler"
+    },
+    {
+      "id": "A2",
+      "expected": "对已揭示的非现金容器槽真实双触后出现新的产品提示，来源槽和玩家背包可见格位保持不变",
+      "kind": "hard",
+      "oracle": "scene-dom itemGrids/bagViews 前后快照 + 新 toast 存在（文案只记录，不作固定文本断言）+ 实际槽位双触",
+      "op": "verified",
+      "evidence": "game/src/core/systems/boxCommands.ts:64-153 player.transfer 在无法移动时返回 capacityError；:240 当前容量提示为「背包放不下了」。Android 可比对产品 DOM slot/state/label/count 和 bag used/capacity，但这只是可见表面摘要"
+    },
+    {
+      "id": "A3",
+      "expected": "唯一产品名称对应的来源格保持不变，且该名称未新增到玩家背包",
+      "kind": "hard",
+      "oracle": "QA/DOM 同会话来源格 label/count + 背包 slot 快照 + 唯一产品字典名称映射",
+      "op": "verified",
+      "evidence": "用户暂时绕过 itemId 投影缺口：产品字典名称必须唯一，满包拒绝后来源槽 label/count、背包容量和全部可见格位保持原样；记录 itemId 未由 QA/DOM 返回，属于 surface-level identity fallback"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "原始冒烟 RN-026；PC 对应 ROW-122-134 中 RN-1127-0129 的满包拒绝。产品依据 game/src/core/systems/boxCommands.ts:64-153/:240。Android 通过 HUD bagButton 打开当前 bag-inventory-view 读 used/capacity；未满时 GM 填满，空武器槽 GM 占满。按用户暂时绕过 itemId 投影缺口，使用唯一产品字典名称、来源格和背包可见快照不变验证；result 仍记录 itemId 未由 QA/DOM 直接提供，不描述为后端 itemId 读数。",
+    "steps": [
+      {"name": "进入主城并核验背包已满", "evidenceRefs": ["S1", "gates.entry", "gates.bagFull"]},
+      {"name": "定位容器并读取可拾取物品格", "evidenceRefs": ["S2", "gates.containerTarget", "gates.containerOpened"]},
+      {"name": "真实尝试拾取并对比提示与格位", "evidenceRefs": ["S4", "gates.pickupBlocked"]},
+      {"name": "核对唯一物品名称对应的来源格与背包不变", "evidenceRefs": ["gates.itemIdentity"]}
+    ],
+    "shots": [
+      {"name": "01-full-bag-pickup-attempt.png", "label": "满包拾取尝试后的界面状态", "requires": {"bagFull": "verified", "safePickupTarget": "verified", "pickupBlocked": "verified"}}
+    ]
+  }
+}

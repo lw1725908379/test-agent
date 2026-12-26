@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>迈阿密全量坐标 TP</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><div><h1>迈阿密坐标清单</h1><p>切换分类、查看坐标并记录检查结果。</p></div><div id="device" role="status">手机连接：待接入</div></header>
+<main><div class="toolbar"><label for="map">地图</label><select id="map"><option value="miami">迈阿密</option></select><label for="category">分类</label><select id="category"><option value="">全部位置</option></select><label for="query">搜索</label><input id="query" placeholder="搜索名称、建筑或楼层"><span id="count"></span><button id="export">导出记录</button></div>
+<details><summary>使用说明</summary><p>选择分类、搜索名称，检查后勾选结果；坐标修正和结果自动保存到本机，可导出记录。</p><p>坐标来自历史汇总表；对象位置、参考落点、出生点和局部参考含义不同。点击“详情”可查看原表字段并修正坐标。</p></details>
+<p id="notice" role="status">手机连接和 TP 功能待接入；当前可查看坐标并记录结果。</p>
+<div class="table-wrap"><table><thead><tr><th>名称</th><th>坐标（X，Y，Z）</th><th>检查结果（单选）</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="paging"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></div></main><script type="module" src="/app.js"></script></body></html>

@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-265",
+  "spec": "ROW-265.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "解锁 solano：研究树包含 solano 且节点研究价 50000",
+    "无房屋购买被「购买私家车需要房屋」阻挡且未扣款/未加车",
+    "有房屋购车成功扣款 200000，停车终端召唤并可驾驶，名称为星澜 S4 轿车",
+    "三行业务均执行（无行跳过）",
+    "证据截图完整且每张大于 1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "stats",
+      "op": "eq",
+      "value": 50000,
+      "specLocation": "ROW-265.spec.mjs:228",
+      "evidence": "503-after.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "stats",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-265.spec.mjs:229",
+      "evidence": "503-after.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "toasts",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-265.spec.mjs:230",
+      "evidence": "504-after.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "inv.counts",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-265.spec.mjs:231",
+      "evidence": "504-after.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "stats",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-265.spec.mjs:232",
+      "evidence": "505-buy.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "inv.counts",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-265.spec.mjs:233",
+      "evidence": "505-buy.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "garage.count",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-265.spec.mjs:234",
+      "evidence": "505-summon.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "vehicle.distance",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-265.spec.mjs:235",
+      "evidence": "505-after.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "vehicle.name",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-265.spec.mjs:236",
+      "evidence": "505-after.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-265.spec.mjs:238",
+      "evidence": "三行 rows 均 executed"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-265.spec.mjs:241",
+      "evidence": "z-cleanup.png"
+    }
+  ],
+  "evidence": {
+    "attach": "ROW-265-summary + result.json",
+    "screenshots": [
+      "00-env.png",
+      "503-after.png",
+      "504-after.png",
+      "505-buy.png",
+      "505-summon.png",
+      "505-after.png",
+      "z-cleanup.png"
+    ],
+    "logs": [
+      "[chain]",
+      "[poll]"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "test/flows/g2-dev-g2-15.mjs",
+    "D:\\codes\\redname\\game\\src\\core\\data\\tree.ts",
+    "D:\\codes\\redname\\game\\src\\core\\systems\\economy\\shops.ts"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

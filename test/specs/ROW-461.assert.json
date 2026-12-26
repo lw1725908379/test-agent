@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-461",
+  "spec": "ROW-461.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "设置中蹲下（切换）动作键帽显示为 V",
+    "回游戏按 V 真实触发蹲下（crouched=true）",
+    "玩法指南键位页的蹲下（切换）键帽同步显示 V"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(motel) 失败（场景未就绪）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput !ok 或设置/玩法指南面板无法打开、姿态无法归一",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "设置键位表或冲突确认 menu 不可用（改键后键帽未变为 V）",
+      "reason": "data-precondition",
+      "kind": "input"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": "V",
+      "specLocation": "ROW-461.spec.mjs:212",
+      "evidence": "screenshot:02-settings-after.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "action.crouch.crouched",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-461.spec.mjs:233",
+      "evidence": "screenshot:03-crouched.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": "V",
+      "specLocation": "ROW-461.spec.mjs:264",
+      "evidence": "screenshot:04-codex-keys.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-settings-before.png",
+      "01-keybind-conflict.png",
+      "02-settings-after.png",
+      "03-crouched.png",
+      "04-codex-keys.png",
+      "05-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/data/controls.ts:57-58（crouch 默认 KeyC / crouchHold ControlLeft；melee 默认 KeyV）",
+    "game/src/ui-shared/keymap.ts:249,285-310（cap/rebind/clear/reset 与 localStorage robrun.keymap.v1）",
+    "game/src/ui/panels/controls.ts:131-191（buildKeybindTableOptions：keyCap=km.cap，onRebind=editKeyBinding）",
+    "game/src/ui-shared/controlBindings.ts:7-36（键位冲突确认弹窗 confirmDialog 重置后 force 绑定）",
+    "game/src/ui-components/web/forms/keybind-table/index.ts:113-175（[data-action-id] 键帽按钮、capturing、重置按钮 data-reset-id）",
+    "game/src/ui/panels/codexInfoTabs.ts:240-280 & codex-view/infoTabs.ts:337-380（玩法指南键位页 kbd 键帽由 keymap().cap() 实时生成）",
+    "game/src/render/input.ts:1186-1193（crouch 切换 crouchOn → loc.player.crouched）"
+  ]
+}

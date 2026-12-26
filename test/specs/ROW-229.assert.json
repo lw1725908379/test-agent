@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-229",
+  "spec": "ROW-229.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0297 执勤中真实按 Tab：出现「个人物品取用受限」toast 且 inventory 面板不驻留、仍为执勤巡警；权威装备 5 槽与备弹/补给等于当前套装配发（equipMatchesGear+kitDiff 对 expectedLoadout(patrol,stage)）；旧 CSV「背包界面打开/配发装备区」按源码冲突记 legacyCsvDiff",
+    "RN-1127-0298 电脑破解被拒：菜单「破解」blocked=「海湾巡警无法使用」，真实按 E 无动作、ctl.interact 拒否反馈（同步 ack 或 host toast，net/host.ts:3949-3960）含该文案、目标/背包不变；ordinary 上锁门菜单 force/silent 与 lockpick 均 blocked=「海湾巡警无法使用」，按 E 无动作、门 unlocked=false/open=false/stuckOpen=false 未损坏、开锁器计数不变",
+    "RN-1127-0299 警站补给「补充补给」7s 动作完成、GM 缺口移除/备弹恢复且等于套装上限、toast 含「弹药与补给」；真实开火击倒→产品倒地流血结算死亡（downed.ts:193-213,322-394）后红名死亡掉落 drop(criminalLoot=true)，以没收动作前后 shift.earnings 差值 > POLICE_REWARD.loot(5000) 证明掉落包非空（联机副本 inv/cash 不同步，boxes.ts:141-145 + drops.ts:460-480），执勤巡警菜单含非 blocked 的「没收」(seize)，真实按 E 进入「没收中...」collect 动作，完成后掉落包从场景移除且 shift.earnings 增加 >0（源码无客户端可见警用容器，记 legacyCsvDiff/limitation）",
+    "收尾恢复普通游客身份、锁血守卫按基线恢复、GM 开锁器回基线；三行状态均 executed 且 skippedRows=[]",
+    "证据完整：13 张约定截图全部存在且 >1KB；result.json 增量 steps/shots 落盘"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(roam) 失败或场景初始化异常（scene：locId/locKind/场景）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败；电脑/门/补给点/掉落包站位或菜单未就绪；按 E/瞄准开火输入门禁失败；补给动作未启动（input：ensureInput/站定/菜单/开火）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "初始身份非普通游客/被铐/已投降/拘留中；锁血守卫未就绪；GM 切巡警失败或无执勤 shift；无 fresh 可达电脑/ordinary 上锁门候选；无 police_refill；GM 刷 camper 失败/未击杀/未产生 criminalLoot 掉落（state：identity/容器/工具/门/补给前置不足）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-229.spec.mjs:368",
+      "evidence": "screenshot:01-tab-before.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "match",
+      "value": "个人物品取用受限",
+      "specLocation": "ROW-229.spec.mjs:369",
+      "evidence": "screenshot:02-tab-after.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-229.spec.mjs:370",
+      "evidence": "screenshot:02-tab-after.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-229.spec.mjs:371",
+      "evidence": "screenshot:02-tab-after.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-229.spec.mjs:372",
+      "evidence": "screenshot:02-tab-after.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "match",
+      "value": "海湾巡警无法使用",
+      "specLocation": "ROW-229.spec.mjs:375",
+      "evidence": "screenshot:03-computer-menu.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-229.spec.mjs:376",
+      "evidence": "screenshot:04-computer-after.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-229.spec.mjs:380",
+      "evidence": "screenshot:05-door-before.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-229.spec.mjs:381",
+      "evidence": "screenshot:06-door-after-e.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-229.spec.mjs:382",
+      "evidence": "screenshot:06-door-after-e.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "match",
+      "value": "补充补给",
+      "specLocation": "ROW-229.spec.mjs:385",
+      "evidence": "screenshot:07-refill-before.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-229.spec.mjs:386",
+      "evidence": "screenshot:08-refill-after.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-229.spec.mjs:387",
+      "evidence": "screenshot:08-refill-after.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "match",
+      "value": "弹药与补给",
+      "specLocation": "ROW-229.spec.mjs:388",
+      "evidence": "screenshot:08-refill-after.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-229.spec.mjs:389",
+      "evidence": "screenshot:09-evidence-menu.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-229.spec.mjs:390",
+      "evidence": "screenshot:09-evidence-menu.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-229.spec.mjs:391",
+      "evidence": "screenshot:10-evidence-seizing.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-229.spec.mjs:392",
+      "evidence": "screenshot:11-evidence-seized.png"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-229.spec.mjs:393",
+      "evidence": "screenshot:11-evidence-seized.png"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-229.spec.mjs:400",
+      "evidence": "steps"
+    },
+    {
+      "id": "A21",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-229.spec.mjs:405",
+      "evidence": "steps"
+    },
+    {
+      "id": "A22",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-env.png",
+        "01-tab-before.png",
+        "02-tab-after.png",
+        "03-computer-menu.png",
+        "04-computer-after.png",
+        "05-door-before.png",
+        "06-door-after-e.png",
+        "07-refill-before.png",
+        "08-refill-after.png",
+        "09-evidence-menu.png",
+        "10-evidence-seizing.png",
+        "11-evidence-seized.png",
+        "12-restored.png"
+      ],
+      "specLocation": "ROW-229.spec.mjs:406",
+      "evidence": "screenshot:12-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "01-tab-before.png",
+      "02-tab-after.png",
+      "03-computer-menu.png",
+      "04-computer-after.png",
+      "05-door-before.png",
+      "06-door-after-e.png",
+      "07-refill-before.png",
+      "08-refill-after.png",
+      "09-evidence-menu.png",
+      "10-evidence-seizing.png",
+      "11-evidence-seized.png",
+      "12-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname @ e33eb722bb（只读源码）",
+    "shared/dictionaries/*.json"
+  ]
+}

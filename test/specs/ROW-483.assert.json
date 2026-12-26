@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-483",
+  "spec": "ROW-483.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0147 钻开中断不提前给奖励：架设读条中出现，中断后保险箱保持 unlocked=false/opened=false/drilling=false，背包无新增物品（addedIds 长度=0），返回后可重新架设",
+    "RN-1127-0148 拿走货物后手上持有货物：ch.cargo 等于货位实际货物 id、货位 hidden/looted 移除、weapon.active=-1 手持动作结束",
+    "RN-1127-0150 手持货物连续按两次反引号：第一次放下手部为空且地面货物+1；第二次按下手部仍空且地面件数不复制",
+    "三行均实际执行（executed）且逐项无差异（mismatches 为空）"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "action.kind",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-483.spec.mjs:337",
+      "evidence": "screenshot:147-progress.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-483.spec.mjs:338",
+      "evidence": "screenshot:147-interrupt.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "loot.menuReady",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-483.spec.mjs:339",
+      "evidence": "screenshot:147-interrupt.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "loot.menuReady",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-483.spec.mjs:340",
+      "evidence": "screenshot:147-interrupt.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "items.count",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-483.spec.mjs:341",
+      "evidence": "screenshot:147-interrupt.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-483.spec.mjs:342",
+      "evidence": "screenshot:147-redo.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "cargo",
+      "op": "eq",
+      "value": "cargoId（运行时：ch.cargo === expectedCargo）",
+      "specLocation": "ROW-483.spec.mjs:343",
+      "evidence": "screenshot:148-carry.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "loot.menuReady",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-483.spec.mjs:344",
+      "evidence": "screenshot:148-carry.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "weapon.active",
+      "op": "eq",
+      "value": -1,
+      "specLocation": "ROW-483.spec.mjs:345",
+      "evidence": "screenshot:148-carry.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "action.kind",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-483.spec.mjs:346",
+      "evidence": "screenshot:148-carry.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "cargo",
+      "op": "eq",
+      "value": null,
+      "specLocation": "ROW-483.spec.mjs:347",
+      "evidence": "screenshot:150-dropped.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "items.count",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-483.spec.mjs:348",
+      "evidence": "screenshot:150-dropped.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "cargo",
+      "op": "eq",
+      "value": null,
+      "specLocation": "ROW-483.spec.mjs:349",
+      "evidence": "screenshot:150-dropped.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "items.count",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-483.spec.mjs:350",
+      "evidence": "screenshot:150-dropped.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-483.spec.mjs:351",
+      "evidence": "screenshot:00-env.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-483.spec.mjs:352",
+      "evidence": "screenshot:147-redo.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "147-progress.png",
+      "147-interrupt.png",
+      "147-redo.png",
+      "148-carry.png",
+      "150-dropped.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/systems/city/studioLootRules.ts:1689-1729,1900-1950,2087-2120,791-803（minidrill 保险箱菜单/架设读条 keep 距离校验/完成条件）",
+    "game/src/core/systems/city/index.ts:1455-1535（city_cargo 菜单「拿走货物」、cargoPickupBlock、grabCityCargo：ch.cargo=id, ch.active=-1, data.looted=true）；game/src/core/systems/city/dynamicCargo.ts（动态占位流式写入 data.cargo）",
+    "game/src/core/systems/drops.ts:586-602（putDownCargo：!ch.cargo||ch.action 忽略；cargoPutdown 读条 mid 落 loc.dropCargo）；game/src/core/data/controls.ts:71（dropCargo=Backquote）",
+    "test/flows/t1-safe-cargo.mjs（findMinidrillSafe/readStudioInterState/findCargoSource/prepareCityLootStand/pressInteractE/countGroundCargo/tpAwayFromTarget）；test/flows/b00-dev-b00-13.mjs（pickupCargoForCarry/dropHeldCargoByBackquote/interruptDrillSetup）",
+    "说明：断言复用 check-assertions.mjs 已注册 oracle（action.kind/door.state/loot.menuReady/items.count/menu.options/cargo/weapon.active/steps），真实字段写入 result.json summary"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

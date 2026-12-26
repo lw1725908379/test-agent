@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-218",
+  "spec": "ROW-218.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0269：执勤中前台「领取薪酬」选项 blocked 非空；真实选择被产品拒绝（联机 ack 为 null，以 warn toast「仅普通游客可用」为凭据）、不打开 policeSalary 奖励箱、现金/存款/待领薪资不变且仍执勤",
+    "RN-1127-0267：结束执勤下班后按 Tab 打开个人背包，inventory 面板与 bag-window-view 可见，装备 5 槽与背包计数恢复加入执勤前基线（私人标记 painkiller 保留）、mask=null、配发武器/补给不残留",
+    "RN-1127-0268：普通游客且罚没箱有本班合法收入时前台「领取薪酬」选项可用；打开奖励箱 mirrorBox.key 以 policeSalary: 开头、全部拿走按钮可见可用；真实点击全部拿走 → 待领归零、现金+存款增量=领取前待领金额、出现领取提示",
+    "证据截图完整且 >1KB：00-private-baseline.png、01-duty-salary-blocked.png、02-earnings.png、03-off-duty.png、04-offduty-bag.png、05-salary-option.png、06-salary-box.png、07-salary-claimed.png"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(roam) 失败/无法进入 roam 城市场景（场景/剧情初始化失败）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败；preparePoliceDeskMenu 前台世界菜单/站位未就绪；真实点击/选择/确认/全部拿走/Tab 打开背包失败（input：焦点/菜单/站位）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "初始执勤奖励/罚没箱无法产品领薪清零；GM 发私人标记失败；加入巡警未落库（identity/shift 不满足）；合法收入未生成（真实击杀失败/earnings=0）；结束执勤后罚没箱为空；执行行前置身份不满足",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-218.spec.mjs:494",
+      "evidence": "screenshot:01-duty-salary-blocked.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-218.spec.mjs:497",
+      "evidence": "screenshot:04-offduty-bag.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-218.spec.mjs:500",
+      "evidence": "screenshot:06-salary-box.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-218.spec.mjs:501",
+      "evidence": "screenshot:07-salary-claimed.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-218.spec.mjs:512",
+      "evidence": "steps"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-private-baseline.png",
+        "01-duty-salary-blocked.png",
+        "02-earnings.png",
+        "03-off-duty.png",
+        "04-offduty-bag.png",
+        "05-salary-option.png",
+        "06-salary-box.png",
+        "07-salary-claimed.png"
+      ],
+      "specLocation": "ROW-218.spec.mjs:513",
+      "evidence": "screenshot:07-salary-claimed.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-private-baseline.png",
+      "01-duty-salary-blocked.png",
+      "02-earnings.png",
+      "03-off-duty.png",
+      "04-offduty-bag.png",
+      "05-salary-option.png",
+      "06-salary-box.png",
+      "07-salary-claimed.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/core/data/police.ts:218-249（DESK_ROWS、CIVILIAN_ONLY_TEXT、NO_SALARY_TEXT、POLICE_REWARD.kill）",
+    "D:/codes/redname/core/systems/police/index.ts:294-350,420-520,2525-2584,2988-3026（claimSalary/registerBox policeSalary、restore、copKilled/recordPoliceKill/shift.earnings）",
+    "D:/codes/redname/core/systems/police/salary.ts:4-28; police/shift.ts:120-145; police/loadout.ts:12-96（settlePoliceSalary/pay、PATROL_STAGES）",
+    "D:/codes/redname/core/systems/playerBagAccess.ts:33-56; ui/panels/inventory.ts:682-700; render/input.ts:984-988（bagOpenBlock/个人物品取用受限、Tab→toggleInventory）",
+    "D:/codes/redname/core/systems/tools.ts:999-1075（botSpawn camper criminal 阵营/AgentTree）；test/flows/g1-dev-g1-02.mjs、g1-dev-g1-03.mjs（真实指针锁开火/清晰枪线）",
+    "D:/codes/redname/core/world/location.ts:3565-3570; core/game.ts:473-479; net/host.ts:3949-3960; net/client.ts:1296-1301（blocked 原因联机以 warn toast 返回、命令 ack 为 null）",
+    "D:/codes/redname/core/systems/controls.ts:107-129,312-324; net/client.ts:2089-2097,2146; net/host.ts:2886-2893,3266-3339（ctl.draw/ctl.shoot 命令链真实开火，收入仍由 copKilled/recordPoliceKill 结算）",
+    "test/flows/b04-dev-b04-01.mjs（readPoliceState/readSalaryBox/claimSalaryViaDesk/clearSalaryChestViaDesk/privateBaselineOf/comparePrivateBaseline）",
+    "test/flows/b04-dev-b04-03.mjs（prepareOpenCitySpot/verifyOffDutyBagRestored/attemptSalaryWhileOnDuty/claimSalaryAsCivilian）；test/specs/ROW-218.spec.mjs（dutySalaryRejected/constructShiftIncomeByProductCommands）"
+  ]
+}

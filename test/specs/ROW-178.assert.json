@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-178",
+  "spec": "ROW-178.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "0375 地图缩放到最大级别后点击建筑可打开信息卡并记录缩放级别/点击位置/内容（极端缩放不作为准确性门槛）",
+    "0376 最小/最大极端缩放下点击建筑（含重叠处）记录缩放级别、点击位置与实际弹出卡片；「RedName 临时投放」只记内容不当原版资料",
+    "0377 Miami 场景图建筑信息卡名称/规模/「可以找到：」奖励数对照 mapBuildings.ts 无差异；Looty Bay 在线不可达按源码事实记录",
+    "0377 Esc 关闭信息卡不穿透（位移 ≤0.3 米、lastShotT 差分=0）；三行均实际执行且 mismatches 为空"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(roam) 失败或局部地图场景面板/city-map-view 打不开（scene：场景/面板未就绪）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput !ok 或真实点击/滚轮/Esc 被遮挡失败（input：焦点/遮挡/交互失败）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "menu.map 局部地图找不到 frame 内 topmost 干净建筑标记或极端缩放无法到 0/1（state：建筑标记/状态前置）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-178.spec.mjs:595",
+      "evidence": "screenshot:0375-zoom-max.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-178.spec.mjs:596",
+      "evidence": "screenshot:0375-info-card.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-178.spec.mjs:597",
+      "evidence": "screenshot:0376-min-click.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-178.spec.mjs:598",
+      "evidence": "screenshot:0376-min-click.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-178.spec.mjs:599",
+      "evidence": "screenshot:0376-zoom-max.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-178.spec.mjs:600",
+      "evidence": "screenshot:0376-max-click.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gte",
+      "value": 2,
+      "specLocation": "ROW-178.spec.mjs:601",
+      "evidence": "screenshot:0377-check-1.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-178.spec.mjs:602",
+      "evidence": "screenshot:0377-after-close.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "action.move.dist",
+      "op": "near",
+      "value": { "max": 0.3 },
+      "specLocation": "ROW-178.spec.mjs:603",
+      "evidence": "screenshot:0377-after-close.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "weapon.lastShotT",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-178.spec.mjs:604",
+      "evidence": "screenshot:0377-after-close.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-178.spec.mjs:605",
+      "evidence": "screenshot:99-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "0375-zoom-max.png",
+      "0375-info-card.png",
+      "0376-min-click.png",
+      "0376-zoom-max.png",
+      "0376-max-click.png",
+      "0377-check-1.png",
+      "0377-check-2.png",
+      "0377-check-3.png",
+      "0377-check-4.png",
+      "0377-after-close.png",
+      "99-restored.png"
+    ],
+    "logs": ["run.log"]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/data/mapBuildings.ts:12-40,42-348,356-377（MAP_SIZE_TEXT/MAP_REWARD_HEADER/MAP_BUILDINGS/mapRewardItems 过滤）",
+    "game/src/ui-shared/mapInfoData.ts:110-135,144-159,162-173,180-203,206-249（zoneSummary/zoneInfo/applyIdentityToInfo/applyReconFog/trialSupplies）",
+    "game/src/ui/panels/map.ts:550-595,1035-1063,1132-1251（局部地图标记与信息卡、缩放/关闭、空白点击）",
+    "game/src/ui-components/web/navigation/city-map-view/infoCard.ts:51-112,124-155；markers.ts:135-180,288-307；pubgmRail.ts:67-107",
+    "game/src/ui/mapView.ts:17,21-53（MAP_ZOOM 1..5.5、zoomOf、markerShown 三档）；game/src/ui/mapPrefs.ts:7（robrun.mapObjectives.v1）",
+    "game/src/core/locations/miami-gameplay.gen.json（building zones 的 id/name/type/buildingId/infoRoot 运行时真源）",
+    "总控 2026-12-18 裁决：Looty Bay(locId=city) 在线不可达（scenePools.ts:5、travel.ts:180-182、realmClient.ts:315-318、lootybay.ts:992 仅离线），在线仅核 Miami(roam) 并记录事实",
+    "说明：assertions 复用 check-assertions.mjs 已注册 oracle（steps/action.move.dist/weapon.lastShotT），真实字段在 spec 断言消息与 result.json summary 中记录"
+  ]
+}

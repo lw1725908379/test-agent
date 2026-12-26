@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-197",
+  "spec": "ROW-197.spec.mjs",
+  "expected": [
+    "普通门悄悄开锁成功（unlocked/open）",
+    "开锁过程无声响警报",
+    "开锁器由 2 减为 1"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-197.spec.mjs:184",
+      "evidence": "door.unlocked=true（lockpick 路径）"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-197.spec.mjs:185",
+      "evidence": "door.open=true"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "door.noise",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-197.spec.mjs:186",
+      "evidence": "noiseCount=0（lockpick 不触发 crash 噪音）"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "inv.counts",
+      "op": "eq",
+      "value": "= lockpickBefore - 1（运行时：2→1）",
+      "specLocation": "ROW-197.spec.mjs:187",
+      "evidence": "开锁器消耗 1 个（服务端回读）"
+    }
+  ],
+  "skip": [],
+  "oracleSources": [
+    "game/src/core/systems/drops.ts:505-518",
+    "game/src/core/world/location.ts:1788-1802,3281",
+    "game/src/core/locations/miami-gameplay.gen.json"
+  ],
+  "evidence": {
+    "attach": "ROW-197-summary + result.json",
+    "screenshots": [
+      "00-env.png",
+      "197-menu.png",
+      "197-progress.png",
+      "197-open.png"
+    ],
+    "logs": []
+  },
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

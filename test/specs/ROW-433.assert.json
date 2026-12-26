@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-433",
+  "spec": "ROW-433.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0574 联机 ESC 菜单可用项：联机火烈鸟礁（remote+realmWorldMap 常规态、未捕/未押）打开 ESC 菜单，11 个条目齐全且全部可用（escMenu.ts:91 realmWorldMap 放行 authority/land；旧 CSV 的 authority/land/clan/exit 置灰已过时，新增商城 mall、图鉴→codex 记 limitations）",
+    "RN-1127-0575 联机 UID 显示可复制：UID 行可见，显示字符串等于 `ID: ${shortOpenId(openid)}`（>16 位为前8…后4），title=完整 openid，复制按钮可见可点并触发提示",
+    "RN-1127-0576 顶部 UID 复制提示 ID 已复制：点击复制按钮后 toast 文案含「ID 已复制」；剪贴板 readText（或 writeText 探针）与完整 openid 一致；剪贴板读取不可用时以探针验证并记 limitations",
+    "三行均 executed 且无 skippedRows；截图成对且 >1KB（00-esc-uid-before/01-esc-uid-copied/99-restored）；收尾关闭 ESC 菜单"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-433.spec.mjs:327",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-433.spec.mjs:328",
+      "evidence": "screenshot:00-esc-uid-before.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-433.spec.mjs:329",
+      "evidence": "screenshot:00-esc-uid-before.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-433.spec.mjs:330",
+      "evidence": "screenshot:01-esc-uid-copied.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-433.spec.mjs:331",
+      "evidence": "screenshot:00-esc-uid-before.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-433.spec.mjs:332",
+      "evidence": "screenshot:00-esc-uid-before.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-433.spec.mjs:333",
+      "evidence": "screenshot:01-esc-uid-copied.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "toasts",
+      "op": "match",
+      "value": "ID 已复制",
+      "specLocation": "ROW-433.spec.mjs:334",
+      "evidence": "screenshot:01-esc-uid-copied.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-433.spec.mjs:335",
+      "evidence": "screenshot:01-esc-uid-copied.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-433.spec.mjs:336",
+      "evidence": "screenshot:99-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-esc-uid-before.png",
+      "01-esc-uid-copied.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0574/0575/0576 excelRow 575/576/577）",
+    "game/src/ui/panels/escMenu.ts:49-60,88-98（ESC_ENTRIES online 标志；escEntryReason 第 91 行 caps.realmWorldMap 覆盖 authority/land → 仅被捕/监狱「被捕受限」，remote 常规态可用；remoteClanReason；openid/copyId navigator.clipboard.writeText+toast「ID 已复制」；uidDisplay=ID: shortOpenId、uidFull=id）",
+    "game/src/backend/remote/session.ts:149-151（openid = g.realm?.openid ?? g.openid）与 core/openid.ts:17-19（shortOpenId：>16 位前8…后4）",
+    "game/src/ui-components/web/navigation/esc-menu-view/index.ts:122,184-193,205-215,334（条目 button.rn-pc-em-item[data-esc]；.rn-pc-em-uid[title]/uid-text/uid-copy；disabled=Boolean(reason)）",
+    "game/src/core/game.ts:447-449 与 ui/hud.ts:205,234（toast→.hud-toasts）",
+    "game/src/render/input.ts:953-959（联机 Escape 打开 escMenu）",
+    "说明：旧 CSV 0574 的「红名热度、土地所有权、帮派、退出置灰」与当前源码不一致：escMenu.ts:91（commit dff67fe75d）在 remote capabilities.realmWorldMap=true（backend/remote/index.ts:37）时放行 authority/land；clan/exit online=true 可用；新增商城 mall 可用；图鉴→codex 玩法指南；按源码断言并写 limitations；剪贴板先授权（context→CDP 回退）并以 readText/探针双证据验证"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

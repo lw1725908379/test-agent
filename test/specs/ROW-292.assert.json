@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-292",
+  "spec": "ROW-292.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0438 地块租用不提供现金首租：自有据点空地块租用面板 verifyState=verified、CTA 可见且无现金首租选项；ESC 取消后面板关闭，地块归属/现值地块/地块契/现金/存款均不变",
+    "RN-1127-0439 地块契不足时尝试租用：缺少匹配等级地块契时面板不为 verified、显示地块契阻挡文案，尝试租用被阻挡且契据仍 0、地块/现金/存款未变、未取得地块",
+    "三行业务均实际执行（skippedRows=[]）；全州已满无法由单账号构造时 0476 如实记录已核对样本并由 A3 硬断言判失败，不允许 skip 落地（skip 不计 passed）",
+    "RN-1127-0476 执行时三类阻挡核对问题数组为空（无主/已有租户/州服地块已满），不误扣契约/现金",
+    "证据截图完整（>1KB）"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-292.spec.mjs:251",
+      "evidence": "screenshots:01-rent-no-cash.png,02-rent-cancel.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-292.spec.mjs:252",
+      "evidence": "screenshot:03-rent-missing-deed.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-292.spec.mjs:259",
+      "evidence": "screenshot:05-restored.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-292.spec.mjs:260",
+      "evidence": "screenshot:04-blockers.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-292.spec.mjs:262",
+      "evidence": "screenshots:00-env.png,01-rent-no-cash.png,02-rent-cancel.png,03-rent-missing-deed.png,04-blockers.png,05-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "01-rent-no-cash.png",
+      "02-rent-cancel.png",
+      "03-rent-missing-deed.png",
+      "04-blockers.png",
+      "05-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/systems/base/sharedSettlement.ts:36-112（sharedRentOffer 错误「据点尚无主人」「地块已有租户」「州服地块已满」；rentSharedPlot 校验 plotsign≤6m/deed 扣减）",
+    "game/src/core/systems/deeds.ts（地块契等级匹配与扣减）",
+    "game/src/ui/panels/rentDossier.ts & ui-components/web/base/rent-dossier-view（.rn-pc-rent-cta/.rn-pc-rent-verify[data-state]/.rn-pc-rent-list-item[data-benefit-id]）"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

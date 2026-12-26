@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-457",
+  "spec": "ROW-457.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0201 搬起放下 col_uncommon 无渲染报错：据点走私船坞搬出 collection_reward_cargo_10 后手持 crate 为 scene-cargo:col_uncommon 挂在 CargoParent；反引号放下后地面 GroundCargoView 显示同外观模型（source=skinlab-procedural）；无兜底/棕黄方块、无 pageerror 与渲染 console error/兜底警告",
+    "RN-1127-0202 地面模型与手持同一外观：手持与地面模型节点名同为 scene-cargo:col_uncommon、source 同为 skinlab-procedural、节点+网格+材质色签名完全一致，未出现棕黄方块（无 fallback-cargo 节点、无 6f5841/3b3f44 兜底色）",
+    "RN-1127-0204 货物与战利品显示模型：城市货物手持 crate 有网格且挂点 CargoParent、来源为自研显示入口非 original-glb；战利品显示渲染根含 reward 对应的 proc-item/fna-item/static-item 模型、有网格、非兜底/通用包裹、旋转有限，按 E 拾取成功入包",
+    "三行业务均实际执行且无问题（problems 数组为空、skippedRows 为空）；截图完整性通过；源码口径差异（旧 CSV 钥匙/解码器通用灰包裹预期过期）记 summary/oracleSources"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(motel) 失败 / enterScene(roam) 失败或不在目标场景（scene：场景未就绪）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput !ok、salescenter 站位/面板/瓦片/搬出按钮或按 E 交互未就绪（input：ensureInput 站位 菜单 option 交互失败）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "ensureCriminal 失败；无自有地块/走私船坞库存无 collection_reward_cargo_10；无可用城市货物/散件（state：身份/option/货物前置未满足）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-457.spec.mjs:489",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-457.spec.mjs:490",
+      "evidence": "screenshot:457-0201-ground.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "cargo",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-457.spec.mjs:491",
+      "evidence": "screenshot:457-0201-hand.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-457.spec.mjs:492",
+      "evidence": "screenshot:457-0204-loot.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-457.spec.mjs:493",
+      "evidence": "screenshot:00-env.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "457-0201-hand.png",
+      "457-0201-ground.png",
+      "457-0204-cargo.png",
+      "457-0204-loot.png",
+      "457-0204-loot-picked.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0201/0202/0204 excelRow 202/203/205）",
+    "game/src/core/data/cargo.ts:41-45（cargoAppearanceId：collection_reward_cargo_10..17 → col_uncommon；col_uncommon 为罕见收藏箱）",
+    "game/src/render/sceneProps.ts:30-35,208-261（CARGO_SPEC 含 COLLECTION_PARCEL；templateOf 生成 scene-cargo:<id> 并 markCargoSource skinlab-procedural；cloneSceneCargo/loadCargoDisplay）",
+    "game/src/render/actors.ts:4614-4636（setCrate：loadCargoDisplay(id) 挂 person.cargoMount(CargoParent)，v.crate=model；cargoOriginal fallback-cargo 棕黄 0x6f5841/0x3b3f44）",
+    "game/src/render/groundCargo.ts（GroundCargoView placed()/rootOf() 测试接口；root.name=groundCargo:<id>、模型底面中心对交互点、rotation.y=it.yaw??0；模型取 cloneSceneCargo/loadCargoDisplay 同源）",
+    "game/src/core/systems/gmSupplies.ts:116-160 + core/data/gmSupplies.ts（camp1 manifest tier1 含 col_upgrade_1 → COLLECTIONS tab1 → collection_reward_cargo_10 source=cargo；storeExchangeCargo 入据点走私船坞库存）",
+    "game/src/ui/panels/baseSales.ts:167-180,189-200 + ui-components/web/base/station-board/index.ts:150 + station-board/inspector.ts:66-69（salescenter 面板 stock 瓦片 data-tile=stock:<id>，检查器 data-action-id=carry → base.exchangeTake sell:false → liftBaseCargo → ch.cargo=id）",
+    "game/src/net/realmClient.ts:317（sceneDestination：^st\\d+$ → scene=settlement）；core/systems/base/settlementMarket.ts:87-95（exchangeBlock 需在 settlement:stN 靠近 salescenter，withdraw=true 不要求居民）",
+    "game/src/render/miami/interactions.ts:1029-1046,2705-2760,3277-3288（city_scatter 奖励模型：hasProcItemModel(reward) → reward/<id> → loadProcItemModel 节点 proc-item:/fna-item:/static-item:<id>；Site.root 为渲染根）；render/procItems/ids.ts（354 件物品模型含 key_* / room_key_* / safekey_* / decoder_*）",
+    "game/src/core/data/lootDisplay.ts（REWARD_DISPLAY 与 GENERIC_LOOT_KEY 注释；旧 CSV 认为钥匙/解码器显示通用深灰小包裹，但当前迈阿密散件路径 hasProcItemModel 优先显示专用程序化物品模型，旧预期过期记录 summary.limitations）",
+    "game/src/core/systems/drops.ts:586-602 / core/world/location.ts:3987-4020（putDownCargo → dropCargo/placeCargo，不写 yaw）；core/data/controls.ts:71（dropCargo=Backquote）",
+    "test/flows/t1-safe-cargo.mjs（countGroundCargo）；test/flows/b00-dev-b00-13.mjs（pickupCargoForCarry/dropHeldCargoByBackquote/tapBackquote）；test/flows/loot-interact.mjs（prepareCityLootStand/pressInteractE/readCityLootTarget/inventorySnapshot/inventoryDelta）",
+    "说明：断言复用已注册 oracle（steps/body/cargo），真实模型节点/签名/颜色/位置/旋转/console 统计写入 result.json summary"
+  ]
+}

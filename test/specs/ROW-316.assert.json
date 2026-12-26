@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-316",
+  "spec": "ROW-316.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0493 刷新与联机房观察洗钱台（单机部分）：隔离单机 slot b09_316 经 GM deposit/cash/rent1（setup）与产品命令 base.deposit/base.launder/base.launderActive + GM h1 构造住宅洗钱台可观察状态（dirty→clean、active、建筑现金/存款/现金）；g.save 落盘后整页刷新 → 主菜单真实点出发 → showHome → travel.go 回自有据点 → 重读洗钱台与余额并与刷新前对比（记录型，不预设恢复表现）",
+    "联机共享房部分：需第二账号且房主在线同据点（单账号环境无法进入联机共享房）；记录 onlineShared.status=待确认 并写 limitation，不以单机结果代替联机结论；记录两种环境与版本字段",
+    "单行 executed、problems=[]、recorded=true、刷新后 persisted.benchPresentAfter/buildingPresentAfter=true、onlineShared.status=待确认；截图成对且 >1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-316.spec.mjs:249",
+      "evidence": "screenshot:03-launder-after-reload.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-316.spec.mjs:250",
+      "evidence": "screenshot:01-launder-before-reload.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-316.spec.mjs:251",
+      "evidence": "screenshot:03-launder-after-reload.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-316.spec.mjs:252",
+      "evidence": "screenshot:02-after-reload-scene.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "待确认",
+      "specLocation": "ROW-316.spec.mjs:253",
+      "evidence": "screenshot:03-launder-after-reload.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-316.spec.mjs:262",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-316.spec.mjs:263",
+      "evidence": "screenshot:01-launder-before-reload.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-316.spec.mjs:264",
+      "evidence": "screenshot:99-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env-solo.png",
+      "01-launder-before-reload.png",
+      "02-after-reload-scene.png",
+      "03-launder-after-reload.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0493，excelRow 494）",
+    "game/src/core/systems/base/laundering.ts:55-205（bench dirty/clean/active/elapsed/launderTickH/cableCut；loadLaunder 需 bankOpen；setLaunderActive；tickDesk 周期结算→settle 记 clean；registerSystem base_laundering tickServer 在 !g.hosted 时 tickLaundry）；core/data/laundering.ts:20-44",
+    "game/src/core/systems/base/index.ts:262-291 gmClaimPlot（newStarterBuildings→bld_trailer）、:344-360 base.deposit（enterableBuilding 距建筑≤6m+cashCap；bld_trailer cashCap=5,000,000）、:692-698 commandBench、:924-930,1084-1099 base.launder/base.launderActive/base.takeClean",
+    "game/src/core/soloSave.ts:5-13,51-88（slot 键 robrun.slot.<slot>.robrun.save={profile,server}）；core/game.ts:500-524（load 恢复 server + advance(offlineSec) 离线补算）、:562-606,647-660；main.ts:1054-1058 pagehide→g.save；ui/boot.ts:18-28 showHome（本地有州服→map）；ui/panels/servers.ts:111-116 startSoloFromMenu",
+    "shared/dictionaries/items-weapons.json bld_trailer.builtin=[bench_launder,bench_laptop]；flows/g5-dev-g5-06.mjs；flows/b08-dev-b08-01.mjs readGameEconomy；flows/b08-dev-b08-02.mjs readOwnBuildingTarget/actGame；flows/loot-interact.mjs prepareCityLootStand",
+    "说明：联机共享房（房主在线同据点）需要第二账号（不同 slot ≠ 服务端角色隔离）；本 spec 单账号只记录为待确认并写 limitation，不以单机结果代替联机结论"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-177",
+  "spec": "ROW-177.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expectedSource": "csv-cases expected + 产品 DOM 契约（city-map-view/infoCard/pubgmRail）",
+  "expected": [
+    "0372 首次点击建筑后信息卡打开；点地图空白与按 Esc 只关闭信息卡，地图面板保持打开",
+    "0372 关闭信息卡不穿透到角色操作：位移 ≤0.3 米且 lastShotT 差分为 0",
+    "0373 切到全局地图后 realm-map-view 可见、无残留局部信息卡，返回 Miami 后 locId=roam",
+    "0374 缩放到最小级别（norm=0）后点击建筑可打开对应 zone 信息卡",
+    "三行均实际执行，不得以 data-precondition skip 充数；逐项核对 mismatches 为空"
+  ],
+  "skip": [
+    { "when": "initTestEnv(roam) / leaveScene / travel 无法建立场景", "reason": "data-precondition", "kind": "scene" },
+    { "when": "ensureInput !ok 或真实点击/按键被遮挡失败", "reason": "data-precondition", "kind": "input" },
+    { "when": "局部地图 menu 无 frame 内 topmost 干净建筑标记（状态前置）", "reason": "data-precondition", "kind": "state" }
+  ],
+  "assertions": [
+    { "id": "A1", "expectedIndex": 0, "kind": "hard", "oracle": "steps", "op": "eq", "value": true, "specLocation": "ROW-177.spec.mjs:467", "evidence": "screenshot:0372-card-open.png" },
+    { "id": "A2", "expectedIndex": 0, "kind": "hard", "oracle": "steps", "op": "eq", "value": false, "specLocation": "ROW-177.spec.mjs:468", "evidence": "screenshot:0372-after-blank.png" },
+    { "id": "A3", "expectedIndex": 0, "kind": "hard", "oracle": "steps", "op": "eq", "value": false, "specLocation": "ROW-177.spec.mjs:469", "evidence": "screenshot:0372-after-esc.png" },
+    { "id": "A4", "expectedIndex": 0, "kind": "hard", "oracle": "panel.ids", "op": "includes", "value": "map", "specLocation": "ROW-177.spec.mjs:472", "evidence": "screenshot:0372-after-esc.png" },
+    { "id": "A5", "expectedIndex": 1, "kind": "hard", "oracle": "action.move.dist", "op": "near", "value": { "max": 0.3 }, "specLocation": "ROW-177.spec.mjs:470", "evidence": "screenshot:0372-after-blank.png" },
+    { "id": "A6", "expectedIndex": 1, "kind": "hard", "oracle": "weapon.lastShotT", "op": "eq", "value": 0, "specLocation": "ROW-177.spec.mjs:471", "evidence": "screenshot:0372-after-esc.png" },
+    { "id": "A7", "expectedIndex": 2, "kind": "hard", "oracle": "realm.open", "op": "eq", "value": true, "specLocation": "ROW-177.spec.mjs:473", "evidence": "screenshot:0373-realm-map.png" },
+    { "id": "A8", "expectedIndex": 2, "kind": "hard", "oracle": "locId", "op": "eq", "value": "roam", "specLocation": "ROW-177.spec.mjs:474", "evidence": "screenshot:0373-miami-card-again.png" },
+    { "id": "A9", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": 0, "specLocation": "ROW-177.spec.mjs:476", "evidence": "screenshot:0374-zoom-min.png" },
+    { "id": "A10", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": true, "specLocation": "ROW-177.spec.mjs:477", "evidence": "screenshot:0374-info-card.png" },
+    { "id": "A11", "expectedIndex": 4, "kind": "hard", "oracle": "steps", "op": "eq", "value": [], "specLocation": "ROW-177.spec.mjs:479", "evidence": "screenshot:99-restored.png" }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "0372-card-open.png",
+      "0372-after-blank.png",
+      "0372-card-reopen.png",
+      "0372-after-esc.png",
+      "0373-miami-card.png",
+      "0373-realm-map.png",
+      "0373-miami-card-again.png",
+      "0374-zoom-min.png",
+      "0374-info-card.png",
+      "99-restored.png"
+    ],
+    "logs": [ "run.log" ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json"
+  ]
+}

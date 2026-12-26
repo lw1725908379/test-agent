@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-426",
+  "spec": "ROW-426.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0378 选面具后戴面具显示变化：火烈鸟礁外观定制选中面具10（半面呼吸器）并应用后，切图迈阿密城内按 T 出现 maskUp 动作并完成戴面具（identity=criminal、masked=true、action=null），角色佩戴面具模型 maskLook 与 look.mask 均为 mask_10_type_1_paint_1；外观表现以 03-mask10-worn.png 关键画面人读为准",
+    "RN-1127-0379 纯外观切换不改变身份规则：纯外观应用前后身份一致且 masked=false；城内红名再按 T 按产品规则不摘面具（identity 仍 criminal、masked 仍 true、不进入 maskUp），toast 文案只 info；城内无摘面具路径记 limitations",
+    "RN-1127-0380 面具10切换验证：面具槽选中半面呼吸器（aria-pressed=true、studioTitle=半面呼吸器），应用/佩戴后 look 与 maskLook 均为 mask_10_type_1_paint_1",
+    "三行均 executed 且无 skippedRows；截图成对且 >1KB；收尾恢复原面具外观 look、身份与锁血基线（motel 原身份非 GM 可切值时恢复 civilian 并注明）"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-426.spec.mjs:470",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-426.spec.mjs:471",
+      "evidence": "screenshot:03-mask10-worn.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-426.spec.mjs:472",
+      "evidence": "screenshot:04-after-second-T.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-426.spec.mjs:473",
+      "evidence": "screenshot:01-mask10-selected.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "action.kind",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-426.spec.mjs:474",
+      "evidence": "screenshot:03-mask10-worn.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "identity",
+      "op": "eq",
+      "value": "criminal",
+      "specLocation": "ROW-426.spec.mjs:475",
+      "evidence": "screenshot:03-mask10-worn.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "masked",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-426.spec.mjs:476",
+      "evidence": "screenshot:03-mask10-worn.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "action.kind",
+      "op": "eq",
+      "value": null,
+      "specLocation": "ROW-426.spec.mjs:477",
+      "evidence": "screenshot:03-mask10-worn.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "mask_10_type_1_paint_1",
+      "specLocation": "ROW-426.spec.mjs:478",
+      "evidence": "screenshot:03-mask10-worn.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "mask_10_type_1_paint_1",
+      "specLocation": "ROW-426.spec.mjs:479",
+      "evidence": "screenshot:02-mask10-applied.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-426.spec.mjs:480",
+      "evidence": "screenshot:01-mask10-selected.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": "半面呼吸器",
+      "specLocation": "ROW-426.spec.mjs:481",
+      "evidence": "screenshot:01-mask10-selected.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "mask_10_type_1_paint_1",
+      "specLocation": "ROW-426.spec.mjs:482",
+      "evidence": "screenshot:02-mask10-applied.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "mask_10_type_1_paint_1",
+      "specLocation": "ROW-426.spec.mjs:483",
+      "evidence": "screenshot:02-mask10-applied.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-426.spec.mjs:484",
+      "evidence": "screenshot:02-mask10-applied.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "identity",
+      "op": "eq",
+      "value": "criminal",
+      "specLocation": "ROW-426.spec.mjs:485",
+      "evidence": "screenshot:04-after-second-T.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "masked",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-426.spec.mjs:486",
+      "evidence": "screenshot:04-after-second-T.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-426.spec.mjs:487",
+      "evidence": "screenshot:04-after-second-T.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-426.spec.mjs:488",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 0,
+      "kind": "info",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "human-read:03-mask10-worn.png",
+      "specLocation": "ROW-426.spec.mjs:481",
+      "evidence": "screenshot:03-mask10-worn.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env-motel.png",
+      "01-mask10-selected.png",
+      "02-mask10-applied.png",
+      "03-mask10-worn.png",
+      "04-after-second-T.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0378/0379/0380 excelRow 379/380/381）",
+    "game/src/core/data/appearance.ts:76-94（MASKS：mask_10/27/34/38 纯外观有模型；mask_41 静默火烈鸟 gate authorityReward 无模型）",
+    "game/src/core/data/workshop.ts:34-36（wearableModel 仅接受 mask_10/27/34/38/44 等）",
+    "game/src/ui/panels/skins.ts:92-104,285（lookBlocked 联机仅 motel/tavern 放行；registerPanel skins）",
+    "game/src/ui/panels/customizationView.ts:68-130,206-216（buildCharacterStudio 选项 selected/missing/lockedBadge；onApplyLook → shop.setLook）",
+    "game/src/ui-components/web/appearance/customization-view/characterMode.ts:92-107,129-152（槽位/选项按钮 aria-pressed/data-selected/data-locked/disabled）",
+    "game/src/core/systems/shop.ts:463-476,578,598-638（setLook 写 look[sex][slot] 与 pl.maskLook；saveAppearance 写 redname.online.appearance.v1；loadOnlineAppearance）",
+    "game/src/core/systems/player.ts:660-707（maskBlock 需城内且 criminal 再按 T 提示「已经戴着面具了」；putOnMask/becomeCriminal 3s maskUp → criminal）",
+    "game/src/core/world/location.ts:3836 / render/actors.ts:5840-5845 / render/wearables.ts:121-124（ch.masked=identity==='criminal'；remote 本地玩家按 ch.maskLook/ch.masked 渲染）",
+    "game/src/net/host.ts:2237,2255（motel→free 进城→civilian）",
+    "说明：CSV「按 T 摘面具」与当前产品源码冲突（城内无摘面具路径，再按 T 仅提示），按最新源码记录实际行为并写入 summary.limitations；显示以关键截图人读为准，硬断言读产品权威状态"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

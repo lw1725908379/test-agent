@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-437",
+  "spec": "ROW-437.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0586 较长消息输入与发送的实际表现：联机城内 roam 输入 133 码点长文本，记录输入框实际值（按产品码点上限截断的实际码点数）→ 发送成功 → 记录内容与输入框实际值一致且 data-self=true；不判定未定义的长度阈值（记录 rawLen/inputLen/sentLen）",
+    "RN-1127-0587 聊天输入时不触发移动开火成交：运行时站到可交互对象前（resolveStand 站位且 readInReach 可达）→ Enter 打开聊天输入框 → 输入 WASD、E 与数字键全部进入聊天输入框（value=wasde123）→ 角色不移动（位移≤0.3 米）、不开火/不切武器弹药不变、不触发交互/成交（现金/背包不变、无新增非聊天面板）",
+    "RN-1127-0588 HUD数值随状态变化：单账号 1 人小队内记录个人血量卡（visible+aria-valuenow 读数、护甲 aria-valuenow）、HUD 罗盘（visible+canvas）、快捷栏槽位/空槽、小队 HUD 队友卡片（1 人队无队友卡片 limitation）→ 开阔点疾跑进入 sprinting 并记录体力与 HUD 实测（源码仅游泳耗体力，按实测记录 limitation）→ GM 自伤 20 后 hp+armor 下降且 HUD 血量卡/护甲数值同步下降（血量卡读数与角色 hp 偏差≤1）",
+    "三行均 executed 且 skippedRows=[]；各行 problems=[]；0586 matched=true；0587 inputValue=wasde123 且 noMove/noFire/noTrade=true；0588 totalDrop>0/hudUpdated=true/sprinting=true；收尾回血、回火烈鸟礁退出临时小队（partyLeft=true）；截图成对且 >1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-437.spec.mjs:512",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-437.spec.mjs:513",
+      "evidence": "screenshot:03-chat-long-sent.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-437.spec.mjs:514",
+      "evidence": "screenshot:07-chat-guard-typed.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-437.spec.mjs:515",
+      "evidence": "screenshot:11-hud-after-hp.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-437.spec.mjs:516",
+      "evidence": "screenshot:02-chat-long-typed.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "chat.sent",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-437.spec.mjs:517",
+      "evidence": "screenshot:03-chat-long-sent.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-437.spec.mjs:518",
+      "evidence": "screenshot:07-chat-guard-typed.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "chat.value",
+      "op": "eq",
+      "value": "wasde123",
+      "specLocation": "ROW-437.spec.mjs:519",
+      "evidence": "screenshot:07-chat-guard-typed.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-437.spec.mjs:520",
+      "evidence": "screenshot:07-chat-guard-typed.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "weapon.lastShotT",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-437.spec.mjs:521",
+      "evidence": "screenshot:07-chat-guard-typed.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-437.spec.mjs:522",
+      "evidence": "screenshot:07-chat-guard-typed.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-437.spec.mjs:523",
+      "evidence": "screenshot:11-hud-after-hp.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "hp",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-437.spec.mjs:524",
+      "evidence": "screenshot:11-hud-after-hp.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-437.spec.mjs:525",
+      "evidence": "screenshot:11-hud-after-hp.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "action.sprint.sprinting",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-437.spec.mjs:526",
+      "evidence": "screenshot:10-hud-stamina-after-sprint.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-437.spec.mjs:527",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-437.spec.mjs:528",
+      "evidence": "screenshot:99-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env-roam.png",
+      "01-chat-long-before.png",
+      "02-chat-long-typed.png",
+      "03-chat-long-sent.png",
+      "04-chat-closed.png",
+      "05-interactable-stand.png",
+      "06-chat-guard-before.png",
+      "07-chat-guard-typed.png",
+      "08-chat-guard-closed.png",
+      "09-hud-before-sprint.png",
+      "10-hud-stamina-after-sprint.png",
+      "11-hud-after-hp.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0586/0587/0588 excelRow 587/588/589）",
+    "game/src/ui-components/web/social/social-chat-view/chatInput.ts:1-190 与 core/util/chatText.ts:1-28（长文本按码点截断；CHAT_TEXT_LIMIT 来源；不硬判 120）",
+    "game/src/render/input.ts:839-841,923-930,978-986 与 core/data/controls.ts:105（输入框聚焦时世界按键 return；面板打开期世界输入停用）",
+    "game/src/ui/hud.ts:120-170,459-483；ui/hudStatus.ts:303-377；ui-components/web/hud/vitals/index.ts:170-345（.rn-pc-vitals.is-hud / track aria-valuenow / hp-cur / pill-text）；compass/index.ts:252-285（HUD canvas）；quickbar/index.ts:196-320（.rn-pc-quick-item .is-empty/.is-filled）；stamina-ring/index.ts:26-60；ui/hudParty.ts:176-240（队友卡片=成员排除自己）",
+    "game/src/core/world/movement.ts:518-544（当前源码仅游泳消耗 STAMINA.waste；陆上疾跑不扣体力）与 core/data/combatRules.ts:66-69（displayCombatInt 取整）",
+    "game/src/net/realmClient.ts:1165-1335 与 services/lobby/internal/service/party_route.go:15-49（party.create 产品大厅接口 setup；motel/tavern 允许）",
+    "flows/stand.mjs:57-105（resolveStand/readInReach）、flows/open-spot.mjs:24+（findOpenSpot）、flows/start.mjs:379-405（tpToPoint）、flows/gm.mjs:193-203（gmSelfDamage/gmHeal）",
+    "说明：0588 体力环 .rn-pc-stamina-ring 在陆上体力<100 时显示的是 .hud-swim-stamina（统一体力条，非环形）；当前源码陆上疾跑不消耗体力，按实测写 limitations 不伪造变化；1 人小队无队友卡片，队友状态变化需第二真人端未覆盖仅写 limitation"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

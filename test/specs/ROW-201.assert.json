@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-201",
+  "spec": "ROW-201.spec.mjs",
+  "expected": [
+    "商店门被破开并进入商店室内"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-201.spec.mjs:160",
+      "evidence": "door.unlocked=true（force 路径）"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-201.spec.mjs:161",
+      "evidence": "door.open=true"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-201.spec.mjs:162",
+      "evidence": "door.stuckOpen=true（破门破坏表现）"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "zone.entered",
+      "op": "eq",
+      "value": "= door.zone（运行时：zoneAt === door.zone）",
+      "specLocation": "ROW-201.spec.mjs:169",
+      "evidence": "zoneAt===door.zone，进入室内"
+    }
+  ],
+  "skip": [],
+  "oracleSources": [
+    "game/src/core/systems/drops.ts:505-518",
+    "game/src/core/world/location.ts:1788-1802,1791,2188",
+    "game/src/core/locations/miami-gameplay.gen.json"
+  ],
+  "evidence": {
+    "attach": "ROW-201-summary + result.json",
+    "screenshots": [
+      "00-env.png",
+      "201-menu.png",
+      "201-open.png",
+      "201-inside.png"
+    ],
+    "logs": []
+  },
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

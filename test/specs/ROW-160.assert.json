@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-160",
+  "spec": "ROW-160.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "新鲜 city_computer 展示唯一可用「破解」选项",
+    "破解读条中途未提前充能或写入冷却",
+    "完成破解后 USB fill 按正常/高风险点数增长且 USB 数量不变",
+    "完成破解后同一电脑写入个人冷却"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "loot.menuReady",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-160.spec.mjs:87",
+      "evidence": "city_computer 菜单唯一 option use/破解，blocked=null、missingTool=null"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "loot.usbMidUnchanged",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-160.spec.mjs:108",
+      "evidence": "action.kind=hack 且 0<t<dur 时 USB fill/n/count 与冷却均未变化"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "loot.usbSettled",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-160.spec.mjs:148",
+      "evidence": "done 后 fillAccumulator 只增加槽 fill、不减少 USB 数量；fill/count 守恒"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "loot.usbCooldown",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-160.spec.mjs:149",
+      "evidence": "setUsbCooldown 写玩家×单台电脑 600s 个人冷却"
+    }
+  ],
+  "skip": [
+    { "kind": "scene", "when": "initTestEnv(roam) 失败或 ensureScene 当前 locId !== roam" },
+    { "kind": "inventory", "when": "背包没有可充能 USB 且 GM 发放失败/背包无空位，或所有 USB 槽已满（fill>=need）" },
+    { "kind": "state", "when": "没有新鲜 city_computer 的 menu option（都存在个人冷却）或 city run oracle 不可用" },
+    { "kind": "input", "when": "目标站位/菜单未就绪，或按 E 后未进入 hack 读条" },
+    { "kind": "oracle", "when": "inReach/live inter 或 run.usbCooldowns oracle-invalid" }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/city/index.ts",
+    "game/src/core/systems/city/crime.ts",
+    "game/src/core/data/heistEventRules.ts",
+    "game/src/core/data/items.ts",
+    "shared/dictionaries/heist-event-rules.json",
+    "shared/dictionaries/items-weapons.json",
+    "test/flows/loot-interact.mjs",
+    "test/flows/gm.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-160-summary + result.json",
+    "screenshots": ["ROW-160-menu.png", "ROW-160-mid.png", "ROW-160-done.png", "ROW-160-cleanup.png"],
+    "logs": ["[chain]"]
+  }
+}

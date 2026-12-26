@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-209",
+  "spec": "ROW-209.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127_coverage.csv",
+  "expected": [
+    "第二件货位显示「拿走货物」",
+    "「拿走货物」被拒（提示手中已有货物）",
+    "按 E 后仍持有第一件货物（未拾取第二件）"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-209.spec.mjs:154",
+      "evidence": "options 含「拿走货物」"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "menu.blocked",
+      "op": "match",
+      "value": "手中已有货物",
+      "specLocation": "ROW-209.spec.mjs:155",
+      "evidence": "blocked 含「手中已有货物」提示（产品 notices.ts:20）"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "cargo",
+      "op": "eq",
+      "value": "= firstCargo（运行时：仍为第一件货物）",
+      "specLocation": "ROW-209.spec.mjs:161",
+      "evidence": "ch.cargo 未变化"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-209.spec.mjs:165",
+      "evidence": "截图完整（存在且 >1KB）"
+    }
+  ],
+  "skip": [],
+  "oracleSources": [
+    "game/src/core/systems/city/index.ts:1468-1471"
+  ],
+  "evidence": {
+    "attach": "ROW-209-summary + result.json",
+    "screenshots": [
+      "00-env.png",
+      "209-blocked.png"
+    ],
+    "logs": [
+      "[chain]"
+    ]
+  },
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

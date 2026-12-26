@@ -1,0 +1,3250 @@
+{
+  "schemaVersion": 2,
+  "note": "展示元数据覆盖；用例集合由 runner 实时扫描 test/specs 决定（ROW-012-014 除外）",
+  "cases": [
+    {
+      "id": "012",
+      "caseId": "ROW-012",
+      "name": "RN-1127-0011｜与烙印经纪人交谈推进教程目标",
+      "module": "进入与准备",
+      "scene": "prison",
+      "spec": "test/specs/ROW-012.spec.mjs",
+      "tags": [
+        "spec"
+      ]
+    },
+    {
+      "id": "012-014",
+      "caseId": "ROW-012-014",
+      "name": "RN-1127-0011~0013｜与烙印经纪人交谈推进教程目标 等 3 项（红名号序章串联）",
+      "module": "序章 / 红名号",
+      "scene": "prison",
+      "spec": "test/specs/ROW-012-014.spec.mjs",
+      "tags": [
+        "chain"
+      ],
+      "selfScene": true
+    },
+    {
+      "id": "013",
+      "caseId": "ROW-013",
+      "name": "RN-1127-0012｜甲板餐区长按E踢翻餐盘后回话（甲板餐盘踢翻后回话）",
+      "module": "进入与准备",
+      "scene": "prison",
+      "spec": "test/specs/ROW-013.spec.mjs",
+      "tags": [
+        "spec"
+      ]
+    },
+    {
+      "id": "014",
+      "caseId": "ROW-014",
+      "name": "RN-1127-0013｜乘偷渡艇突围到达火烈鸟礁",
+      "module": "进入与准备",
+      "scene": "prison",
+      "spec": "test/specs/ROW-014.spec.mjs",
+      "tags": [
+        "spec"
+      ]
+    },
+    {
+      "id": "019",
+      "caseId": "ROW-019",
+      "hidden": true,
+      "name": "RN-1127-0018｜与岛主莱尼完成首次交谈（走到岛主莱尼并出现交谈提示）",
+      "module": "进入与准备",
+      "scene": "motel",
+      "spec": "test/specs/ROW-019.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true
+    },
+    {
+      "id": "020",
+      "caseId": "ROW-020",
+      "hidden": true,
+      "name": "RN-1127-0019｜交谈对话内容逐段展示（莱尼交谈对话逐段展示）",
+      "module": "进入与准备",
+      "scene": "motel",
+      "spec": "test/specs/ROW-020.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true
+    },
+    {
+      "id": "021",
+      "caseId": "ROW-021",
+      "name": "RN-1127-0020｜交谈后打开黑市可见商品（莱尼黑市商品可见并 ESC 回退）",
+      "module": "进入与准备",
+      "scene": "motel",
+      "spec": "test/specs/ROW-021.spec.mjs",
+      "tags": [
+        "spec"
+      ]
+    },
+    {
+      "id": "023",
+      "caseId": "ROW-023",
+      "name": "RN-1127-0022｜领取首次免费USP Mk1与28发弹药（首次免费 USP Mk1 领取与装备 / 领取首次免费 USP Mk1 与 28 发弹药）",
+      "module": "进入与准备",
+      "scene": "motel",
+      "spec": "test/specs/ROW-023.spec.mjs",
+      "tags": [
+        "spec"
+      ]
+    },
+    {
+      "id": "024",
+      "caseId": "ROW-024",
+      "name": "RN-1127-0023｜按Tab放入武器槽后可用（首次免费 USP Mk1 领取与装备 / 按 Tab 放入武器槽后可用）",
+      "module": "进入与准备",
+      "scene": "motel",
+      "spec": "test/specs/ROW-024.spec.mjs",
+      "tags": [
+        "spec"
+      ]
+    },
+    {
+      "id": "025",
+      "caseId": "ROW-025",
+      "name": "RN-1127-0024｜口袋拖入与右键退回数量一致",
+      "module": "进入与准备",
+      "scene": "motel",
+      "spec": "test/specs/ROW-025.spec.mjs",
+      "tags": [
+        "spec"
+      ]
+    },
+    {
+      "id": "026",
+      "caseId": "ROW-026",
+      "name": "RN-1127-0025｜第二次领取免费枪被拒",
+      "module": "进入与准备",
+      "scene": "motel",
+      "spec": "test/specs/ROW-026.spec.mjs",
+      "tags": [
+        "spec"
+      ]
+    },
+    {
+      "id": "030",
+      "caseId": "ROW-030",
+      "name": "RN-1127-0029/0031｜提车终端租免费本天思域 EK / 终端租车后车辆出现在终端附近（验证租用本天思域 EK 并完成上下车（QA-03/QA-18））",
+      "module": "06 载具与改装",
+      "scene": "motel",
+      "spec": "test/specs/ROW-030.spec.mjs",
+      "tags": [
+        "spec"
+      ]
+    },
+    {
+      "id": "031",
+      "caseId": "ROW-031",
+      "name": "RN-1127-0030｜按F上车（走到已租到的本天思域 EK 车旁）",
+      "module": "06 载具与改装",
+      "scene": "motel",
+      "spec": "test/specs/ROW-031.spec.mjs",
+      "tags": [
+        "spec"
+      ]
+    },
+    {
+      "id": "032",
+      "caseId": "ROW-032",
+      "name": "RN-1127-0033｜读条完成到达迈阿密海滨特区（驾车前往迈阿密（真实驾驶：A* 规划 + Pure Pursuit 跟踪 + 跨桥离岛））",
+      "module": "06 载具与改装",
+      "scene": "motel",
+      "spec": "test/specs/ROW-032.spec.mjs",
+      "tags": [
+        "spec"
+      ]
+    },
+    {
+      "id": "035",
+      "caseId": "ROW-035",
+      "name": "RN-1127-0034｜以普通游客身份进入迈阿密海滨特区",
+      "module": "进入与准备",
+      "scene": "roam",
+      "spec": "test/specs/ROW-035.spec.mjs",
+      "selfScene": true,
+      "alwaysShow": true,
+      "tags": [
+        "spec"
+      ]
+    },
+    {
+      "id": "040",
+      "caseId": "ROW-040",
+      "name": "RN-1127-0039｜走跑跳、镜头转动与逗号切换人称",
+      "module": "进入与准备",
+      "scene": "roam",
+      "spec": "test/specs/ROW-040.spec.mjs",
+      "alwaysShow": true,
+      "selfScene": true,
+      "tags": [
+        "spec"
+      ]
+    },
+    {
+      "id": "041",
+      "caseId": "ROW-041",
+      "name": "RN-1127-0040｜按 C 切换蹲下与起身",
+      "module": "进入与准备",
+      "scene": "roam",
+      "spec": "test/specs/ROW-041.spec.mjs",
+      "alwaysShow": true,
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true
+    },
+    {
+      "id": "042",
+      "caseId": "ROW-042",
+      "name": "RN-1127-0041｜按Shift疾跑（按 Shift 疾跑）",
+      "module": "进入与准备",
+      "scene": "roam",
+      "spec": "test/specs/ROW-042.spec.mjs",
+      "alwaysShow": true,
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true
+    },
+    {
+      "id": "043",
+      "caseId": "ROW-043",
+      "name": "RN-1127-0042｜按W向前移动（按 W 向前移动）",
+      "module": "进入与准备",
+      "scene": "roam",
+      "spec": "test/specs/ROW-043.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "selfScene": true
+    },
+    {
+      "id": "044",
+      "caseId": "ROW-044",
+      "name": "RN-1127-0043｜按D向右横移（按 D 向右横移）",
+      "module": "进入与准备",
+      "scene": "roam",
+      "spec": "test/specs/ROW-044.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "selfScene": true
+    },
+    {
+      "id": "045",
+      "caseId": "ROW-045",
+      "name": "RN-1127-0044｜按A向左横移（按 A 向左横移）",
+      "module": "进入与准备",
+      "scene": "roam",
+      "spec": "test/specs/ROW-045.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "selfScene": true
+    },
+    {
+      "id": "046",
+      "caseId": "ROW-046",
+      "name": "RN-1127-0045｜按S向后移动（按 S 向后移动）",
+      "module": "进入与准备",
+      "scene": "roam",
+      "spec": "test/specs/ROW-046.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "selfScene": true
+    },
+    {
+      "id": "047",
+      "caseId": "ROW-047",
+      "name": "RN-1127-0046｜靠近NPC提示与所指对象一致（全局 NPC 提示与所指对象一致校验）",
+      "module": "进入与准备",
+      "scene": "motel",
+      "spec": "test/specs/ROW-047.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "selfScene": true
+    },
+    {
+      "id": "048",
+      "caseId": "ROW-048",
+      "name": "RN-1127-0047｜多选项用滚轮选中后按E（多选项用滚轮选中后按 E）",
+      "module": "进入与准备",
+      "scene": "roam",
+      "spec": "test/specs/ROW-048.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "050",
+      "caseId": "ROW-050",
+      "name": "RN-1127-0049｜聊天框内输入WASD不移动角色（聊天框内输入 WASD 不移动角色）",
+      "module": "进入与准备",
+      "scene": "roam",
+      "spec": "test/specs/ROW-050.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "051",
+      "caseId": "ROW-051",
+      "name": "RN-1127-0050｜失去窗口焦点后不持续移动或开火",
+      "module": "进入与准备",
+      "scene": "roam",
+      "spec": "test/specs/ROW-051.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true
+    },
+    {
+      "id": "093",
+      "caseId": "ROW-093",
+      "name": "RN-1127-0092｜普通游客拿货物被拒",
+      "module": "搜刮与收益",
+      "scene": "roam",
+      "spec": "test/specs/ROW-093.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true
+    },
+    {
+      "id": "094",
+      "caseId": "ROW-094",
+      "name": "RN-1127-0093｜按T戴面具经装备中转为红名劫匪",
+      "module": "搜刮与收益",
+      "scene": "roam",
+      "spec": "test/specs/ROW-094.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true
+    },
+    {
+      "id": "096",
+      "caseId": "ROW-096",
+      "name": "RN-1127-0095｜装备中提示在动作完成后消失（戴面具读条提示在动作完成后消失）",
+      "module": "搜刮与收益",
+      "scene": "roam",
+      "spec": "test/specs/ROW-096.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true
+    },
+    {
+      "id": "099",
+      "caseId": "ROW-099",
+      "name": "RN-1127-0098｜装备过程中受击",
+      "module": "搜刮与收益",
+      "scene": "roam",
+      "spec": "test/specs/ROW-099.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true
+    },
+    {
+      "id": "100",
+      "caseId": "ROW-100",
+      "name": "RN-1127-0100｜城内再按T不切回普通游客",
+      "module": "身份与通缉",
+      "scene": "roam",
+      "spec": "test/specs/ROW-100.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true
+    },
+    {
+      "id": "110",
+      "caseId": "ROW-110",
+      "name": "RN-1127-0103｜无工具时门选项展示破门与开锁",
+      "module": "门与封锁",
+      "scene": "roam",
+      "spec": "test/specs/ROW-110.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "hidden": true
+    },
+    {
+      "id": "114",
+      "caseId": "ROW-114",
+      "name": "RN-1127-0107｜钥匙开锁路径验证",
+      "module": "门与封锁",
+      "scene": "roam",
+      "spec": "test/specs/ROW-114.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "hidden": true
+    },
+    {
+      "id": "120",
+      "caseId": "ROW-120",
+      "name": "RN-1127-0113｜锁门用普通开锁器不生效",
+      "module": "门与封锁",
+      "scene": "roam",
+      "spec": "test/specs/ROW-120.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "hidden": true
+    },
+    {
+      "id": "121",
+      "caseId": "ROW-121",
+      "name": "RN-1127-0114｜按E搜索容器后逐件揭示物品",
+      "module": "搜刮与收益",
+      "scene": "roam",
+      "spec": "test/specs/ROW-121.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "hidden": true
+    },
+    {
+      "id": "110-114-120-121",
+      "caseId": "ROW-110-114-120-121",
+      "name": "RN-1127-0103~0114｜无工具时门选项展示破门与开锁 等 4 项（门与容器链（110→120→114→121））",
+      "module": "门与封锁 / 搜刮与收益",
+      "scene": "roam",
+      "spec": "test/specs/ROW-110-114-120-121.spec.mjs",
+      "tags": [
+        "chain"
+      ],
+      "selfScene": true
+    },
+    {
+      "id": "019-032",
+      "caseId": "ROW-019-032",
+      "name": "RN-1127-0018~0031｜与岛主莱尼完成首次交谈 等 14 项（火烈鸟礁主线）",
+      "module": "进入与准备",
+      "scene": "motel",
+      "spec": "test/specs/ROW-019-032.spec.mjs",
+      "tags": [
+        "chain"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "122-134",
+      "caseId": "ROW-122-134",
+      "name": "RN-1127-0115~0127｜先拿一件再长按全部拿走 等 13 项（容器搜刮与背包链（122→…→134））",
+      "module": "搜刮与收益",
+      "scene": "roam",
+      "spec": "test/specs/ROW-122-134.spec.mjs",
+      "tags": [
+        "chain"
+      ],
+      "selfScene": true
+    },
+    {
+      "id": "135",
+      "caseId": "ROW-135",
+      "name": "RN-1127-0128/0129｜未停用安防时犯罪触发警报倒计时 / 警报倒计时数值可见并递减",
+      "module": "搜刮与收益",
+      "scene": "roam",
+      "spec": "test/specs/ROW-135.spec.mjs",
+      "tags": [
+        "security"
+      ],
+      "selfScene": true
+    },
+    {
+      "id": "145",
+      "caseId": "ROW-145",
+      "name": "RN-1127-0132｜面板停用安防后搜刮无报警（执行停用后电箱状态结算）",
+      "module": "商店安防",
+      "scene": "roam",
+      "spec": "test/specs/ROW-145.spec.mjs",
+      "tags": [
+        "security"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "146",
+      "caseId": "ROW-146",
+      "name": "RN-1127-0132｜面板停用安防后搜刮无报警（安防停用后容器搜索完成）",
+      "module": "商店安防",
+      "scene": "roam",
+      "spec": "test/specs/ROW-146.spec.mjs",
+      "tags": [
+        "security"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "150",
+      "caseId": "ROW-150",
+      "name": "RN-1127-0133｜面板显示安防当前状态（停用选项可见且可操作）",
+      "module": "商店安防",
+      "scene": "roam",
+      "spec": "test/specs/ROW-150.spec.mjs",
+      "tags": [
+        "security"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "138",
+      "caseId": "ROW-138",
+      "name": "RN-1127-0130｜警报后巡警到场反应（巡警进入建筑外圈）",
+      "module": "商店安防",
+      "scene": "roam",
+      "spec": "test/specs/ROW-138.spec.mjs",
+      "tags": [
+        "security"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "139",
+      "caseId": "ROW-139",
+      "name": "RN-1127-0130｜警报后巡警到场反应（巡警在建筑外圈活动）",
+      "module": "商店安防",
+      "scene": "roam",
+      "spec": "test/specs/ROW-139.spec.mjs",
+      "tags": [
+        "security"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "140",
+      "caseId": "ROW-140",
+      "name": "RN-1127-0130｜警报后巡警到场反应（巡警表现出察觉）",
+      "module": "商店安防",
+      "scene": "roam",
+      "spec": "test/specs/ROW-140.spec.mjs",
+      "tags": [
+        "security"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "141",
+      "caseId": "ROW-141",
+      "name": "RN-1127-0131｜同一点重复犯罪后的实际反馈（pending阶段再次搜索的倒计时数量）",
+      "module": "商店安防",
+      "scene": "roam",
+      "spec": "test/specs/ROW-141.spec.mjs",
+      "tags": [
+        "security"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "142",
+      "caseId": "ROW-142",
+      "name": "RN-1127-0131｜同一点重复犯罪后的实际反馈（ringing阶段再次搜索的倒计时数量）",
+      "module": "商店安防",
+      "scene": "roam",
+      "spec": "test/specs/ROW-142.spec.mjs",
+      "tags": [
+        "security"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "143",
+      "caseId": "ROW-143",
+      "name": "RN-1127-0131｜同一点重复犯罪后的实际反馈（pending阶段再次搜索的通缉变化）",
+      "module": "商店安防",
+      "scene": "roam",
+      "spec": "test/specs/ROW-143.spec.mjs",
+      "tags": [
+        "security"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "144",
+      "caseId": "ROW-144",
+      "name": "RN-1127-0131｜同一点重复犯罪后的实际反馈（ringing阶段再次搜索的通缉变化）",
+      "module": "商店安防",
+      "scene": "roam",
+      "spec": "test/specs/ROW-144.spec.mjs",
+      "tags": [
+        "security"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "147",
+      "caseId": "ROW-147",
+      "name": "RN-1127-0132｜面板停用安防后搜刮无报警（安防停用后搜索没有新倒计时）",
+      "module": "商店安防",
+      "scene": "roam",
+      "spec": "test/specs/ROW-147.spec.mjs",
+      "tags": [
+        "security"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "148",
+      "caseId": "ROW-148",
+      "name": "RN-1127-0133｜面板显示安防当前状态（电箱交互界面出现）",
+      "module": "商店安防",
+      "scene": "roam",
+      "spec": "test/specs/ROW-148.spec.mjs",
+      "tags": [
+        "security"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "149",
+      "caseId": "ROW-149",
+      "name": "RN-1127-0133｜面板显示安防当前状态（界面明确显示安防启用）",
+      "module": "商店安防",
+      "scene": "roam",
+      "spec": "test/specs/ROW-149.spec.mjs",
+      "tags": [
+        "security"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "151",
+      "caseId": "ROW-151",
+      "name": "RN-1127-0134｜停用状态在HUD可见（指定UI显示建筑安防已关闭）",
+      "module": "商店安防",
+      "scene": "roam",
+      "spec": "test/specs/ROW-151.spec.mjs",
+      "tags": [
+        "security"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "152",
+      "caseId": "ROW-152",
+      "name": "RN-1127-0135｜摄像头观察时的实际安防与通缉反馈（摄像头实际观察反馈）",
+      "module": "商店安防",
+      "scene": "roam",
+      "spec": "test/specs/ROW-152.spec.mjs",
+      "tags": [
+        "security"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "153",
+      "caseId": "ROW-153",
+      "name": "RN-1127-0135｜摄像头观察时的实际安防与通缉反馈（摄像头可观察时犯罪的报警反馈）",
+      "module": "商店安防",
+      "scene": "roam",
+      "spec": "test/specs/ROW-153.spec.mjs",
+      "tags": [
+        "security"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "154",
+      "caseId": "ROW-154",
+      "name": "RN-1127-0135｜摄像头观察时的实际安防与通缉反馈（摄像头可观察时犯罪的通缉反馈）",
+      "module": "商店安防",
+      "scene": "roam",
+      "spec": "test/specs/ROW-154.spec.mjs",
+      "tags": [
+        "security"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "155",
+      "caseId": "ROW-155",
+      "name": "RN-1127-0135｜摄像头观察时的实际安防与通缉反馈（摄像头可观察时犯罪的巡警反馈）",
+      "module": "商店安防",
+      "scene": "roam",
+      "spec": "test/specs/ROW-155.spec.mjs",
+      "tags": [
+        "security"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "156",
+      "caseId": "ROW-156",
+      "name": "RN-1127-0136｜巡警经过后的安防与再次搜刮表现（巡警是否尝试修复电箱）",
+      "module": "商店安防",
+      "scene": "roam",
+      "spec": "test/specs/ROW-156.spec.mjs",
+      "tags": [
+        "security"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "157",
+      "caseId": "ROW-157",
+      "name": "RN-1127-0136｜巡警经过后的安防与再次搜刮表现（巡警观察窗口后电箱实际状态）",
+      "module": "商店安防",
+      "scene": "roam",
+      "spec": "test/specs/ROW-157.spec.mjs",
+      "tags": [
+        "security"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "158",
+      "caseId": "ROW-158",
+      "name": "RN-1127-0136｜巡警经过后的安防与再次搜刮表现（巡警观察结束后再次搜索结算）",
+      "module": "商店安防",
+      "scene": "roam",
+      "spec": "test/specs/ROW-158.spec.mjs",
+      "tags": [
+        "security"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "159",
+      "caseId": "ROW-159",
+      "name": "RN-1127-0136｜巡警经过后的安防与再次搜刮表现（巡警观察结束后再次搜索报警结果）",
+      "module": "商店安防",
+      "scene": "roam",
+      "spec": "test/specs/ROW-159.spec.mjs",
+      "tags": [
+        "security"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "160",
+      "caseId": "ROW-160",
+      "name": "RN-1127-0137｜破解进度完成才结算奖励",
+      "module": "搜刮与收益",
+      "scene": "roam",
+      "spec": "test/specs/ROW-160.spec.mjs",
+      "tags": [
+        "loot"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "161",
+      "caseId": "ROW-161",
+      "name": "RN-1127-0138｜重复破解同一台电脑",
+      "module": "搜刮与收益",
+      "scene": "roam",
+      "spec": "test/specs/ROW-161.spec.mjs",
+      "tags": [
+        "loot"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "162",
+      "caseId": "ROW-162",
+      "name": "RN-1127-0139｜破解中途移动奖励不提前发",
+      "module": "搜刮与收益",
+      "scene": "roam",
+      "spec": "test/specs/ROW-162.spec.mjs",
+      "tags": [
+        "loot"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "163",
+      "caseId": "ROW-163",
+      "name": "RN-1127-0140｜散件拾取预览与实得一致",
+      "module": "搜刮与收益",
+      "scene": "roam",
+      "spec": "test/specs/ROW-163.spec.mjs",
+      "tags": [
+        "loot"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "164",
+      "caseId": "ROW-164",
+      "name": "RN-1127-0141｜砸开展柜后出现破损表现",
+      "module": "搜刮与收益",
+      "scene": "roam",
+      "spec": "test/specs/ROW-164.spec.mjs",
+      "tags": [
+        "loot"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "165",
+      "caseId": "ROW-165",
+      "name": "RN-1127-0142｜砸展柜后逐件拿取",
+      "module": "搜刮与收益",
+      "scene": "roam",
+      "spec": "test/specs/ROW-165.spec.mjs",
+      "tags": [
+        "loot"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "166",
+      "caseId": "ROW-166",
+      "name": "RN-1127-0143｜同类散件连续拾取3件",
+      "module": "搜刮与收益",
+      "scene": "roam",
+      "spec": "test/specs/ROW-166.spec.mjs",
+      "tags": [
+        "loot"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "471",
+      "caseId": "ROW-471",
+      "name": "RN-1127-0014~0016｜关闭入场说明后露出监狱船场景 / 走货舱水密门突围 / 长按E踢餐盘中途松手",
+      "module": "进入与准备",
+      "scene": "motel",
+      "spec": "test/specs/ROW-471.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "472",
+      "caseId": "ROW-472",
+      "name": "RN-1127-0017｜对话弹窗未关闭时重复按E",
+      "module": "进入与准备",
+      "scene": "motel",
+      "spec": "test/specs/ROW-472.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "473",
+      "caseId": "ROW-473",
+      "name": "RN-1127-0032/0035/0036｜对准车辆按E上车 / 读条期间在车内操作 / 读条剩余0.1秒时走出范围",
+      "module": "进入与准备",
+      "scene": "motel",
+      "spec": "test/specs/ROW-473.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "474",
+      "caseId": "ROW-474",
+      "name": "RN-1127-0037~0038｜读条1点4秒时取消 / 读条1点5秒完成时状态",
+      "module": "进入与准备",
+      "scene": "motel",
+      "spec": "test/specs/ROW-474.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "475",
+      "caseId": "ROW-475",
+      "name": "RN-1127-0048/0082｜靠近无操作对象不弹空菜单 / 逗号切换视角并按 O/K/I 打开对应面板",
+      "module": "进入与准备",
+      "scene": "motel",
+      "spec": "test/specs/ROW-475.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "476",
+      "caseId": "ROW-476",
+      "name": "RN-1127-0091/0094/0096｜普通游客按E搜容器被拒 / 戴面具后再次尝试搜刮同一容器 / 按X备用键戴面具同样生效",
+      "module": "搜刮与收益",
+      "scene": "motel",
+      "spec": "test/specs/ROW-476.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "477",
+      "caseId": "ROW-477",
+      "name": "RN-1127-0097/0099/0101｜装备中剩余0.2秒时尝试开火 / 移动、中断或连按 T/X 时记录切换结果 / 警局范围内戴面具被允许",
+      "module": "搜刮与收益",
+      "scene": "motel",
+      "spec": "test/specs/ROW-477.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "478",
+      "caseId": "ROW-478",
+      "name": "RN-1127-0102｜离城再进后身份按规则结算",
+      "module": "搜刮与收益",
+      "scene": "motel",
+      "spec": "test/specs/ROW-478.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "479",
+      "caseId": "ROW-479",
+      "name": "RN-1127-0104~0106｜用钥匙开锁进入商店 / 用开锁器悄悄开锁进入 / 破门进入商店",
+      "module": "搜刮与收益",
+      "scene": "motel",
+      "spec": "test/specs/ROW-479.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "480",
+      "caseId": "ROW-480",
+      "name": "RN-1127-0108~0110｜开锁器路径验证 / 破门路径验证 / 商店门进入验证",
+      "module": "搜刮与收益",
+      "scene": "motel",
+      "spec": "test/specs/ROW-480.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "481",
+      "caseId": "ROW-481",
+      "name": "RN-1127-0111~0112｜住宅门进入验证 / 仓库门进入验证",
+      "module": "搜刮与收益",
+      "scene": "motel",
+      "spec": "test/specs/ROW-481.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "482",
+      "caseId": "ROW-482",
+      "name": "RN-1127-0144~0146｜有minidrill时出现钻开选项 / 钻开进度完成后可搜刮 / 无minidrill时钻开不可用",
+      "module": "搜刮与收益",
+      "scene": "motel",
+      "spec": "test/specs/ROW-482.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "483",
+      "caseId": "ROW-483",
+      "name": "RN-1127-0147/0148/0150｜钻开中断不提前给奖励 / 拿走货物后手上持有货物 / 手持货物连续按两次反引号",
+      "module": "搜刮与收益",
+      "scene": "motel",
+      "spec": "test/specs/ROW-483.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "484",
+      "caseId": "ROW-484",
+      "name": "RN-1127-0151~0153｜存入车辆货物栏后数量一致 / 从车辆取出货物 / 搬货物到走私货车名称与所有权正确",
+      "module": "搜刮与收益",
+      "scene": "motel",
+      "spec": "test/specs/ROW-484.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "485",
+      "caseId": "ROW-485",
+      "name": "RN-1127-0154~0155｜拿起、放下货物时核对武器状态 / 搬运中切图货物不丢不复制",
+      "module": "搜刮与收益",
+      "scene": "motel",
+      "spec": "test/specs/ROW-485.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "167",
+      "caseId": "ROW-167",
+      "name": "RN-1127-0057~0059｜加载页显示对应加载图与红名标识 / 进游戏后切换为背景音乐 / 音量拖到0时静音",
+      "module": "进入与准备",
+      "scene": "motel",
+      "spec": "test/specs/ROW-167.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "168",
+      "caseId": "ROW-168",
+      "name": "RN-1127-0083｜在设置中依次切换中、英、泰、印尼语",
+      "module": "进入与准备",
+      "scene": "motel",
+      "spec": "test/specs/ROW-168.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "169",
+      "caseId": "ROW-169",
+      "name": "RN-1127-0087~0088｜检查新档默认画质为中、分辨率上限为 1080p / 逐项调整画质设置并记录即时表现",
+      "module": "进入与准备",
+      "scene": "motel",
+      "spec": "test/specs/ROW-169.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "170",
+      "caseId": "ROW-170",
+      "name": "RN-1127-0322~0324｜M切换场景图与全局图 / 地图缩放与标点过滤可用 / 同一地点四个朝向逐一核对指向",
+      "module": "载具与驾驶体验",
+      "scene": "motel",
+      "spec": "test/specs/ROW-170.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "171",
+      "caseId": "ROW-171",
+      "name": "RN-1127-0325~0327｜地图标点按类型过滤 / 地图缩放到最小 / 地图缩放到最大",
+      "module": "载具与驾驶体验",
+      "scene": "motel",
+      "spec": "test/specs/ROW-171.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "172",
+      "caseId": "ROW-172",
+      "name": "RN-1127-0328/0330/0331｜改键后新键生效旧键失效 / 尝试把动作键设为Esc / 尝试绑定F6语音HUD",
+      "module": "载具与驾驶体验",
+      "scene": "motel",
+      "spec": "test/specs/ROW-172.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "173",
+      "caseId": "ROW-173",
+      "name": "RN-1127-0332~0334｜冲突键提示与恢复默认 / 聊天中输入E不触发交互 / 缩放窗口后Tab与地图不遮挡",
+      "module": "载具与驾驶体验",
+      "scene": "motel",
+      "spec": "test/specs/ROW-173.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "174",
+      "caseId": "ROW-174",
+      "name": "RN-1127-0335~0336｜测试保留键及aimMode未绑定处理 / 核对逗号视角、O邮件、[单机帮派、C蹲下及聊天焦点",
+      "module": "载具与驾驶体验",
+      "scene": "motel",
+      "spec": "test/specs/ROW-174.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "175",
+      "caseId": "ROW-175",
+      "name": "RN-1127-0366~0368｜点击建筑弹出信息卡 / 信息卡显示可以找到的内容 / 小型商户信息卡内容正确",
+      "module": "载具与驾驶体验",
+      "scene": "motel",
+      "spec": "test/specs/ROW-175.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "176",
+      "caseId": "ROW-176",
+      "name": "RN-1127-0369~0371｜中型商户信息卡内容正确 / 大型商户信息卡内容正确 / 建筑物信息卡内容正确",
+      "module": "载具与驾驶体验",
+      "scene": "motel",
+      "spec": "test/specs/ROW-176.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "177",
+      "caseId": "ROW-177",
+      "name": "RN-1127-0372~0374｜点空白或Esc关闭不穿透 / 切换场景图与全局图后信息卡跟随 / 地图缩放到最小级别点击建筑",
+      "module": "载具与驾驶体验",
+      "scene": "motel",
+      "spec": "test/specs/ROW-177.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "178",
+      "caseId": "ROW-178",
+      "name": "RN-1127-0375~0377｜地图缩放到最大级别点击建筑 / 缩放极端值与建筑重叠处点击 / 卢蒂湾/迈阿密海滨特区建筑信息卡完整核对",
+      "module": "载具与驾驶体验",
+      "scene": "motel",
+      "spec": "test/specs/ROW-178.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "179",
+      "caseId": "ROW-179",
+      "name": "RN-1127-0388/0390/0391｜单机无主据点提示、极端缩放快速悬停 / 目的地卡片入口及设施收益说明 / slider方向键/Home/End及滚轮缩放",
+      "module": "载具与驾驶体验",
+      "scene": "motel",
+      "spec": "test/specs/ROW-179.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "180",
+      "caseId": "ROW-180",
+      "name": "RN-1127-0392｜地块描边与湾区轮廓透明度变化",
+      "module": "载具与驾驶体验",
+      "scene": "motel",
+      "spec": "test/specs/ROW-180.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "181",
+      "caseId": "ROW-181",
+      "name": "RN-1127-0001~0003｜首次打开页面停在主菜单 / 点击出发进入建角页 / 主菜单按Esc不进服",
+      "module": "进入与准备",
+      "scene": "motel",
+      "spec": "test/specs/ROW-181.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "182",
+      "caseId": "ROW-182",
+      "name": "RN-1127-0004~0006｜主菜单刷新后回到主菜单 / 默认代号Drifter选EU后出发 / 自定义代号创建角色",
+      "module": "进入与准备",
+      "scene": "motel",
+      "spec": "test/specs/ROW-182.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "183",
+      "caseId": "ROW-183",
+      "name": "RN-1127-0007~0009｜选美东大区出发 / 服务器大区选择EU / 服务器大区选择美东",
+      "module": "进入与准备",
+      "scene": "motel",
+      "spec": "test/specs/ROW-183.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "184",
+      "caseId": "ROW-184",
+      "name": "RN-1127-0010｜代号输入框为空时点出发",
+      "module": "进入与准备",
+      "scene": "motel",
+      "spec": "test/specs/ROW-184.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "185",
+      "caseId": "ROW-185",
+      "name": "RN-1127-0060~0062｜合法代号创建成功 / 代号校验失败后仍停留在建角页 / 代号为大小写字母混合",
+      "module": "进入与准备",
+      "scene": "motel",
+      "spec": "test/specs/ROW-185.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "186",
+      "caseId": "ROW-186",
+      "name": "RN-1127-0063~0065｜代号为字母与数字混合 / 代号为2个字符 / 代号为3个字符",
+      "module": "进入与准备",
+      "scene": "motel",
+      "spec": "test/specs/ROW-186.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "187",
+      "caseId": "ROW-187",
+      "name": "RN-1127-0068~0070｜代号为中文 / 代号为纯数字 / 代号含首尾空格",
+      "module": "进入与准备",
+      "scene": "motel",
+      "spec": "test/specs/ROW-187.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "188",
+      "caseId": "ROW-188",
+      "name": "RN-1127-0071｜代号含连续空格",
+      "module": "进入与准备",
+      "scene": "motel",
+      "spec": "test/specs/ROW-188.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "189",
+      "caseId": "ROW-189",
+      "name": "RN-1127-0191/0194/0195｜冷进与同会话重进时长分别记录 / M地图显示8个片区与自身位置 / 迈阿密海滨特区以普通游客身份登岸",
+      "module": "搜刮与收益",
+      "scene": "motel",
+      "spec": "test/specs/ROW-189.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "190",
+      "caseId": "ROW-190",
+      "name": "RN-1127-0196~0198｜室内外上下层桥上桥下各走一段 / 记录穿墙掉地门洞不通 / 迈阿密海滨特区戴面具搜容器销赃取热钱闭环",
+      "module": "搜刮与收益",
+      "scene": "motel",
+      "spec": "test/specs/ROW-190.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "191",
+      "caseId": "ROW-191",
+      "name": "RN-1127-0199｜免费诊所与警局前台拉美西斯交互",
+      "module": "搜刮与收益",
+      "scene": "motel",
+      "spec": "test/specs/ROW-191.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "196",
+      "caseId": "ROW-196",
+      "name": "RN-1127-0104｜用钥匙开锁进入商店",
+      "module": "搜刮与收益",
+      "scene": "roam",
+      "spec": "test/specs/ROW-196.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "197",
+      "caseId": "ROW-197",
+      "name": "RN-1127-0105｜用开锁器悄悄开锁进入",
+      "module": "搜刮与收益",
+      "scene": "roam",
+      "spec": "test/specs/ROW-197.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "198",
+      "caseId": "ROW-198",
+      "name": "RN-1127-0106｜破门进入商店",
+      "module": "搜刮与收益",
+      "scene": "roam",
+      "spec": "test/specs/ROW-198.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "199",
+      "caseId": "ROW-199",
+      "name": "RN-1127-0108｜开锁器路径验证",
+      "module": "搜刮与收益",
+      "scene": "roam",
+      "spec": "test/specs/ROW-199.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "200",
+      "caseId": "ROW-200",
+      "name": "RN-1127-0109｜破门路径验证",
+      "module": "搜刮与收益",
+      "scene": "roam",
+      "spec": "test/specs/ROW-200.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "201",
+      "caseId": "ROW-201",
+      "name": "RN-1127-0110｜商店门进入验证",
+      "module": "搜刮与收益",
+      "scene": "roam",
+      "spec": "test/specs/ROW-201.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "202",
+      "caseId": "ROW-202",
+      "name": "RN-1127-0111｜住宅门进入验证",
+      "module": "搜刮与收益",
+      "scene": "roam",
+      "spec": "test/specs/ROW-202.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "203",
+      "caseId": "ROW-203",
+      "name": "RN-1127-0112｜仓库门进入验证",
+      "module": "搜刮与收益",
+      "scene": "roam",
+      "spec": "test/specs/ROW-203.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "204",
+      "caseId": "ROW-204",
+      "name": "RN-1127-0144｜有minidrill时出现钻开选项",
+      "module": "搜刮与收益",
+      "scene": "motel",
+      "spec": "test/specs/ROW-204.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "205",
+      "caseId": "ROW-205",
+      "name": "RN-1127-0145｜钻开进度完成后可搜刮",
+      "module": "搜刮与收益",
+      "scene": "motel",
+      "spec": "test/specs/ROW-205.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "206",
+      "caseId": "ROW-206",
+      "name": "RN-1127-0146｜无minidrill时钻开不可用",
+      "module": "搜刮与收益",
+      "scene": "motel",
+      "spec": "test/specs/ROW-206.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "207",
+      "caseId": "ROW-207",
+      "name": "RN-1127-0147｜钻开中断不提前给奖励",
+      "module": "搜刮与收益",
+      "scene": "motel",
+      "spec": "test/specs/ROW-207.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "216",
+      "caseId": "ROW-216",
+      "name": "RN-1127-0257/0261/0262｜开始执勤后换为免费巡警套装 / 选择装备整体替换不叠加 / 有警徽时付费档切换并扣警徽",
+      "module": "战斗与警务",
+      "scene": "motel",
+      "spec": "test/specs/ROW-216.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "217",
+      "caseId": "ROW-217",
+      "name": "RN-1127-0263/0264/0266｜无警徽时付费档不可选 / 付费套装再选需警徽 / 结束执勤先取消再确认流程",
+      "module": "战斗与警务",
+      "scene": "motel",
+      "spec": "test/specs/ROW-217.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "218",
+      "caseId": "ROW-218",
+      "name": "RN-1127-0267~0269｜下班后私人背包恢复与配发收回 / 本班有收入时以普通游客领薪 / 执勤中领薪被拒",
+      "module": "战斗与警务",
+      "scene": "motel",
+      "spec": "test/specs/ROW-218.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "219",
+      "caseId": "ROW-219",
+      "name": "RN-1127-0270~0271｜罚没箱非空时入职被拒 / Tab限制、警站补给和下班恢复私人装备",
+      "module": "战斗与警务",
+      "scene": "motel",
+      "spec": "test/specs/ROW-219.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "220",
+      "caseId": "ROW-220",
+      "name": "RN-1127-0259｜迈阿密海滨特区拉美西斯前台可入职",
+      "module": "战斗与警务",
+      "scene": "motel",
+      "spec": "test/specs/ROW-220.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "221",
+      "caseId": "ROW-221",
+      "name": "RN-1127-0272~0274｜巡警靠近喊话两端提示一致 / Q举手后巡警接近上铐 / 举手后反悔窗口内逃跑",
+      "module": "战斗与警务",
+      "scene": "motel",
+      "spec": "test/specs/ROW-221.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "222",
+      "caseId": "ROW-222",
+      "name": "RN-1127-0275~0277｜送监后回到监狱船 / 送监后出现监狱船入场流程 / 送监后现金与物品处置",
+      "module": "战斗与警务",
+      "scene": "motel",
+      "spec": "test/specs/ROW-222.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "223",
+      "caseId": "ROW-223",
+      "name": "RN-1127-0278~0280｜射杀已投降者的处罚回归 / 收下贿赂金额与双方一致 / 受贿后放行身份恢复",
+      "module": "战斗与警务",
+      "scene": "motel",
+      "spec": "test/specs/ROW-223.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "224",
+      "caseId": "ROW-224",
+      "name": "RN-1127-0281/0282/0284｜贿赂金额正好等于随身现金 / 余额不足时贿赂失败 / 送监资产核对及受贿双方余额",
+      "module": "战斗与警务",
+      "scene": "motel",
+      "spec": "test/specs/ROW-224.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "225",
+      "caseId": "ROW-225",
+      "name": "RN-1127-0285~0287｜游客对容器提示成为红名劫匪 / 劫匪可搜索容器 / 三身份容器权限逐一对照",
+      "module": "战斗与警务",
+      "scene": "motel",
+      "spec": "test/specs/ROW-225.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "226",
+      "caseId": "ROW-226",
+      "name": "RN-1127-0288~0290｜保险箱三身份权限对照 / 寄存柜三身份权限对照 / 电脑三身份权限对照",
+      "module": "战斗与警务",
+      "scene": "motel",
+      "spec": "test/specs/ROW-226.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "227",
+      "caseId": "ROW-227",
+      "name": "RN-1127-0291~0293｜货物三身份权限对照 / 安防面板三身份权限对照 / 寄存柜游客身份点击",
+      "module": "战斗与警务",
+      "scene": "motel",
+      "spec": "test/specs/ROW-227.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "228",
+      "caseId": "ROW-228",
+      "name": "RN-1127-0294~0296｜巡警不打开普通搜刮页 / 巡警拿散件拿货砸展柜被限 / 警站补弹后弹药回满",
+      "module": "战斗与警务",
+      "scene": "motel",
+      "spec": "test/specs/ROW-228.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "229",
+      "caseId": "ROW-229",
+      "name": "RN-1127-0297~0299｜执勤Tab个人背包受限可见 / 巡警破解电脑破门开锁被限 / 合法没收与警站补弹可用",
+      "module": "战斗与警务",
+      "scene": "motel",
+      "spec": "test/specs/ROW-229.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "230",
+      "caseId": "ROW-230",
+      "name": "RN-1127-0300~0302｜持钥匙开锁不被误判为破门 / 游客M只看到公众标记 / 巡警M看到警务标记",
+      "module": "战斗与警务",
+      "scene": "motel",
+      "spec": "test/specs/ROW-230.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "231",
+      "caseId": "ROW-231",
+      "name": "RN-1127-0303｜先开面板再换身份标记不残留",
+      "module": "战斗与警务",
+      "scene": "motel",
+      "spec": "test/specs/ROW-231.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "411",
+      "caseId": "ROW-411",
+      "name": "RN-1127-0404~0406｜查看节点状态、据点门槛、搜索与可解锁筛选 / 解锁商品节点后再到黑市购买 / 从黑市购买已解锁商品",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-411.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "412",
+      "caseId": "ROW-412",
+      "name": "RN-1127-0407/0471/0472｜同一节点重复操作 / 从文档列出的入口打开同一货源面板 / 解锁节点时核对各脏钱来源",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-412.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "413",
+      "caseId": "ROW-413",
+      "name": "RN-1127-0473~0474｜脏钱不足时尝试解锁 / 在城市或本人据点尝试解锁",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-413.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "426",
+      "caseId": "ROW-426",
+      "name": "RN-1127-0378~0380｜选面具后戴面具显示变化 / 纯外观切换不改变身份规则 / 面具10切换验证",
+      "module": "载具与驾驶体验",
+      "scene": "motel",
+      "spec": "test/specs/ROW-426.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "427",
+      "caseId": "ROW-427",
+      "name": "RN-1127-0381~0383｜面具27切换验证 / 面具34切换验证 / 面具38切换验证",
+      "module": "载具与驾驶体验",
+      "scene": "motel",
+      "spec": "test/specs/ROW-427.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "428",
+      "caseId": "ROW-428",
+      "name": "RN-1127-0384~0386｜未拥有面具不可选 / 更换枪涂装另一端看到相同外观 / 外观定制面板显示已拥有项",
+      "module": "载具与驾驶体验",
+      "scene": "motel",
+      "spec": "test/specs/ROW-428.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "429",
+      "caseId": "ROW-429",
+      "name": "RN-1127-0387｜刷新后外观保留",
+      "module": "载具与驾驶体验",
+      "scene": "motel",
+      "spec": "test/specs/ROW-429.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "430",
+      "caseId": "ROW-430",
+      "name": "RN-1127-0389/0393｜检查全队进入/汇合进入/独自前往 / 续档首页进入州地图并悬停湾区",
+      "module": "载具与驾驶体验",
+      "scene": "motel",
+      "spec": "test/specs/ROW-430.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "431",
+      "caseId": "ROW-431",
+      "name": "RN-1127-0568~0570｜单机ESC菜单可用项完整 / ESC菜单打开与关闭流程 / 单机队伍置灰且帮派入口可用",
+      "module": "存档与联机",
+      "scene": "motel",
+      "spec": "test/specs/ROW-431.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "432",
+      "caseId": "ROW-432",
+      "name": "RN-1127-0571~0573｜单机逐个可用入口打开 / 监狱船状态下核对前6项置灰 / 被铐状态下核对前6项置灰",
+      "module": "存档与联机",
+      "scene": "motel",
+      "spec": "test/specs/ROW-432.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "433",
+      "caseId": "ROW-433",
+      "name": "RN-1127-0574~0576｜联机ESC菜单可用项 / 联机UID显示可复制 / 顶部UID复制提示ID已复制",
+      "module": "存档与联机",
+      "scene": "motel",
+      "spec": "test/specs/ROW-433.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "434",
+      "caseId": "ROW-434",
+      "name": "RN-1127-0577~0579｜联机逐个可用入口打开 / Enter打开聊天按身份切频道发消息 / 联机另一端收到消息",
+      "module": "存档与联机",
+      "scene": "motel",
+      "spec": "test/specs/ROW-434.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "435",
+      "caseId": "ROW-435",
+      "name": "RN-1127-0580~0582｜小队频道发送消息 / 警用频道发送消息 / 附近频道发送消息",
+      "module": "存档与联机",
+      "scene": "motel",
+      "spec": "test/specs/ROW-435.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "436",
+      "caseId": "ROW-436",
+      "name": "RN-1127-0583~0585｜公共频道发送消息 / 单字符消息的实际发送表现 / 较长消息输入与发送的实际表现",
+      "module": "存档与联机",
+      "scene": "motel",
+      "spec": "test/specs/ROW-436.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "437",
+      "caseId": "ROW-437",
+      "name": "RN-1127-0586~0588｜较长消息输入与发送的实际表现 / 聊天输入时不触发移动开火成交 / HUD数值随状态变化",
+      "module": "存档与联机",
+      "scene": "motel",
+      "spec": "test/specs/ROW-437.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "438",
+      "caseId": "ROW-438",
+      "name": "RN-1127-0589~0591｜F6打开语音快捷HUD / 单机[打开帮派窗口且O打开邮件 / 表情轮盘与V键分别在单机联机生效",
+      "module": "存档与联机",
+      "scene": "motel",
+      "spec": "test/specs/ROW-438.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "439",
+      "caseId": "ROW-439",
+      "name": "RN-1127-0592~0594｜语音依赖GVoice未测单列 / 设置中选择540P并观察HUD / 顶栏合并后的布局与操作表现",
+      "module": "存档与联机",
+      "scene": "motel",
+      "spec": "test/specs/ROW-439.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "441",
+      "caseId": "ROW-441",
+      "name": "RN-1127-0084｜走查主菜单、建角、HUD及撤离区语言显示",
+      "module": "进入与准备",
+      "scene": "motel",
+      "spec": "test/specs/ROW-441.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "442",
+      "caseId": "ROW-442",
+      "name": "RN-1127-0475｜检查免费节点与七日收网说明",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-442.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "456",
+      "caseId": "ROW-456",
+      "name": "RN-1127-0056｜外观页点选项出现预览",
+      "module": "进入与准备",
+      "scene": "motel",
+      "spec": "test/specs/ROW-456.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "457",
+      "caseId": "ROW-457",
+      "name": "RN-1127-0201/0202/0204｜搬起放下col_uncommon无渲染报错 / 地面模型与手持同一外观 / 货物与战利品显示模型",
+      "module": "搜刮与收益",
+      "scene": "motel",
+      "spec": "test/specs/ROW-457.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "458",
+      "caseId": "ROW-458",
+      "name": "RN-1127-0205~0207｜战利品手持模型显示 / 钥匙解码器显示深灰小包裹占位 / 手持万能钥匙读条模型",
+      "module": "搜刮与收益",
+      "scene": "motel",
+      "spec": "test/specs/ROW-458.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "459",
+      "caseId": "ROW-459",
+      "name": "RN-1127-0208~0210｜迷你钻机读条架设模型 / 劫案工具进行阶段模型 / 地面货物与手持货物模型对比",
+      "module": "搜刮与收益",
+      "scene": "motel",
+      "spec": "test/specs/ROW-459.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "460",
+      "caseId": "ROW-460",
+      "name": "RN-1127-0218｜抽查战利品、工具读条、营地设施、建筑与物品图标表现",
+      "module": "搜刮与收益",
+      "scene": "motel",
+      "spec": "test/specs/ROW-460.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "461",
+      "caseId": "ROW-461",
+      "name": "RN-1127-0329｜改键后键帽提示同步更新",
+      "module": "载具与驾驶体验",
+      "scene": "motel",
+      "spec": "test/specs/ROW-461.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "236",
+      "caseId": "ROW-236",
+      "name": "RN-1127-0220~0222｜USP Mk1显示名与弹匣备弹正确 / 四把枪依次切换均可装备 / MAC-10 Mk1显示名与弹药正确",
+      "module": "战斗与警务",
+      "scene": "roam",
+      "spec": "test/specs/ROW-236.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "237",
+      "caseId": "ROW-237",
+      "name": "RN-1127-0223~0225｜AK-74 Mk1显示名与弹药正确 / 莫斯伯格500 Mk1显示名与弹药正确 / 站立开火命中并扣弹",
+      "module": "战斗与警务",
+      "scene": "roam",
+      "spec": "test/specs/ROW-237.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "238",
+      "caseId": "ROW-238",
+      "name": "RN-1127-0226~0228｜移动开火命中并扣弹 / 蹲伏开火命中并扣弹 / 半匣时换弹",
+      "module": "战斗与警务",
+      "scene": "roam",
+      "spec": "test/specs/ROW-238.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "239",
+      "caseId": "ROW-239",
+      "name": "RN-1127-0229~0231｜弹匣剩1发时开火后需换弹 / 打空弹匣换弹不造弹 / 备弹为0时换弹",
+      "module": "战斗与警务",
+      "scene": "roam",
+      "spec": "test/specs/ROW-239.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "240",
+      "caseId": "ROW-240",
+      "name": "RN-1127-0232~0234｜上下车后可正常开火 / 瞄准与越肩切换 / 换弹过渡中受击打断",
+      "module": "战斗与警务",
+      "scene": "roam",
+      "spec": "test/specs/ROW-240.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "241",
+      "caseId": "ROW-241",
+      "name": "RN-1127-0235~0236｜异常焦点下开火核对 / 半匣换弹与逗号视角、越肩切换",
+      "module": "战斗与警务",
+      "scene": "roam",
+      "spec": "test/specs/ROW-241.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "242",
+      "caseId": "ROW-242",
+      "name": "RN-1127-0237~0239｜非致命伤害HP下降与受击反馈 / 受击时画面出现受击反馈 / 使用药品后HP回升数量减1",
+      "module": "战斗与警务",
+      "scene": "roam",
+      "spec": "test/specs/ROW-242.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "243",
+      "caseId": "ROW-243",
+      "name": "RN-1127-0240~0242｜致命伤后记录倒地或身份特殊死亡路径 / 致命伤后记录死亡/倒地面板数值 / HP满值时使用药品并记录实际表现",
+      "module": "战斗与警务",
+      "scene": "roam",
+      "spec": "test/specs/ROW-243.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "244",
+      "caseId": "ROW-244",
+      "name": "RN-1127-0243/0244/0247｜致命伤后进入倒地且1秒后可爬行 / 倒地约1秒后按F放弃 / 救援进度条可见并完成",
+      "module": "战斗与警务",
+      "scene": "roam",
+      "spec": "test/specs/ROW-244.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "245",
+      "caseId": "ROW-245",
+      "name": "RN-1127-0248/0250/0251｜无人救援等到死亡面板 / 死亡时带货的资产处置 / 死亡时车内状态处置",
+      "module": "战斗与警务",
+      "scene": "roam",
+      "spec": "test/specs/ROW-245.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "246",
+      "caseId": "ROW-246",
+      "name": "RN-1127-0252~0254｜巡警复活后20秒内免疫伤害 / 巡警配发装备不带入个人包 / 第19秒与第21秒各受一次伤害",
+      "module": "战斗与警务",
+      "scene": "roam",
+      "spec": "test/specs/ROW-246.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "247",
+      "caseId": "ROW-247",
+      "name": "RN-1127-0255~0256｜无敌期间溺水仍然生效 / 巡警AI救援同僚、警局重生及20秒无敌",
+      "module": "战斗与警务",
+      "scene": "roam",
+      "spec": "test/specs/ROW-247.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "251",
+      "caseId": "ROW-251",
+      "name": "RN-1127-0305~0307｜本天思域 EK（免费租车）前进后退与转向 / Space手刹有效 / 碰撞后不穿墙飞天与追尾镜头",
+      "module": "载具与驾驶体验",
+      "scene": "motel",
+      "spec": "test/specs/ROW-251.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "252",
+      "caseId": "ROW-252",
+      "name": "RN-1127-0308~0310｜边界驶出后的车辆状态 / 后备箱存入普通物品 / 后备箱界面页签可切换",
+      "module": "载具与驾驶体验",
+      "scene": "motel",
+      "spec": "test/specs/ROW-252.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "253",
+      "caseId": "ROW-253",
+      "name": "RN-1127-0311~0313｜货物页签存取货物 / 后备箱容量边界实际表现记录 / 带乘客上下车乘员仍在车",
+      "module": "载具与驾驶体验",
+      "scene": "roam",
+      "spec": "test/specs/ROW-253.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "254",
+      "caseId": "ROW-254",
+      "name": "RN-1127-0314/0316/0318｜有乘员时召回或还车 / 按右方括号键切台与关闭电台 / 普通车按N警笛权限核对",
+      "module": "载具与驾驶体验",
+      "scene": "motel",
+      "spec": "test/specs/ROW-254.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "255",
+      "caseId": "ROW-255",
+      "name": "RN-1127-0319~0321｜非巡警身分开警车按N被拒 / 电台听测及警笛权限记录 / 租车名称、HUD与上下车行为",
+      "module": "载具与驾驶体验",
+      "scene": "motel",
+      "spec": "test/specs/ROW-255.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "256",
+      "caseId": "ROW-256",
+      "name": "RN-1127-0337~0339｜射前灯第一发破损第二发脱落 / 部件脱落后碎件落地可见 / 射车门第一发破损第二发脱落",
+      "module": "载具与驾驶体验",
+      "scene": "roam",
+      "spec": "test/specs/ROW-256.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "257",
+      "caseId": "ROW-257",
+      "name": "RN-1127-0340~0342｜射前盖第一发破损第二发脱落 / 射保险杠第一发破损第二发脱落 / 同一部件射到第3发",
+      "module": "载具与驾驶体验",
+      "scene": "roam",
+      "spec": "test/specs/ROW-257.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "258",
+      "caseId": "ROW-258",
+      "name": "RN-1127-0343~0345｜连续射四轮挡弹不坏且可开走 / 缺口穿透命中后方物体 / 碰撞撞松部件后再射一发脱落",
+      "module": "载具与驾驶体验",
+      "scene": "roam",
+      "spec": "test/specs/ROW-258.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "259",
+      "caseId": "ROW-259",
+      "name": "RN-1127-0346/0347/0349｜车壳固定部位被挡 / 未被毁车召回后枪损保留 / A射掉B车灯和门B看到相同缺件",
+      "module": "载具与驾驶体验",
+      "scene": "roam",
+      "spec": "test/specs/ROW-259.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "260",
+      "caseId": "ROW-260",
+      "name": "RN-1127-0351~0353｜本天思域 EK（免费租车）名称模型音效一致 / 上车位与下车位在正确一侧 / 本天思域 EK（免费租车）名称模型一致",
+      "module": "载具与驾驶体验",
+      "scene": "motel",
+      "spec": "test/specs/ROW-260.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "261",
+      "caseId": "ROW-261",
+      "name": "RN-1127-0354~0356｜本天思域三厢名称模型一致 / 雪芙兰Express名称模型一致 / 道琦挑战者名称模型一致",
+      "module": "载具与驾驶体验",
+      "scene": "motel",
+      "spec": "test/specs/ROW-261.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "262",
+      "caseId": "ROW-262",
+      "name": "RN-1127-0357~0359｜道琦Charger巡逻车名称模型一致 / 侧倾61度按住左右可回正 / 重撞后镜头后拉与回弹",
+      "module": "载具与驾驶体验",
+      "scene": "motel",
+      "spec": "test/specs/ROW-262.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "263",
+      "caseId": "ROW-263",
+      "name": "RN-1127-0360~0362｜高速时镜头后拉 / 侧倾约59度按住方向键的表现记录 / 侧倾约60度按住方向键并记录表现",
+      "module": "载具与驾驶体验",
+      "scene": "motel",
+      "spec": "test/specs/ROW-263.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "264",
+      "caseId": "ROW-264",
+      "name": "RN-1127-0363~0365｜侧倾90度按住方向键 / 车内有乘员时回正 / 回正途中被撞",
+      "module": "载具与驾驶体验",
+      "scene": "motel",
+      "spec": "test/specs/ROW-264.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "265",
+      "caseId": "ROW-265",
+      "name": "RN-1127-0503~0505｜解锁文档指定私家车节点 / 无房屋角色尝试购买 / 购买后从停车终端召车并驾驶",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-265.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "266",
+      "caseId": "ROW-266",
+      "name": "RN-1127-0506~0508｜外观定制中检查已购车辆 / 检查 spark 与 valkyrie 的购买入口 / 观察购车及已购车辆异常状态",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-266.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "271",
+      "caseId": "ROW-271",
+      "name": "RN-1127-0394~0396｜从土地规划桌打开土地规划 / 聚落内自己地块有归属标识 / 他人或无主地块的土地规划权限",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-271.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "272",
+      "caseId": "ROW-272",
+      "name": "RN-1127-0397/0398/0401｜检查安保、模块、储物、现金、货物页签 / 储物存入一件普通物品后取回 / 储物空时存入1件",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-272.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "273",
+      "caseId": "ROW-273",
+      "name": "RN-1127-0403｜离开据点再回来并核对储物、现金",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-273.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "274",
+      "caseId": "ROW-274",
+      "name": "RN-1127-0440~0442｜在自己的地块安装化学实验室 / 中断后重新安装建筑件 / 安装生产链所需模块",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-274.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "275",
+      "caseId": "ROW-275",
+      "name": "RN-1127-0443/0445/0446｜背包无建筑件时查看建造选项 / 完成反应器批次后取出 / 反应器装入试剂并观察批次",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-275.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "276",
+      "caseId": "ROW-276",
+      "name": "RN-1127-0447~0449｜冷冻柜生产与取出 / 实验台生产后将粉末袋放入货仓 / 重复完整生产链完成第二轮",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-276.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "277",
+      "caseId": "ROW-277",
+      "name": "RN-1127-0451~0452｜重复点击取出 / 重进后核对进行中的生产批次",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-277.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "278",
+      "caseId": "ROW-278",
+      "name": "RN-1127-0453/0455/0456｜先取消后重新确认出售一件成品 / 货仓仅有一件成品时出售 / 多件货物中出售一件",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-278.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "279",
+      "caseId": "ROW-279",
+      "name": "RN-1127-0457~0459｜按界面可选数量出售成品 / 空货仓检查出售入口 / 搬出再搬回后点击旧确认框",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-279.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "280",
+      "caseId": "ROW-280",
+      "name": "RN-1127-0460~0461｜单测寄存上限为100时出售一件 / 达到寄存上限后观察后续存入",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-280.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "281",
+      "caseId": "ROW-281",
+      "name": "RN-1127-0486~0487｜出售整叠后修改叠数再确认旧报价 / 非本据点居民或突袭封锁期尝试出售",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-281.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "291",
+      "caseId": "ROW-291",
+      "name": "RN-1127-0435~0437｜无主据点需先用据点契认领 / 租地界面取消后状态不变 / 使用匹配等级地块契租地",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-291.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "292",
+      "caseId": "ROW-292",
+      "name": "RN-1127-0438/0439/0476｜地块租用不提供现金首租 / 地块契不足时尝试租用 / 无主人、已有租户及地块已满时尝试租用",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-292.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "293",
+      "caseId": "ROW-293",
+      "name": "RN-1127-0494~0496｜打开帮派面板并操作帮库 / 查看告示并进行区域竞标 / 撤回出价并核对冻结资金",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-293.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "294",
+      "caseId": "ROW-294",
+      "name": "RN-1127-0497~0498｜无权限或不在时段时尝试竞标 / 在登记聚落领湾区控制税",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-294.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "295",
+      "caseId": "ROW-295",
+      "name": "RN-1127-0499~0500｜HUD 可进入后从冲突页进入战场 / 查看销售中心一号机库战场",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-295.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "311",
+      "caseId": "ROW-311",
+      "name": "RN-1127-0072~0074｜通过online路径进入联机建角 / 联机建角页显示恢复码入口 / query online参数与路径等价",
+      "module": "进入与准备",
+      "scene": "roam",
+      "spec": "test/specs/ROW-311.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "312",
+      "caseId": "ROW-312",
+      "name": "RN-1127-0076~0078｜已有档进入续档首页并显示出发入口 / 续档点出发回到上次地点 / 无存档时续档首页只剩出发",
+      "module": "进入与准备",
+      "scene": "roam",
+      "spec": "test/specs/ROW-312.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "313",
+      "caseId": "ROW-313",
+      "name": "RN-1127-0245/0246/0249｜倒地时刷新后的状态 / 队友E救援后起身且HP恢复 / 重复救援第二次无效",
+      "module": "战斗与警务",
+      "scene": "roam",
+      "spec": "test/specs/ROW-313.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "314",
+      "caseId": "ROW-314",
+      "name": "RN-1127-0258｜执勤后HUD显示巡警身份",
+      "module": "战斗与警务",
+      "scene": "roam",
+      "spec": "test/specs/ROW-314.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "315",
+      "caseId": "ROW-315",
+      "name": "RN-1127-0348｜旧存档车辆加载后四轮可见",
+      "module": "载具与驾驶体验",
+      "scene": "roam",
+      "spec": "test/specs/ROW-315.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "316",
+      "caseId": "ROW-316",
+      "name": "RN-1127-0493｜刷新与联机房观察洗钱台",
+      "module": "基地经营与黑市劫案",
+      "scene": "roam",
+      "spec": "test/specs/ROW-316.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "317",
+      "caseId": "ROW-317",
+      "name": "RN-1127-0502｜不满足可进入条件时检查战场入口",
+      "module": "基地经营与黑市劫案",
+      "scene": "roam",
+      "spec": "test/specs/ROW-317.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "318",
+      "caseId": "ROW-318",
+      "name": "RN-1127-0509~0511｜刷新后停在主菜单并从续档首页出发 / 续档后位置与朝向实际表现记录 / 首次无存档打开时的续档表现",
+      "module": "存档与联机",
+      "scene": "roam",
+      "spec": "test/specs/ROW-318.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "319",
+      "caseId": "ROW-319",
+      "name": "RN-1127-0513~0515｜浏览器禁存储时的表现 / 刷新后现金存款背包逐项对账 / 进行中洗钱刷新后批次保留",
+      "module": "存档与联机",
+      "scene": "roam",
+      "spec": "test/specs/ROW-319.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "320",
+      "caseId": "ROW-320",
+      "name": "RN-1127-0516~0518｜刷新后教程进度保留 / 倒地状态刷新后的规则 / 成交未取货款时刷新后的实际恢复表现",
+      "module": "存档与联机",
+      "scene": "roam",
+      "spec": "test/specs/ROW-320.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "321",
+      "caseId": "ROW-321",
+      "name": "RN-1127-0519｜成交未取刷新后待领货款保留",
+      "module": "存档与联机",
+      "scene": "roam",
+      "spec": "test/specs/ROW-321.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "322",
+      "caseId": "ROW-322",
+      "name": "RN-1127-0520~0522｜P打开小队用6位ID邀请并被接受 / 小队面板显示队长与人数 / 队长成员人数两端一致",
+      "module": "存档与联机",
+      "scene": "roam",
+      "spec": "test/specs/ROW-322.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "323",
+      "caseId": "ROW-323",
+      "name": "RN-1127-0523~0525｜5位ID输入被拒 / 7位ID输入被拒 / 小队仅自己1人时段",
+      "module": "存档与联机",
+      "scene": "roam",
+      "spec": "test/specs/ROW-323.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "324",
+      "caseId": "ROW-324",
+      "name": "RN-1127-0526~0528｜小队2人时查看成员 / 小队满员时再邀请 / 邀请自己",
+      "module": "存档与联机",
+      "scene": "roam",
+      "spec": "test/specs/ROW-324.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "325",
+      "caseId": "ROW-325",
+      "name": "RN-1127-0529~0531｜无效ID与已入队重复邀请 / 队长发起协同行动另一端收到 / 队友拒绝后不强制转房",
+      "module": "存档与联机",
+      "scene": "roam",
+      "spec": "test/specs/ROW-325.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "326",
+      "caseId": "ROW-326",
+      "name": "RN-1127-0532~0534｜协同行动超时未响应 / 独自前往不拉队友 / 城市中调整编成提示锁定",
+      "module": "存档与联机",
+      "scene": "roam",
+      "spec": "test/specs/ROW-326.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "327",
+      "caseId": "ROW-327",
+      "name": "RN-1127-0536｜队长离开小队",
+      "module": "存档与联机",
+      "scene": "roam",
+      "spec": "test/specs/ROW-327.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "328",
+      "caseId": "ROW-328",
+      "name": "RN-1127-0537~0539｜A搜索时B搜同柜出现占用提示 / 容器占用提示文案可见 / A取消后B可搜",
+      "module": "存档与联机",
+      "scene": "roam",
+      "spec": "test/specs/ROW-328.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "329",
+      "caseId": "ROW-329",
+      "name": "RN-1127-0540~0542｜同时点击同一容器 / 距离改变后占用释放 / 同一已揭示物品只有一份入库",
+      "module": "存档与联机",
+      "scene": "roam",
+      "spec": "test/specs/ROW-329.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "330",
+      "caseId": "ROW-330",
+      "name": "RN-1127-0543~0545｜A分次领取合计正确 / 满包时领取货款并核对资产 / B不能领取A的货款",
+      "module": "存档与联机",
+      "scene": "roam",
+      "spec": "test/specs/ROW-330.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "331",
+      "caseId": "ROW-331",
+      "name": "RN-1127-0552~0554｜用恢复码在新浏览器恢复成功 / 恢复后账号背包现金进度核对 / 结束旧窗口后恢复",
+      "module": "存档与联机",
+      "scene": "roam",
+      "spec": "test/specs/ROW-331.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "332",
+      "caseId": "ROW-332",
+      "name": "RN-1127-0555~0557｜恢复码格式错误时提示有效格式 / 过期或无效恢复码的实际提示 / 清档后旧码失效",
+      "module": "存档与联机",
+      "scene": "roam",
+      "spec": "test/specs/ROW-332.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "333",
+      "caseId": "ROW-333",
+      "name": "RN-1127-0558~0559｜错误恢复码提示文案 / 同角色另一窗口在线的冲突",
+      "module": "存档与联机",
+      "scene": "roam",
+      "spec": "test/specs/ROW-333.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "334",
+      "caseId": "ROW-334",
+      "name": "RN-1127-0561/0562/0566｜两端进入迈阿密海滨特区后场景一致 / 两端位置身份车辆状态一致 / 满员时入房被拒",
+      "module": "存档与联机",
+      "scene": "roam",
+      "spec": "test/specs/ROW-334.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "335",
+      "caseId": "ROW-335",
+      "name": "RN-1127-0595~0597｜场景内M拒绝直达，全局地图可进入 / 认领据点并核对最多5个 / 租地后建造、装模块、生产",
+      "module": "存档与联机",
+      "scene": "roam",
+      "spec": "test/specs/ROW-335.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "336",
+      "caseId": "ROW-336",
+      "name": "RN-1127-0598~0600｜并发租赁仅一端成功 / 据点主收土地税并记录表现 / 尝试据点管理限制操作",
+      "module": "存档与联机",
+      "scene": "roam",
+      "spec": "test/specs/ROW-336.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "337",
+      "caseId": "ROW-337",
+      "name": "RN-1127-0603~0605｜同据点房主在线时发起入侵 / 破门后入室搜取并对账 / 在480秒通行期内尝试修复",
+      "module": "存档与联机",
+      "scene": "roam",
+      "spec": "test/specs/ROW-337.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "338",
+      "caseId": "ROW-338",
+      "name": "RN-1127-0606~0608｜通行期结束后修复住宅 / 核对攻守回执与重复取款 / 目标房主不满足在线同据点条件",
+      "module": "存档与联机",
+      "scene": "roam",
+      "spec": "test/specs/ROW-338.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "341",
+      "caseId": "ROW-341",
+      "name": "RN-1127-0051~0052｜步行在跨海港口大桥打开撤离区菜单 / 驾车在跨海港口大桥打开撤离区菜单",
+      "module": "进入与准备",
+      "scene": "motel",
+      "spec": "test/specs/ROW-341.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "342",
+      "caseId": "ROW-342",
+      "name": "RN-1127-0166~0168｜撤离后场景切到火烈鸟礁 / 撤离后回到火烈鸟礁具体落点 / 驾车到撤离点可离开",
+      "module": "搜刮与收益",
+      "scene": "motel",
+      "spec": "test/specs/ROW-342.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "343",
+      "caseId": "ROW-343",
+      "name": "RN-1127-0169~0171｜步行到撤离点可离开 / 撤离后资产逐项对账 / 撤离后现金不自动变存款",
+      "module": "搜刮与收益",
+      "scene": "motel",
+      "spec": "test/specs/ROW-343.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "344",
+      "caseId": "ROW-344",
+      "name": "RN-1127-0172｜再出发进城已结算货款为0",
+      "module": "搜刮与收益",
+      "scene": "motel",
+      "spec": "test/specs/ROW-344.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "345",
+      "caseId": "ROW-345",
+      "name": "RN-1127-0190｜从火烈鸟礁选前往迈阿密海滨特区并记录实际落点",
+      "module": "搜刮与收益",
+      "scene": "motel",
+      "spec": "test/specs/ROW-345.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "346",
+      "caseId": "ROW-346",
+      "name": "RN-1127-0315｜切图后不留下乘客或复制车",
+      "module": "载具与驾驶体验",
+      "scene": "motel",
+      "spec": "test/specs/ROW-346.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "347",
+      "caseId": "ROW-347",
+      "name": "RN-1127-0412~0414｜银行先开外库，再验证黄金库门票 / 缺少钻机时尝试银行阶段 / 离开银行作业点后返回观察",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-347.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "348",
+      "caseId": "ROW-348",
+      "name": "RN-1127-0415~0417｜持身份卡进入黄金库阶段 / 黄金库开启后可搜刮 / 未完成外库阶段时尝试黄金库",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-348.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "349",
+      "caseId": "ROW-349",
+      "name": "RN-1127-0418~0420｜外库已开但缺少 idcard_bank / 用 idcard_armory 开启军械库权限 / 军械库搜刮并搬走所得",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-349.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "350",
+      "caseId": "ROW-350",
+      "name": "RN-1127-0421~0423｜用 glasscutter 打开彩蛋作业 / 用 jammer 破解展车控制台 / 破解控制台中断后重进",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-350.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "351",
+      "caseId": "ROW-351",
+      "name": "RN-1127-0424~0426｜分别检查四案缺少对应工具或卡 / drill消耗后再次架设 / 玻璃刀仅1把时使用",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-351.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "352",
+      "caseId": "ROW-352",
+      "name": "RN-1127-0427~0429｜完成作业后重返并领取 / 两名玩家同时尝试同一劫案 / 巡警介入劫案后记录状态",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-352.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "353",
+      "caseId": "ROW-353",
+      "name": "RN-1127-0430~0432｜已领奖后重返案点检查 / 抽测迈阿密海滨特区五个劫案交互点 / 棕榈湾银行金库流程可执行",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-353.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "354",
+      "caseId": "ROW-354",
+      "name": "RN-1127-0433~0434｜卢蒂湾与迈阿密海滨特区结果分账 / 棕榈湾同点多人竞争",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-354.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "355",
+      "caseId": "ROW-355",
+      "name": "RN-1127-0501｜完成战斗并核对结算及离场",
+      "module": "基地经营与黑市劫案",
+      "scene": "motel",
+      "spec": "test/specs/ROW-355.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "356",
+      "caseId": "ROW-356",
+      "name": "RN-1127-0560/0563｜组队前往迈阿密海滨特区双端确认 / 独自前往迈阿密海滨特区不拉队友",
+      "module": "存档与联机",
+      "scene": "motel",
+      "spec": "test/specs/ROW-356.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "208",
+      "caseId": "ROW-208",
+      "name": "RN-1127-0148｜拿走货物后手上持有货物",
+      "module": "搜刮与收益",
+      "scene": "roam",
+      "spec": "test/specs/ROW-208.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "209",
+      "caseId": "ROW-209",
+      "name": "RN-1127-0149｜手持货物时再拿一件被拒",
+      "module": "搜刮与收益",
+      "scene": "roam",
+      "spec": "test/specs/ROW-209.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    },
+    {
+      "id": "210",
+      "caseId": "ROW-210",
+      "name": "RN-1127-0150｜手持货物连续按两次反引号",
+      "module": "搜刮与收益",
+      "scene": "roam",
+      "spec": "test/specs/ROW-210.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "selfScene": true,
+      "alwaysShow": true
+    }
+  ]
+}

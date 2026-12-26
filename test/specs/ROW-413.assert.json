@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-413",
+  "spec": "ROW-413.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0473 脏钱不足时尝试解锁：节点可查看但解锁按钮禁用且原因含「热钱不足」，点击不弹确认框，产品命令返回「热钱不足」，五源脏钱/deposit/tree 不变且节点未解锁",
+    "RN-1127-0474 在城市尝试解锁：城市内可查看并选中货源节点，但解锁按钮禁用且原因含「只能在海岸据点和火烈鸟礁解锁」，命令返回同拒绝文案，五源脏钱/deposit/tree 不变",
+    "两行业务均实际执行（skippedRows=[]）、证据截图完整"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-413.spec.mjs:335",
+      "evidence": "screenshots:02-insufficient-node.png,03-insufficient-reason.png,04-insufficient-unchanged.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-413.spec.mjs:336",
+      "evidence": "screenshots:05-city-tree.png,06-city-node.png,07-city-reason.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-413.spec.mjs:337",
+      "evidence": "screenshot:08-restored.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-413.spec.mjs:339",
+      "evidence": "screenshot:08-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "01-tree.png",
+      "02-insufficient-node.png",
+      "03-insufficient-reason.png",
+      "04-insufficient-unchanged.png",
+      "05-city-tree.png",
+      "06-city-node.png",
+      "07-city-reason.png",
+      "08-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/systems/economy/research.ts:135-160（canResearch 热钱不足/已研究/前置/等级/热度）",
+    "game/src/core/systems/economy/research.ts:182-210（researchPlaceBlock：motel/自有 settlement 允许，其余返回「只能在海岸据点和火烈鸟礁解锁」；research 先校验不扣款）",
+    "game/src/ui/panels/econ.ts:230-330,342-390,475-490（unlockReason/price-short/disabledReason/CTA/runTreeUnlock toast）",
+    "game/src/ui-components/web/navigation/supply-tree-view/graph.ts:140-200 & showcase.ts:225-290（is-st-available/is-price-short、unlockBtn disabled/aria-disabled、.rn-pc-supply-cta-reason）",
+    "game/src/ui-shared/supplyUnlock.ts:75-125（requestSupplyUnlock 前置拦截不弹确认框）",
+    "game/src/ui/panels/confirmDialog.ts:90-99（确认弹窗锚点）",
+    "game/src/core/systems/economy/research.ts:54-115（dirtyCashBreakdown 五源与 deposit 不参与）",
+    "game/src/net/realmClient.ts:317 & test/flows/scene.mjs（roam 城市场景 travel.go）",
+    "game/src/core/commands.ts:38-45 & net/client.ts:1989,2163,1298-1300（联机 g.act 同步返回 null，拒绝文案由服务端 toast 异步下发）",
+    "game/src/ui-components/web/navigation/supply-tree-view/style.css:294,1566-1570（≤1100px 单列收起展示舱；本用例视口固定 1280×720）"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP / 产品入口构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

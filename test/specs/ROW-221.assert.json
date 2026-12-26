@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-221",
+  "spec": "ROW-221.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0272：巡警靠近喊话两端提示一致（单账号分 A/B 两段真实执行，双真人同帧对照记 limitation）：A 段玩家执勤巡警真实 Q 喊话→底栏 HUD role=officer is-active、shift.shoutUntil>now（喊话加成）、世界喊话标记 speaker=玩家且气泡含「放下武器，举手弃权」，最近可见红名目标（GM camper）按 answerShout 规则进入 surrendered=true；B 段玩家红名被 AI 巡警喊话→劫匪端 HUD role=criminal 提示「举手弃权/放下武器/投降」且出现 speaker=巡警的喊话标记",
+    "RN-1127-0273：Q 举手后巡警接近上铐：劫匪真实 Q 后 surrendered=true 且 HUD is-surrendered（「放下手」/附近有警员 guarded）；巡警只在 40m 内可见嫌犯才感知（police/index.ts:1795-1819），故反悔冲刺+冷却后按产品 GM 规则（tools.ts:1006-1013）重新在面前 10m 构造可感知警力前置；AI 巡警接近（最近距离≤4.2m）并出现上铐读条（action method=cuff）；完成后 cuffed=true、surrendered=true 且弹出 arrest 逮捕令面板（title 警方勒令投降、含投降/贿赂按钮、copy 含「戴上手铐/别乱动」）；若面板被输入门禁清遮挡关闭，按产品 police/index.ts:846-849 被铐者再按 Q 重新打开，不改断言口径",
+    "RN-1127-0274：举手后反悔窗口内逃跑：举手后按 W 慢走（源码 MOVE.aimed=2.1m/s 且不打断举手；被铐/正在上铐 rooted 不动），按 Shift+W 冲刺按源码主动打断举手→退出投降进入冷却；若已被巡警先上铐则保持被铐；按 CSV 记录实际结果（mode∈{escaped,cuffed} 且分支自洽）",
+    "证据截图完整且 >1KB（按真实截图时序）：00-shout-police-side.png、01-shout-criminal-side.png、04-surrendered.png、02-escape-w-window.png、03-escape-result.png、05-cuffed-arrest-panel.png"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(roam) 失败/无法进入 roam 城市场景（场景/剧情初始化失败）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败；世界交互站位/菜单未就绪；面板按钮或真实键盘输入失败（input：焦点/菜单/站位）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "初始身份非普通游客/被铐/已投降/拘留中；锁血守卫未就绪；GM 身份切换/刷警/刷敌失败；目标未按喊话投降；AI 巡警未对红名喊话；未进入投降/未被上铐/逮捕令面板未出现；反悔窗口结果不可判定（state：identity/menu/上铐链前置不足）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-221.spec.mjs:628",
+      "evidence": "screenshot:00-shout-police-side.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-221.spec.mjs:630",
+      "evidence": "screenshot:00-shout-police-side.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-221.spec.mjs:632",
+      "evidence": "screenshot:00-shout-police-side.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-221.spec.mjs:634",
+      "evidence": "screenshot:01-shout-criminal-side.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-221.spec.mjs:639",
+      "evidence": "screenshot:04-surrendered.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-221.spec.mjs:641",
+      "evidence": "screenshot:05-cuffed-arrest-panel.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-221.spec.mjs:643",
+      "evidence": "screenshot:05-cuffed-arrest-panel.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-221.spec.mjs:651",
+      "evidence": "screenshot:03-escape-result.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-221.spec.mjs:662",
+      "evidence": "steps"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-shout-police-side.png",
+        "01-shout-criminal-side.png",
+        "04-surrendered.png",
+        "02-escape-w-window.png",
+        "03-escape-result.png",
+        "05-cuffed-arrest-panel.png"
+      ],
+      "specLocation": "ROW-221.spec.mjs:663",
+      "evidence": "screenshot:05-cuffed-arrest-panel.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-shout-police-side.png",
+      "01-shout-criminal-side.png",
+      "04-surrendered.png",
+      "02-escape-w-window.png",
+      "03-escape-result.png",
+      "05-cuffed-arrest-panel.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/game/src/core/data/controls.ts:72（surrender=KeyQ）；core/systems/police/index.ts:826-895,3249,3284（surrenderOrShout/shout；shift.shoutUntil；answerShout）",
+    "D:/codes/redname/game/src/core/systems/ai/index.ts:98-116（answerShout 投降门槛）；shared/dictionaries/police-identity-rules.json#police.shout/surrender",
+    "D:/codes/redname/game/src/ui/policeOrderHud.ts:31-62,110-320; ui-components/web/hud/police-order-hud/index.ts（.rn-pc-police-order-hud[data-role].is-active/.is-surrendered/.is-guarded/.is-cooling、prompt/key、markers mark[data-speaker] bubble）",
+    "D:/codes/redname/game/src/core/systems/police/index.ts:846-849,1795-1819,2162-2200；police/human.ts:66,144-213（被铐者 Q 重新 openArrest、baseDecision 40m 可见嫌犯感知/arrestStep/startCuffing/completeCuff、CUFF_SEC=2.5）；core/systems/tools.ts:1006-1013（GM botSpawn 面前 10m 可走点）",
+    "D:/codes/redname/game/src/core/world/movement.ts:324,391-406,515,561（surrendered→MOVE.aimed 2.1、rooted=被铐/isBeingCuffed、冲刺打断举手）",
+    "D:/codes/redname/game/src/ui/panels/police.ts:86-100; ui/panels/policeCustody.ts:54-160（registerPanel arrest/bribeOffer、警方勒令投降文案/按钮）",
+    "D:/codes/redname/game/server/gamesvr/room.ts:6271-6280,6401-6430,6602-6640（GM identity/spawn_enemy/ai_control）；core/systems/police/index.ts:2249 gmSpawnCop",
+    "test/flows/b04-dev-b04-06.mjs（readCustodyState/waitCustody/setIdentityAndWait/spawnTrackedBots/pressSurrenderKey/watchCuffSequence/standAtInter/selectInterOption/cleanupCustody 保留被铐者的 arrest 面板并按 Q 重开，避免 cuffed 残留到下一条 run）"
+  ]
+}

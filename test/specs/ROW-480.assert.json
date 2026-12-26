@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-480",
+  "spec": "ROW-480.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "开锁器路径：悄悄开锁后门解锁并打开，开锁器数量由 1 减为 0 且门保持开启",
+    "破门路径：破门后门破坏打开（stuckOpen），角色可穿过门口进入室内",
+    "商店门进入：商店门被打开，进入商店室内且室内容器可搜刮（容器数≥1）"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(roam) 失败（场景未就绪）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureCriminal 失败或 pickDoor 无本用例所需 fresh 门（ordinary/商店带容器）",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "破门前背包仍携带开锁器（inv.lockpick>0）或 GM 发开锁器失败",
+      "reason": "data-precondition",
+      "kind": "inventory"
+    },
+    {
+      "when": "ensureInput !ok、standAtDoor 逐门失败、无可用开启 option 或 enterThroughDoor 无法进入室内",
+      "reason": "data-precondition",
+      "kind": "input"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "door.opened",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-480.spec.mjs:215",
+      "evidence": "screenshot:108-open.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "inv.counts",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-480.spec.mjs:216",
+      "evidence": "screenshot:108-open.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "door.opened",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-480.spec.mjs:242",
+      "evidence": "screenshot:109-open.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-480.spec.mjs:243",
+      "evidence": "screenshot:109-open.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "door.opened",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-480.spec.mjs:274",
+      "evidence": "screenshot:110-open.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "zone.entered",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-480.spec.mjs:275",
+      "evidence": "screenshot:110-inside.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "zone.containers",
+      "op": "gte",
+      "value": 1,
+      "specLocation": "ROW-480.spec.mjs:276",
+      "evidence": "screenshot:110-inside.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "108-menu.png",
+      "108-open.png",
+      "109-menu.png",
+      "109-open.png",
+      "109-inside.png",
+      "110-menu.png",
+      "110-open.png",
+      "110-inside.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/systems/drops.ts:640-820（door 菜单 lockpick/force 可用条件、done 消耗开锁器/破门 noise/stuckOpen）",
+    "game/src/core/world/location.ts:1788-1802（openDoor 解锁/open/stuckOpen）",
+    "game/src/core/world/location.ts:2188（zoneAt 进入室内判据）",
+    "test/flows/door.mjs（pickDoor/standAtDoor/enterThroughDoor/readDoor/readZoneAt/资源预算）",
+    "test/flows/multi-option.mjs（readMenuModel 的 option blocked/missingTool）"
+  ]
+}

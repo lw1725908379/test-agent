@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-162",
+  "spec": "ROW-162.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "新鲜电脑展示可用「破解」选项",
+    "hack 读条中途未提前发奖/写冷却",
+    "移动到交互范围外后动作取消且不结算奖励/冷却/积分",
+    "返回合法站位后可再次进入 hack 读条"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "loot.menuOptionReady",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-162.spec.mjs:71",
+      "evidence": "city_computer 唯一 use/破解 option 且 blocked=null"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "loot.midNoReward",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-162.spec.mjs:91",
+      "evidence": "action.kind=hack 且 0<t<dur 时 USB fill/count 与冷却均未变化"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "loot.cancelNoReward",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-162.spec.mjs:117",
+      "evidence": "离开保持半径 cancelAction 只释放占用，不写冷却/奖励；points/wanted 不变"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "loot.restartHack",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-162.spec.mjs:130",
+      "evidence": "返回合法站位后菜单仍可用且可再次进入 action.kind=hack，无持久进度锁"
+    }
+  ],
+  "skip": [
+    { "kind": "scene", "when": "initTestEnv(roam) 失败或 ensureScene 当前 locId !== roam" },
+    { "kind": "inventory", "when": "背包没有可充能 USB 且 GM 发放失败/背包无空位，或所有 USB 槽已满" },
+    { "kind": "state", "when": "没有新鲜 city_computer 的 menu option 或 city run oracle 不可用" },
+    { "kind": "input", "when": "目标站位/菜单未就绪、按 E 未进入 hack 读条或无法找到合法离开落点" },
+    { "kind": "oracle", "when": "inReach/live inter 或 run oracle-invalid" }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/city/index.ts",
+    "game/src/core/world/location.ts",
+    "test/flows/loot-interact.mjs",
+    "test/flows/gm.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-162-summary + result.json",
+    "screenshots": [
+      "ROW-162-menu.png",
+      "ROW-162-mid.png",
+      "ROW-162-away.png",
+      "ROW-162-again-mid.png",
+      "ROW-162-cleanup.png"
+    ],
+    "logs": ["[chain]"]
+  }
+}

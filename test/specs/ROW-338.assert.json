@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-338",
+  "spec": "ROW-338.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0606 通行期结束后修复住宅（当前源码口径零 skip 真实执行）：owner 安保页修复上下文硬校验 breach/accessUntilH/clockH/repairUntilMs 投影、三态分支 normal=建筑防御完好 / passageActive=破门通行期间无法修复 / damagedRepairable=可修（repairBlockText=null）、repairHoldSec=3、生产台/洗钱台 benches 与 raidLockUntilH 基线；双号 480s 期满 hold 3s 修复链受 security.go:330-336（repair 仅 tenant 且 Damage!=0&&now>=panel.Until）与 :368-371（breach 要求 land.Tenant!=openID）限制，GM 目录无写 Damage 动作 → 限制落盘，不伪造修复结果",
+    "RN-1127-0607 核对攻守回执与重复取款（当前源码口径零 skip 真实执行）：硬校验 g.p.raidReceipts 计数、base.raidLog 计数、安保页突袭记录文本/空态，以及 base.decoder 拒绝探针前后现金/存款/回执/取款记录守恒（security.go:399-406 take_cash 扣 box.Cash、custody.ts OpID 幂等 + hasAppliedDelivery 防重复签收的产品侧守恒）；双端回执/重登对账需双号联机突袭，原生 ApplySceneSecurity 未见回执写入/remote 投影且无 GM/Admin 可写 raidReceipts/raidLog → 限制落盘，不伪造回执",
+    "RN-1127-0608 目标房主不满足在线同据点条件（当前源码口径零 skip 真实执行）：真实调用自宅 base.decoder 并硬校验实际拒绝文案（属已知拒绝集合且原生 settlement 拦截「请使用地块安保或工作台操作」或 legacy「需房主在本据点在线时才能攻击其建筑」）、解码器数量与住宅/银行/回执不变；双号房主离线/异地席位无 GM 可构造，旧文案与原生提示差异记 legacyCsvDiff（room.ts:4390-4392、sharedRaid.ts:11-50）",
+    "单号真实执行证据：联机 motel 前置（remote=true）→ 自有共享据点住宅投影就绪（locId=settlement:<sid>、tenant=self、home 存在）；owner 安保页 pageAttr=security + 修复上下文归一（repairHoldSec=3、normal/passageActive/damagedRepairable 三态之一）与回执上下文（raidReceipts 计数 + 面板突袭记录文本/空态）；自宅 base.decoder 只读拒绝探针被拒（文案非空属已知集合）+ 解码器/住宅/银行/回执状态不变；第二账号能力探测不可用且说明需要第二账号；三行 executed(ok=true) 并落盘每行 doubleAccountLimit、homeRaidSourceFacts/receiptsSourceFacts",
+    "证据完整与零 skip：6 张约定截图全部存在且 >1KB；skippedRows=[]、三行全部 executed、badShots=[]、截图清单一致；旧 CSV 差异/双号链条限制/源码事实落盘"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-338.spec.mjs:349",
+      "evidence": "steps"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-338.spec.mjs:350",
+      "evidence": "steps"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-338.spec.mjs:351",
+      "evidence": "steps"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-338.spec.mjs:352",
+      "evidence": "steps"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-338.spec.mjs:357",
+      "evidence": "screenshot:00-env-settlement.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-338.spec.mjs:362",
+      "evidence": "screenshot:02-owner-security-repair-receipts.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-338.spec.mjs:366",
+      "evidence": "screenshot:02-owner-security-repair-receipts.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-338.spec.mjs:370",
+      "evidence": "screenshot:03-decoder-rejected.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-338.spec.mjs:377",
+      "evidence": "screenshot:03-decoder-rejected.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-338.spec.mjs:379",
+      "evidence": "steps"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-338.spec.mjs:385",
+      "evidence": "steps"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-env-motel-online.png",
+        "00-env-settlement.png",
+        "01-home-baseline.png",
+        "02-owner-security-repair-receipts.png",
+        "03-decoder-rejected.png",
+        "99-restored.png"
+      ],
+      "specLocation": "ROW-338.spec.mjs:386",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "executed",
+        "executed",
+        "executed"
+      ],
+      "specLocation": "ROW-338.spec.mjs:387",
+      "evidence": "steps"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-338.spec.mjs:392",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env-motel-online.png",
+      "00-env-settlement.png",
+      "01-home-baseline.png",
+      "02-owner-security-repair-receipts.png",
+      "03-decoder-rejected.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname（只读源码）",
+    "D:/codes/redname-server @ ad3966a（只读源码）"
+  ]
+}

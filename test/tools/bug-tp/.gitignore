@@ -1,0 +1,11 @@
+logs/
+profile/
+profile-click/
+profile-tool/
+profile-selftest/
+probe-*/
+dist/bug-tp/node_modules/
+dist/bug-tp/runtime/
+dist/bug-tp/logs/
+dist/bug-tp/profile/
+*.log

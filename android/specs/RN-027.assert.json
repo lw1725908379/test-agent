@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-027",
+  "spec": "RN-027.spec.mjs",
+  "sourceSpec": "test/specs/ROW-481.spec.mjs",
+  "expected": [
+    "红名靠近实时查询到的上锁门，无钥匙时真实触控开锁选项，菜单保持 missingTool/blocked 且没有动作读条。",
+    "按产品缺失钥匙名从只读钥匙字典映射对应 item id，以 GM 仅构造钥匙前置；再次真实触控同一门，产品菜单切换为已打开状态。"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "当前 Unity 连接处于 roam、角色身份为 criminal，并从实时 QA 找到同一扇有缺钥匙菜单的 door",
+      "kind": "hard",
+      "oracle": "QA /__qa/status + /__qa/entities + /__qa/stand + /__qa/ui hudMenu",
+      "op": "verified",
+      "evidence": "game/src/platform/qaReadonlyDiag.ts:710-807 getEntities 只读投影 live interactables；:918-1034 queryStand 绑定同一 target id、产品 stand 与 menu；android/flows/live-interact-stage.mjs 复核 scene/realmEpoch/wireEpoch/initLoadGen/locSeq。目标不写死 id/坐标。"
+    },
+    {
+      "id": "A2",
+      "expected": "无钥匙时 door 选项具有 missingTool=true 且 blocked 非空，触控后动作未开始、同一门仍 blocked",
+      "kind": "hard",
+      "oracle": "QA /__qa/ui hudMenu.options[{id,blocked,missingTool}] + action.active",
+      "op": "verified",
+      "evidence": "game/src/core/systems/drops.ts:890-949 按 Door.lock / invFindKey 计算 key option，缺失钥匙返回 missingTool=true；location.ts blocked 选项不会开始 action。脚本仍用真实 Android 触控检查 blocked 持续与 action.active=false，不将 toast 文案作为判据。"
+    },
+    {
+      "id": "A3",
+      "expected": "GM setup 添加的 key item 与菜单提示名称映射到当前产品字典的同一 lock，且该门菜单解除 missingTool",
+      "kind": "hard",
+      "oracle": "当前产品 shared/dictionaries/items-weapons.json key.opens + GM ACK + QA hudMenu",
+      "op": "verified",
+      "evidence": "game/src/core/data/index.ts:18 通过 key.opens 建立 KEY_BY_LOCK；shared/dictionaries/items-weapons.json key item 声明 opens；drops.ts:894-904 只有 invFindKey 匹配同 lock 才提供可用 key option。GM 只构造前置，不作开门判据。"
+    },
+    {
+      "id": "A4",
+      "expected": "对同一 targetId 真实触控 key 后 action 结束，产品 door 菜单出现 close 选项证明门已打开",
+      "kind": "hard",
+      "oracle": "QA /__qa/ui hudMenu.id=inter:<sameDoor> + options.id=close + action.active",
+      "op": "verified",
+      "evidence": "game/src/core/systems/drops.ts:884-889 开启且 unlocked 门的菜单 option.id 为 close；:1022-1032 成功 key 分支消费匹配钥匙；:1047-1049 调用 openDoor。QA 不公开 Door.open，本用例以同连接同实体菜单状态作为产品语义回执并记录该限制。"
+    },
+    {
+      "id": "A5",
+      "expected": "开门失败且 GM 钥匙尚未消耗时，finally 移除本次唯一新增的 1 把并回读缺失钥匙门禁",
+      "kind": "hard",
+      "oracle": "SIM REMOVE_ITEM ACK + 同一 door QA hudMenu missingTool",
+      "op": "verified",
+      "evidence": "runtime.registerCleanupHook 只在本轮 GM grant 成功、key action 未被确认时移除 count=1；开门成功后产品已消费本次钥匙，不做清理写入；finalize 将 cleanup 失败保持为失败。"
+    }
+  ],
+  "evidence": [
+    "产品源码只读：D:/codes/redname/game/src/core/systems/drops.ts:834-1050；game/src/core/data/notices.ts:83-87；game/src/platform/qaReadonlyDiag.ts:918-1034。",
+    "Android QA status 不直接公开 Door.open/unlocked 的内部 Door 对象；使用同一 door 的 target-bound HUD menu `close` 选项证明打开，未宣称直接读到了服务端 Door.open。",
+    "PC sourceSpec ROW-481 为住宅/仓库钥匙门进入先例；本用例把先无钥匙 blocked 再对同门发对应钥匙的原始测试点保留为独立硬门。"
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "用户 RN-027 原表 + PC ROW-481 钥匙门先例；移动端以 QA blocked/missingTool 与同门菜单状态作 oracle，按 data-rn-component scene-interact 的真实触控替代 E；Door.open 不直接暴露，严格标出 close-menu 代理判据。",
+    "steps": [
+      {"name": "进城并确认红名身份", "evidenceRefs": ["S1", "gates.entry", "gates.identity"]},
+      {"name": "触碰缺钥匙的上锁门并确认未读条", "evidenceRefs": ["S2", "gates.missingKey"]},
+      {"name": "取得该门对应钥匙并确认选项解除", "evidenceRefs": ["S3", "gates.keyGranted"]},
+      {"name": "再次触碰同一扇门并确认已打开", "evidenceRefs": ["S4", "gates.doorOpen"]}
+    ],
+    "shots": [
+      {"name": "01-city-ready.png", "label": "红名城内场景就绪", "requires": {"entry": "verified", "identity": "verified"}},
+      {"name": "02-door-missing-key.png", "label": "上锁门缺钥匙提示", "requires": {"target": "verified", "missingKey": "verified"}},
+      {"name": "03-door-key-ready.png", "label": "对应钥匙已取得", "requires": {"keyGranted": "verified"}},
+      {"name": "04-door-open.png", "label": "同一扇门已打开", "requires": {"doorOpen": "verified"}}
+    ]
+  }
+}

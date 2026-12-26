@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-093",
+  "spec": "ROW-093.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-093/case.json",
+  "expected": [
+    "菜单标题为货箱且「拿走货物」disabled",
+    "blocked 文案包含「必须先戴面具成为红名劫匪」",
+    "按 E 后 cargo 仍为 null"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "prompt.title",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-093.spec.mjs:308",
+      "evidence": "menuOf 模型 title 非空（货箱名）"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-093.spec.mjs:309",
+      "evidence": "DOM「拿走货物」disabled（.rn-pc-interaction-option.is-disabled / aria-disabled，hud.ts:2304）；waitCargoMenu 先按产品 UI 关闭城市随机「警局招募巡警」模态面板（policeBackup）再读 DOM"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "menu.blocked",
+      "op": "match",
+      "value": "必须先戴面具成为红名劫匪",
+      "specLocation": "ROW-093.spec.mjs:310",
+      "evidence": "产品模型 blocked 文案（notices.ts:8）"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "cargo",
+      "op": "eq",
+      "value": null,
+      "specLocation": "ROW-093.spec.mjs:321",
+      "evidence": "按 E 后 ch.cargo 仍为 null（entities.ts:244）"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "identity",
+      "op": "eq",
+      "value": "civilian",
+      "specLocation": "ROW-093.spec.mjs:322",
+      "evidence": "按 E 后身份仍 civilian（g.p.identity）"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "panel.ids",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-093.spec.mjs:323",
+      "evidence": "按 E 后未打开任何面板（#ui .panel[data-panel] 可见项为空）"
+    }
+  ],
+  "skip": [
+    {
+      "kind": "scene",
+      "when": "环境初始化失败（剧情/场景/travel 无法建立）"
+    },
+    {
+      "kind": "scene",
+      "when": "当前不在目标场景（locId=roam，迈阿密）"
+    },
+    {
+      "kind": "state",
+      "when": "identity 复位普通游客失败（GM backend.gm.switchIdentity setup）"
+    },
+    {
+      "kind": "scene",
+      "when": "当前地图无 city_cargo 交互点"
+    },
+    {
+      "kind": "input",
+      "when": "找不到可交互站位（resolveStand）"
+    },
+    {
+      "kind": "input",
+      "when": "站位不在交互范围内（readInReach.inReach=false）"
+    },
+    {
+      "kind": "input",
+      "when": "读不到货物菜单模型（menu=menuOf null，5 秒轮询后仍为空）"
+    }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/city/index.ts:1701-1733",
+    "game/src/core/data/notices.ts:8",
+    "game/src/ui/hud.ts:2304",
+    "game/src/core/systems/police/index.ts:3061",
+    "game/src/core/systems/police/index.ts:3177",
+    "game/src/core/systems/police/recruitment.ts:66-87",
+    "game/src/ui/panels/police.ts:36-72",
+    "game/src/core/world/entities.ts:244",
+    "test/flows/multi-option.mjs",
+    "test/flows/mask.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-093-summary + result.json",
+    "screenshots": [
+      "00-env.png",
+      "093-menu.png",
+      "093-after-e.png"
+    ],
+    "logs": []
+  }
+}

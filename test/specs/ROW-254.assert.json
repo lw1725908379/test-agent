@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-254",
+  "spec": "ROW-254.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "有乘员时召回按规则处理：车内（玩家坐副驾驶作为车内乘员）直接召回被拒且车/人保持；下车到停车终端旁召回受理并移除车辆实体与名下记录",
+    "按 ] 后电台字段变化（截图不算音频通过）",
+    "普通租车 KeyQ/N 后警笛保持关闭",
+    "三行业务均执行（无行跳过）",
+    "证据截图完整且每张大于 1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "vehicle.seat",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-254.spec.mjs:125",
+      "evidence": "recallOccupiedOwnedVehicle：findVehicleStandFor→ctl.vehicle seat:1→readVehicleSeat.seat===1；screenshot:314-before.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "vehicle.recall",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-254.spec.mjs:126",
+      "evidence": "车内坐副驾发 economy.recallVehicle：toast 采集拒绝原因（现在无法操作/离停车终端太远），车辆实体与乘客位保持"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "vehicle.recall",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-254.spec.mjs:127",
+      "evidence": "下车站到停车终端旁，再次 economy.recallVehicle 受理，轮询 liveOwned/owned 无该 uid"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "vehicle.recall",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-254.spec.mjs:128",
+      "evidence": "readOwnedVehicleSnapshot：liveOwned 与 owned 均移除该租车 uid；screenshot:314-after.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "vehicle.inCar",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-254.spec.mjs:129",
+      "evidence": "召回后 playerInVehicle===false"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "hud.keys",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-254.spec.mjs:133",
+      "evidence": "screenshot:316-after.png；只读 riding.radio"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "vehicle.inCar",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-254.spec.mjs:137",
+      "evidence": "screenshot:318-after.png；riding.siren 保持 false"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-254.spec.mjs:140",
+      "evidence": "summary.rows 三行均须 executed"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-254.spec.mjs:143",
+      "evidence": "screenshot:z-cleanup.png；所有截图 >1KB"
+    }
+  ],
+  "evidence": {
+    "attach": "ROW-254-summary + result.json",
+    "screenshots": [
+      "00-env.png",
+      "314-before.png",
+      "314-after.png",
+      "316-before.png",
+      "316-after.png",
+      "318-before.png",
+      "318-after.png",
+      "z-cleanup.png"
+    ],
+    "logs": []
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "test/flows/g2-dev-g2-04.mjs",
+    "game/src/core/systems/garage.ts",
+    "game/src/core/world/vehicle.ts",
+    "game/src/core/data/controls.ts"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

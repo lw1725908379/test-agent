@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-431",
+  "spec": "ROW-431.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0568 单机 ESC 菜单可用项完整：隔离单机档（?backend=local，remote=false）motel 常规态按 ESC 打开菜单，11 个 ESC_ENTRIES 条目齐全；除队伍外全部可用（含新增商城、codex 玩法指南）；队伍置灰且原因含「仅联机」；标题/玩家名非空",
+    "RN-1127-0569 ESC 菜单打开与关闭流程：真实 ESC 打开→再按 ESC 关闭（无可见面板且仍在 motel）→再次按 ESC 可重新打开",
+    "RN-1127-0570 单机队伍置灰且帮派入口可用：队伍 disabled 且原因含「仅联机」；帮派条目可用，点击后打开 #ui .panel[data-panel=gang] 并能通过 ESC 关闭无残留",
+    "三行均 executed 且无 skippedRows；截图成对且 >1KB；隔离单机 context 关闭不污染 lane；旧 CSV 差异（商城新增、codex 文案玩法指南）记 limitations"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-431.spec.mjs:368",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-431.spec.mjs:369",
+      "evidence": "screenshot:01-esc-single.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-431.spec.mjs:370",
+      "evidence": "screenshot:02-esc-reopen.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-431.spec.mjs:371",
+      "evidence": "screenshot:03-gang-open.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-431.spec.mjs:372",
+      "evidence": "screenshot:01-esc-single.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-431.spec.mjs:373",
+      "evidence": "screenshot:02-esc-reopen.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-431.spec.mjs:374",
+      "evidence": "screenshot:03-gang-open.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-431.spec.mjs:375",
+      "evidence": "screenshot:03-gang-open.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-431.spec.mjs:376",
+      "evidence": "screenshot:99-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env-solo.png",
+      "01-esc-single.png",
+      "02-esc-reopen.png",
+      "03-gang-open.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0568/0569/0570 excelRow 569/570/571）",
+    "game/src/ui/panels/escMenu.ts:49-60,73-77,84-95,261-268（ESC_ENTRIES online/offline/greyWhenArrested；isArrestedOrPrisoner；escEntryReason 单机 offline：party→仅联机可用；handleEntryAction；代码 x 打开 gang 等面板）",
+    "game/src/backend/sceneAccess.ts:10-20（accountMenu = g.remote；单机 false）与 backend/factory.ts:14-23（?solo/?backend=local 强制本地后端）",
+    "game/src/ui/panels/servers.ts:105-116,345-349 与 core/systems/servers.ts:125-136（waitForStartMenu/startFresh/joinFreshServer；首次到达 red name prison）",
+    "game/src/render/input.ts:953-959（ESC：单机先 open mainMenu，场景中由 servers.ts 转 escMenu）",
+    "game/src/ui-components/web/navigation/esc-menu-view/index.ts:122,184-193,334（条目 button.rn-pc-em-item[data-esc]/aria-disabled/.rn-pc-em-reason；根 .rn-pc-esc-menu-view）",
+    "game/src/ui/panels/gang.ts:285（registerPanel gang）",
+    "说明：旧 CSV 未列商城（mall，为当前新增 offline=true 可用项）且「图鉴」对应 codex 文案「玩法指南」；按当前源码断言并记 limitations；单机环境为隔离 incognito context + 独立 slot"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

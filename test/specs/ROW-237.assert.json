@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-237",
+  "spec": "ROW-237.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0223：按 1 切换后主手为 AK-74 Mk1（kl545_mk1），HUD 显示 AK-74 Mk1 并显示对应弹匣数（30 发）",
+    "RN-1127-0224：按 2 切换后主手为 莫斯伯格 500 Mk1（harris500_mk1），HUD 显示 莫斯伯格 500 Mk1 并显示对应弹匣数（5 发）",
+    "RN-1127-0225：站定并对准目标，按鼠标左键开火 1 次；出现枪口闪光与枪声、目标出现命中反馈；弹匣数减少 1"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "weapon.active",
+      "op": "eq",
+      "value": "kl545_mk1",
+      "specLocation": "ROW-237.spec.mjs:246",
+      "evidence": "readCombatState().activeWeapon / weapons[active]；按 1 后 waitForCombatState 等 active===0"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "weapon.ammo",
+      "op": "eq",
+      "value": 30,
+      "specLocation": "ROW-237.spec.mjs:247",
+      "evidence": "readG1WeaponView().weapon.ammo，字典 kl545_mk1.weapon.mag=30（items-weapons.json）"
+    },
+    {
+      "id": "A2b",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "hud.present",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-237.spec.mjs:248",
+      "evidence": "HUD 快捷栏选中格可见；screenshot:ROW-237-223-ak-after.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "hud.mag",
+      "op": "eq",
+      "value": "30",
+      "specLocation": "ROW-237.spec.mjs:249",
+      "evidence": "HUD 快捷栏 [data-rn-component=quickbar] .rn-pc-quick-item.is-selected .rn-pc-quick-wpn-mag；screenshot:ROW-237-223-ak-after.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "info",
+      "oracle": "hud.name",
+      "op": "eq",
+      "value": "AK-74 Mk1",
+      "specLocation": "ROW-237.spec.mjs:173",
+      "evidence": "text-check annotation：字典名 vs HUD .rn-pc-quick-wpn-name 实际文本（归一化空白，容忍表现层文案变更）"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "weapon.active",
+      "op": "eq",
+      "value": "harris500_mk1",
+      "specLocation": "ROW-237.spec.mjs:252",
+      "evidence": "按 2 后 waitForCombatState 等 active===1，读 activeWeapon"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "weapon.ammo",
+      "op": "eq",
+      "value": 5,
+      "specLocation": "ROW-237.spec.mjs:253",
+      "evidence": "字典 harris500_mk1.weapon.mag=5；readG1WeaponView().weapon.ammo"
+    },
+    {
+      "id": "A6b",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "hud.present",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-237.spec.mjs:254",
+      "evidence": "切到莫斯伯格后快捷栏可见；screenshot:ROW-237-224-moss-after.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "hud.mag",
+      "op": "eq",
+      "value": "5",
+      "specLocation": "ROW-237.spec.mjs:255",
+      "evidence": "HUD 快捷栏弹匣文本；screenshot:ROW-237-224-moss-after.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "info",
+      "oracle": "hud.name",
+      "op": "eq",
+      "value": "莫斯伯格 500 Mk1",
+      "specLocation": "ROW-237.spec.mjs:194",
+      "evidence": "text-check annotation：字典名 vs HUD 名称实际文本"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "weapon.ammo",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-237.spec.mjs:259",
+      "evidence": "开火前后 weapons[active].ammo 件数差恰好 1（core/world/combat.ts:1240-1335 w.ammo--）"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "weapon.lastShotT",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-237.spec.mjs:260",
+      "evidence": "readCombatState().player.lastShotT 开火后 > 开火前；waitForCombatState 轮询 8 秒"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "input.pointerLock",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-237.spec.mjs:258",
+      "evidence": "act(ensurePointerLock + fireOnce) 回执；指针锁要求页面在最前"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 2,
+      "kind": "info",
+      "oracle": "damage.events",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-237.spec.mjs:223",
+      "evidence": "text-check annotation + steps：目标 lastHitT / hitFx.at / hp 前后值；枪口闪光/枪声按 G1 §3.6 只记录实际表现（命中反馈已提升为 A13 硬判据）"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "damage.events",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-237.spec.mjs:261",
+      "evidence": "fireRow.hit.damaged：目标 hp/护甲下降或 lastHitT/hitFx.at 推进；实机 run-2026-12-17T03-28-08-694Z-D 目标 hp 100→88、hitFxAt=1973.27、hitAmount=12"
+    }
+  ],
+  "skip": [],
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "shared/dictionaries/items-weapons.json",
+    "game/src/core/systems/controls.ts",
+    "game/src/core/systems/player.ts",
+    "game/src/core/world/location.ts",
+    "game/src/core/world/combat.ts",
+    "game/src/ui-components/web/hud/quickbar/index.ts",
+    "test/flows/g1-dev-g1-02.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-237-summary + result.json（中文 steps/shots）",
+    "screenshots": [
+      "ROW-237-00-env.png",
+      "ROW-237-223-ak-before.png",
+      "ROW-237-223-ak-after.png",
+      "ROW-237-224-moss-before.png",
+      "ROW-237-224-moss-after.png",
+      "ROW-237-225-fire-before.png",
+      "ROW-237-225-fire-after.png",
+      "ROW-237-cleanup.png"
+    ],
+    "logs": [
+      "[chain]",
+      "[poll]"
+    ]
+  },
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

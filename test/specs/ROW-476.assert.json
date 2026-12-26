@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-476",
+  "spec": "ROW-476.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "普通游客按 E 搜容器被拒：菜单提示需先戴面具成为红名劫匪、选项禁用；按 E 后容器未打开、物品未变化",
+    "戴面具后再次尝试搜刮同一容器：按 T 转红名后同一容器菜单 blocked 清空、容器可打开",
+    "按 X 备用键戴面具同样生效：备用键绑定为 X 后进入 maskUp 动作并完成，身份变为 criminal"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "includes",
+      "value": "必须先戴面具成为红名劫匪",
+      "evidence": "screenshot:476-091-menu.png",
+      "specLocation": "ROW-476.spec.mjs:405"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "evidence": "screenshot:476-091-menu.png",
+      "specLocation": "ROW-476.spec.mjs:406"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": false,
+      "evidence": "screenshot:476-091-after-e.png",
+      "specLocation": "ROW-476.spec.mjs:407"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "civilian",
+      "evidence": "screenshot:476-091-after-e.png",
+      "specLocation": "ROW-476.spec.mjs:408"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "criminal",
+      "evidence": "screenshot:476-094-container.png",
+      "specLocation": "ROW-476.spec.mjs:410"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "evidence": "screenshot:476-094-container.png",
+      "specLocation": "ROW-476.spec.mjs:411"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": null,
+      "evidence": "screenshot:476-094-criminal-menu.png",
+      "specLocation": "ROW-476.spec.mjs:412"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "evidence": "screenshot:476-094-container.png",
+      "specLocation": "ROW-476.spec.mjs:413"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "KeyX",
+      "evidence": "screenshot:476-096-maskup-x.png",
+      "specLocation": "ROW-476.spec.mjs:415"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "maskUp",
+      "evidence": "screenshot:476-096-maskup-x.png",
+      "specLocation": "ROW-476.spec.mjs:416"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "civilian",
+      "evidence": "screenshot:476-096-maskup-x.png",
+      "specLocation": "ROW-476.spec.mjs:417"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "criminal",
+      "evidence": "screenshot:476-096-done.png",
+      "specLocation": "ROW-476.spec.mjs:418"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "evidence": "screenshot:476-096-done.png",
+      "specLocation": "ROW-476.spec.mjs:419"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "476-091-menu.png",
+      "476-091-after-e.png",
+      "476-094-criminal-menu.png",
+      "476-094-container.png",
+      "476-096-maskup-x.png",
+      "476-096-done.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/data/controls.ts:70,79-80（shoulder=KeyX；maskUp=KeyT；mask 备用键默认空）",
+    "game/src/ui/panels/city.ts:118-126（maskUp/mask 均注册 player.becomeCriminal 按键）",
+    "game/src/core/systems/player.ts:840-905（maskBlock/putOnMask/maskActionBlock/becomeCriminal maskUp）",
+    "game/src/core/systems/city/studioLootRules.ts:882-891,1663（roleBlockFor 对 civilian 返回 NOTICE.becomeCriminal；studioStandardMenu）",
+    "game/src/core/systems/city/index.ts:711-730（lootBlocked：非 criminal/police 拒绝）；core/data/notices.ts:8（NOTICE.becomeCriminal）",
+    "game/src/ui-shared/keymap.ts:8,89（robrun.keymap.v1；keyCap(\"\")=未绑定）；ui-shared/controlBindings.ts:7-33（冲突 confirmDialog）"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

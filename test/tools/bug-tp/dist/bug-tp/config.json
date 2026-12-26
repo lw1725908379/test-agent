@@ -1,0 +1,18 @@
+{
+  "boardUrl": "https://redname.devcloud.woa.com/level-board/?stage=review&verifier=姚仕翼",
+  "gameUrl": "https://rn-test.zaohua.top/game",
+  "user": "",
+  "password": "",
+  "token": "",
+  "realm": "5",
+  "epoch": 4,
+  "bugCode": "",
+  "auto": false,
+  "maxBugs": 0,
+  "headless": false,
+  "profileDir": "profile",
+  "chromeChannel": "chrome,msedge",
+  "boardCookie": "",
+  "loginTimeoutMs": 300000,
+  "stayOpenSeconds": 0
+}

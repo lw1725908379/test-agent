@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-355",
+  "spec": "ROW-355.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0501 完成地盘战并核对结算及离场：在线单账号不可构造单机地盘战可完成状态（需帮派竞标/两帮战局/离线单机入口或服务端 cluster hosted 房；GM 无帮派/地盘战命令）→ 记录在线环境/能力/GM 命令与结算离场源码事实（阶段 420/900/480s、WAR_PRIZE、pending/owner/district 变化、ctl.leaveWar 仅 prep、end 自动离场）→ 行 data-precondition(state) skipped",
+    "在线环境与地盘战能力观测记录：locId=motel（不在 war:* 战场）、envMode 可读、warCap 可读、inactiveWarCount=0、gmGangWarCommands=[]、reasons 至少 3 条（含 hosted/离线口径）",
+    "行状态：RN-1127-0501 skipped(state)，skippedRows=[RN-1127-0501]",
+    "证据截图齐全 >1KB 且清单一致（固定 3 张）"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(motel) 失败/场景未就绪（scene：locId/场景）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "在线场景/模式不可读；单机地盘战已进入可完成状态在在线单账号不可构造（身份/帮派竞标/两帮战局/服务端 hosted 房/无 GM 帮派战争动作；旧 CSV 前置属离线单机入口；state：身份/门禁/场景/前置）",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "ensureInput 失败/面板遮挡（input：ensureInput/overlay/焦点/stand/menu/exit/option）",
+      "reason": "data-precondition",
+      "kind": "input"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "motel",
+      "specLocation": "ROW-355.spec.mjs:208",
+      "evidence": "screenshot:00-env.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-355.spec.mjs:209",
+      "evidence": "screenshot:00-env.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-355.spec.mjs:210",
+      "evidence": "screenshot:01-war-capability.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-355.spec.mjs:211",
+      "evidence": "steps"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-355.spec.mjs:212",
+      "evidence": "steps"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-355.spec.mjs:213",
+      "evidence": "steps"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "gte",
+      "value": 3,
+      "specLocation": "ROW-355.spec.mjs:214",
+      "evidence": "steps"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-355.spec.mjs:215",
+      "evidence": "steps"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-355.spec.mjs:216",
+      "evidence": "steps"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "skipped",
+      "specLocation": "ROW-355.spec.mjs:217",
+      "evidence": "steps"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "state",
+      "specLocation": "ROW-355.spec.mjs:218",
+      "evidence": "steps"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "RN-1127-0501"
+      ],
+      "specLocation": "ROW-355.spec.mjs:219",
+      "evidence": "steps"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-355.spec.mjs:220",
+      "evidence": "screenshot:02-restored.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-env.png",
+        "01-war-capability.png",
+        "02-restored.png"
+      ],
+      "specLocation": "ROW-355.spec.mjs:221",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "01-war-capability.png",
+      "02-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/game/src/core/locations/war.ts:26-34,100-121,154,176-186,212-223,366-490",
+    "D:/codes/redname/game/src/core/systems/gangs/wars.ts:37-59,61-119,121-180",
+    "D:/codes/redname/game/src/core/systems/gangs/index.ts:77,127-131",
+    "D:/codes/redname/game/src/net/host.ts:1527-1530,2647-2676",
+    "D:/codes/redname/game/src/net/cluster.ts:270-298",
+    "D:/codes/redname/game/src/net/gangRealm.ts:536-632",
+    "D:/codes/redname/game/src/ui/panels/war.ts:146-206",
+    "D:/codes/redname/game/src/ui-shared/warResult.ts:14-72",
+    "D:/codes/redname/game/src/backend/remote/index.ts:20-38",
+    "D:/codes/redname/game/src/ui/panels/gang.ts:403",
+    "D:/codes/redname/game/src/ui/panels/gangBusiness.ts:46",
+    "D:/codes/redname/game/src/ui/panels/districtLord.ts:49-56",
+    "test/flows/g6-dev-g6-15.mjs",
+    "test/flows/gm.mjs"
+  ]
+}

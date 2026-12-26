@@ -1,0 +1,453 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-012-014",
+  "spec": "ROW-012-014.spec.mjs",
+  "sourceSpec": "test/specs/ROW-012-014.spec.mjs",
+  "sourceContract": "test/specs/ROW-012-014.assert.json",
+  "caseSource": "case-packs/red_name_rows-012-014/case.json",
+  "migrationStatus": "prelude-walk-face-and-row012-first-dialogue-integrated-row013-014-not-run",
+  "expected": [
+    "交谈完成（prison_talk）",
+    "餐盘踢翻（prison_spit stat）",
+    "回话完成（prison_spit）",
+    "乘艇突围（prison_escaped）",
+    "到达火烈鸟礁（motel）",
+    "交谈后任务卡=挑衅转播镜头",
+    "回话后 kol>=2"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "soft",
+      "oracle": "guideDone",
+      "op": "includes",
+      "value": "prison_talk",
+      "specLocation": "ROW-012-014.spec.mjs:217",
+      "evidence": "same-run post-talk guide.done via readQaStoryOracle/state machine R-KOL; A1 is evaluated only when the ROW-012 talk stage actually executes after S2b face alignment (else not-run); missing/unusable oracle stays oracle-invalid"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "soft",
+      "oracle": "dialogueTransition",
+      "op": "eq",
+      "value": "closed-to-open",
+      "specLocation": "ROW-012-014.spec.mjs:218",
+      "evidence": "same-run closed-to-open dialogue transition (R-A2) from one real open tap + QA/CDP dialogue-open; requires S2b face alignment first; already-open is reported separately and does not pass A2; not-run when talk stage is not executed"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "stats.prison_spit",
+      "op": "greater-than-before",
+      "value": null,
+      "specLocation": "ROW-012-014.spec.mjs:219",
+      "evidence": "same-run tray before/after stateProjection.spit; heldMs>=1000 and samePointer required by proofOfAction; this phase marks A3 not-run"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "soft",
+      "oracle": "guideDone",
+      "op": "includes",
+      "value": "prison_spit",
+      "specLocation": "ROW-012-014.spec.mjs:220",
+      "evidence": "same-run post-reply state via checkPrisonGuide.A4; oracle from authoritative state projection; this phase marks A4 not-run"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "stats.prison_escaped",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-012-014.spec.mjs:221",
+      "evidence": "same-run post-handoff stateProjection.escaped; this phase marks A5 not-run"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "motel",
+      "specLocation": "ROW-012-014.spec.mjs:222",
+      "evidence": "same-run post-handoff stateProjection.locId after verified cross-scene actor/session continuity; this phase marks A6 not-run"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "guideDone",
+      "op": "includes",
+      "value": "prison_escape",
+      "specLocation": "ROW-012-014.spec.mjs:223",
+      "evidence": "same-run post-handoff stateProjection.guideDone; oracle from authoritative state projection; this phase marks A7 not-run"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 5,
+      "kind": "info",
+      "oracle": "quest",
+      "op": "match",
+      "value": "/挑衅转播镜头/",
+      "specLocation": "ROW-012-014.spec.mjs:224",
+      "evidence": "annotation story-quest=not-observed in full-story contract; this phase records not-run; info only, never a pass"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 6,
+      "kind": "hard",
+      "oracle": "guideFlags.kol",
+      "op": "gte",
+      "value": 2,
+      "specLocation": "ROW-012-014.spec.mjs:225",
+      "evidence": "same-run post-reply stateProjection.kol; oracle from authoritative guide.flags.kol projection; this phase marks A9 not-run"
+    }
+  ],
+  "row012StateMachine": {
+    "implementedIn": [
+      "android/flows/prison-broker.mjs",
+      "android/device/broker-ui.mjs",
+      "android/device/qa-diag.mjs",
+      "android/specs/ROW-012-014.spec.mjs"
+    ],
+    "states": [
+      "broker-reachable",
+      "entry-ready",
+      "open-requested",
+      "dialogue-open",
+      "typing",
+      "answer-ready",
+      "answer-requested",
+      "outcome-observed"
+    ],
+    "events": [
+      "state (broker-reachable/entry-ready/open-requested/dialogue-open/typing/answer-ready/answer-requested/outcome-observed)",
+      "open-requested (menuId=inter:tattooist, optionId=speak, rect, uiSeq, closedState)",
+      "answer-requested (answerIndex/answerId/answerText, rect, uiSeq, storyBefore)",
+      "cleanup (touchRelease/attempts/receipts/releaseResult/panelsClosedByThisFlow/unknownPanelsTouched/dialogueLeftOpen)"
+    ],
+    "contract": {
+      "stage": "talk",
+      "sourceAnswerKey": "行吧……",
+      "expectedAnswerLabels": [
+        "行吧……",
+        "Alright...",
+        "Baiklah...",
+        "เอาเถอะ..."
+      ],
+      "expectedOutcome": "kol_quest",
+      "precondition": "isPrisonStart(before): locId=prison, kol=0, prison_spit=0, prison_escaped=0, guideDone excludes prison_escape; kol>=1 stops as historical completion (data-precondition: talk-stage-mismatch) without tap",
+      "transition": "checkPrisonTransition('talk', before, after): atRequiredStage && after.locId==='prison' && after.kol>=1",
+      "requiredGuideDone": [
+        "prison_talk"
+      ],
+      "oracleRule": "both before and after must be usable same-session authoritative snapshots (sceneToken equal, binding flags true, output age <= 5000ms); UI changed but story oracle missing => status=dialogue-action-observed / reason=oracle-invalid: story-outcome-unverified (not passed)",
+      "inputRule": "at most one tap to open + one tap for the unique exact expected answer; each tap requires delivered+released+cancelled=false+touchRequests=1; no retry, no .first()/fuzzy/fixed sleep, no outcome/GM/yaw/internal state write",
+      "entryRule": "QA hud menu inter:tattooist + unique unblocked speak + broker title; DOM supplement (scene-interact button data-rn-component=scene-interact/data-option-id/data-state) supplies enabled/visible/obscured/rect; cross-checked; disabled/locked/obscured/ambiguous/wrong target/coordinate mismatch stop before tap",
+      "reuse": "runBrokerDialogueTurn({contract}) accepts a future ROW-013 reply contract (labels/precondition/transition/requiredGuideDone); BROKER_TALK_CONTRACT is the ROW-012 wrapper",
+      "sourceAnchors": [
+        "game/src/core/systems/talks.ts:21-26 nearSpeaker; :43-57 registerNPCOutcome; :71 kol_quest kol 0->1; :97 firstTalk node; :119-128 kolschikTalk",
+        "game/src/core/data/talks.json:3-6 KOLSCHIK_TALK.firstTalk (player '行吧……')",
+        "game/src/core/systems/shop.ts:777-805 tattooist menu speak -> openPanel(dialogue)",
+        "game/src/core/systems/dialogue.ts:39-53 talk.outcome; game/src/ui-mobile/panels/dialogue.ts:140-167 typewriter settle; :235-261 play/answer use; :242-252 talk.outcome+close",
+        "game/src/ui-components/mobile/social/dialogue-choice-view/index.ts:119-131 button DOM; :253-265 root attrs; :298-412 syncOptions/data-typing/data-option-id/data-option-locked; :426-438 setLine",
+        "game/src/platform/qaReadonlyDiag.ts:374-596 getUiState dialogue/hudMenu/hudTargets/touchControls; :456 typing uses class is-typing while component sets data-typing (QA typing field unreliable; optionsVisible+DOM data-typing used)",
+        "game/src/ui-mobile/hud.ts:1682-1746 buildSceneInteractOptions; :1849-1909 updateOptions; game/src/ui-components/mobile/hud/scene-interact/item.ts:123-131,225-231 DOM",
+        "game/src/render/inputMobile.ts:1540-1585 interaction menu/hudTargets; game/src/ui-mobile/worldOption.ts:80-92 usesNpcWheel (tattooist at kol=0 has 1 option, not wheel)"
+      ],
+      "capabilityGaps": [
+        "No approved real-watermark screenshot redactor: 03-broker-entry/04-dialogue-open/05-first-answer remain unverified/missing metadata only.",
+        "Current APK QA /__qa/ui typing flag uses class is-typing while mobile view sets data-typing; state machine therefore waits for optionsVisible + DOM data-typing instead of trusting QA typing alone.",
+        "Current QA touchControls.interactRects selector does not match mobile .rn-si-item[data-rn-component=scene-interact]; DOM CDP supplement is required for entry control geometry/state/obstruction and is cross-checked with QA hudMenu.",
+        "Current APK story oracle lacks kol/player.stats/authoritative: even if UI dialogue opens/answers, result must stay dialogue-action-observed/oracle-invalid rather than passed.",
+        "S2b face action is integrated and real-device verified via shared flows/face-action-stage.mjs + device/face-adapter.mjs (camera-observed proven by nonzero camPitch); ROW-012 entry still depends on live HUD interaction prompt/candidate and performs no yaw write."
+      ],
+      "interfaceFirst": {
+        "entrySource": "QA /__qa/ui hudMenu (inter:tattooist/title/speak unblocked unique) — no DOM control/rect/obscured requirement",
+        "openAction": "scene overlay __rnOverlayIngest({type:\"act\", action:\"ctl.interact\", args:{menu, option}}) via controlled CDP bridge (whitelist) — equivalent to PC ui-bridge actMenu",
+        "answerAction": "scene overlay __rnOverlayIngest({type:\"act\", action:\"talk.outcome\", args:{id:<contract.expectedOutcome>}}) after QA optionsVisible + unique exact expected label; no DOM answer geometry required",
+        "cleanup": "if this run opened dialogue and it remains open on failure, overlay close_panel({panel:\"dialogue\"}) is sent (whitelisted); unknown panels are never touched",
+        "fallback": "when overlay is not injected, existing QA+DOM entry/answer + real ADB tap path is preserved unchanged",
+        "sourceAnchors": [
+          "game/src/ui-overlay/originalUiApp.ts:2493-2652 __rnOverlayIngest dispatch",
+          "game/src/kernel/hostBridgeController.ts:777+ handleParsedCommand act/cmd/input",
+          "game/src/core/systems/controls.ts:184 ctl.interact",
+          "game/src/core/systems/dialogue.ts:47 talk.outcome"
+        ]
+      }
+    }
+  },
+  "row012Assertions": [
+    {
+      "id": "R-REACH",
+      "originalExpectation": "NPC 到站与 live reach（ROW-012 前置）",
+      "pcAssertion": "talk 前置：到达 tattooist 且可交互",
+      "androidSource": "S2 arrived-at-stand-point + fresh readQaNavigationPlan.canInteractNow + released input/reachable plan",
+      "operator": "arrived && liveReach===reachable && inputReleased && playerStable",
+      "threshold": "same actor/scene/connection binding; no TP",
+      "status": "implemented-pending-run"
+    },
+    {
+      "id": "R-A2",
+      "originalExpectation": "A2 soft：本次交谈打开对话",
+      "pcAssertion": "talk1.opened === true（closed→open）",
+      "androidSource": "QA /__qa/ui hudMenu + scene overlay __rnOverlayIngest act ctl.interact (interface-first) or QA+DOM tap fallback; closed→open proof",
+      "operator": "openedByThisRun===true && transition===closed-to-open && alreadyOpen===false && (interface sent===true || tap delivered+released)",
+      "threshold": "already-open reported separately and not counted as this run open; no retry",
+      "status": "implemented-pending-run"
+    },
+    {
+      "id": "R-ANSWER",
+      "originalExpectation": "首次回答真实触控及 UI 变化",
+      "pcAssertion": "advanceDialogue 选择首个答案并观察对话行变化或关闭",
+      "androidSource": "QA /__qa/ui dialogue answers (optionsVisible + exact label); interface talk.outcome or QA+DOM tap fallback; outcome UI changed/closed",
+      "operator": "unique exact-label enabled/unlocked answer with optionsVisible; (interface action sent===true || real tap delivered+released) && (dialogue closed or line/answers changed)",
+      "threshold": "no .first()/fuzzy/fixed sleep; no automatic retry; DOM supplement optional in interface mode",
+      "status": "implemented-pending-run"
+    },
+    {
+      "id": "R-KOL",
+      "originalExpectation": "kol 0→1 与 guide.done 权威回读",
+      "pcAssertion": "A1 soft guideDone prison_talk；talk transition kol>=1",
+      "androidSource": "readQaStoryOracle before/after（guide.flags.kol / guide.done / authoritative / player.stats）同会话",
+      "operator": "before.kol===0 && after.kol>=1 && transition.satisfied && guideDone includes prison_talk",
+      "threshold": "same-session authoritative oracle; UI-only observation => dialogue-action-observed/oracle-invalid",
+      "status": "implemented-pending-run"
+    },
+    {
+      "id": "R-CLEANUP",
+      "originalExpectation": "触控释放与资源清理",
+      "pcAssertion": "关闭/收尾不重复点击；资源释放",
+      "androidSource": "state machine touch/interface receipts + overlay close_panel for flow-opened dialogue + owned QA/CDP forward cleanup + final forward/lease/log gate",
+      "operator": "touch release verified/not-attempted && no unresolved; interface receipts sent===true; flow-opened dialogue closed by close_panel; owned forwards removed; no unknown panel deleted",
+      "threshold": "no automatic retry; cleanup failure cannot pass",
+      "status": "implemented-pending-run"
+    }
+  ],
+  "stageAssertions": [
+    {
+      "id": "A",
+      "row": "S0 环境",
+      "requirement": "唯一 device、test、专用账号、当前连接/场景/角色绑定与独占租约",
+      "status": "implemented-pending-run",
+      "evidence": "result.assertionMapping[A]; result.observation/environment/gates"
+    },
+    {
+      "id": "B",
+      "row": "S1 登录",
+      "requirement": "产品会话由框架前置（Playwright globalSetup framework/session-bootstrap.mjs + 缓存会话复用，仅失效时框架 API 登录一次）提供，/api/realm/me 或等价权威接口确认与预期身份匹配；spec 不实现登录",
+      "status": "implemented-pending-run",
+      "evidence": "result.assertionMapping[B]; result.frameworkLogin (framework-login.json); result.session (reused/signed-in-api + frameworkSource + loginExecutedBySpec=false) + loginHistory"
+    },
+    {
+      "id": "C",
+      "row": "S1 reset",
+      "requirement": "独立可重复：若 Unity 前台先走产品正常 UI 离场释放座位；随后无条件执行一次 Admin gm.guide.reset(ADMIN_GM_GUIDE_MODE_RESET_PRISON)，回读 profile/seat（ACK 不等于起点已验证），由 API 重新建角，再进入红名号 intro",
+      "status": "implemented-pending-run",
+      "evidence": "result.assertionMapping[C]; result.reset.sequence/mode/ack/readback/character/entryAfterReset (flows/prison-reset.mjs + Admin gm.guide.reset + profile.view + gm.locate_player)"
+    },
+    {
+      "id": "D",
+      "row": "S1 intro",
+      "requirement": "先 reset 后进入红名号：Hybrid handoff、Unity 前台、同账号同连接 prison 就绪",
+      "status": "implemented-pending-run",
+      "evidence": "result.assertionMapping[D]; result.intro"
+    },
+    {
+      "id": "E",
+      "row": "S1 剧情起点",
+      "requirement": "kol/spit/escaped/guide 的来源、实际值和可信度；缺字段记 oracle-invalid，不补零、不用 UI 文案代替",
+      "status": "implemented-pending-run",
+      "evidence": "result.assertionMapping[E]; result.storyStart (readQaStoryOracle strict fields + blockers)"
+    },
+    {
+      "id": "F",
+      "row": "S2 走位",
+      "requirement": "目标与 stand/path 实时读取、真实 DOWN/回显/UP、neutral、到站结果和同连接 live reach",
+      "status": "implemented-pending-run",
+      "evidence": "result.assertionMapping[F]; result.walk + walk-events.jsonl"
+    },
+    {
+      "id": "G",
+      "row": "S4 收尾",
+      "requirement": "触控释放、forward、lease、产品日志和截图",
+      "status": "implemented-pending-run",
+      "evidence": "result.assertionMapping[G]; result.cleanup/productLogs/screenshots (00–02 前置走位, 06 S2b 面向, 03–05 ROW-012 对话；无脱敏器时 unverified/missing)"
+    },
+    {
+      "id": "H",
+      "row": "S3 后续剧情",
+      "requirement": "ROW-012 交谈（首次对话状态机已接入，S2b 面向通过为前置）、ROW-013 踢盘与回话、ROW-014 乘艇到 motel 原业务断言",
+      "status": "state-machine-validated-ui-dialogue-action-observed-oracle-pending",
+      "evidence": "result.assertionMapping[H]; result.row012 + result.face; real run row012014-20261220-022817-4143 executed all states to outcome-observed (dialogue opened/answered/closed) with loopback QA+CDP and two delivered+released taps; R-REACH/R-A2/R-ANSWER/R-CLEANUP passed, R-KOL unverified due missing APK oracle; ROW-013/014 and A3-A9 remain not-run"
+    },
+    {
+      "id": "F2",
+      "row": "S2b 面向动作",
+      "requirement": "真实触控拖动使相机与身体朝向 tattooist；相机来源 proof、右半屏空白安全区、增益方向校准、对齐回读与触控释放",
+      "status": "implemented-verified-real-device",
+      "evidence": "result.assertionMapping[F2]; result.face + face-events.jsonl/face-reads.jsonl/face-surface.json + 06-face-aligned metadata; real run row012014-20261220-022643-3325 passed all R-FACE-* assertions"
+    },
+    {
+      "id": "H2",
+      "row": "S3b 移动端后续（不等同 PC）",
+      "requirement": "不进行餐盘长按 E；从烙印经纪人直接步行到快艇码头（途中按路线 lookahead 校准相机/人物朝向，到站后复用成熟面向算法对齐 exit_e）并乘艇离开到 motel；以产品状态判定",
+      "status": "implemented-dock-walk-orient-and-exit_e-face-verified-motel-blocked-by-old-apk",
+      "evidence": "result.assertionMapping[H2]; result.dock/result.dockFace/result.boat/result.mobileContinuation; mobile-dock-20261220-1335: walk arrived (3 walk-orient stages ok, camera/actor errors <=0.055 rad), exit_e face verified (steps=0 aligned, touch closed), tap 乘艇离开 delivered; motel not reached because installed build 08a650915e predates product source fix 3c654e7f04 (shell restored URL lacks resume=1 while journal checkpoint route has resume=1)"
+    }
+  ],
+  "differences": [
+    "PC contract A3 declares soft and >0; approved mobile rule follows the PC spec and user requirement: hard increase from the current action baseline (X-1 still awaits PM ratification).",
+    "A8 is informational; no quest reader is available and not-observed is not a match.",
+    "X-2: Android matcher observes dialogueTransition='closed-to-open' (assert oracle renamed from dialogOpened to match the matcher); it is required to map 1:1 to the PC contract's opened=true. No kind/op change.",
+    "S0/S1 prelude + S2 walk + S2b face + S3 dialogue state machine are integrated and executed on real device. S2 uses one run-owned QA forward (persistent qaChannel) shared by initial plan/motion samples/live plan; already-at-stand with live reach resumes without re-walk; S2b requires walk passed + environment verified + storyStart executable (verified or oracle-invalid); S3 executes when storyStart is verified or oracle-invalid. Current APK story oracle lacks fields, so S3 validates UI actions and ends dialogue-action-observed/oracle-invalid: story-outcome-unverified rather than passed.",
+    "Real-device evidence: face passed in spec run row012014-20261220-022643-3325 (4 drags 341px, camera/actor error -0.0343 rad, all R-FACE-* passed); S3 state machine run row012014-20261220-022817-4143 opened dialogue (closed-to-open, speaker 烙印经纪人), observed typing->options, tapped exact answer 行吧……, observed dialogue closed, cleanup/productLogs verified; R-KOL unverified. ROW-013/014 and A3-A9 remain not-run.",
+    "Screenshots have no approved real-watermark redaction producer; metadata is recorded for 00-scene-ready/01-prison-start/02-broker-arrival/06-face-aligned/03-broker-entry/04-dialogue-open/05-first-answer and the screenshot gate stays unverified (raw PNG is never persisted).",
+    "Scene-stationary runs (reused Unity scene without scene transition) do not require journal lifecycle events in the product log gate; origin + no anomalies are required and QA host journalPhase=scene proves scene ownership. Scene enter/leave/reset runs still require requireJournalScene.",
+    "Framework alignment (2026-12-20): login/session precondition moved out of the spec into framework/session-bootstrap.mjs (Playwright globalSetup + reuse/restore cache; spec only consumes/verifies it, loginExecutedBySpec=false). S1 no longer skips reset on pristine/oracle-invalid state: Unity foreground leaves via product UI first, then flows/prison-reset.mjs executes exactly one Admin gm.guide.reset(ADMIN_GM_GUIDE_MODE_RESET_PRISON) with profile/seat readback and API character creation before entering the Black Ship intro (matches PC preparePrisonStory order).",
+    "S3 dialogue is now interface-first: QA /__qa/ui drives entry/answer semantics and scene overlay __rnOverlayIngest act ctl.interact/talk.outcome performs actions via whitelisted CDP bridge; DOM supplement is not required in interface mode (fallback QA+DOM+tap preserved). Flow-opened dialogue is closed via overlay close_panel on cleanup. Runtime logs can only supplement evidence, never satisfy the oracle.",
+    "S3b mobile continuation (2026-12-20): walk to exit_e enables walk-orient (mature face stage toward route lookahead, only between holds; heading error > 0.35 rad; camera/actor aligned) and dock arrival reuses runFaceActionStage with targetId=exit_e; face adapter/stage targetId generalized (default tattooist). Real device run mobile-dock-20261220-1335 verified 3 walk-orient calls and exit_e facing. Boat tap reaches shell, but installed APK build 08a650915e (2026-12-18 13:50) predates product commit 3c654e7f04 (14:52, restore checkpoint route with resume=1 on shell rebuild): shell URL lacks resume=1 while journal returning checkpoint.route has resume=1, so old realmClient keeps boatTransfer=false and forces prison intro. Reinstall a build containing 3c654e7f04+ before retesting motel."
+  ],
+  "evidence": {
+    "oracle": "device/qa-story.mjs readQaStoryOracle: strict same-session fields guide.flags.kol, guide.done/guide.authoritative, player.stats.prison_spit/prison_escaped + /__qa/stand reach; missing/unusable fields fail closed as oracle-invalid without zero-filling (current APK must be checked in the same run)",
+    "states": "result.json: stageResult/storyStart(with partial+supplement)/walk/face/row012(with interface receipts/closePanel)/cleanup/assertionMapping; result.face.assertions; result.row012.assertions; original A1–A9 retained",
+    "touchRecording": "walk-events.jsonl + face-events.jsonl + face-reads.jsonl + face-surface.json + dialogue-events.jsonl in run directory; touchRelease in result.cleanup and result.face/row012 cleanup (UP/echo/neutral/drag/delivered/answer tap receipts)",
+    "redactedScreenshots": "result.screenshots entries for 00-scene-ready/01-prison-start/02-broker-arrival/06-face-aligned/03-broker-entry/04-dialogue-open/05-first-answer/07-dock-arrival/07b-dock-face/08-boat-dialog/09-motel-arrived; unverified/missing without approved redactor; no raw images",
+    "proof": "product-logs.json + result.productLogs gate/sources/journalRequirement/uncovered; forward/lease/journal/seat/save recorded separately in result.cleanup/result.seat/result.save"
+  },
+  "faceAction": {
+    "implementedIn": [
+      "android/flows/face-action-stage.mjs",
+      "android/flows/face-walk-orient.mjs",
+      "android/device/face-adapter.mjs",
+      "android/flows/face-action.mjs",
+      "android/flows/face-geometry.mjs",
+      "android/device/walk-touch.mjs",
+      "android/specs/ROW-012-014.spec.mjs",
+      "android/scripts/face-verify.mjs",
+      "android/scripts/mobile-dock-continue.mjs"
+    ],
+    "stage": "S2b face-broker (required prerequisite before S3 ROW-012 first dialogue); S3b walk-orient lookahead + exit_e facing",
+    "commonInterface": "runFaceActionStage({readRaw,observeSurface,touch,clock,record,onRead,onState,screen,expectedOpenid,environmentVerified,signal,options,targetId}) in android/flows/face-action-stage.mjs; createWalkOrientAdapter({qaChannel,observeSurface,screen,expectedOpenid,environmentVerified,clock,record,options,targetId,onStage}) in android/flows/face-walk-orient.mjs",
+    "cliHelp": "node android/scripts/face-verify.mjs --help (declares prerequisites, safety boundary, env names, outputs and exit codes)",
+    "steps": [
+      "read raw QA host/status/stand (same account/connection/scene/actor) and prove camera yaw source",
+      "read-only CDP elementFromPoint probe of up to 8 right-half candidate regions (4 points each, 32-point bound)",
+      "choose first fully clear region (no data-tctl/button/interact/dialogue); fail closed when unavailable",
+      "faceToTarget: initial read -> calibration drag (dx=40 physical px) -> bounded drag steps using observed gain -> fresh read alignment checks -> release",
+      "passes only when cameraAligned && actorAligned && facingVerified && release verified && no unresolved touch; otherwise S3 dialogue is not entered"
+    ],
+    "cameraSourceRule": "cameraYawSource=\"camera-observed\" only when finite |camPitch|>1e-4 and cameraSourceProof={verified:true,method:\"nonzero-camera-pitch\",camPitch,fallbackPitch:0}; excludes qaReadonlyDiag.ts:282-294 resolveCam fallback (body yaw + pitch 0). Product-marked cameraYawSource=\"camera\" also accepted.",
+    "surfaceRule": "candidate region must lie right half of calibrated screen, width>=maxStepPx+2, four probes (left/right anchor, left/right step at y-center) hit elementFromPoint with dataTctl=null, insideButton/insideInteract/insideDialogue=false; viewport css*dpr must match calibrated physical screen",
+    "options": {
+      "maxAgeMs": 2500,
+      "readTransportUpperMs": 300,
+      "readTimeoutMs": 2000,
+      "recordTimeoutMs": 1500,
+      "dragTimeoutMs": 1500,
+      "dragDurationMs": 80,
+      "maxSteps": 8,
+      "maxTotalDragPx": 1000,
+      "maxStepPx": 150,
+      "maxDurationMs": 20000,
+      "releaseTimeoutMs": 1500,
+      "cameraToleranceRad": 0.08,
+      "actorToleranceRad": 0.2
+    },
+    "realDeviceEvidence": {
+      "runs": [
+        "face-action-20261220-002",
+        "face-action-20261220-003",
+        "row012014-20261220-022643-3325",
+        "row012014-20261220-022817-4143"
+      ],
+      "summary": "standalone face runs: gain -0.003375 rad/device-px, 5 drags 533px, camera/actor error -0.000474 rad, release verified, forwards 0->0. Integrated spec run row012014-20261220-022643-3325: S2 already-at-stand resume -> S2b face passed (4 drags 341px, gain -0.003905 rad/px, desiredYaw 2.5943, camera/actor error -0.0343 rad, R-FACE-SOURCE/ALIGN/TOUCH/CLEANUP all passed, owned QA/CDP forwards removed verified, scrcpy closed). Run row012014-20261220-022817-4143: full S3 state machine executed through broker-reachable -> entry-ready -> open-requested -> dialogue-open(closed-to-open, speaker 烙印经纪人) -> typing -> answer-ready(行吧……) -> answer-requested -> outcome-observed(dialogue closed); two delivered+released taps; story oracle unusable before/after -> dialogue-action-observed/oracle-invalid: story-outcome-unverified; R-REACH/R-A2/R-ANSWER/R-CLEANUP passed, R-KOL unverified; cleanup/productLogs verified.",
+      "note": "Integrated spec S2b and S3 now execute on real device even when current APK storyStart is oracle-invalid; UI-only dialogue is never marked passed."
+    },
+    "remainingGaps": [
+      "No approved real-watermark screenshot redactor: 06-face-aligned and 03-05 remain unverified metadata only.",
+      "Real-device coverage is limited to the current tattooist stance with camPitch=0.2; other scenes/layouts/camera pitches and mid-drag abort/timeout/UP-failure paths remain unverified on device.",
+      "Current APK story oracle lacks kol/stats/authoritative: R-KOL stays unverified and overall status remains oracle-invalid even after UI dialogue completes; ROW-013/014 remain not-run.",
+      "Production actionProvider in row-012-014-action-provider.mjs remains null; spec calls shared stage/dialogue state machine directly."
+    ]
+  },
+  "faceAssertions": [
+    {
+      "id": "R-FACE-SOURCE",
+      "originalExpectation": "相机 yaw 来自真实相机角而非角色 yaw 回退",
+      "pcAssertion": "面向算法要求 camera-only 来源",
+      "androidSource": "QA raw /__qa/status player.camYaw/camPitch + adapter camera-observed proof",
+      "operator": "cameraYawSource===\"camera-observed\" && proof.verified && |camPitch|>1e-4 && fallbackPitch===0",
+      "threshold": "resolveCam fallback returns pitch 0; no mock label",
+      "status": "implemented-verified-offline-and-real-device-spec-s2b"
+    },
+    {
+      "id": "R-FACE-ALIGN",
+      "originalExpectation": "相机与角色身体朝向 tattooist 且满足容差",
+      "pcAssertion": "面向完成",
+      "androidSource": "face-action.mjs evaluateFacing + same-session QA readback",
+      "operator": "facingVerified && cameraAligned && actorAligned && |cameraError|<=0.08 && |actorError|<=0.2",
+      "threshold": "camera tolerance 0.08 rad; body tolerance 0.20 rad",
+      "status": "implemented-verified-offline-and-real-device-spec-s2b"
+    },
+    {
+      "id": "R-FACE-TOUCH",
+      "originalExpectation": "真实触控拖动与校准/方向/预算符合合同",
+      "pcAssertion": "真实触控或已对齐无需触控",
+      "androidSource": "face-action-stage.mjs + device/walk-touch.mjs scrcpy drag + face-events.jsonl",
+      "operator": "steps===0 || (calibration.dxPx===40 && finite non-zero gain && touchRequests===steps && totalDragPx in (0,1000] && released && !unresolved)",
+      "threshold": "safe right-half region with 4 clear probes; no yaw write/GM",
+      "status": "implemented-verified-offline-and-real-device-spec-s2b"
+    },
+    {
+      "id": "R-FACE-CLEANUP",
+      "originalExpectation": "触控释放与 S2b 资源清理",
+      "pcAssertion": "关闭/收尾不重复点击；资源释放",
+      "androidSource": "faceToTarget release + owned QA/CDP forward cleanup + scrcpy close",
+      "operator": "released===true && !unresolved && forwards.status===\"verified\" && touch closed (if opened)",
+      "threshold": "only this run forwards removed; cleanup failure cannot pass",
+      "status": "implemented-verified-offline-and-real-device-spec-s2b"
+    }
+  ],
+  "runtimeLogSupplement": {
+    "implementedIn": "android/device/story-log-supplement.mjs + specs/ROW-012-014.spec.mjs readStoryStart + device/qa-story.mjs partial",
+    "behavior": "When the QA story oracle is unusable, the spec records a non-authoritative QA partial (guide.done/step only; kol/stats missing) and probes bounded client runtime logs (rn_boot.log tail + tag-filtered logcat) for story markers; matches are counts only and never satisfy or upgrade the oracle (satisfiesOracle:false).",
+    "realDeviceEvidence": "run row012014-20261220-024720-bc08: partial.guideDoneBefore/After=[\"prison_talk\"], kol/spit/escaped null, guideAuthoritative=false; rn_boot.log 1037 lines/95345 bytes and logcat 88 lines/12610 bytes matched 0 story markers; supplement.status=not-found; oracle stayed oracle-invalid.",
+    "conclusion": "Client runtime logs do not carry authoritative guide.flags.kol/player.stats/guide.done; they cannot replace the story oracle. Only product QA/API projection changes (or server-side authoritative read) can supply R-KOL.",
+    "screenshotFallback": {
+      "implemented": "captureScreenshotEvidence rawDir opt-in via RN_ANDROID_RAW_SCREENSHOTS=1 in ROW-012-014.spec.mjs takeScreenshot",
+      "behavior": "saves raw PNG locally under runDir/raw-screenshots only when explicitly enabled; entry stays status=unverified, redaction.localOnly=true, file recorded; screenshot gate remains unverified/missing (never pass); default without flag persists nothing",
+      "realDeviceRun": "row012014-20261220-025151-f56c saved 00/01/02/03/04/06 raw PNGs under .reports/runs/<id>/raw-screenshots (1.56–1.69 MB each); 04-dialogue-open visually verified to show speaker 烙印经纪人, line 砸场了没有，还是对着镜头怂了？, options 我可不是听人摆布的跟班！/这就过去。 matching QA; raw images contain watermark/debug overlay and stay in ignored private run dir only"
+    }
+  },
+  "interfaceFirstRealDeviceEvidence": {
+    "run": "row012014-20261220-024720-bc08",
+    "result": "S2 already-at-stand verified; S2b face passed (steps=0, aligned); S3 interface mode QA-only (sources.dom=false), entry source qa-interface rect=null, overlay ctl.interact sent=true -> dialogue opened closed-to-open speaker 烙印经纪人 with QA answers/optionsVisible; current story already ahead (answers 2 non-firstTalk), expected 行吧…… not found -> precondition-failed; cleanup sent close_panel sent=true, dialogueLeftOpen=false, touchRequests=0, interfaceRequests=1, forwards verified, productLogs verified.",
+    "note": "This validated QA-only + overlay interface open/close with zero DOM and zero touch; first-talk answer selection was previously validated with QA+DOM/tap and remains available as fallback; story advanced so firstTalk answer not present now."
+  },
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "PC 冒烟 test/specs/ROW-012-014.spec.mjs 的中文业务步骤与 result.shots 业务标签；移动端差异：不做餐盘长按 E/回话构造节点，首次对话后直接步行到快艇码头乘艇，PC 专属步骤以 skipped/not-run 显式标注口径，不伪造通过。",
+    "steps": [
+      {"name": "剧情前置：重置到起点 + 进入红名号", "evidenceRefs": ["S0", "S1", "gates.intro", "gates.storyStart"]},
+      {"name": "与烙印经纪人交谈（走位与面向）", "evidenceRefs": ["S2", "S2b", "S3", "gates.walk", "gates.face", "gates.row012"]},
+      {"name": "餐盘长按踢翻（移动端不适用）", "evidenceRefs": ["S3.stages.tray-hold"]},
+      {"name": "回话（移动端不适用）", "evidenceRefs": ["S3.stages.reply"]},
+      {"name": "快艇码头乘艇离开", "evidenceRefs": ["S3b", "gates.dock", "gates.dockFace", "gates.boat"]},
+      {"name": "到达火烈鸟礁", "evidenceRefs": ["S3b", "gates.motel"]}
+    ],
+    "shots": [
+      {"name": "00-scene-ready.png", "label": "场景就绪（重置后）", "requires": {"intro": "verified"}},
+      {"name": "02-broker-arrival.png", "label": "到达烙印经纪人", "requires": {"walk": "verified"}},
+      {"name": "04-dialogue-open.png", "label": "与烙印经纪人交谈（对话首帧）", "requires": {"row012": ["passed", "dialogue-action-observed"]}},
+      {"name": "07-dock-arrival.png", "label": "到达快艇码头", "requires": {"dock": "verified"}},
+      {"name": "08-boat-dialog.png", "label": "快艇码头乘艇面板", "requires": {"dockFace": "verified"}},
+      {"name": "09-motel-arrived.png", "label": "到达火烈鸟礁", "requires": {"motel": "verified"}}
+    ]
+  },
+  "screenshotsFallbackNote": "Raw screenshots are local-only unredacted debug evidence; never attach/share them and never mark screenshot gate verified without an approved redactor."
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-099",
+  "spec": "ROW-099.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-099/case.json",
+  "expected": [
+    "受击扣血（HP/护甲下降），出现 damage/hurt 事件",
+    "maskUp 被非致命受击立即打断（action=null、读条消失），identity 不提前变 criminal",
+    "打断后可重新按 T 再次戴面具并完成",
+    "完成后 identity=criminal、masked=true"
+  ],
+  "assertions": [
+    { "id": "A1", "expectedIndex": 0, "kind": "hard", "oracle": "hp", "op": "gt", "value": 0, "specLocation": "ROW-099.spec.mjs:302", "evidence": "HP+护甲下降量 > 0（权威状态，entities.ts:221/226；GM 自伤见 tools.ts:491-518）" },
+    { "id": "A2", "expectedIndex": 0, "kind": "info", "oracle": "damage.events", "op": "gt", "value": 0, "specLocation": "ROW-099.spec.mjs:303", "evidence": "damage/hurt 事件计数（本地/联机 emit 路径依赖，仅记录不判失败）" },
+    { "id": "A3", "expectedIndex": 1, "kind": "hard", "oracle": "action.gone", "op": "eq", "value": null, "specLocation": "ROW-099.spec.mjs:305", "evidence": "maskUp 被受击打断：2026-12-09 commit c9212b8e74 起 maskUp 移出 KEEP_ON_HIT（combat.ts:554-567），非致命受击立即 cancelAction（原因「受击，戴面具已中断」）" },
+    { "id": "A4", "expectedIndex": 1, "kind": "hard", "oracle": "identity", "op": "eq", "value": "civilian", "specLocation": "ROW-099.spec.mjs:306", "evidence": "受击瞬间 identity 仍 civilian（done 才 putOnMask）" },
+    { "id": "A5", "expectedIndex": 1, "kind": "hard", "oracle": "hud.action", "op": "eq", "value": false, "specLocation": "ROW-099.spec.mjs:312", "evidence": "打断后读条消失（PC `.rn-pc-action-progress-bar` hidden / Mobile `.hud-action.on`，见 flows/mask.mjs）" },
+    { "id": "A6", "expectedIndex": 2, "kind": "hard", "oracle": "action.kind", "op": "eq", "value": "maskUp", "specLocation": "ROW-099.spec.mjs:324", "evidence": "打断不锁死：重新按 T 再次进入 maskUp" },
+    { "id": "A7", "expectedIndex": 3, "kind": "hard", "oracle": "identity", "op": "eq", "value": "criminal", "specLocation": "ROW-099.spec.mjs:345", "evidence": "重新完成后 identity=criminal" },
+    { "id": "A8", "expectedIndex": 3, "kind": "hard", "oracle": "masked", "op": "eq", "value": true, "specLocation": "ROW-099.spec.mjs:346", "evidence": "ch.masked（location.ts:3202）" }
+  ],
+  "skip": [
+    { "kind": "scene", "when": "环境初始化失败（剧情/场景/travel 无法建立）" },
+    { "kind": "scene", "when": "当前不在目标场景（locId=roam，迈阿密）" },
+    { "kind": "state", "when": "identity 复位普通游客失败 / 起始 identity 非 civilian" },
+    { "kind": "input", "when": "开阔点/站位未命中（open-spot/tpToPoint）" },
+    { "kind": "input", "when": "按 T 未进入 maskUp 动作（overlay/输入门禁）" },
+    { "kind": "input", "when": "未等到 action.t>=1.0（overlay/输入门禁）" },
+    { "kind": "state", "when": "GM 自伤未生效（安全区/无敌/拘留，identity 动作前置）" },
+    { "kind": "state", "when": "自伤后角色死亡（血量基线不足）或读取状态为空，动作/身份前置不成立（alive=false）" },
+    { "kind": "input", "when": "打断后未再次进入 maskUp（overlay/输入门禁）" },
+    { "kind": "input", "when": "maskUp 未在超时内结束（overlay/输入门禁）" }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/tools.ts:491-518",
+    "game/src/core/world/combat.ts:549-567",
+    "game/src/core/systems/player.ts:744-762",
+    "game/src/core/world/entities.ts:221,226",
+    "game/server/gamesvr/room.ts:4492-4508",
+    "test/flows/gm.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-099-summary + result.json",
+    "screenshots": ["00-env.png", "099-hit.png", "099-redo.png", "099-done.png"],
+    "logs": []
+  }
+}

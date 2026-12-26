@@ -1,0 +1,178 @@
+diff --git a/game/src/net/client.ts b/game/src/net/client.ts
+--- a/game/src/net/client.ts
++++ b/game/src/net/client.ts
+@@ -764,6 +764,14 @@
+ 	onSnapshotInvalid?: () => void;
+ 	onHalfOpen?: () => void;
+ 	private awaitingInit = false;
++
++	/** QA observer for the active local actor. Never opens a scene or exposes a wire. */
++	walkProbeGeneration(loc: LocationSim, now: number): string | null {
++		if (!this.helloReceived || this.awaitingInit || this.pendingInitLoad ||
++			this.g.loc !== loc || this.meChar() !== loc.player ||
++			this.lastSnapAtMs <= 0 || now - this.lastSnapAtMs > 750) return null;
++		return this.wireEpoch + ":" + this.initLoadGen;
++	}
+ 	private lastPoliceSnapLogAt = -1e9;
+ 	private readonly parts=new AoiParts();
+ 	private readonly queuedDeltas: Delta[] = [];
+diff --git a/game/src/render/inputMobile.ts b/game/src/render/inputMobile.ts
+--- a/game/src/render/inputMobile.ts
++++ b/game/src/render/inputMobile.ts
+@@ -1227,7 +1227,11 @@
+ 	}
+ 
+ 	/** Call before Game.tick(). */
++	walkProbeEnabled = false;
++	walkProbeInput: { yaw: number; right: number; forward: number } | null = null;
++
+ 	frame(dt: number): void {
++		this.walkProbeInput = null;
+ 		const loc = this.g.loc;
+ 		const v = this.view;
+ 		if (!loc || !v || v.loc !== loc) {
+@@ -1388,6 +1392,9 @@
+ 			const moveBlocked = (open && !mapMovement) || maskLocked;
+ 			it.mx = moveBlocked ? 0 : sin * fw - cos * st;
+ 			it.mz = moveBlocked ? 0 : cos * fw + sin * st;
++			if (this.walkProbeEnabled && !moveBlocked) {
++				this.walkProbeInput = { yaw: movementYaw, right: st, forward: fw };
++			}
+ 			// 戴面具起身前保留已有蹲姿，避免动画提前进入站姿。
+ 			it.crouch = (!open || mapMovement) && (maskLocked ? pl.crouched : this.crouchOn || held("crouchHold") === 1);
+ 			const usingItem = Boolean(pl.action?.item);
+diff --git a/game/src/ui-overlay/originalUiApp.ts b/game/src/ui-overlay/originalUiApp.ts
+--- a/game/src/ui-overlay/originalUiApp.ts
++++ b/game/src/ui-overlay/originalUiApp.ts
+@@ -100,6 +100,7 @@
+ 	};
+ 	__rnAndroidBridge?: {
+ 		supportsNativeSockets?: () => boolean;
++		walkProbeClockMs?: () => number;
+ 		postMessage: (msg: string) => void;
+ 	};
+ 	__rnEditorMobileFlowPost?: (raw: string) => void;
+@@ -1740,6 +1741,51 @@
+ 		}
+ 	};
+ 
++	const walkProbe = import.meta.env.VITE_RN_QA_WALK === "1" && hybridScene &&
++		!isAutomated && realmOrigin === "https://rn-test.zaohua.top" &&
++		Boolean(win.__rnAndroidBridge?.walkProbeClockMs) && Boolean(crypto.subtle);
++	input.walkProbeEnabled = Boolean(walkProbe);
++	let walkNext = 0;
++	let walkSeq = 0;
++	let walkBinding: {
++		online: unknown; loc: LocationSim; generation: string; subject: string;
++		scene: string; proof: string | null;
++	} | null = null;
++	const walkHex = (bytes: Uint8Array) =>
++		Array.from(bytes, n => n.toString(16).padStart(2, "0")).join("");
++	function emitWalkProbe(loc: LocationSim) {
++		if (!walkProbe) return;
++		const now = performance.now();
++		const online = controller.kernel.session.online;
++		const generation = online?.walkProbeGeneration(loc, now);
++		const subject = g.openid;
++		if (!online || !generation || !subject) return;
++		if (!walkBinding || walkBinding.online !== online || walkBinding.loc !== loc ||
++			walkBinding.generation !== generation || walkBinding.subject !== subject) {
++			const scene = walkHex(crypto.getRandomValues(new Uint8Array(16)));
++			const binding = { online, loc, generation, subject, scene, proof: null as string | null };
++			walkBinding = binding;
++			void crypto.subtle.digest("SHA-256", new TextEncoder().encode(scene + "\n" + subject))
++				.then(digest => { binding.proof = walkHex(new Uint8Array(digest)); })
++				.catch(() => { if (walkBinding === binding) walkBinding = null; });
++		}
++		if (now < walkNext || !walkBinding.proof) return;
++		const t = win.__rnAndroidBridge?.walkProbeClockMs?.() ?? 0;
++		if (!(t > 0)) return;
++		walkNext = now + 50;
++		const p = loc.player;
++		const intent = input.walkProbeInput;
++		const degrees = (intent?.yaw ?? viewProxy.yaw) * 180 / Math.PI;
++		postNativeBridge({
++			type: "qa_walk_sample", v: 1, scene: walkBinding.scene, proof: walkBinding.proof,
++			map: loc.def.id, actor: p.id, seq: ++walkSeq, t, x:p.x, y:p.y, z:p.z,
++			vx:p.vx, vz:p.vz, yaw:((degrees + 180) % 360 + 360) % 360 - 180,
++			right: intent?.right ?? 0, forward: intent?.forward ?? 0,
++			active: Boolean(intent && host3dWorldReady && !document.hidden && !panels.isOpen &&
++				!p.vehicle && p.hp > 0),
++		});
++	}
++
+ 	const stepOneFrame = (dtSec: number) => {
+ 		if (hybridFrozen) return;
+ 		if (hybridScene) {
+@@ -1781,6 +1827,7 @@
+ 		const loc = controller.kernel.location;
+ 		if (loc) {
+ 			postNativeBridgeRaw(`{"type":"bin_frame","b64":"${u8ToBase64(bin)}"}`);
++			emitWalkProbe(loc);
+ 			const pose = controller.kernel.getLastCameraPose();
+ 			if (loc.fx.length > 0) {
+ 				const fx = loc.fx;
+diff --git a/unity/Assets/Plugins/Android/RnAndroidWebViewBridge.java b/unity/Assets/Plugins/Android/RnAndroidWebViewBridge.java
+--- a/unity/Assets/Plugins/Android/RnAndroidWebViewBridge.java
++++ b/unity/Assets/Plugins/Android/RnAndroidWebViewBridge.java
+@@ -689,7 +689,47 @@
+         return "application/octet-stream";
+     }
+ 
++    private boolean walkProbeAllowed() {
++        return alive && (activity.getApplicationInfo().flags &
++                android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
++                && "https://rn-test.zaohua.top".equals(remoteAssetOrigin);
++    }
++
++    @SuppressWarnings("deprecation")
++    private void emitWalkProbe(JSONObject in) throws org.json.JSONException {
++        if (!walkProbeAllowed()) return;
++        long sample = in.getLong("t");
++        long age = android.os.SystemClock.elapsedRealtime() - sample;
++        if (age < 0 || age > 100) return;
++        String scene = in.getString("scene");
++        String proof = in.getString("proof");
++        String map = in.getString("map");
++        if (in.getInt("v") != 1 || !scene.matches("[0-9a-f]{32}")
++                || !proof.matches("[0-9a-f]{64}") || !map.matches("[A-Za-z0-9_-]{1,48}")) return;
++        JSONObject line = new JSONObject();
++        line.put("v", 1);
++        line.put("scene", scene);
++        line.put("proof", proof);
++        line.put("map", map);
++        line.put("actor", in.getInt("actor"));
++        line.put("seq", in.getLong("seq"));
++        line.put("t", sample);
++        for (String key : new String[] {"x", "y", "z", "vx", "vz", "yaw", "right", "forward"}) {
++            line.put(key, in.getDouble(key));
++        }
++        android.graphics.Point display = new android.graphics.Point();
++        activity.getWindowManager().getDefaultDisplay().getRealSize(display);
++        line.put("w", display.x);
++        line.put("h", display.y);
++        line.put("active", in.getBoolean("active") && activity.hasWindowFocus());
++        Log.i("RnQaWalkV1", line.toString());
++    }
++
+     private final class JsBridge {
++        @JavascriptInterface
++        public long walkProbeClockMs() {
++            return walkProbeAllowed() ? android.os.SystemClock.elapsedRealtime() : 0;
++        }
+         @JavascriptInterface
+         public String callHybridService(String method, String args) {
+             try {
+@@ -723,6 +763,12 @@
+             try {
+                 JSONObject obj = new JSONObject(bodyStr);
+                 String msgType = obj.optString("type", "");
++                if ("qa_walk_sample".equals(msgType)) {
++                    if (bodyStr.length() <= 1024) {
++                        try { emitWalkProbe(obj); } catch (Exception ignored) {}
++                    }
++                    return;
++                }
+                 if ("bin_frame".equals(msgType)) {
+                     handleBinaryFrame(obj.optString("b64", ""));
+                     return;

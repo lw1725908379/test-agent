@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-038",
+  "spec": "RN-038.spec.mjs",
+  "sourceSpec": "test/specs/ROW-216.spec.mjs",
+  "expected": [
+    "主城普通游客与警局前台交互选择开始执勤，选一档装备并确认后身份转为执勤警察，获得配发装备与警车，教程外个人装备被暂存"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "实时枚举到 policedesk，世界菜单含 duty 且普通游客时未被 blocked",
+      "kind": "hard",
+      "oracle": "QA /__qa/entities(kind=policedesk) + /__qa/ui hudMenu.options[{id,blocked}]",
+      "op": "verified",
+      "evidence": "police/index.ts:2544-2594 deskOptions 由 joinPoliceBlock 生成 duty.blocked；不写死 desk id/坐标，按 dist2d 取最近可交互点"
+    },
+    {
+      "id": "A2",
+      "expected": "真实触控 duty 后打开 policeEquip，面板有可选 preset 卡与可用 primary 确认",
+      "kind": "hard",
+      "oracle": "scene-dom policeEquip.cards[].selectRect + actions[kind=primary].rect/disabled",
+      "op": "verified",
+      "evidence": "ui-mobile/panels/policeEquip.ts:165 registerPanel；ui-components/mobile/police/police-equip-view/index.ts:288-295 data-rn-component/loadout-card/.rn-pev-action-slot[data-action-kind]"
+    },
+    {
+      "id": "A3",
+      "expected": "点击确认后 QA player.identity=police",
+      "kind": "hard",
+      "oracle": "QA /__qa/status player.identity",
+      "op": "verified",
+      "evidence": "police/index.ts:2773-2830 joinPolice/startDuty setIdentity(g,\"police\")；location.ts:4197 syncPlayer 投影到 player.faction"
+    },
+    {
+      "id": "A4",
+      "expected": "配发装备进入武器槽且场内出现警车",
+      "kind": "hard",
+      "oracle": "scene-dom weaponSlots + QA /__qa/entities(includeVehicles) defId",
+      "op": "verified",
+      "evidence": "loadout.ts outfit/issueKit/refillAmmo；patrolCars.ts issuePatrolCar；data/police.ts:367 patrol 配发 dp9_mk1 与 police_car_1"
+    },
+    {
+      "id": "A5",
+      "expected": "本轮入职的账号在收尾走产品结束执勤恢复 civilian",
+      "kind": "hard",
+      "oracle": "QA player.identity + policeDuty 确认触控",
+      "op": "verified",
+      "evidence": "police/index.ts:331-350 endShift/finishShift/restore；ui/panels/policeDesk.ts:55-125 policeDuty 确认=police.endShift。复用已在执勤账号时不重复下班，记录 reusedDuty"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "用户 RN-038 原表 + PC ROW-216（前台开始执勤/选装备）。移动端无 E 键，菜单与面板全部真实触控；身份以 QA player.identity 为权威，配发以武器槽与场内警车交叉验证。GM 不发物品。",
+    "steps": [
+      {"name": "进入迈阿密并归一为步行状态", "evidenceRefs": ["S1", "gates.entry", "gates.onFoot"]},
+      {"name": "与警局前台交互读到开始执勤", "evidenceRefs": ["S2", "gates.desk", "gates.deskMenu"]},
+      {"name": "选择一档装备并确认", "evidenceRefs": ["S3", "gates.equipPanel"]},
+      {"name": "确认身份转为执勤警察且配发到位", "evidenceRefs": ["S4", "gates.onDuty", "gates.issuedGear"]}
+    ],
+    "shots": [
+      {"name": "01-desk-menu.png", "label": "警局前台菜单", "requires": {"desk": "verified", "deskMenu": "verified"}},
+      {"name": "02-equip-panel.png", "label": "警用装备选择面板", "requires": {"equipPanel": "verified"}},
+      {"name": "03-on-duty.png", "label": "已转为执勤警察", "requires": {"onDuty": "verified", "issuedGear": "verified"}}
+    ]
+  }
+}

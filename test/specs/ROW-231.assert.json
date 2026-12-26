@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-231",
+  "spec": "ROW-231.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0303 前置为城内普通游客；游客按 M 本地地图打开（panelMap/rootVis/player:me）、标记总数>0、无警务专属越权标记（alarm/backup/police-car/radar；hasRadio 时排除 radar）；地图 DOM 已打残留探针 data-rn-stale-probe >0",
+    "真实按 M/Esc 关闭地图成功（panelMap=false/rootVis=false，失败 panel API 兜底记 via）；产品 T 戴面具切换红名完成（identity=criminal & masked=true，失败回退 GM 记 method）",
+    "再次按 M 重新打开地图：旧游客 DOM 残留探针数=0、标记按当前劫匪身份刷新（player:me、总数>0）、无警务专属越权标记；记录游客/劫匪两次标记集合差异（onlyCivilian/onlyCriminal）",
+    "行状态 executed 且 skippedRows=[]；收尾恢复普通游客身份与锁血基线",
+    "证据完整：5 张约定截图全部存在且 >1KB"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(roam) 失败或场景初始化异常（scene：locId/locKind/场景）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败；真实按 M/Esc 开关地图与 panel API 兜底均失败；地图面板未就绪（input：ensureInput/菜单/面板）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "初始身份非普通游客/被铐/已投降/拘留中；锁血守卫未就绪；游客地图为空图；戴面具/身份切换失败（identity 非 criminal 或 masked=false）；劫匪重开地图为空图（state：identity/面具/状态前置不足）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-231.spec.mjs:237",
+      "evidence": "screenshot:00-env.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-231.spec.mjs:238",
+      "evidence": "screenshot:01-civilian-map.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-231.spec.mjs:239",
+      "evidence": "screenshot:01-civilian-map.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-231.spec.mjs:240",
+      "evidence": "screenshot:01-civilian-map.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-231.spec.mjs:241",
+      "evidence": "screenshot:01-civilian-map.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-231.spec.mjs:242",
+      "evidence": "screenshot:01-civilian-map.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-231.spec.mjs:243",
+      "evidence": "screenshot:02-criminal-identity.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-231.spec.mjs:244",
+      "evidence": "screenshot:03-criminal-map.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-231.spec.mjs:245",
+      "evidence": "screenshot:03-criminal-map.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-231.spec.mjs:246",
+      "evidence": "screenshot:03-criminal-map.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-231.spec.mjs:247",
+      "evidence": "screenshot:03-criminal-map.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-231.spec.mjs:248",
+      "evidence": "screenshot:03-criminal-map.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-231.spec.mjs:255",
+      "evidence": "steps"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-231.spec.mjs:256",
+      "evidence": "steps"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-231.spec.mjs:257",
+      "evidence": "screenshot:04-restored.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-231.spec.mjs:262",
+      "evidence": "steps"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-env.png",
+        "01-civilian-map.png",
+        "02-criminal-identity.png",
+        "03-criminal-map.png",
+        "04-restored.png"
+      ],
+      "specLocation": "ROW-231.spec.mjs:263",
+      "evidence": "screenshot:04-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "01-civilian-map.png",
+      "02-criminal-identity.png",
+      "03-criminal-map.png",
+      "04-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname @ e33eb722bb（只读源码）",
+    "shared/dictionaries/*.json"
+  ]
+}

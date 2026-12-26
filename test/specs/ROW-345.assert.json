@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-345",
+  "spec": "ROW-345.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0190 在火烈鸟礁跨海港口大桥菜单选择「前往迈阿密海滨特区」：菜单项存在、文本匹配、blocked=null、selectedId=roam",
+    "RN-1127-0190 按住交互键启动 exit_w 读条动作，并观测到读条完成/加载屏/页面导航至少一项转场证据",
+    "RN-1127-0190 加载完成进入迈阿密海滨特区（locId=roam、loading 不可见、pending 清）且身份为普通游客 civilian",
+    "RN-1127-0190 记录实际落点与片区：玩家坐标/是否在车内布尔已记录；最近 miami_enter_* 入口组距离≤15m（不预设具体入口组）；片区名非空",
+    "RN-1127-0190 行状态 executed、skippedRows=[]、证据截图齐全 >1KB 且清单一致"
+  ],
+  "skip": [],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地",
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "includes",
+      "value": "前往迈阿密海滨特区",
+      "specLocation": "ROW-345.spec.mjs:295",
+      "evidence": "screenshot:01-exit-menu.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.blocked",
+      "op": "eq",
+      "value": null,
+      "specLocation": "ROW-345.spec.mjs:296",
+      "evidence": "screenshot:01-exit-menu.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "eq",
+      "value": "roam",
+      "specLocation": "ROW-345.spec.mjs:297",
+      "evidence": "screenshot:01-exit-menu.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "action.kind",
+      "op": "eq",
+      "value": "exit_w",
+      "specLocation": "ROW-345.spec.mjs:298",
+      "evidence": "screenshot:02-cast.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-345.spec.mjs:299",
+      "evidence": "screenshot:02-cast.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "roam",
+      "specLocation": "ROW-345.spec.mjs:300",
+      "evidence": "screenshot:03-arrived-roam.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "loading",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-345.spec.mjs:301",
+      "evidence": "screenshot:03-arrived-roam.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "identity",
+      "op": "eq",
+      "value": "civilian",
+      "specLocation": "ROW-345.spec.mjs:302",
+      "evidence": "screenshot:03-arrived-roam.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-345.spec.mjs:303",
+      "evidence": "screenshot:04-landing-recorded.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-345.spec.mjs:304",
+      "evidence": "screenshot:04-landing-recorded.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-345.spec.mjs:305",
+      "evidence": "screenshot:04-landing-recorded.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-345.spec.mjs:306",
+      "evidence": "steps"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-345.spec.mjs:307",
+      "evidence": "steps"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-345.spec.mjs:308",
+      "evidence": "screenshot:05-restored.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-env.png",
+        "01-exit-menu.png",
+        "02-cast.png",
+        "03-arrived-roam.png",
+        "04-landing-recorded.png",
+        "05-restored.png"
+      ],
+      "specLocation": "ROW-345.spec.mjs:309",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "01-exit-menu.png",
+      "02-cast.png",
+      "03-arrived-roam.png",
+      "04-landing-recorded.png",
+      "05-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/game/src/core/locations/motelV2.ts:139-142",
+    "D:/codes/redname/game/src/core/systems/drops.ts:609-611,840-889",
+    "D:/codes/redname/game/src/core/systems/travel.ts:145-190",
+    "D:/codes/redname/game/src/core/locations/miami.ts:24-35",
+    "D:/codes/redname/game/src/core/systems/city/index.ts:466-486",
+    "D:/codes/redname/game/src/core/data/cityMaps.ts:10-30,74-81",
+    "D:/codes/redname/game/src/core/locations/miami-city.ts:897-906",
+    "D:/codes/redname/game/src/core/locations/worldOpening.ts:11-20",
+    "D:/codes/redname/game/src/net/host.ts:1408-1419",
+    "test/flows/g6-dev-g6-05.mjs",
+    "test/flows/g6-dev-g6-01.mjs",
+    "test/flows/b00-dev-b00-03.mjs"
+  ]
+}

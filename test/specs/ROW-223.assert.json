@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-223",
+  "spec": "ROW-223.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0278：射杀已投降者的处罚回归：玩家执勤巡警对已投降 camper 真实开火击杀生效（目标死亡）；出现处罚提示（「违规攻击投降嫌犯：无赏金，已记拘留点数」与「攻击已投降嫌犯 +16」）；处罚落库：shift.warnings+1、shift.kills 不变、shift.earnings 增量=0（无击杀赏金）、detention.points +16（surrenderingRobber=16；旧「停职」已由 GDD-5A 统一为拘留点数单轨）",
+    "RN-1127-0279：收下贿赂金额与双方一致（单账号双端分段执行）：A 段巡警端 bribeOffer 面板出现 AI 报价 X（金额>0 且 BRIBE.step 整档）、accept 文案含 $X，真实点击收下→目标消失、面板关闭、本班收入 shift.earnings 增加 X；B 段劫匪端逮捕令面板显示「贿赂 $X」（uiAmount>0 且 deposit≥X），真实点击后 AI 巡警接受→银行存款减少 X（现金不变）且 bribe 结算屏「巡警 X 收下了 $X 买路钱…背包物品与装备均已保留」金额一致、背包/装备未被没收（双真人同笔对账记 limitation）",
+    "RN-1127-0280：受贿后放行身份恢复：真实点击 bribe-exit 确认放行→加载完成落点=旅馆 motel、角色存活、cuffed/surrendered 清除、identity=free（联机 hub，源码 host enterHome externalCycle）、装备 5 槽与背包保留、存款保持已扣 X 不返还",
+    "证据截图完整且 >1KB：00-surrendered-target.png、01-shot-surrendered.png、02-bribe-offer-cop.png、03-bribe-accepted-cop.png、04-before-bribe-robber.png、05-bribe-accepted-robber.png、06-after-bribe-motel.png"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(roam) 失败/无法进入 roam 城市场景（场景/剧情初始化失败）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败；世界交互站位/菜单未就绪；面板/按钮点击失败；开火枪线/切武器失败（input：焦点/菜单/站位/枪线）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "初始身份非普通游客/被铐/已投降/拘留中；锁血守卫未就绪；GM 身份切换/刷警/刷敌失败；目标未按喊话投降；基线拘留点数过高；上铐/逮捕令/行贿面板未出现；产品 GM deposit 构造银行账户后仍未开户或存款不足最低整档；行贿未被 AI 接受（state：identity/menu/送监链前置不足）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-223.spec.mjs:485",
+      "evidence": "screenshot:01-shot-surrendered.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-223.spec.mjs:487",
+      "evidence": "screenshot:01-shot-surrendered.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-223.spec.mjs:491",
+      "evidence": "screenshot:03-bribe-accepted-cop.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-223.spec.mjs:493",
+      "evidence": "screenshot:05-bribe-accepted-robber.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-223.spec.mjs:498",
+      "evidence": "screenshot:06-after-bribe-motel.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-223.spec.mjs:500",
+      "evidence": "screenshot:06-after-bribe-motel.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-223.spec.mjs:511",
+      "evidence": "steps"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-surrendered-target.png",
+        "01-shot-surrendered.png",
+        "02-bribe-offer-cop.png",
+        "03-bribe-accepted-cop.png",
+        "04-before-bribe-robber.png",
+        "05-bribe-accepted-robber.png",
+        "06-after-bribe-motel.png"
+      ],
+      "specLocation": "ROW-223.spec.mjs:512",
+      "evidence": "screenshot:06-after-bribe-motel.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-surrendered-target.png",
+      "01-shot-surrendered.png",
+      "02-bribe-offer-cop.png",
+      "03-bribe-accepted-cop.png",
+      "04-before-bribe-robber.png",
+      "05-bribe-accepted-robber.png",
+      "06-after-bribe-motel.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/game/src/core/systems/police/index.ts:776-895,898-930,2987-3031（offerBribe/takeBotBribe/surrenderOrShout/shout、copKilled/recordPoliceKill：warnings++、pay illegal_kill 0、toast）",
+    "D:/codes/redname/game/src/core/systems/detention.ts:152-195; core/data/detention.ts; shared/dictionaries/police-identity-rules.json#detention.points.surrenderingRobber=16（攻击已投降嫌犯+16 拘留点数）",
+    "D:/codes/redname/game/src/core/systems/police/custodySettlement.ts:186-210（bribeDemand/botBribeOffer）；custodyState.ts:164-207（arrestView/nextBribeMin/bribeBlock 仅银行存款）",
+    "D:/codes/redname/game/src/backend/remote/gm.ts:21-25,246 与 D:/codes/redname-server/services/admin/internal/service/gm/economy.go:350-357,422-448（GM 命令 deposit → economy.gm.apply/GM_COMMAND_KIND_DEPOSIT 开户并入账，B 段前置构造）",
+    "D:/codes/redname/game/src/core/systems/police/human.ts:233-254,309-362,593-612（showOffers/answerBribe/finishBribe/confirmBribeExit）",
+    "D:/codes/redname/game/src/core/data/notices.ts:88-107（DOWN_SCREEN.arrested、bribeTitle「贿赂」、bribeEscaped「巡警 X 收下了 $X 买路钱…背包物品与装备均已保留」）",
+    "D:/codes/redname/game/src/ui/panels/policeCustody.ts:54-160,253-430; ui-components/web/police/{arrest-dialog,bribe-offer-dialog}（arrest-dialog/bribe-offer-dialog DOM、data-role=accept/reject/surrender/bribe、rn-pc-amount-input）",
+    "D:/codes/redname/game/src/ui/hudDowned.ts:242-255（bribe-exit）；net/host.ts:344-350,2332-2337,2513,2290-2300（白名单、bribeDeparture→travel、motel identity free）",
+    "test/flows/b04-dev-b04-06.mjs（readCustodyState/waitCustody/spawnTrackedBots/pressSurrenderKey/watchCuffSequence/standAtInter/selectInterOption/clickUi/waitDownedScreen/clickDownedAction/waitArriveMotel）",
+    "test/flows/b04-dev-b04-08.mjs（shootSurrenderedCamperAndReadPenalty/takeBotBribeFromOffer/offerBribeAsRobberAndExit）",
+    "test/flows/g1-dev-g1-02.mjs、g1-dev-g1-03.mjs（readG1Targets/switchToWeaponSlot/fireG1StandingOnce/alignShotLane 真实开火）"
+  ]
+}

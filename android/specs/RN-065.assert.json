@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-065",
+  "spec": "RN-065.spec.mjs",
+  "sourceSpec": "test/specs/ROW-294.spec.mjs",
+  "expected": [
+    "出价金额从帮库冻结，前两名入围生成帮派战，未入围出价退回帮库"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "满足至少 3 名成员且在竞标窗口时出价从帮库冻结",
+      "kind": "hard",
+      "oracle": "hub members 分数 + frozen tile + gangs.placeBid",
+      "op": "verified",
+      "evidence": "game/src/core/systems/gangs/bidding.ts:13-28 placeBid/freezeBid；:19-21 minMembersToBid=3。单账号不足则 fail-closed"
+    },
+    {
+      "id": "A2",
+      "expected": "前两名入围生成帮派战",
+      "kind": "hard",
+      "oracle": "conflicts 页 wars 列表（无 QA 投影时不得编造）",
+      "op": "verified",
+      "evidence": "bidding.ts:68-80 matchBids 写入 state.wars。禁止 world.clock.advance"
+    },
+    {
+      "id": "A3",
+      "expected": "未入围出价退回帮库",
+      "kind": "hard",
+      "oracle": "gangs.withdrawBid / match 后退款",
+      "op": "verified",
+      "evidence": "bidding.ts:51-61 withdrawBid refundFrozenBid"
+    },
+    {
+      "id": "A4",
+      "expected": "收尾恢复运行前身份基线",
+      "kind": "hard",
+      "oracle": "QA /__qa/status player.identity",
+      "op": "verified",
+      "evidence": "android/flows/city-case-runtime.mjs restoreIdentityBaseline"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "冒烟 RN-065；PC ROW-294。成员<3 时执行面板与出价尝试后按 bidding.ts:19-21 记 data-precondition，不 skip。",
+    "steps": [
+      {"name": "进入迈阿密并打开帮派", "evidenceRefs": ["S1", "S3", "gates.panel"]},
+      {"name": "出价金额从帮库冻结", "evidenceRefs": ["S4", "gates.freeze"]},
+      {"name": "前两名入围生成帮派战", "evidenceRefs": ["S5", "gates.war"]},
+      {"name": "未入围出价退回帮库", "evidenceRefs": ["S5", "gates.refund"]},
+      {"name": "恢复测试前身份", "evidenceRefs": ["S5", "gates.restore"]}
+    ],
+    "shots": [
+      {"name": "01-bid-member-gate.png", "label": "商户竞标成员或冻结门禁", "requires": {"panel": "verified"}}
+    ]
+  }
+}

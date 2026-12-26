@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-332",
+  "spec": "ROW-332.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0555：按产品源码真实执行格式错误校验——隔离 context 打开 legacy ?online&backend=local&desktop=1&pcUi=pc → 主菜单出发 → onboard → 点恢复码链接；fill「abc123」并点「恢复存档并进入」→ 错误区含「请输入有效的存档恢复码（以 rt_ 开头）」（ui-shared/onlineSession.ts:11,42-44 TOKEN_RE；ui/panels/servers.ts:663-675 submitRecover 校验失败 setRecoveryError 后 return，不关面板/不提交/不写存储）；输入保留、恢复区仍在、未进入游戏、localStorage/sessionStorage robrun.online.* 快照未被覆盖；记 executed，不使用 skip",
+    "RN-1127-0556：按当前部署态与产品源码口径真实执行无效/过期恢复码尝试——真实 fill+click 格式合法的合成 rt_+32hex（TOKEN_RE 16-64hex，仅内存不落盘）→ ≤20s 观察并如实记录反馈分类（server-recovery-rejected / connection-failed / no-feedback）与提示原文；硬校验客户端不拒绝合法形状、提交后面板关闭（servers.ts:671）、未进入游戏、local/session 凭据不被覆盖（main.ts:1413-1414 allowOverwriteLocal、onlineSession.ts:98-114）；legacy /game-ws 404、无 GM/Admin/产品接口铸造有效码时记 no-feedback 与限制，不伪造 toast、不改断言口径、不 skip",
+    "RN-1127-0557：按当前源码可执行口径真实执行清档后旧码失效——关闭旧隔离窗口 → 新隔离 context 在 onboard 时按 clearAllOnlineSlotStorage 语义清本地 robrun.online.*（onlineSession.ts:170-177；resetOnlineCharacterAndReload :149-159 同）→ 复核恢复码入口可达且不继承旧凭据 → 再提交 0556 的旧形状恢复码 → 硬校验未进入游戏、local/session 凭据守恒、无 local token/name/session recover；服务端角色档案清档/销毁账号不可逆且无 GM/Admin/产品接口，限制与旧 CSV 差异落盘，不伪造服务端清档结论、不 skip",
+    "零 skip 与证据：三行全部 executed 且 skippedRows=[]、无 test.skip/data-precondition；6 张截图 00-realm-entry.png、01-recovery-ui.png、02-invalid-format.png、03-invalid-code.png、04-after-wipe.png、99-restored.png 均 >1KB 且清单一致；落盘 legacyCsvDiff/limitations/源码事实；全部隔离 context 在 finally 关闭，不触碰 lane 登录态/不打印恢复码原文"
+  ],
+  "skip": [],
+  "assertions": [
+    { "id": "A1", "expectedIndex": 0, "kind": "hard", "oracle": "steps", "op": "eq", "value": true, "specLocation": "ROW-332.spec.mjs:348", "evidence": "screenshot:01-recovery-ui.png" },
+    { "id": "A2", "expectedIndex": 0, "kind": "hard", "oracle": "steps", "op": "eq", "value": ["executed", "executed", "executed"], "specLocation": "ROW-332.spec.mjs:349", "evidence": "steps" },
+    { "id": "A3", "expectedIndex": 0, "kind": "hard", "oracle": "steps", "op": "eq", "value": true, "specLocation": "ROW-332.spec.mjs:350", "evidence": "screenshot:02-invalid-format.png" },
+    { "id": "A4", "expectedIndex": 0, "kind": "hard", "oracle": "steps", "op": "includes", "value": "请输入有效的存档恢复码（以 rt_ 开头）", "specLocation": "ROW-332.spec.mjs:351", "evidence": "screenshot:02-invalid-format.png" },
+    { "id": "A5", "expectedIndex": 0, "kind": "hard", "oracle": "steps", "op": "eq", "value": true, "specLocation": "ROW-332.spec.mjs:352", "evidence": "screenshot:02-invalid-format.png" },
+    { "id": "A6", "expectedIndex": 1, "kind": "hard", "oracle": "steps", "op": "eq", "value": true, "specLocation": "ROW-332.spec.mjs:354", "evidence": "screenshot:03-invalid-code.png" },
+    { "id": "A7", "expectedIndex": 1, "kind": "hard", "oracle": "steps", "op": "eq", "value": true, "specLocation": "ROW-332.spec.mjs:355", "evidence": "steps" },
+    { "id": "A8", "expectedIndex": 1, "kind": "hard", "oracle": "steps", "op": "eq", "value": true, "specLocation": "ROW-332.spec.mjs:357", "evidence": "screenshot:03-invalid-code.png" },
+    { "id": "A9", "expectedIndex": 2, "kind": "hard", "oracle": "steps", "op": "eq", "value": true, "specLocation": "ROW-332.spec.mjs:359", "evidence": "screenshot:04-after-wipe.png" },
+    { "id": "A10", "expectedIndex": 2, "kind": "hard", "oracle": "steps", "op": "eq", "value": true, "specLocation": "ROW-332.spec.mjs:360", "evidence": "steps" },
+    { "id": "A11", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": [], "specLocation": "ROW-332.spec.mjs:364", "evidence": "steps" },
+    { "id": "A12", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": true, "specLocation": "ROW-332.spec.mjs:365", "evidence": "steps" },
+    { "id": "A13", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": true, "specLocation": "ROW-332.spec.mjs:368", "evidence": "screenshot:04-after-wipe.png" },
+    { "id": "A14", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": [], "specLocation": "ROW-332.spec.mjs:373", "evidence": "steps" },
+    { "id": "A15", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": ["00-realm-entry.png", "01-recovery-ui.png", "02-invalid-format.png", "03-invalid-code.png", "04-after-wipe.png", "99-restored.png"], "specLocation": "ROW-332.spec.mjs:374", "evidence": "screenshot:99-restored.png" },
+    { "id": "A16", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": true, "specLocation": "ROW-332.spec.mjs:375", "evidence": "steps" }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-realm-entry.png",
+      "01-recovery-ui.png",
+      "02-invalid-format.png",
+      "03-invalid-code.png",
+      "04-after-wipe.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0555/0556/0557）",
+    "D:/codes/redname/game/src/ui-shared/onlineSession.ts:11,42-44,98-114,140-147,149-159,170-177（TOKEN_RE=/^rt_[0-9a-f]{16,64}$/i；isValidRecoveryToken；recordOnlineConnected recovering&&!resumed 不写 localStorage；switchOnlineTokenAndReload 格式错误文案；resetOnlineCharacterAndReload/clearAllOnlineSlotStorage 仅清本地 robrun.online.* 不删服务端档案）",
+    "D:/codes/redname/game/src/ui/panels/servers.ts:663-675,689-742（submitRecover 格式不符 setRecoveryError 后 return；合法格式 close()+{mode:recover,token}；realmIdentity 时 recoveryVisible=false；recovery label/placeholder/submit）；ui-components/web/launch/profile-onboard-view/index.ts:163-195,218-225,309-319（[data-section=recovery] input/.rn-pc-profile-onboard-err[role=alert]/恢复存档并进入 按钮）",
+    "D:/codes/redname/game/src/main.ts:1197-1230,1231-1234,1234-1417（legacy ?online&backend=local → 主菜单 → 出发 → onlineOnboard；endpoint=origin/game-ws 或 ws query；room.send ready{token}；allowOverwriteLocal=!recovering||inst.resumed；恢复失败 toast「恢复失败：恢复码无效或角色在线」）；net/host.ts:1863-1866,2050-2160,2075-2076,2121（mintToken rt_+16 字节 hex 仅 legacy host；acct.token===reqToken→resumed；recoverOnly/holds→recoveryRejected）",
+    "D:/codes/redname/game/src/player.ts:13,19-21 与 pcUiScheme.ts:6,81-83（legacy 入口须 desktop=1 关闭 online-viewport iframe 包裹、pcUi=pc 渲染 PC 建角 DOM）",
+    "部署态实测（2026-12-19，ROW-331 同源码调研）：rn-test 网关 /game-ws 与 /game-ws/matchmake/joinOrCreate/city 均 404，redname-server 无 rt_/恢复码接口，无 GM/Admin 动作可铸造有效恢复码或清空服务端角色档案 → 0556 记 no-feedback、0557 记服务端清档限制，不伪造提示/清档结论",
+    "test/flows/g5-dev-g5-21.mjs（legacyOnlineUrl 补 desktop=1&pcUi=pc；openLegacyRecoveryUi 支持 onOnboard hooks；readRecoveryUi/readOnlineStorageSnapshot/compareStorage/recoverySourceFacts）；test/flows/g5-dev-g5-22.mjs（fillRecoveryInputAndSubmit/classifyInvalidAttempt/generateSyntheticInvalidToken/maskToken/readOnlineSlotStorage/recoveryInvalidSourceFacts）"
+  ]
+}

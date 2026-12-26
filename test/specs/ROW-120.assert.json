@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-120",
+  "spec": "ROW-120.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-120/case.json",
+  "expected": [
+    "菜单打开",
+    "开锁选项不可用或提示不适用",
+    "门未打开，开锁器数量未减少"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.actions",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-120.spec.mjs:243",
+      "evidence": "menuOf 返回选项（菜单打开）"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "menu.actions",
+      "op": "notIncludes",
+      "value": "lockpick",
+      "specLocation": "ROW-120.spec.mjs:244",
+      "evidence": "专用门不提供 lockpick（普通开锁器）项（drops.ts:521-529）"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "menu.blocked",
+      "op": "match",
+      "value": "需要",
+      "specLocation": "ROW-120.spec.mjs:245",
+      "evidence": "key 项 blocked（背包里需要专用钥匙）"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "door.opened",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-120.spec.mjs:246",
+      "evidence": "按 E 后无 doorOpened（门未开）"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-120.spec.mjs:247",
+      "evidence": "door.unlocked 仍 false"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "inv.counts",
+      "op": "eq",
+      "value": "= lockBefore（运行时：开锁器数量守恒）",
+      "specLocation": "ROW-120.spec.mjs:248",
+      "evidence": "开锁器数量未减少（drops.ts:571-575 仅 ordinary+报警消耗）"
+    }
+  ],
+  "skip": [
+    {
+      "kind": "scene",
+      "when": "当前不在目标场景（locId=roam，迈阿密）"
+    },
+    {
+      "kind": "state",
+      "when": "identity 无法建立红名（门交互为红名专属）"
+    },
+    {
+      "kind": "inventory",
+      "when": "GM 发开锁器失败 / 背包无开锁器（不满足「携带普通开锁器」前置）"
+    },
+    {
+      "kind": "state",
+      "when": "无上锁的 RoomKey 专用门（door）"
+    },
+    {
+      "kind": "input",
+      "when": "找不到可交互站位（resolveStand）"
+    },
+    {
+      "kind": "state",
+      "when": "无「可站位且菜单含 key 项」的 RoomKey door"
+    }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/drops.ts:521-529",
+    "game/src/core/systems/drops.ts:571-575",
+    "game/src/core/world/location.ts:1801"
+  ],
+  "evidence": {
+    "attach": "ROW-120-summary + result.json",
+    "screenshots": [
+      "00-env.png",
+      "120-menu.png"
+    ],
+    "logs": []
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-184",
+  "spec": "ROW-184.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0010：隔离 incognito 打开 legacy 联机入口 ?online&backend=local → 主菜单点出发 → 建角页（allowLegacyNoAccount 回退，无需账号；纯客户端校验）真实键鼠清空「角色代号」输入框回读为空后点击「出发」：仍停留建角页（onlineOnboard），代号输入处错误提示可见非空（nickname.ts 至少 3 字符），加载页未出现，未进入场景且 URL 未变化，按钮未锁定「连接中…」；旧 CSV 服务器大区/默认 Drifter 差异仅记 legacyCsvDiff info",
+    "证据截图完整且 >1KB：00-onboard.png、01-empty-before-submit.png、02-empty-after-submit.png、99-restored.png；skippedRows 为空（末尾 hard 断言）",
+    "证据截图完整且 >1KB：00-onboard.png、01-empty-before-submit.png、02-empty-after-submit.png"
+  ],
+  "skip": [
+    {
+      "when": "隔离 incognito context 创建失败 / 主菜单或建角页 scene 未可见（场景未就绪，页面致命错误）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "真实键盘清空角色代号未命中或焦点被遮挡、真实点击建角页「出发」未命中（loading/overlay/焦点未就绪）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "一次性 dev 账号登录失败（dev_login 未开启/注册关闭/需激活）、一次性账号身份档案非未建角、点击主菜单出发后未进入建角页",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "includes",
+      "value": "onlineOnboard",
+      "specLocation": "ROW-184.spec.mjs:217",
+      "evidence": "screenshot:00-onboard.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-184.spec.mjs:218",
+      "evidence": "screenshot:00-onboard.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "",
+      "specLocation": "ROW-184.spec.mjs:219",
+      "evidence": "screenshot:01-empty-before-submit.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "includes",
+      "value": "onlineOnboard",
+      "specLocation": "ROW-184.spec.mjs:220",
+      "evidence": "screenshot:02-empty-after-submit.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "loading",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-184.spec.mjs:221",
+      "evidence": "screenshot:02-empty-after-submit.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-184.spec.mjs:222",
+      "evidence": "screenshot:02-empty-after-submit.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-184.spec.mjs:223",
+      "evidence": "steps"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "info",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-184.spec.mjs:224",
+      "evidence": "steps"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-184.spec.mjs:235",
+      "evidence": "steps"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-onboard.png",
+        "01-empty-before-submit.png",
+        "02-empty-after-submit.png"
+      ],
+      "specLocation": "ROW-184.spec.mjs:236",
+      "evidence": "screenshot:02-empty-after-submit.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-onboard.png",
+      "01-empty-before-submit.png",
+      "02-empty-after-submit.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/data/nickname.ts:9-31（NICKNAME_MIN=3；空名错「昵称至少需要 3 个字符」）",
+    "game/src/ui/panels/servers.ts:252-257,604-616,703-713（checkCallsign/submitCreate 空名直接 return；onCallsignInput 清错）",
+    "game/src/ui-components/web/launch/profile-onboard-view/index.ts:248-249,447; style.css:268-283（.rn-pc-profile-onboard-err[role=alert]；:empty 隐藏）",
+    "game/src/net/realmClient.ts:1509-1595,1866-1884,1976-1989,2115-2143（仅 onSubmit resolve 后继续进入加载/场景）",
+    "redname-server/services/lobby/internal/ingress/http.go:235-250; repo/account/mysql.go:204-224（/api/realm/login DevLogin 自动建号）",
+    "test/flows/b02-dev-b02-01.mjs / b02-dev-b02-04.mjs（隔离建角页前置、真实清空输入、空名提交与负面观察）"
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-251",
+  "spec": "ROW-251.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "租车 W 前进、S 倒车、A/D 转向，长按 F 下车后再上车",
+    "加速后手刹车速明显下降",
+    "撞墙受阻且不飞天",
+    "证据截图完整且每张大于 1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "action.move.dist",
+      "op": "gt",
+      "value": 0.4,
+      "specLocation": "ROW-251.spec.mjs:125",
+      "evidence": "screenshot:305-after.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "vehicle.inCar",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-251.spec.mjs:126",
+      "evidence": "screenshot:305-after.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "vehicle.inCar",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-251.spec.mjs:127",
+      "evidence": "screenshot:305-after.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "vehicle.inCar",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-251.spec.mjs:128",
+      "evidence": "screenshot:305-after.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "hud.speed",
+      "op": "gt",
+      "value": 1,
+      "specLocation": "ROW-251.spec.mjs:132",
+      "evidence": "screenshot:306-after.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "hud.speed",
+      "op": "gt",
+      "value": 0.5,
+      "specLocation": "ROW-251.spec.mjs:133",
+      "evidence": "screenshot:306-after.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "vehicle.hp",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-251.spec.mjs:137",
+      "evidence": "screenshot:307-after.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "vehicle.distance",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-251.spec.mjs:138",
+      "evidence": "screenshot:307-after.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-251.spec.mjs:144",
+      "evidence": "screenshot:z-cleanup.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-251.spec.mjs:141",
+      "evidence": "三行 rows 均须 executed"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "305-before.png",
+      "305-after.png",
+      "306-before.png",
+      "306-after.png",
+      "307-before.png",
+      "307-after.png",
+      "z-cleanup.png"
+    ],
+    "logs": []
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "test/flows/g2-dev-g2-01.mjs",
+    "D:\\codes\\redname\\game\\src\\core\\data\\vehicles.ts"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

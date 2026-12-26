@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-020",
+  "spec": "RN-020.spec.mjs",
+  "sourceSpec": "test/specs/ROW-035.spec.mjs",
+  "expected": [
+    "进城默认为普通游客且受保护：QA 接口身份 civilian，HUD 武器槽锁定/戴面具按钮语义一致；尝试持枪与开火被拦截；GM 自伤探测记录保护规则表现并完成状态回归"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "直达迈阿密后普通游客身份与 HUD 标记一致",
+      "kind": "hard",
+      "oracle": "QA /__qa/status player.identity (player.faction) + scene DOM 语义",
+      "op": "verified",
+      "evidence": "location.ts:4197 syncPlayer sets ch.faction=p.identity；q a-diag projects player.identity；DOM .touch-layer .ctl[data-tctl=fire] data-mode=mask 且 quick-weapons .wpn 全部 locked；直达路线 scenes.ts city->roam，room.ts:3216 载具生成后 Admin teleport(no y) leaveSeat+nearestFree"
+    },
+    {
+      "id": "A2",
+      "expected": "普通游客尝试持枪与开火被限制",
+      "kind": "hard",
+      "oracle": "QA /__qa/status + /__qa/ui action + scene DOM weaponSlots/fire",
+      "op": "verified",
+      "evidence": "真实触控点击武器槽与短按 fire 按钮后：QA action 保持 inactive，身份仍 civilian，武器槽保持 locked 且 selectedCount=0，fire data-mode 仍为 mask（戴面具长按模式，非开火）；GM 武器若需发放仅作 setup 并在收尾 REMOVE_ITEM include_equip 移除回读"
+    },
+    {
+      "id": "A3",
+      "expected": "GM 自伤探测完成并记录伤害保护规则表现",
+      "kind": "hard",
+      "oracle": "Admin scene.sim.apply SELF_DAMAGE + QA /__qa/status hp/identity + /__qa/ui action",
+      "op": "verified",
+      "evidence": "combat.ts damage/canDamage：isProtectedCivilian 仅在 by 为其他角色时拦截伤害；GM self_damage 走 by=null 调试路径。记录 hpBefore/hpAfter/hpDrop/protectionIntercepted 与身份保持 civilian，不以固定预期伪造结果"
+    },
+    {
+      "id": "A4",
+      "expected": "自伤探测后状态回归：HP 回满、身份恢复基线、GM 生成武器移除",
+      "kind": "hard",
+      "oracle": "Admin SIM_COMMAND_KIND_HEAL + IDENTITY + REMOVE_ITEM 回执与 QA/DOM 回读",
+      "op": "verified",
+      "evidence": "finalize 清理顺序：spec/状态清理 → 移除 GM 武器（remove_item include_equip=true 后 DOM weaponSlots 全部 empty）→ restoreIdentityBaseline（QA player.identity 等于基线）→ ensureHealRestored（QA player.hp 回到 maxHp）；任一未回读通过则 cleanup 门失败"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "PC ROW-035（以普通游客身份进入迈阿密海滨特区）业务口径；移动端以 QA 接口 player.identity 为权威身份判据，DOM 仅补充 HUD 武器槽/戴面具按钮语义；新增普通游客 GM 自伤探测与状态回归（GM 生成武器必须移除）。",
+    "steps": [
+      {
+        "name": "进城前置：直达迈阿密并归一为步行开阔点",
+        "evidenceRefs": ["S1", "gates.entry", "gates.start", "gates.onFoot"]
+      },
+      {
+        "name": "核验普通游客身份与 HUD 标记",
+        "evidenceRefs": ["S2", "gates.hud"]
+      },
+      {
+        "name": "尝试持枪开火被普通游客限制",
+        "evidenceRefs": ["S3", "gates.fireProbe"]
+      },
+      {
+        "name": "GM 自伤探测与状态回归",
+        "evidenceRefs": ["S4", "S5", "gates.selfDamage", "gates.restore"]
+      }
+    ],
+    "shots": [
+      {
+        "name": "01-start.png",
+        "label": "场景就绪（迈阿密主城步行态）",
+        "requires": {
+          "entry": "verified",
+          "onFoot": "verified"
+        }
+      },
+      {
+        "name": "02-hud-tourist.png",
+        "label": "普通游客身份与 HUD 标记",
+        "requires": {
+          "hud": "verified"
+        }
+      },
+      {
+        "name": "03-fire-blocked.png",
+        "label": "普通游客尝试持枪开火被限制",
+        "requires": {
+          "fireProbe": "verified"
+        }
+      },
+      {
+        "name": "04-selfdamage-restored.png",
+        "label": "自伤探测后状态回归",
+        "requires": {
+          "selfDamage": "verified",
+          "restore": "verified"
+        }
+      }
+    ]
+  }
+}

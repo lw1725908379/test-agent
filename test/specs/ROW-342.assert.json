@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-342",
+  "spec": "ROW-342.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0168 驾车到城市撤离点可离开：出现撤离区交互提示（载具菜单 exit 项）→按 E 启动读条→观测加载开始→成功回到火烈鸟礁（locId=motel、loading 隐藏）",
+    "RN-1127-0166 撤离后场景切到火烈鸟礁：步行城市撤离区菜单打开（标题「撤离区」、可用「离开」）→读条/加载开始并结束→场景切换为火烈鸟礁（「撤离回火烈鸟礁」引导文本仅按源码记录 info）",
+    "RN-1127-0167 撤离后回到火烈鸟礁具体落点：locId/locKind=motel、落在准备区/安全区且可真实自由移动（真实 W 位移>0.3m）",
+    "三行均执行（rows.*.status=executed、skippedRows=[]）且证据截图齐全 >1KB"
+  ],
+  "skip": [
+    {
+      "when": "环境初始化失败（initTestEnv(roam)/enterScene(roam) 场景未就绪或到达 motel 失败 scene）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "无城市 exit 交互或无合法站位/GM 刷车未生成 rental/驾车菜单无 exit 选项（state：车辆/exit 站位/menu 前置）",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "ensureInput 失败（输入被阻塞/遮挡/焦点）或菜单未出现/滚轮选不中「离开」/读条未启动/到达后全向移动受阻（input）",
+      "reason": "data-precondition",
+      "kind": "input"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-342.spec.mjs:361",
+      "evidence": "screenshot:01-drive-city-exit-menu.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-342.spec.mjs:362",
+      "evidence": "screenshot:01-drive-city-exit-menu.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-342.spec.mjs:363",
+      "evidence": "steps"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-342.spec.mjs:364",
+      "evidence": "steps"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "motel",
+      "specLocation": "ROW-342.spec.mjs:365",
+      "evidence": "screenshot:02-drive-arrived-motel.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "loading",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-342.spec.mjs:366",
+      "evidence": "screenshot:02-drive-arrived-motel.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-342.spec.mjs:367",
+      "evidence": "steps"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-342.spec.mjs:371",
+      "evidence": "screenshot:04-walk-city-exit-menu.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-342.spec.mjs:372",
+      "evidence": "screenshot:04-walk-city-exit-menu.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-342.spec.mjs:373",
+      "evidence": "screenshot:05-walk-cast.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-342.spec.mjs:374",
+      "evidence": "steps"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "motel",
+      "specLocation": "ROW-342.spec.mjs:375",
+      "evidence": "screenshot:06-walk-arrived-motel.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "loading",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-342.spec.mjs:376",
+      "evidence": "screenshot:06-walk-arrived-motel.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-342.spec.mjs:377",
+      "evidence": "steps"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 1,
+      "kind": "info",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "boolean",
+      "specLocation": "ROW-342.spec.mjs:378",
+      "evidence": "steps"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "motel",
+      "specLocation": "ROW-342.spec.mjs:382",
+      "evidence": "screenshot:07-motel-free-move.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "pos",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-342.spec.mjs:383",
+      "evidence": "steps"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-342.spec.mjs:384",
+      "evidence": "steps"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "action.move.dist",
+      "op": "gt",
+      "value": 0.3,
+      "specLocation": "ROW-342.spec.mjs:385",
+      "evidence": "screenshot:07-motel-free-move.png"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-342.spec.mjs:386",
+      "evidence": "steps"
+    },
+    {
+      "id": "A21",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-342.spec.mjs:387",
+      "evidence": "steps"
+    },
+    {
+      "id": "A22",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-342.spec.mjs:388",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "01-drive-city-exit-menu.png",
+      "02-drive-arrived-motel.png",
+      "03-reenter-roam.png",
+      "04-walk-city-exit-menu.png",
+      "05-walk-cast.png",
+      "06-walk-arrived-motel.png",
+      "07-motel-free-move.png",
+      "08-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/game/src/core/data/cityMaps.ts:58-73",
+    "D:/codes/redname/game/src/core/locations/miami-base.ts:608-622",
+    "D:/codes/redname/game/src/core/systems/drops.ts:619-621,852-889",
+    "D:/codes/redname/game/src/core/world/location.ts:5206-5253",
+    "D:/codes/redname/game/src/net/realmScene.ts:1295-1300",
+    "D:/codes/redname/game/src/core/systems/guide.ts:247-251,748-777",
+    "D:/codes/redname/game/src/core/systems/menu.ts:102-107",
+    "D:/codes/redname/game/src/core/systems/garage.ts:1444-1520",
+    "test/flows/g6-dev-g6-02.mjs",
+    "test/flows/b00-dev-b00-03.mjs"
+  ]
+}

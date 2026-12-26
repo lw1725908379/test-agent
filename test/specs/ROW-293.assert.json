@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-293",
+  "spec": "ROW-293.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0494 打开帮派面板并操作帮库：ESC 帮派入口可达；建帮或入帮成功；帮库存款完成且帮派金库 +amount、银行存款 -amount",
+    "RN-1127-0495 查看告示并进行区域竞标：生意控制页竞标面板可达；1/2/3 级最低出价与产品 territory.minimum/DISTRICT_MIN（20万/30万/50万）一致；无地帮派二级/三级显示一级区起步约束；尝试竞标不误扣（或成交正确冻结）",
+    "RN-1127-0496 撤回出价并核对冻结资金：有效出价撤回后冻结资金全额返还、出价记录清空、金库+冻结总额守恒",
+    "三行业务均实际执行（skippedRows=[]）、证据截图完整（>1KB）"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-293.spec.mjs:506",
+      "evidence": "screenshots:01-gang-entry.png,02-gang-home.png,03-gang-deposited.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-293.spec.mjs:507",
+      "evidence": "screenshots:04-gang-businesses.png,05-district-panel.png,06-merchant-panel.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-293.spec.mjs:508",
+      "evidence": "screenshots:07-bid-before-withdraw.png,08-bid-withdrawn.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-293.spec.mjs:514",
+      "evidence": "screenshot:09-restored.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-293.spec.mjs:516",
+      "evidence": "screenshots:00-env.png,01-gang-entry.png,02-gang-home.png,03-gang-deposited.png,04-gang-businesses.png,05-district-panel.png,06-merchant-panel.png,07-bid-before-withdraw.png,08-bid-withdrawn.png,09-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "01-gang-entry.png",
+      "02-gang-home.png",
+      "03-gang-deposited.png",
+      "04-gang-businesses.png",
+      "05-district-panel.png",
+      "06-merchant-panel.png",
+      "07-bid-before-withdraw.png",
+      "08-bid-withdrawn.png",
+      "09-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/ui/panels/gang.ts:70-108,386-410（gang/clanDeposit 面板、war_entry HUD）",
+    "game/src/ui/panels/clanBoard.ts:152-260（clanForm 建帮面板/校验）",
+    "game/src/ui-components/web/gang-land/gang-view/*（gate/home/business/conflict 页签与 biz row/查看按钮）",
+    "game/src/core/data/gang.ts:9-68（GANG_FOUND_COST=5500、名称 4–16/标签 4 位规则）",
+    "game/src/core/systems/gangs/territory.ts（DISTRICT_MIN={1:200000,2:300000,3:500000}、districtClaimBlock 无地只能一级区/相邻/单一申请）",
+    "game/src/core/systems/gangs/bidding.ts:11-68（WAR_MIN=[0,50000,100000,200000]、至少 3 成员、权限、冻结/撤回）",
+    "game/src/ui/panels/realmContest.ts & ui-components/web/gang-land/realm-bid-card（最小出价/冻结/撤回与确认弹窗）",
+    "game/src/core/realm.ts:255-275（联机竞标窗口与 round.status 限制）",
+    "game/src/backend/remote/economy.ts & net/realmClient.ts:1395-1475（clan.create/donate/market.bid/withdraw 映射）"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

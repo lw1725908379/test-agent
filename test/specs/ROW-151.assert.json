@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-151",
+  "spec": "ROW-151.spec.mjs",
+  "caseSource": "case-packs/red_name_RN-1127-0130-0136/plan.md",
+  "expected": [
+    "按产品源码 security.ts:212/232/notices.ts:64，真实停用后世界菜单可见且 blockedTip/text 明确显示「警报已关闭」（产品无常驻 HUD 文案，旧常驻 HUD 口径过期）"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "security.menuBlockedAlarmDisabled",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-151.spec.mjs:55",
+      "evidence": "真实 E 停用后 readSecurityMenuDetail 在世界菜单 blockedTip/text 匹配「警报已关闭」（产品源码 NOTICE.alarmDisabled）"
+    }
+  ],
+  "skip": [
+    {
+      "kind": "scene",
+      "when": "initTestEnv(roam) 失败或 ensureScene 当前 locId !== roam"
+    },
+    {
+      "kind": "state",
+      "when": "没有 menu 启用电箱，或目标电箱不是启用态"
+    },
+    {
+      "kind": "input",
+      "when": "menu 真实 E 停用未结算（alarm-not-true）"
+    },
+    {
+      "kind": "oracle",
+      "when": "live panel oracle-invalid 或停用后同一电箱未回到 alarm=true"
+    }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/city/security.ts",
+    "game/src/core/systems/city/alarmPanels.ts",
+    "game/src/ui/hud.ts",
+    "game/src/ui/hudFeed.ts",
+    "test/flows/security-panel.mjs",
+    "test/flows/security-case.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-151-summary + result.json",
+    "screenshots": [
+      "ROW-151-disabled-status-entry.png",
+      "ROW-151-disabled-status-detail.png",
+      "ROW-151-cleanup.png"
+    ],
+    "logs": [
+      "[chain]"
+    ]
+  }
+}

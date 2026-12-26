@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-320",
+  "spec": "ROW-320.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0516 刷新后教程进度保留：隔离单机 slot b09_320 监狱内 findStandFor 站位烙印经纪人 → 真实交互打开对话并点答案完成首个教程目标（kol=1、done 含 prison_talk）；记录教程目标（done/flags/当前目标）→ g.save → 刷新先主菜单 → 点「出发」回监狱场景 → 教程目标与刷新前一致（tutorialPreserved=true）",
+    "RN-1127-0517 倒地状态刷新后的规则（记录型，不预设恢复规则/不判通过或失败）：产品 travel.go 进迈阿密城市 → 非 kill 自伤触发倒地（beforeDowned=true）；g.save → 刷新先主菜单 → 点「出发」（按源码落 map）→ 产品 travel.go 回城 → 记录续档后角色实际状态/提示原文；本 spec 校验倒地/HP 真实链路未锁血（merge 请求登记 HP_EXEMPT）",
+    "RN-1127-0518 成交未取货款时刷新后的实际恢复表现（记录型，不判未确认规则通过或失败）：城内建立红名（真实按 T 优先 / GM 回退，flow helper 内）→ 搜刮城市容器 → 销赃成交且不领取（待领货款>0）→ 记录待领金额/分区 → g.save → 刷新先主菜单 → 点「出发」→ 回城到现金区核对并记录待领货款/菜单原文（不领取）",
+    "三行均 executed 且 problems=[]；关键字段（0516 tutorialCompleted/resumeOk/tutorialPreserved/recorded；0517 beforeDowned/resumeOk/recorded；0518 pendingBeforePositive/resumeOk/recorded）为真；截图 >1KB；skippedRows=[]"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-320.spec.mjs:438",
+      "evidence": "screenshot:01-tutorial-before-refresh.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-320.spec.mjs:439",
+      "evidence": "screenshot:01-tutorial-before-refresh.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-320.spec.mjs:440",
+      "evidence": "screenshot:02-mainmenu-tutorial.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-320.spec.mjs:441",
+      "evidence": "screenshot:02-mainmenu-tutorial.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-320.spec.mjs:442",
+      "evidence": "screenshot:01-tutorial-before-refresh.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-320.spec.mjs:445",
+      "evidence": "screenshot:05-after-resume-state.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-320.spec.mjs:446",
+      "evidence": "screenshot:03-downed-before-refresh.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-320.spec.mjs:447",
+      "evidence": "screenshot:04-mainmenu-downed.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-320.spec.mjs:448",
+      "evidence": "screenshot:05-after-resume-state.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-320.spec.mjs:451",
+      "evidence": "screenshot:08-pending-after-reload.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-320.spec.mjs:452",
+      "evidence": "screenshot:06-pending-before-refresh.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-320.spec.mjs:453",
+      "evidence": "screenshot:07-mainmenu-pending.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-320.spec.mjs:454",
+      "evidence": "screenshot:08-pending-after-reload.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-320.spec.mjs:463",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-320.spec.mjs:464",
+      "evidence": "screenshot:01-tutorial-before-refresh.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-320.spec.mjs:465",
+      "evidence": "screenshot:03-downed-before-refresh.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-320.spec.mjs:466",
+      "evidence": "screenshot:06-pending-before-refresh.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-320.spec.mjs:467",
+      "evidence": "screenshot:99-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env-solo.png",
+      "01-tutorial-before-refresh.png",
+      "02-mainmenu-tutorial.png",
+      "03-downed-before-refresh.png",
+      "04-mainmenu-downed.png",
+      "05-after-resume-state.png",
+      "06-pending-before-refresh.png",
+      "07-mainmenu-pending.png",
+      "08-pending-after-reload.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0516/0517/0518，excelRow 517/518/519）",
+    "game/src/core/systems/guide.ts:82-92,153-162,202-259,367-386,669-704（profile.sys.guide done/flags；CHAIN 首步 prison_talk done=kol>=1；次步 prison_spit done=kol>=2；setGuideFlag→syncTutorial；currentObjective）；core/systems/talks.ts:18-126（tattooist 首次对话 outcome kol_quest）；core/systems/shop.ts:777-805（registerInteraction tattooist「交谈」→ dialogue kolschikTalk）；core/locations/prison.ts:145-146,175-176；core/systems/controls.ts:184-198 ctl.interact；ui/panels/codex.ts:492-520；ui/hudRegistry.ts:105-200",
+    "game/src/core/systems/downed.ts（city/演练场 eligible）；core/systems/tools.ts:864 tools.selfDamage；backend/local/gm.ts:49-51 selfDamage；flows/g5-dev-g5-03.mjs readDownedSnapshot/triggerDownedForRefresh；flows/g1-dev-g1-10.mjs forceDowned；core/game.ts:802,842；ui/panels/servers.ts:1152-1172 registerBootStep；core/locations/miami.ts:24-35；core/systems/city/index.ts:466-481 enterCity",
+    "shared/dictionaries/service-blueprints.json svc_fence_buyer.interact.allowedFactions=[criminal]；core/systems/city/index.ts:1643-1740 fenceRoleBlock/sellSlots/city_fence；core/systems/city/cashSettlement.ts:174-227 projectCashZoneData/putCash；flows/b02-dev-b02-10.mjs（lootOneSellableContainer/pickFenceTargets/openFencePanel/stageFenceGoods/clickFencePrimary/waitFenceSettlement/readCashZoneState/readEconomySnapshot/prepareCashMenuStand）；flows/g6-dev-g6-03.mjs readAllCashZones",
+    "game/src/core/soloSave.ts:4-89；core/game.ts:492-520,802,842；main.ts:1138-1149,1462；ui/boot.ts:18-27；ui/panels/servers.ts:104-116,1152-1172；flows/g5-dev-g5-10.mjs（readTutorialState/completeTattooistTalk/soloSwitchToCriminal/stageFencePendingCash/readPendingCashSummary/recoverDownedSolo）；flows/g5-dev-g5-08.mjs reloadSoloWaitMainMenu/clickRunResumeSolo",
+    "说明：0517 校验倒地/HP 真实链路禁止锁血；0518 红名入口在 flow helper 内，ROW-320 已在 merge 请求登记 check-god-guard.mjs HP_EXEMPT（待 merger 合并）；0517/0518 为记录型不判未确认规则通过或失败"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

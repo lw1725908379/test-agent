@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-048",
+  "spec": "ROW-048.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-048/case.json",
+  "expectedSource": "用户指定：只校验滚轮，不按 E；原用例的 E 交互未执行",
+  "expected": [
+    "候选须有至少两个未锁定选项；至少一个有效交互点完成滚轮校验",
+    "上下滚轮逐项切换，跳过锁定项，并在可用选项中环绕",
+    "不同滚轮增量大小每次只切换一项",
+    "Shift 加滚轮不切换选项",
+    "仅滚轮不触发躲藏或打开搜刮面板",
+    "有效候选的滚轮校验失败时任务失败"
+  ],
+  "skip": [
+    {
+      "when": "环境初始化失败（场景 / travel / loading 不可用）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 输入被阻塞（overlay / 焦点）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "角色 hidden 或 menu 可用选项少于两个、目标或 menu 变化",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "站位不可达（stand / 站位失败）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "场景中没有有效多选交互点或产品菜单运行态不可用",
+      "reason": "data-precondition",
+      "kind": "scene"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "containers.verified",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-048.spec.mjs:363",
+      "evidence": "ROW-048-summary"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "menu.selected.index",
+      "op": "eq",
+      "value": "next-selectable",
+      "specLocation": "ROW-048.spec.mjs:304",
+      "evidence": "ROW-048-summary"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "menu.selected.index",
+      "op": "eq",
+      "value": "next-selectable",
+      "specLocation": "ROW-048.spec.mjs:304",
+      "evidence": "ROW-048-summary"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "menu.selected.index",
+      "op": "eq",
+      "value": "unchanged",
+      "specLocation": "ROW-048.spec.mjs:315",
+      "evidence": "ROW-048-summary"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "menu.hidden",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-048.spec.mjs:322",
+      "evidence": "ROW-048-summary"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "menu.lootOpen",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-048.spec.mjs:323",
+      "evidence": "ROW-048-summary"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "containers.verified",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-048.spec.mjs:362",
+      "evidence": "ROW-048-summary"
+    }
+  ],
+  "evidence": {
+    "attach": "ROW-048-summary",
+    "screenshots": [
+      "00-env.png"
+    ],
+    "logs": [
+      "[chain]"
+    ]
+  },
+  "oracleSources": [
+    "case-packs/red_name_rows-048/case.json",
+    "test/flows/row-048-menu.mjs",
+    "test/flows/multi-option.mjs"
+  ]
+}

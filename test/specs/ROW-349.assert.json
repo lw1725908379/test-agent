@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-349",
+  "spec": "ROW-349.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0418 银行外库已开启且未持 idcard_bank 时到黄金库交互点尝试开启：place 选项存在且 blocked 非空、missingTool=true；按 E 后黄金库阶段仍 idle、idcard_bank 仍 0、无读条动作（不预设具体提示文案）",
+    "RN-1127-0419 红名持 idcard_armory 在军械库案点使用身份卡：armory 阶段推进 open、armory_door 解锁并打开、idcard_armory 消耗 1；军械库内搜刮 1 步入包件数=托盘揭示数（>0）",
+    "RN-1127-0420 进入军械库内部（police_armory）再搜刮 1 步（入包=揭示>0）并搬走可搬大货箱（cargo_equip_case 随角色移动>0.2m 仍手持、反引号放下地面 1 件、总数守恒 1、目标 looted）",
+    "三行 RN-1127-0418/0419/0420 均 executed、skippedRows=[]、证据截图齐全 >1KB 且清单一致"
+  ],
+  "skip": [],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地",
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "identity",
+      "op": "eq",
+      "value": "criminal",
+      "specLocation": "ROW-349.spec.mjs:525",
+      "evidence": "screenshot:00b-masked.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "masked",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-349.spec.mjs:526",
+      "evidence": "screenshot:00b-masked.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "open",
+      "specLocation": "ROW-349.spec.mjs:527",
+      "evidence": "screenshot:04-outer-open.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-349.spec.mjs:528",
+      "evidence": "screenshot:04-outer-open.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.blocked",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-349.spec.mjs:529",
+      "evidence": "screenshot:01-gold-no-card-menu.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.missingTool",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-349.spec.mjs:530",
+      "evidence": "screenshot:01-gold-no-card-menu.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "idle",
+      "specLocation": "ROW-349.spec.mjs:531",
+      "evidence": "screenshot:02-gold-no-card-after.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-349.spec.mjs:532",
+      "evidence": "screenshot:02-gold-no-card-after.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "action.kind",
+      "op": "eq",
+      "value": null,
+      "specLocation": "ROW-349.spec.mjs:533",
+      "evidence": "screenshot:02-gold-no-card-after.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "open",
+      "specLocation": "ROW-349.spec.mjs:534",
+      "evidence": "screenshot:06-armory-open.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-349.spec.mjs:535",
+      "evidence": "screenshot:06-armory-open.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-349.spec.mjs:536",
+      "evidence": "screenshot:06-armory-open.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-349.spec.mjs:537",
+      "evidence": "steps"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-349.spec.mjs:538",
+      "evidence": "screenshot:07-armory-loot.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-349.spec.mjs:539",
+      "evidence": "steps"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-349.spec.mjs:540",
+      "evidence": "screenshot:08-armory-loot-2.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "cargo_equip_case",
+      "specLocation": "ROW-349.spec.mjs:541",
+      "evidence": "screenshot:09-cargo-held.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-349.spec.mjs:542",
+      "evidence": "screenshot:09-cargo-held.png"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-349.spec.mjs:543",
+      "evidence": "screenshot:10-cargo-dropped.png"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-349.spec.mjs:544",
+      "evidence": "screenshot:09-cargo-held.png"
+    },
+    {
+      "id": "A21",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-349.spec.mjs:545",
+      "evidence": "screenshot:10-cargo-dropped.png"
+    },
+    {
+      "id": "A22",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-349.spec.mjs:546",
+      "evidence": "steps"
+    },
+    {
+      "id": "A23",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-349.spec.mjs:547",
+      "evidence": "steps"
+    },
+    {
+      "id": "A24",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-349.spec.mjs:548",
+      "evidence": "steps"
+    },
+    {
+      "id": "A25",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-349.spec.mjs:549",
+      "evidence": "steps"
+    },
+    {
+      "id": "A26",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-349.spec.mjs:550",
+      "evidence": "screenshot:11-restored.png"
+    },
+    {
+      "id": "A27",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-env.png",
+        "00b-masked.png",
+        "01-gold-no-card-menu.png",
+        "02-gold-no-card-after.png",
+        "03-bank-before-open.png",
+        "04-outer-open.png",
+        "05-armory-menu.png",
+        "06-armory-open.png",
+        "07-armory-loot.png",
+        "08-armory-loot-2.png",
+        "09-cargo-held.png",
+        "10-cargo-dropped.png",
+        "11-restored.png"
+      ],
+      "specLocation": "ROW-349.spec.mjs:551",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "00b-masked.png",
+      "01-gold-no-card-menu.png",
+      "02-gold-no-card-after.png",
+      "03-bank-before-open.png",
+      "04-outer-open.png",
+      "05-armory-menu.png",
+      "06-armory-open.png",
+      "07-armory-loot.png",
+      "08-armory-loot-2.png",
+      "09-cargo-held.png",
+      "10-cargo-dropped.png",
+      "11-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/game/src/core/systems/city/heists.ts:131-133,225-235,242-262,268-315,320-360,391-420,557-582,740-770,789-830,940-1045",
+    "D:/codes/redname/game/src/core/data/heists.ts:114-170,283-305,351",
+    "D:/codes/redname/shared/dictionaries/heist-event-rules.json",
+    "D:/codes/redname/shared/dictionaries/security-blueprints.json",
+    "D:/codes/redname/game/src/core/locations/miami-gameplay.gen.json",
+    "D:/codes/redname/game/src/core/systems/city/index.ts:1455-1535",
+    "D:/codes/redname/game/src/core/systems/city/buildingReset.ts:617-665",
+    "D:/codes/redname/game/src/core/systems/grandHeist/lifecycle.ts:310-365",
+    "test/flows/g6-dev-g6-09.mjs",
+    "test/flows/g6-dev-g6-07.mjs",
+    "test/flows/b00-dev-b00-13.mjs",
+    "test/flows/t1-safe-cargo.mjs"
+  ]
+}

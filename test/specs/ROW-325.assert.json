@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-325",
+  "spec": "ROW-325.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0529：真实构造 2 人小队后（账号池 B 经 provisionSecondPartyAccount 隔离拉起 + A 发产品 party.invite、B 走产品 backend.social.acceptPartyInvite 接受并刷新两端 party 镜像），A 端小队面板真实输入 B 的 32 位完整 openid 再次邀请：按 backend/partyHud.ts:282-284 / net/realmClient.ts:1474 / social.go:135-230 应判「对方已在你的小队中」（客户端拒绝或服务端 toast），outgoingInvites/成员/partyId 不变且两端仍为 2 人同一队伍；单账号真实 UI 探测（联机火烈鸟礁 motel 小队面板）：输入 6 位数字 123456 被客户端 validatePartyInviteInput 判「玩家 ID 格式不正确」（输入保留 123456、aria-invalid、.rn-pc-pm-reason 显示、不发 party.invite、outgoingInvites/成员/partyId 不变；旧 CSV「6 位 ID/玩家不存在或离线」记 legacyCsvDiff）；输入随机合法 32 位不存在 openid → 客户端通过发 party.invite，服务端返回「找不到该玩家」/「目标玩家当前不在线」（toast 实际记录），状态不变（outgoingInvites 不增、partyId 不变）",
+    "RN-1127-0530：2 人小队队长在火烈鸟礁发产品命令 travel.go{id:roam}（与出口菜单 done 同链路，core/systems/drops.ts:882-885）→ net/host.ts:1437-1472 interceptCityTravel → zone.ts:277/gateway.ts:1103-1108 → net/party.ts:749-790 proposeEnterCity（party>=2、全员同 room map/motel、readyCheck kind=enterCity totalSec=15s、发起 toast「已发起全队进入迈阿密海滨特区，等待队友确认」）→ net/party.ts:1133-1151 快照镜像 prompt → ui/hudParty.ts:98-125 HUD 确认框（.rn-pc-party-invite-banner，标题「全队前往迈阿密海滨特区」，接受/拒绝，倒计时）在 B 端真实可见；A/B 两端仍 locId=motel",
+    "RN-1127-0531：B 端真实点击确认框「拒绝」→ ui/hudParty.ts:123 / backend/partyHud.ts:369-395 → g.act(party.respond,{promptId,accept:false}) → net/party.ts:653-656 respondPrompt(!accept)：readyCheck=null + toastParty「<name> 拒绝了小队行动提议」，不 executeReadyCheck/dispatchEnterCity；硬断言确认框消失、两端收到拒绝 toast、两端仍 locId=motel、队伍/人数与拒绝前一致（不强制转房）",
+    "第二真人账号与 A 不同 openid、同 realm/epoch、同联机火烈鸟礁（隔离 context），组成 A 为队长的 2 人队；三行均 executed、skippedRows=[]（零 skip），证据截图 7 张完整且每张 >1KB：00-party-panel-solo.png、01-invalid-6digit.png、02-nonexistent-id.png、03-a-party-two-members.png、04-b-coop-prompt.png、05-b-declined.png、99-restored.png"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-325.spec.mjs:495",
+      "evidence": "steps"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-325.spec.mjs:502",
+      "evidence": "steps"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-325.spec.mjs:510",
+      "evidence": "steps"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-325.spec.mjs:515",
+      "evidence": "steps"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-325.spec.mjs:522",
+      "evidence": "screenshot:01-invalid-6digit.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-325.spec.mjs:527",
+      "evidence": "screenshot:02-nonexistent-id.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-325.spec.mjs:534",
+      "evidence": "steps"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-party-panel-solo.png",
+        "01-invalid-6digit.png",
+        "02-nonexistent-id.png",
+        "03-a-party-two-members.png",
+        "04-b-coop-prompt.png",
+        "05-b-declined.png",
+        "99-restored.png"
+      ],
+      "specLocation": "ROW-325.spec.mjs:535",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-325.spec.mjs:536",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-party-panel-solo.png",
+      "01-invalid-6digit.png",
+      "02-nonexistent-id.png",
+      "03-a-party-two-members.png",
+      "04-b-coop-prompt.png",
+      "05-b-declined.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/game/src/core/openid.ts:1-15（OPENID_LENGTH=32、/^[0-9a-f]{32}$/、非全零；normalizeOpenId）",
+    "D:/codes/redname/game/src/backend/partyHud.ts:257-289（validatePartyInviteInput：空/不完整/格式不正确/不能邀请自己/对方已在你的小队中/小队人数已满（上限 3 人）/待回应的邀请已满）",
+    "D:/codes/redname/game/src/ui/panels/party.ts:91-112（sendPartyInvite remote→inviteToParty→runRealmPartyAction 失败 toast）,247-256（onSubmitInviteId 校验失败 idError→sync 不发请求）; realm-ui/realmParty.ts:78-91（runRealmPartyAction）",
+    "D:/codes/redname/game/src/backend/remote/social.ts:191-213（inviteToParty：本地同口径校验+realmCommand(\"party.invite\")+recordOutgoingPartyInvite）",
+    "D:/codes/redname-server/services/lobby/internal/service/social.go:135-230（PartyInvite：ErrLobbySquadSelfInvite/ErrLobbySocialTarget/ErrLobbySquadTargetOffline/ErrLobbySquadAlreadyMember.Explain(\"对方已在你的小队中\")/ErrLobbySocialBlocked/validatePartyRoutes）",
+    "D:/codes/redname-server/api/pb/errorspb/failures_gen.go:93-103（40102 小队最多三人 / 40105 玩家已在其他小队 / 40107 不能邀请自己加入小队 / 40108 目标玩家当前不在线 / 40201 无法向这名玩家发送私信 / 40204 找不到该玩家）",
+    "D:/codes/redname/game/src/net/party.ts:30（PARTY_READY_MS=15000）,648-666（respondPrompt 同意/拒绝：拒绝→readyCheck=null+toastParty(`<name> 拒绝了小队行动提议`)）,749-790（proposeEnterCity：readyCheck kind=enterCity/totalSec=15/发起 toast「已发起全队进入迈阿密海滨特区，等待队友确认」/全员 ready→dispatchEnterCity）,1088-1090（超时清理）,1129-1155（镜像 prompt）",
+    "D:/codes/redname/game/src/core/systems/party.ts:35-77（partyCityEntryBlocked/partyCityEntryPlan）",
+    "D:/codes/redname/game/src/core/systems/drops.ts:878-886（火烈鸟礁出口 done(option=roam) → g.act(travel.go,{id:roam})）；net/host.ts:1437-1472 interceptCityTravel；game/server/zone.ts:277 / game/server/gateway.ts:1103-1108 proposeEnterCity；net/party.ts:478-508 pushZoneSeatSync；game/server/gamesvr/room.ts:3690 party.respond",
+    "D:/codes/redname/game/src/net/party.ts:1133-1151 buildPromptView（enterCity 标题「全队前往迈阿密海滨特区」/文案「…发起前往迈阿密海滨特区，是否立即随队出发？」/leftSec/totalSec）；ui/hudParty.ts:98-125 updatePrompt（接受/拒绝/Y/N）；ui-components/web/hud/party-invite-banner/index.ts:54-79（.rn-pc-party-invite-banner、.rn-pc-party-invite-title/text/sec、.rn-pc-party-invite-btn.is-accept/is-decline）；backend/partyHud.ts:369-395 respondHudPartyPrompt",
+    "test/flows/g5-dev-g5-12.mjs#provisionSecondPartyAccount（账号池排除主账号/租约，隔离 context + seedGameSession + enterScene(motel) + ensureSoloPartyState）、#leavePartyViaApi；game/src/net/gen/contract.gen.ts:563-573/596-605 party.accept{party}/party.invite{target_openid}；game/src/backend/remote/social.ts:173-177 acceptPartyInvite、remote/transport.ts:174-190 realmCommand、net/realmClient.ts:1324-1325 写后 refreshDomains(party 域) 更新 B 端镜像；D:/codes/redname-server/proto/redname/lobby/realm.proto:505-517；test/flows/session.mjs#realmApiCall",
+    "test/flows/g5-dev-g5-15.mjs（readPartyLockView/submitPartyInviteWithFeedback/probePartyInviteInvalid/newRandomOpenId/readOnlineProbeContext/partyInviteSourceFacts/partyCoopSourceFacts）；test/flows/g5-dev-g5-12.mjs（readPartyState/readPartyPanel/openPartyPanel/closePartyPanel/submitPartyInvite/ensureSoloPartyState）"
+  ]
+}

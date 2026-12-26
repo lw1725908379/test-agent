@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-030",
+  "spec": "ROW-030.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-030/case.json",
+  "expectedSource": "expected+successCriteria",
+  "expected": [
+    "终端界面打开（世界菜单含 action=rent）",
+    "无车时菜单只有 1 条 rent 选项且无价格文案",
+    "按 E 后生成车辆并出现「租到一辆车（免费）」toast",
+    "车型 defId=rental、owner=player、hp=100，车库含 rental 且标记免费",
+    "车辆生成位置距终端 ≤ 24m",
+    "任务推进：p.vehicles ≥1（guide.ts:185 rent 子目标 done 条件）"
+  ],
+  "skip": [
+    {
+      "when": "locId !== 'motel'",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "guideDone 未含 unlock_pistol",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "guideDone 已含 rent_and_board",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "garage.length !== 0（起点已有车）",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "clockLeftH <= 20（七日收网窗口不足）",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "ensureInput !ok（overlay/loading/焦点）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "!hasLiveInter 或 inReach ∈ {no-live-inter,eval-error,block-err,eval-err}",
+      "reason": "oracle-invalid",
+      "kind": "oracle"
+    },
+    {
+      "when": "findStandFor !ok（no-target / 高度解析失败 / 无可交互站位）",
+      "reason": "data-precondition",
+      "kind": "input"
+    }
+  ],
+  "debug": {
+    "skipAlreadyComplete": false,
+    "assertions": [
+      {
+        "id": "D1",
+        "oracle": "menu.actions",
+        "kind": "soft"
+      },
+      {
+        "id": "D2",
+        "oracle": "vehicle.count",
+        "kind": "soft"
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "hasLiveInter",
+      "op": "eq",
+      "value": true,
+      "timeoutMs": 5000,
+      "specLocation": "ROW-030.spec.mjs:152",
+      "evidence": "steps"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.actions",
+      "op": "gte",
+      "value": 1,
+      "specLocation": "ROW-030.spec.mjs:165",
+      "evidence": "screenshot:terminal-menu.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "menu.options.count",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-030.spec.mjs:216",
+      "evidence": "screenshot:terminal-menu.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "menu.actions",
+      "op": "eq",
+      "value": "rent",
+      "specLocation": "ROW-030.spec.mjs:217",
+      "evidence": "screenshot:terminal-menu.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "vehicle.count",
+      "op": "gte",
+      "value": 1,
+      "specLocation": "ROW-030.spec.mjs:218",
+      "evidence": "screenshot:after-rent.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "vehicle.defId",
+      "op": "eq",
+      "value": "rental",
+      "specLocation": "ROW-030.spec.mjs:219",
+      "evidence": "screenshot:after-rent.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "vehicle.owner",
+      "op": "eq",
+      "value": "player",
+      "specLocation": "ROW-030.spec.mjs:220",
+      "evidence": "steps"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "vehicle.hp",
+      "op": "eq",
+      "value": 100,
+      "specLocation": "ROW-030.spec.mjs:221",
+      "evidence": "steps"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "garage.rental",
+      "op": "includes",
+      "value": "rental",
+      "specLocation": "ROW-030.spec.mjs:223",
+      "evidence": "steps"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "vehicle.distance",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-030.spec.mjs:226",
+      "evidence": "steps"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 5,
+      "kind": "info",
+      "oracle": "quest.subs",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-030.spec.mjs:238",
+      "evidence": "screenshot:after-rent.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 0,
+      "kind": "info",
+      "oracle": "prompt.title",
+      "op": "includes",
+      "value": "停车终端",
+      "specLocation": "ROW-030.spec.mjs:233",
+      "evidence": "screenshot:terminal-menu.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 1,
+      "kind": "info",
+      "oracle": "prompt.options",
+      "op": "includes",
+      "value": "租车",
+      "specLocation": "ROW-030.spec.mjs:234",
+      "evidence": "screenshot:terminal-menu.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 1,
+      "kind": "info",
+      "oracle": "prompt.options",
+      "op": "notIncludes",
+      "value": "$",
+      "specLocation": "ROW-030.spec.mjs:235",
+      "evidence": "screenshot:terminal-menu.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 2,
+      "kind": "info",
+      "oracle": "toasts",
+      "op": "includes",
+      "value": "租到一辆车（免费）",
+      "specLocation": "ROW-030.spec.mjs:236",
+      "evidence": "steps"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 3,
+      "kind": "info",
+      "oracle": "vehicle.name",
+      "op": "includes",
+      "value": "本天思域 EK（免费租车）",
+      "specLocation": "ROW-030.spec.mjs:237",
+      "evidence": "screenshot:after-rent.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "garage.count",
+      "op": "gte",
+      "value": 1,
+      "specLocation": "ROW-030.spec.mjs:227",
+      "evidence": "steps"
+    }
+  ],
+  "stateFields": [
+    "locId",
+    "pos",
+    "hasLiveInter",
+    "inReach",
+    "promptTitle",
+    "promptOptions",
+    "menuActions",
+    "panels",
+    "panelIds",
+    "pausePanels",
+    "toasts",
+    "quest",
+    "guideDone",
+    "vehicles",
+    "garage",
+    "vehicleUid",
+    "inCar",
+    "subs",
+    "clockLeftH"
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "start.png",
+      "terminal-menu.png",
+      "rent-selected.png",
+      "after-rent.png"
+    ]
+  },
+  "oracleSources": [
+    "case-packs/red_name_rows-030/impl/ROW-030.mjs:115-191",
+    "case-packs/red_name_rows-030/points/ROW-030/verifier.md",
+    "case-packs/red_name_rows-030/points/ROW-030/success.md",
+    "game/src/core/systems/garage.ts:36,537,594,599",
+    "game/src/core/data/vehicles.ts:297-299",
+    "game/src/ui/hud.ts:2304",
+    "tools/recorder/lumine2/case-point-lib.mjs:72-80",
+    "tools/recorder/lumine2/gm-tp.mjs:73-82",
+    "packages/precise-interact/index.mjs:41-49",
+    "game/src/core/systems/guide.ts:185",
+    "game/src/core/systems/parking.ts:terminalVehicleSpot/bayMaxDistance",
+    "game/src/core/locations/motel.ts:49-50",
+    "game/src/core/world/location.ts:239,293",
+    "game/src/core/world/geom.ts:505",
+    "game/src/core/systems/garage.ts:582",
+    "test/flows/stand-target.mjs",
+    "test/flows/tp.mjs"
+  ]
+}

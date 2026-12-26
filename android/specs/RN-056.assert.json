@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-056",
+  "spec": "RN-056.spec.mjs",
+  "sourceSpec": "test/specs/ROW-223.spec.mjs",
+  "expected": [
+    "取款后随身现金增加、存款减少，金额一致且无手续费"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "每条用例独立构造场景、GM 前置与产品钱包 oracle，前置动作全部记录证据",
+      "kind": "hard",
+      "oracle": "android/flows/economy-case.mjs prepareEconomySetup/readEconomySnapshot + QA /__qa/status",
+      "op": "verified",
+      "evidence": "game/src/core/state.ts:132-160 PlayerState；GM 命令映射 game/server/gamesvr/room.ts:7460-7483；无 GM 时不整条 skip"
+    },
+    {
+      "id": "A2",
+      "expected": "取款后随身现金增加、存款减少，金额一致且无手续费",
+      "kind": "hard",
+      "oracle": "device/product-state.mjs PlayerState cash/deposit + 产品命令回执",
+      "op": "verified",
+      "evidence": "game/src/core/systems/economy/bank.ts:205-233 取款业务；game/src/core/systems/playerWallet.ts:92-116 withdraw 1:1"
+    },
+    {
+      "id": "A3",
+      "expected": "收尾恢复运行前身份基线并回读确认",
+      "kind": "hard",
+      "oracle": "QA /__qa/status player.identity + Admin identity restore",
+      "op": "verified",
+      "evidence": "android/flows/city-case-runtime.mjs restoreIdentityBaseline() 与 cleanup hook；GM 物品/身份前后记录 gmActions"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "PC 参考 ROW-223 的 bankOpen/deposit 基线；移动端不依赖 ATM 面板文案，用产品命令与钱包差分判据",
+    "steps": [
+      {
+        "name": "进入场景并构造经济前置",
+        "evidenceRefs": [
+          "S1",
+          "S2",
+          "gates.entry",
+          "gates.onFoot",
+          "gates.setup"
+        ]
+      },
+      {
+        "name": "存款与取款 1:1 无手续费",
+        "evidenceRefs": [
+          "S3",
+          "gates.parity"
+        ]
+      },
+      {
+        "name": "恢复测试前身份与状态",
+        "evidenceRefs": [
+          "S4",
+          "gates.restore"
+        ]
+      }
+    ],
+    "shots": [
+      {
+        "name": "01-economy-ready.png",
+        "label": "经济用例场景就绪",
+        "requires": {
+          "entry": "verified",
+          "onFoot": "verified"
+        }
+      },
+      {
+        "name": "02-economy-result.png",
+        "label": "取款后现金与存款同步增减",
+        "requires": {
+          "parity": "verified"
+        }
+      },
+      {
+        "name": "03-state-restored.png",
+        "label": "测试状态恢复完成",
+        "requires": {
+          "restore": "verified"
+        }
+      }
+    ]
+  }
+}

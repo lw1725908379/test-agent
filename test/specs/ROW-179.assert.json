@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-179",
+  "spec": "ROW-179.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "0388 无主据点信息卡显示「无主」标签与购买据点入口（旧文案差异按源码记录 info）；极端缩放与快速悬停只改显示不改选中/卡片",
+    "0390 底部快捷卡含「销售中心」等入口并记录不可用原因；设施卡片收益说明匹配源码 FACILITY_BENEFITS",
+    "0391 缩放 slider 响应方向键与 Home/End（aria 0/10/0/100），滚轮改变缩放值且镜头稳定采样≥2",
+    "三行均实际执行，逐项核对 mismatches 为空"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(motel)/leaveScene/goto 全局地图/waitForReady(realm) 失败或 map 面板/realm-map-view 不可见（scene：场景/州地图未就绪）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput !ok 或全局地图真实点击/按键被遮挡失败（input：焦点/交互失败）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "menu 全局地图扫描分区后无可见可点无主据点格、设施按钮/设施卡不可用或缩放条不可用（state：menu/据点/设施/滑条状态前置）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "includes",
+      "value": "无主",
+      "specLocation": "ROW-179.spec.mjs:475",
+      "evidence": "screenshot:0388-unowned-card.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-179.spec.mjs:476",
+      "evidence": "screenshot:0388-after-hover.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "unchanged",
+      "value": ["hover0388.titleBefore"],
+      "specLocation": "ROW-179.spec.mjs:477",
+      "evidence": "screenshot:0388-after-hover.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "includes",
+      "value": "销售中心",
+      "specLocation": "ROW-179.spec.mjs:478",
+      "evidence": "screenshot:0390-cards.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "match",
+      "value": "额外收成概率 \\+50%|芯片车间生产速度 \\+20%|武器购买折扣 15%|装备购买折扣 10%|基地建筑防御 \\+3|提高珠宝箱贴标换封条收益|据点外围设有检查站",
+      "specLocation": "ROW-179.spec.mjs:479",
+      "evidence": "screenshot:0390-facility.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-179.spec.mjs:480",
+      "evidence": "screenshot:0391-end.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 10,
+      "specLocation": "ROW-179.spec.mjs:481",
+      "evidence": "screenshot:0391-end.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-179.spec.mjs:482",
+      "evidence": "screenshot:0391-end.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 100,
+      "specLocation": "ROW-179.spec.mjs:483",
+      "evidence": "screenshot:0391-end.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-179.spec.mjs:484",
+      "evidence": "screenshot:0391-wheel.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gte",
+      "value": 2,
+      "specLocation": "ROW-179.spec.mjs:485",
+      "evidence": "screenshot:0391-wheel.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-179.spec.mjs:486",
+      "evidence": "screenshot:99-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-realm-map.png",
+      "0388-unowned-card.png",
+      "0388-after-hover.png",
+      "0390-cards.png",
+      "0390-facility.png",
+      "0391-end.png",
+      "0391-wheel.png",
+      "99-restored.png"
+    ],
+    "logs": ["run.log"]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/ui/panels/map.ts:1339-1416（buildRealmAnchors/buildRealmCellAnchors：mine/owned/unowned、aria-label）、1420-1545（buildRealmInfoCard：ownerTags 无主/购买据点/buyLabel/enterLabel/primaryAction）、1558-1580（快捷卡 shortcutSpecs）、1582-1586（facilityCard）、1269-1273（FACILITY_BENEFITS 源码文本）",
+    "game/src/ui-components/web/navigation/realm-map-view/markers.ts:62-178,224-256（sector/pin/cell/facility DOM 与 aria-pressed）；cards.ts:39-120,257-320（快捷卡/信息卡 DOM）；sideCards.ts:76-101（设施卡 DOM）；zoomBar.ts:11-92（Home/End/方向键±0.1、aria-valuenow 0..100、滚轮委托）",
+    "game/src/ui/realmHover.ts:8-16,20-21,43-59,78-115（hover svg 两 path、stroke-width=4、opacity 0.55/1）；game/src/ui/realmGeometry.ts:61-63（cell hover 条件）",
+    "game/src/ui-components/web/navigation/realm-map-view/index.ts:229-236,272-275（wheel→realm.zoom）；game/src/render/realmView.ts:502-530,644-700（focus/zoomLevel/viewDistance）；game/src/core/data/rednameRealm.ts:61-70（minDistance 20/detail 38/max 85/start 83）",
+    "game/src/core/systems/world.ts:269-282、settlementClaims.ts（settlements 与 owner/claims）；game/src/net/realmClient.ts:2049-2055（无 realm-scene 直达 map 自动开面板）",
+    "总控 2026-12-18 裁决：旧文案「无主据点，需凭据点契前往办公室认领」「前往认领」当前 PC 源码无 TS 渲染（仅 i18n 历史词条）；实际为无主 tag+购买据点+快捷卡 disabled reason；「单机」为在线单账号联调环境记录",
+    "说明：assertions 复用 check-assertions.mjs 已注册 oracle（steps），真实 DOM 字段在 spec 断言消息与 result.json summary 中记录"
+  ]
+}

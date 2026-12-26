@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>缺陷现场传送</title>
+  <style>
+    html, body { margin: 0; background: #101218; color: #e8ecf1; font: 13px/1.45 "Segoe UI", "Microsoft YaHei", sans-serif; }
+    body { padding: 12px; }
+    h1 { font-size: 16px; margin: 0 0 8px; }
+    #how { background: #1a2433; border: 1px solid #3d5470; border-radius: 8px; padding: 10px; margin-bottom: 8px; color: #d5e4f5; }
+    #how b { color: #f5c542; }
+    #hint { color: #f5c542; margin-bottom: 8px; min-height: 2.8em; }
+    #status { color: #9fb4d0; margin-bottom: 8px; }
+    input[type=text] { width: 100%; box-sizing: border-box; margin-bottom: 6px; padding: 8px; background: #1d2330; color: #e8ecf1; border: 1px solid #3a4252; border-radius: 4px; }
+    .row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    button { padding: 8px 12px; cursor: pointer; font-size: 13px; }
+    button.primary { background: #2d6a4f; color: #fff; border: 0; border-radius: 4px; }
+    #cur { margin: 8px 0; padding: 10px; background: #1d2330; border-radius: 6px; white-space: pre-wrap; min-height: 6em; }
+    #log { white-space: pre-wrap; color: #b9c6d6; max-height: 36vh; overflow: auto; border-top: 1px solid #2c3442; padding-top: 8px; font-family: Consolas, monospace; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>缺陷现场传送</h1>
+  <div id="how">
+    <b>不要点游戏「出发」。</b>三步：①拉看板 ②进游戏 ③传送。<br>
+    传送只会把人送到<strong>当前这条缺陷的坐标</strong>。必须先人在<strong>同一张地图</strong>；换图请自己在游戏州地图进入该地点，加载完再传送。下一条只换列表，不切图。
+  </div>
+  <div id="hint">请先点「拉看板」。游戏加载中不要点传送。</div>
+  <div id="status">-</div>
+  <input id="link" type="text" placeholder="看板链接，可留空用配置里的" />
+  <div class="row">
+    <button class="primary" id="pull">1 拉看板</button>
+    <button class="primary" id="entered">2 进游戏</button>
+    <button class="primary" id="go">3 传送现场</button>
+  </div>
+  <div class="row">
+    <button id="prev">上一条</button>
+    <button id="next">下一条</button>
+    <button id="help">说明</button>
+  </div>
+  <div id="cur">还没有缺陷。先拉看板。</div>
+  <div id="log"></div>
+  <script src="./panel.js"></script>
+</body>
+</html>

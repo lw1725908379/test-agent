@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-246",
+  "spec": "ROW-246.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "巡警重生后免疫期内受击 HP 不下降",
+    "记录配发装备与个人背包隔离",
+    "免疫约 1s 时受击不扣血，免疫结束后受击扣血",
+    "证据截图完整且每张大于 1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "hp",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-246.spec.mjs:129",
+      "evidence": "screenshot:252-hit.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "inv.counts",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-246.spec.mjs:132",
+      "evidence": "screenshot:252-respawn.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "hp",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-246.spec.mjs:136",
+      "evidence": "screenshot:254-t19.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "hp",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-246.spec.mjs:137",
+      "evidence": "screenshot:254-t21.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-246.spec.mjs:143",
+      "evidence": "screenshot:z-cleanup.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-246.spec.mjs:140",
+      "evidence": "三行 rows 均须 status=executed"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "252-respawn.png",
+      "252-hit.png",
+      "254-t19.png",
+      "254-t21.png",
+      "z-cleanup.png"
+    ],
+    "logs": []
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "test/flows/g1-dev-g1-11.mjs",
+    "D:\\codes\\redname\\game\\src\\core\\world\\combat.ts"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

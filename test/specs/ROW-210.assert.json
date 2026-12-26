@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-210",
+  "spec": "ROW-210.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127_coverage.csv",
+  "expected": [
+    "第一次放下后手部为空",
+    "第一次放下后地面货物 +1",
+    "第二次按下后手部仍为空",
+    "第二次按下不复制货物（地面数量不变）"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "cargo",
+      "op": "eq",
+      "value": null,
+      "specLocation": "ROW-210.spec.mjs:188",
+      "evidence": "ch.cargo=null（放下）"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "items.count",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-210.spec.mjs:189",
+      "evidence": "地面货物计数 +1"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "cargo",
+      "op": "eq",
+      "value": null,
+      "specLocation": "ROW-210.spec.mjs:190",
+      "evidence": "ch.cargo 仍 null"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "items.count",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-210.spec.mjs:191",
+      "evidence": "地面货物计数不变（未复制）"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "cargo",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-210.spec.mjs:195",
+      "evidence": "截图完整（存在且 >1KB）"
+    }
+  ],
+  "skip": [],
+  "oracleSources": [
+    "game/src/core/data/controls.ts:71",
+    "game/src/core/world/location.ts:3987-3999"
+  ],
+  "evidence": {
+    "attach": "ROW-210-summary + result.json",
+    "screenshots": [
+      "00-env.png",
+      "210-dropped.png"
+    ],
+    "logs": [
+      "[chain]"
+    ]
+  },
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

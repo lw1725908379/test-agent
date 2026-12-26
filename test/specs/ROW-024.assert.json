@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-024",
+  "spec": "ROW-024.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-024/case.json",
+  "expectedSource": "expected+successCriteria",
+  "expected": [
+    "背包界面打开并显示手枪（.iw.iw-bag + 背包内 dp9_mk1 ×1）",
+    "手枪进入主武器槽（data-gear=0 filled + dragStack.id=dp9_mk1 + 弹匣 14）",
+    "背包关闭回到场景（panels=[]）",
+    "按 1 后主手为 USP Mk1，弹匣 14 / 备弹 28",
+    "装备后背包不再有 dp9_mk1（库存守恒）",
+    "状态机：equip.primary=dp9_mk1（记录）"
+  ],
+  "skip": [
+    {
+      "when": "waitSceneReady !ready（loading/server/player/canvas/loc）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "guideFlags.pistol !== 1",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "inv.dp9_mk1 < 1",
+      "reason": "data-precondition",
+      "kind": "inventory"
+    },
+    {
+      "when": "gear[0] 非空（主武器槽已占用）",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "ensureInput !ok（overlay/loading/焦点）",
+      "reason": "data-precondition",
+      "kind": "input"
+    }
+  ],
+  "debug": {
+    "skipAlreadyComplete": false,
+    "assertions": [
+      {
+        "id": "D1",
+        "oracle": "bag.window",
+        "kind": "soft"
+      },
+      {
+        "id": "D2",
+        "oracle": "panels",
+        "kind": "hard"
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "bag.window",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-024.spec.mjs:191",
+      "evidence": "screenshot:bag-open.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "info",
+      "oracle": "bag.items",
+      "op": "includes",
+      "value": "USP Mk1",
+      "specLocation": "ROW-024.spec.mjs:208",
+      "evidence": "screenshot:bag-open.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "gear.primary",
+      "op": "match",
+      "value": "/filled/",
+      "specLocation": "ROW-024.spec.mjs:193",
+      "evidence": "screenshot:weapon-slot.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "gear.dragStack",
+      "op": "eq",
+      "value": "dp9_mk1",
+      "specLocation": "ROW-024.spec.mjs:194",
+      "evidence": "screenshot:weapon-slot.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "gear.count",
+      "op": "eq",
+      "value": "14",
+      "specLocation": "ROW-024.spec.mjs:196",
+      "evidence": "screenshot:weapon-slot.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "inv.dp9_mk1.delta",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-024.spec.mjs:197",
+      "evidence": "steps"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-024.spec.mjs:199",
+      "evidence": "screenshot:bag-closed.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "hud.mag",
+      "op": "eq",
+      "value": "14",
+      "specLocation": "ROW-024.spec.mjs:200",
+      "evidence": "screenshot:hud-weapon1.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "hud.res",
+      "op": "unchanged",
+      "value": [
+        "pistol_ammo_1"
+      ],
+      "specLocation": "ROW-024.spec.mjs:201",
+      "evidence": "screenshot:hud-weapon1.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 0,
+      "kind": "info",
+      "oracle": "bag.title",
+      "op": "includes",
+      "value": "背包",
+      "specLocation": "ROW-024.spec.mjs:207",
+      "evidence": "screenshot:bag-open.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 3,
+      "kind": "info",
+      "oracle": "hud.name",
+      "op": "includes",
+      "value": "USP Mk1",
+      "specLocation": "ROW-024.spec.mjs:209",
+      "evidence": "screenshot:hud-weapon1.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "equip.primary",
+      "op": "eq",
+      "value": "dp9_mk1",
+      "specLocation": "ROW-024.spec.mjs:198",
+      "evidence": "steps"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panel.ids",
+      "op": "includes",
+      "value": "inventory",
+      "specLocation": "ROW-024.spec.mjs:192",
+      "evidence": "screenshot:bag-open.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "gear.dragStack.ammo",
+      "op": "eq",
+      "value": 14,
+      "specLocation": "ROW-024.spec.mjs:195",
+      "evidence": "screenshot:weapon-slot.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 3,
+      "kind": "info",
+      "oracle": "hud.cls",
+      "op": "includes",
+      "value": "sel",
+      "specLocation": "ROW-024.spec.mjs:210",
+      "evidence": "screenshot:hud-weapon1.png"
+    }
+  ],
+  "stateFields": [
+    "locId",
+    "pos",
+    "pistol",
+    "lennyStart",
+    "guideDone",
+    "panels",
+    "pausePanels",
+    "panelIds",
+    "inv",
+    "invSource",
+    "uiCells",
+    "bagWindow",
+    "bagTitle",
+    "bagCells",
+    "gear",
+    "hud",
+    "equipPrimary"
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "start.png",
+      "bag-open.png",
+      "weapon-slot.png",
+      "bag-closed.png",
+      "hud-weapon1.png"
+    ]
+  },
+  "oracleSources": [
+    "case-packs/red_name_rows-024/impl/ROW-024.mjs:45-84",
+    "case-packs/red_name_rows-024/points/ROW-024/verifier.md",
+    "case-packs/red_name_rows-024/points/ROW-024/success.md",
+    "game/src/core/systems/guide.ts:116",
+    "game/src/ui/panels/bagDrag.ts:250,431",
+    "game/src/ui/panels/inventory.ts:153",
+    "game/src/ui/panels/market.ts:341,519",
+    "game/src/ui/hud.ts:319-327",
+    "tools/recorder/lumine2/bag-ui.mjs:16-70,93-116"
+  ]
+}

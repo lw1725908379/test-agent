@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-030",
+  "spec": "RN-030.spec.mjs",
+  "sourceSpec": "test/specs/ROW-190.spec.mjs",
+  "expected": [
+    "红名在动态销赃人处选中一件产品可售物并真实成交后，该物品离开背包，销赃面板待领货款增加，关联现金区出现可长按领取选项"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "运行时枚举到可交互 city_fence，并准备一件可售贵重物",
+      "kind": "hard",
+      "oracle": "QA /__qa/entities(kind=city_fence) + scene-dom item-grid bag eligible slot",
+      "op": "verified",
+      "evidence": "game/src/core/systems/city/index.ts:1690-1749 fenceQuote 只售 stackValue>0 的背包格；无现成可售物时 GM_COMMAND_KIND_GIVE 仅补一件并记 gmActions"
+    },
+    {
+      "id": "A2",
+      "expected": "真实单击选中后点成交主按钮，销赃面板关闭",
+      "kind": "hard",
+      "oracle": "scene-dom tradeViews.fence primaryButton + 真实触控",
+      "op": "verified",
+      "evidence": "game/src/ui/panels/city.ts:59 togglePick 单击选品；ui-components/web/economy/fence-trade-view 主交易按钮；移动端用产品 primary 触控代替 PC 按 E"
+    },
+    {
+      "id": "A3",
+      "expected": "成交后同名物品不再出现在背包格",
+      "kind": "hard",
+      "oracle": "scene-dom itemGrids.kind=bag slots.label；快照无 itemId，以同会话可见 label 作表面核对并写明限制",
+      "op": "verified",
+      "evidence": "completeFenceDeal takeItemAt 移除成交格；Android 不投影 itemId，故只断言可见同名格消失"
+    },
+    {
+      "id": "A4",
+      "expected": "销赃面板待领货款金额相对成交前增加",
+      "kind": "hard",
+      "oracle": "scene-dom tradeViews.fence payoutVisible/payoutAmount 同会话差值",
+      "op": "verified",
+      "evidence": "cashSettlement.ts:208-236 putCash 写入 buyer.cashZone；QA 不直接暴露 lot remaining，用面板 payout 增量交叉核验"
+    },
+    {
+      "id": "A5",
+      "expected": "关联现金区菜单出现 hold 且未 blocked 的领取选项",
+      "kind": "hard",
+      "oracle": "QA /__qa/entities(kind=city_cash) + hudMenu.options.hold",
+      "op": "verified",
+      "evidence": "cashSettlement.ts:424-449 city_cash 仅 cash>0 时返回领取菜单且 hold=true；本用例核对待领货款出现，分步领取与中断见 RN-029"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "仓库 05 搜刮口径与 PC ROW-190 RN-1127-0198 销赃成交及现金区链路；ROW-320 仅补充跨刷新待领款持久化。产品 completeFenceDeal + putCash。移动端真实触控销赃面板，不用键盘 E。Android QA 无 inventory/cash 字段，用 DOM payout 与现金区 hold 菜单交叉验证。",
+    "steps": [
+      {"name": "进入迈阿密并确认红名身份", "evidenceRefs": ["S1", "gates.entry", "gates.identity"]},
+      {"name": "定位销赃人并准备本次可售贵重物", "evidenceRefs": ["S2", "gates.fence", "gates.itemReady"]},
+      {"name": "真实成交且物品从背包移除", "evidenceRefs": ["S3", "S4", "gates.saleReady", "gates.sold", "gates.itemRemoved"]},
+      {"name": "待领货款增加且旁侧现金区可取", "evidenceRefs": ["S4", "gates.payout", "gates.cashZone"]}
+    ],
+    "shots": [
+      {"name": "01-city-ready.png", "label": "红名城内场景就绪", "requires": {"entry": "verified", "identity": "verified"}},
+      {"name": "02-fence-item-selected.png", "label": "销赃面板可见可售物品", "requires": {"itemReady": "verified", "fence": "verified"}},
+      {"name": "03-fence-payout-pending.png", "label": "成交后待领货款已生成", "requires": {"sold": "verified", "payout": "verified"}},
+      {"name": "04-cash-zone-claim-ready.png", "label": "旁侧现金区可领取", "requires": {"cashZone": "verified"}}
+    ]
+  }
+}

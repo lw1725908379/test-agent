@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-473",
+  "spec": "ROW-473.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "对准车辆按 E 上车（RN-1127-0032）：车辆旁出现含「上车/钻进去」(enter) 的交互菜单，按 E 后完成上车进入驾驶状态（inCar=true、驾驶者=玩家、stats.vehicle_entered 增加、车内 HUD in-car）",
+    "RN-1127-0035 读条期间在车内操作：读条 exit_w 1.5s 期间转镜头（|ΔviewYaw|>0.03）+ 按 carBackward(S) 向出口轻移（避免惯性驶出 22.8m 保持圈），仍 inCar/驾驶者/action=exit_w 且 t 增长；读条完成加载后到达 locId=roam、identity=civilian、loading 不可见（最终状态在 ready/pending 清完后重新读取，避免使用首次命中 roam 时仍在加载的陈旧快照）",
+    "RN-1127-0036 读条剩余约 0.1 秒时走出范围：从 exit_w 交互半径边界内约 0.25–0.7s 处起退（按 2.0m/s 保守估算），在 1.5s 完成前越过 maxKeep=22.8m 触发 location.ts:5498-5503 away 取消，结束后仍 locId=motel、visit_city 不变、action=null、loading 不可见",
+    "证据截图完整：00-env.png、01-car-spawned.png、02-car-menu.png、03-boarded.png、04-after-exit.png、05-car-near-exit.png、06-in-car-cast.png、07-arrived-roam.png、08-exit-menu.png、09-cast-active.png、10-cast-canceled-out.png 共 11 张存在且 >1KB（顺序与清单一致）"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "includes",
+      "value": "enter",
+      "specLocation": "ROW-473.spec.mjs:706",
+      "evidence": "screenshot:02-car-menu.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "vehicle.inCar",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-473.spec.mjs:707",
+      "evidence": "screenshot:03-boarded.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "vehicle.driver",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-473.spec.mjs:709",
+      "evidence": "screenshot:03-boarded.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "stats.vehicle_entered",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-473.spec.mjs:710",
+      "evidence": "steps"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "hud.inCar",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-473.spec.mjs:711",
+      "evidence": "screenshot:03-boarded.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "gt",
+      "value": 0.03,
+      "specLocation": "ROW-473.spec.mjs:714",
+      "evidence": "screenshot:06-in-car-cast.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "vehicle.inCar",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-473.spec.mjs:715",
+      "evidence": "screenshot:06-in-car-cast.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "vehicle.driver",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-473.spec.mjs:716",
+      "evidence": "screenshot:06-in-car-cast.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "action.kind",
+      "op": "eq",
+      "value": "exit_w",
+      "specLocation": "ROW-473.spec.mjs:717",
+      "evidence": "screenshot:06-in-car-cast.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "action.t",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-473.spec.mjs:718",
+      "evidence": "steps"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "roam",
+      "specLocation": "ROW-473.spec.mjs:719",
+      "evidence": "screenshot:07-arrived-roam.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "identity",
+      "op": "eq",
+      "value": "civilian",
+      "specLocation": "ROW-473.spec.mjs:720",
+      "evidence": "screenshot:07-arrived-roam.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "loading",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-473.spec.mjs:721",
+      "evidence": "screenshot:07-arrived-roam.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "action.kind",
+      "op": "eq",
+      "value": "exit_w",
+      "specLocation": "ROW-473.spec.mjs:724",
+      "evidence": "screenshot:09-cast-active.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-473.spec.mjs:725",
+      "evidence": "screenshot:10-cast-canceled-out.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "motel",
+      "specLocation": "ROW-473.spec.mjs:726",
+      "evidence": "screenshot:10-cast-canceled-out.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "unchanged",
+      "value": [
+        "outData.before.stats.visit_city"
+      ],
+      "specLocation": "ROW-473.spec.mjs:727",
+      "evidence": "screenshot:10-cast-canceled-out.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": [
+        "00-env.png",
+        "01-car-spawned.png",
+        "02-car-menu.png",
+        "03-boarded.png",
+        "04-after-exit.png",
+        "05-car-near-exit.png",
+        "06-in-car-cast.png",
+        "07-arrived-roam.png",
+        "08-exit-menu.png",
+        "09-cast-active.png",
+        "10-cast-canceled-out.png"
+      ],
+      "specLocation": "ROW-473.spec.mjs:730",
+      "evidence": "screenshot:10-cast-canceled-out.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "01-car-spawned.png",
+      "02-car-menu.png",
+      "03-boarded.png",
+      "04-after-exit.png",
+      "05-car-near-exit.png",
+      "06-in-car-cast.png",
+      "07-arrived-roam.png",
+      "08-exit-menu.png",
+      "09-cast-active.png",
+      "10-cast-canceled-out.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/systems/drops.ts:609-611（EXIT_CONFIG.castSec=1.5）、840-875（motel exit 菜单 打开全局地图/前往迈阿密海滨特区 id=roam；duration 1.5/hold true/canMove true；done→travel.go roam）",
+    "shared/dictionaries/service-blueprints.json:231-263（svc_city_exit castSec 1.5/hold/canMove/distanceM 22/vehicleDistanceM 22/vehicleOk true）；game/src/core/data/levelBlueprints.ts:468-476,520-521（SERVICE_REACH exitFootM/exitVehicleM）",
+    "game/src/core/locations/motelV2.ts:139-142（exit_w 跨海港口大桥交互与 borderExits inset）；game/src/core/systems/menu.ts:88-135（worldMenu：载具驾驶位附加 exit 选项并带 targetId）",
+    "game/src/core/world/location.ts:3289-3300（interactRadius 车内 exitVehicleM/步行 exitFootM）、3507（hold=b.hold??false）、4026-4028（seatEntryPoint）、5253-5285（stepAction：越界 maxKeep=interactRadius+0.8 取消/完成）",
+    "game/src/core/world/actionInterrupt.ts:71-103,144-147（hold 挂 ReleaseKey；vehicleOk 清 VehicleEnter；canMove 时 breakOnInput 默认 false）；game/src/render/input.ts:302-312（滚轮 cycleOption）、942-949,321-325（Esc 开面板触发 release）、565-600（release 发 ctl.release）、695-708,1058（松键释放）",
+    "game/src/core/systems/trunk.ts:291-328,348-380（veh:door enter / veh:seat exit hold 0.8）；boarding.ts:43-113（boardVehicle boardEnter 定时动作后 enterVehicle）；game/src/core/data/bodyActions.ts:44-48（BOARD_ACTION_SEC=1）；game/src/core/world/vehicle.ts:667-668,701-703（boardReach=2、LEAVE_HOLD_SEC=0.8）",
+    "game/src/core/systems/tools.ts:386-400（GM gmSpawnVehicle 玩家周围空地刷车 owner=player）；game/src/core/data/vehicles.ts:320（rental）；game/src/core/locations/miami.ts:24-27（enterCity civilian）；game/src/core/systems/travel.ts:145-190（travel.go/travelTo）",
+    "test/flows/b00-dev-b00-03.mjs；test/flows/vehicle-state.mjs；test/flows/vehicle-stand.mjs；test/flows/vehicle-case.mjs；test/flows/multi-option.mjs；test/flows/gm.mjs；test/flows/g2-dev-g2-02.mjs",
+    "game/src/backend/remote/gm.ts:61-67,151-166（intro/prison 持席 complete_prison 走 scene.sim.apply，realm=intro/epoch=1）；game/server/gamesvr/room.ts:6807-6817（prison_escaped 与 release）；redname-server/services/lobby/internal/service/route_seal.go:205-216（MarkPrisonCleared）；redname-server/services/lobby/internal/repo/realmstore/route_ops.go:32-34（realm.join 需 prison_cleared）；test/flows/session.mjs:251-284,384-441（profile.view/ensureRealmViaApi/ensureRealmJoined）"
+  ],
+  "skipPolicy": "零 skip：账号级 intro 前置按产品 GM complete_prison + realm.join 自主构造并记 before/after 基线；其余前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

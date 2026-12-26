@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-182",
+  "spec": "ROW-182.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0004：主菜单整页刷新后仍回到主菜单（隔离 incognito 打开 legacy 联机入口 /game/?online&backend=local：main.ts:264,303,1148-1149 非 realmMode → waitForStartMenu 渲染 mainMenu；realm ?realm-online=1 直接登录框无主菜单）：可见面板包含 mainMenu、加载页不可见、视图可见、无 onlineOnboard、locId 空、URL 无 resume/realm-scene、URL 未变化",
+    "RN-1127-0005：建角页默认代号按入口口径（legacy 无账号路径=Drifter onlineSession.ts:63；realm 已激活账号路径=档案名(新档空) realmClient.ts:1639；旧 CSV 默认 Drifter 写 legacyCsvDiff）；输入有效代号 Drifter 提交后捕获加载页 data-location=prison、背景 ship.webp 并进入监狱船；当前 rn-test 一次性 dev 账号需邀请码激活（40014）且 legacy /game-ws 404，提交若落产品致命页（service-notice-modal）则执行行 failed 并保留 blocker 证据，不放宽 A6/A7 断言",
+    "RN-1127-0006：自定义代号 RedTester01 提交后加载页命中 prison→ship.webp 并最终进入监狱船（locId=prison、loading 隐藏）；同样走 legacy 无账号回退或已激活账号路径，提交失败落产品致命页时执行行 failed+blocker 证据，禁止 skip 落地",
+    "证据截图完整且 >1KB：按实际执行路径 00-mainmenu-before-refresh.png、01-after-refresh.png、02-onboard-default.png、03-onboard-filled.png、04-loading.png（提交即产生，含致命页现场）、05-prison.png（仅到达时）、06-onboard-custom.png、07-loading-custom.png（提交即产生）、08-prison-custom.png（仅到达时）；skippedRows 为空（末尾 hard 断言）"
+  ],
+  "skip": [
+    {
+      "when": "隔离 incognito context 创建失败 / 主菜单 scene 未可见（刷新前或刷新后场景未恢复）/ 加载后进入监狱船场景未就绪",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "真实点击主菜单或建角页「出发」未命中（焦点/遮挡）、键盘输入回读不一致、提交后未捕获到加载页 loading 可见样本",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "一次性 dev 账号登录失败（dev_login 未开启/注册关闭/需激活）、一次性账号身份档案非未建角、点击出发后未进入建角页、提交被 ACE 审核/内容安全持续拒绝",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "includes",
+      "value": "mainMenu",
+      "specLocation": "ROW-182.spec.mjs:393",
+      "evidence": "screenshot:01-after-refresh.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "loading",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-182.spec.mjs:394",
+      "evidence": "screenshot:01-after-refresh.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-182.spec.mjs:395",
+      "evidence": "screenshot:01-after-refresh.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "入口口径默认代号（legacy=Drifter / realm=profile.name）",
+      "specLocation": "ROW-182.spec.mjs:399",
+      "evidence": "screenshot:02-onboard-default.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-182.spec.mjs:400",
+      "evidence": "screenshot:03-onboard-filled.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "prison",
+      "specLocation": "ROW-182.spec.mjs:401",
+      "evidence": "screenshot:04-loading.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "match",
+      "value": "ship[^/\"')]*\\.webp",
+      "specLocation": "ROW-182.spec.mjs:402",
+      "evidence": "screenshot:04-loading.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "RedTester01",
+      "specLocation": "ROW-182.spec.mjs:405",
+      "evidence": "screenshot:06-onboard-custom.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "prison",
+      "specLocation": "ROW-182.spec.mjs:406",
+      "evidence": "screenshot:07-loading-custom.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "match",
+      "value": "ship[^/\"')]*\\.webp",
+      "specLocation": "ROW-182.spec.mjs:407",
+      "evidence": "screenshot:07-loading-custom.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "prison",
+      "specLocation": "ROW-182.spec.mjs:408",
+      "evidence": "screenshot:08-prison-custom.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "loading",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-182.spec.mjs:409",
+      "evidence": "screenshot:08-prison-custom.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 1,
+      "kind": "info",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-182.spec.mjs:412",
+      "evidence": "steps"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-182.spec.mjs:423",
+      "evidence": "steps"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-mainmenu-before-refresh.png",
+        "01-after-refresh.png",
+        "02-onboard-default.png",
+        "03-onboard-filled.png",
+        "04-loading.png",
+        "05-prison.png(仅到达)",
+        "06-onboard-custom.png",
+        "07-loading-custom.png",
+        "08-prison-custom.png(仅到达)"
+      ],
+      "specLocation": "ROW-182.spec.mjs:434",
+      "evidence": "screenshot:08-prison-custom.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-mainmenu-before-refresh.png",
+      "01-after-refresh.png",
+      "02-onboard-default.png",
+      "03-onboard-filled.png",
+      "04-loading.png",
+      "05-prison.png",
+      "06-onboard-custom.png",
+      "07-loading-custom.png",
+      "08-prison-custom.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/main.ts:264,303,1148-1149,1197-1234（D:/codes/redname @ c911bce52c；legacy online 分支主菜单/提交 endpoint=/game-ws）",
+    "game/src/ui/panels/servers.ts:104-110,611-660,701,745（waitForStartMenu；submitCreate；mountOnlineOnboard 固定 regionOptions: []）",
+    "game/src/ui-components/web/launch/profile-onboard-view/index.ts:261,388（regionField hidden:!options.regionOptions?.length）；game/src/ui-shared/onlineSession.ts:63（legacy 默认 Drifter）；game/src/net/realmClient.ts:1609-1650,1639（realm 建角 profile.alias/defaultName \"\"）",
+    "game/src/platform/bootFatalPresentation.ts:45-58 + game/src/ui-components/web/dialog/service-notice-modal/index.ts:49-64（连接失败致命页 service-notice-modal）",
+    "redname-server/services/lobby/internal/repo/account/session.go:340-353（require_activation && !activated → ErrLobbyAccountNotActivated 40014）；proto/redname/admin/admin.proto:282-308（invite/activate 权限）",
+    "test/flows/b02-dev-b02-01.mjs / b02-dev-b02-02.mjs（隔离建角、加载采样、致命页检测）"
+  ]
+}

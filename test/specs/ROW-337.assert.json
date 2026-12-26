@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-337",
+  "spec": "ROW-337.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0603 同据点房主在线时发起入侵：零 skip 真实执行 GM decoder_common setup（状态守恒）+ 当前原生聚居地产品命令 base.decoder 守卫探针；硬校验拒绝文案属已知集合、解码器/住宅状态不变。源码：room.ts:4390-4392 + net/host.ts:355-359 非 NATIVE base.* 一律「请使用地块安保或工作台操作」、security.go:369 / homeAction.ts:68 自宅 tenant==self 不可自攻；旧 CSV 双号 12s breach 成功口径记 legacyCsvDiff（当前主路径 homeFuseInteraction.ts:191-195 → security.go:369-379）",
+    "RN-1127-0604 破门后入室搜取并对账：零 skip 真实执行 base.withdraw（取现）与 base.takeCargo（搬货）产品命令守卫探针；硬校验现金/存款/回执不变且房主银行存款与基线一致。源码：room.ts:4390-4392 + net/host.ts:355-359 非 NATIVE 拦截、security.go:396-445 take_cash=min(box.Cash,20000) 仅扣建筑现金/签发 PendingDelivery 不动 p.deposit、take_* 需 defense==0&&now<Until；旧 CSV 480s 通行期取现搬货双号口径记 legacyCsvDiff",
+    "RN-1127-0605 在 480s 通行期内尝试修复：零 skip 真实执行 owner base.repair 产品命令守卫探针 + readOwnerRepairContext 权威修复上下文；硬校验拒绝文案、住宅状态不变与 repairBlock 文案（建筑防御完好/破门通行期间无法修复）及 owner 安保页修复文案。源码：defense.ts:31-42、home-fuse-interact-ui.json:69-116 owner 修理置灰 🔒、security.go:330-346 repair 仅 tenant 且 Damage!=0&&now>=Until；旧 CSV 双号通行期口径记 legacyCsvDiff",
+    "GM/接口前置与单号只读证据：gmGiveItemWithClaim 解码器 setup 发起且 decoderTotal 守恒、finally gmRemoveItem 按基线回收；prepareOwnHomeProbeEnv（travel.go/enterOwnSettlement，必要时 GM rent1）→ 自有共享据点住宅投影就绪（locId=settlement:<sid>、tenant=self、home 存在）；真实站到自宅 basepanel 打开 owner 安保页 pageAttr=security；自宅 base.decoder 只读拒绝探针被拒（拒绝文案非空且属已知集合）+ 解码器数量不变 + 住宅状态不变 + 银行现金/存款与回执计数不变",
+    "证据完整：7 张约定截图全部存在且 >1KB；skippedRows=[] 零 skip；末尾守卫 badShots=[]/截图清单一致/skippedRows=[]"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-337.spec.mjs:349",
+      "evidence": "steps"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-337.spec.mjs:354",
+      "evidence": "steps"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-337.spec.mjs:359",
+      "evidence": "steps"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-337.spec.mjs:361",
+      "evidence": "steps"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-337.spec.mjs:366",
+      "evidence": "screenshot:00-env-settlement.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-337.spec.mjs:369",
+      "evidence": "screenshot:02-owner-security-panel.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-337.spec.mjs:373",
+      "evidence": "screenshot:03-decoder-rejected.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-337.spec.mjs:378",
+      "evidence": "screenshot:03-decoder-rejected.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-337.spec.mjs:380",
+      "evidence": "steps"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-337.spec.mjs:385",
+      "evidence": "steps"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-env-motel-online.png",
+        "00-env-settlement.png",
+        "01-home-baseline.png",
+        "02-owner-security-panel.png",
+        "03-decoder-rejected.png",
+        "04-native-guard.png",
+        "99-restored.png"
+      ],
+      "specLocation": "ROW-337.spec.mjs:386",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-337.spec.mjs:387",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env-motel-online.png",
+      "00-env-settlement.png",
+      "01-home-baseline.png",
+      "02-owner-security-panel.png",
+      "03-decoder-rejected.png",
+      "04-native-guard.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname（只读源码）",
+    "D:/codes/redname-server @ ad3966a（只读源码）",
+    "D:/codes/redname/game/server/gamesvr/room.ts:4390-4392（非 NATIVE_BASE_COMMANDS 的 base.* 在 settlement 被拦为「请使用地块安保或工作台操作」）",
+    "D:/codes/redname/game/src/net/host.ts:355-359（NATIVE_BASE_COMMANDS 白名单）",
+    "D:/codes/redname/game/src/render/homeFuseInteraction.ts:102-205（原生 home fuse 菜单与 useHomeFuse breach/repair）",
+    "D:/codes/redname/shared/dictionaries/home-fuse-interact-ui.json:24-30,69-116（decoderPicker auto_consume 12s / owner 修理置灰）",
+    "D:/codes/redname/game/src/core/systems/base/defense.ts:31-42（repairBlock 建筑防御完好/破门通行期间无法修复）",
+    "D:/codes/redname-server/services/economy/internal/service/estate/security.go:330-346,369-379,396-445（repair/breach/take_cash/take_*）",
+    "D:/codes/redname/game/server/gamesvr/homeAction.ts:55-72（breach 非 owner、repair 仅 owner）",
+    "test/flows/g5-dev-g5-27.mjs:206-264（probeBaseDecoderRejected 支持 command/args 的产品命令守卫探针）",
+    "test/flows/g5-dev-g5-28.mjs:38-73（readOwnerRepairContext 权威修复上下文）"
+  ]
+}

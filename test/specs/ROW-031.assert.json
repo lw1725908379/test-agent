@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-031",
+  "spec": "ROW-031.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-031/case.json",
+  "expectedSource": "expected+successCriteria",
+  "expected": [
+    "车门旁世界菜单含 action=enter（「E 上车」）",
+    "E 上车后 inCar、坐驾驶座、HUD in-car",
+    "车内 HUD：.hud-drive.on 显示车名（.vname == v.def.name）",
+    "上车计数 stats.vehicle_entered ≥ 1",
+    "长按 E 下车后不在车内、菜单恢复 enter、回到车旁",
+    "收尾：面板栈为空、无暂停层"
+  ],
+  "skip": [
+    {
+      "when": "locId !== motel",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "无可召回的当前租车 / 停车终端不可租车或召回 / owner !== player / destroyed / hp<=0 / alt<-0.6",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "vehicle.inCar === true（玩家已在车内）",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "clockLeftH <= 20",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "ensureInput !ok",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "findVehicleStandFor !ok（找不到可上车站位）",
+      "reason": "data-precondition",
+      "kind": "input"
+    }
+  ],
+  "debug": {
+    "skipAlreadyComplete": false,
+    "assertions": [
+      {
+        "id": "D1",
+        "oracle": "vehicle.inCar",
+        "kind": "hard"
+      },
+      {
+        "id": "D2",
+        "oracle": "menu.actions",
+        "kind": "soft"
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.actions",
+      "op": "includes",
+      "value": "enter",
+      "specLocation": "ROW-031.spec.mjs:192",
+      "evidence": "screenshot:door-menu.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "vehicle.inCar",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-031.spec.mjs:254",
+      "evidence": "screenshot:in-car.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "vehicle.driver",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-031.spec.mjs:255",
+      "evidence": "steps"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "hud.inCar",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-031.spec.mjs:256",
+      "evidence": "screenshot:in-car.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "hud.drive",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-031.spec.mjs:257",
+      "evidence": "screenshot:in-car.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "stats.vehicle_entered",
+      "op": "gte",
+      "value": 1,
+      "timeoutMs": 5000,
+      "specLocation": "ROW-031.spec.mjs:258",
+      "evidence": "steps"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "hud.vname",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-031.spec.mjs:263",
+      "evidence": "steps"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "vehicle.inCar",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-031.spec.mjs:267",
+      "evidence": "screenshot:after-exit.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "menu.actions",
+      "op": "includes",
+      "value": "enter",
+      "specLocation": "ROW-031.spec.mjs:268",
+      "evidence": "screenshot:after-exit.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "vehicle.distance",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-031.spec.mjs:269",
+      "evidence": "steps"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-031.spec.mjs:272",
+      "evidence": "steps"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "pausePanels",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-031.spec.mjs:273",
+      "evidence": "steps"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 0,
+      "kind": "info",
+      "oracle": "prompt.title",
+      "op": "includes",
+      "value": "本天思域 EK（免费租车）",
+      "specLocation": "ROW-031.spec.mjs:279",
+      "evidence": "screenshot:door-menu.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 1,
+      "kind": "info",
+      "oracle": "camera.mode",
+      "op": "eq",
+      "value": "CarVCam",
+      "specLocation": "ROW-031.spec.mjs:280",
+      "evidence": "steps"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 3,
+      "kind": "info",
+      "oracle": "guideDone",
+      "op": "includes",
+      "value": "rent_and_board",
+      "specLocation": "ROW-031.spec.mjs:281",
+      "evidence": "steps"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "vehicle.defId",
+      "op": "eq",
+      "value": "rental",
+      "specLocation": "ROW-031.spec.mjs:262",
+      "evidence": "steps"
+    }
+  ],
+  "stateFields": [
+    "locId",
+    "pos",
+    "panelIds",
+    "pausePanels",
+    "promptTitle",
+    "menuActions",
+    "guideDone",
+    "vehicles",
+    "garage",
+    "inCar",
+    "subs",
+    "clockLeftH",
+    "stats",
+    "camera",
+    "hudDrive",
+    "hudKeys",
+    "terminals"
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "start.png",
+      "door-menu.png",
+      "in-car.png",
+      "after-exit.png"
+    ]
+  },
+  "oracleSources": [
+    "case-packs/red_name_rows-031/case.json",
+    "case-packs/red_name_rows-030/points/ROW-030B/verifier.md",
+    "game/src/core/systems/boarding.ts:16,21",
+    "game/src/core/systems/controls.ts:70,73,175,207",
+    "game/src/core/systems/trunk.ts:241,283,304,316",
+    "game/src/core/world/vehicle.ts:436,457,458,490,505,554",
+    "game/src/ui/hud.ts:2385-2440",
+    "game/src/core/systems/guide.ts:185,186,286,748",
+    "game/src/render/locationView.ts:1553,364",
+    "test/flows/vehicle-stand.mjs",
+    "test/flows/vehicle-state.mjs",
+    "game/src/core/systems/trunk.ts:241,304-333,316,322",
+    "game/src/ui/hud.ts:2373-2374",
+    "game/src/core/world/vehicle.ts:224,229"
+  ]
+}

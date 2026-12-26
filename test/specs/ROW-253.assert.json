@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-253",
+  "spec": "ROW-253.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0311：货物页签显示；存入货物后取出，物品名一致且车辆货物数回到 0",
+    "RN-1127-0312：记录后备箱实际容量、满载提示及物品去向，不将未规定的固定容量 N 作为通过门槛",
+    "RN-1127-0313：驾驶员按 F 下车，乘客仍在车内原座位，再按 F 上车回到驾驶座",
+    "证据截图完整且每张大于 1KB"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "bag.window",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-253.spec.mjs:274",
+      "evidence": "openTrunkPanel + clickTrunkTab('货物')；readTrunkHud().open（[data-panel=trunk] 或页签按钮可见）"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "info",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": "货物",
+      "specLocation": "ROW-253.spec.mjs:199",
+      "evidence": "text-check annotation：页签按钮实际文案与货物名称前后值；文案只记 info（S15）"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "cargo",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-253.spec.mjs:275",
+      "evidence": "trunk.unload({vehicle,index,expectedCargo}) 后 readG2CargoState().cargo.length===0；ROW-253-311-cargo-state.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "items.count",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-253.spec.mjs:278",
+      "evidence": "probeG2TrunkCapacity 记录的 trunkSlots.length（实际容量 > 0 格）；不预设固定容量 N"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "info",
+      "oracle": "toasts",
+      "op": "eq",
+      "value": "满载提示及物品去向",
+      "specLocation": "ROW-253.spec.mjs:218",
+      "evidence": "text-check annotation + result.capacity.attempts：逐次 productError、背包/后备箱件数差、停止原因"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "vehicle.inCar",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-253.spec.mjs:281",
+      "evidence": "exitVehicle 长按 0.8s 后 waitForVehicleState 等 inVehicle===false；readG2CargoState().inVehicle"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "vehicle.inCar",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-253.spec.mjs:282",
+      "evidence": "boardVehicleByKey 后 waitForVehicleState 等 inVehicle===true；ROW-253-313-passenger-after.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "info",
+      "oracle": "vehicle.driver",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-253.spec.mjs:237",
+      "evidence": "text-check annotation：乘客列表前/下车后/上车后与 driver 座位归属；乘客仍需留在原座，只记录实际值"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-253.spec.mjs:268",
+      "evidence": "result.json shots 逐张 >1KB 且与 evidence.screenshots 一一对应"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "vehicle.passengers",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-253.spec.mjs:283",
+      "evidence": "runG2PassengerCycle 读 seatBefore/outsideSeat/afterSeat：driver 下车前、下车后、再上车后乘客座位列表一致（单账号如实为空 [])"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "vehicle.driver",
+      "op": "eq",
+      "value": "driverBeforeId",
+      "specLocation": "ROW-253.spec.mjs:284",
+      "evidence": "再上车后 seat=0 且 driver.id 恢复为原驾驶员 id"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-253.spec.mjs:287",
+      "evidence": "result.rows 三行均须 executed，任何 skipped 行判失败（不允许行跳过冒充通过）"
+    }
+  ],
+  "skip": [],
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/systems/trunk.ts",
+    "game/src/core/systems/boxCommands.ts",
+    "game/src/core/systems/boarding.ts",
+    "game/src/core/world/vehicle.ts",
+    "shared/dictionaries/items-weapons.json",
+    "test/flows/g2-dev-g2-03.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-253-summary + result.json（中文 steps/shots）",
+    "screenshots": [
+      "ROW-253-00-env.png",
+      "ROW-253-311-cargo-tab.png",
+      "ROW-253-311-cargo-state.png",
+      "ROW-253-312-capacity-before.png",
+      "ROW-253-312-capacity-after.png",
+      "ROW-253-313-passenger-before.png",
+      "ROW-253-313-passenger-after.png",
+      "ROW-253-cleanup.png"
+    ],
+    "logs": [
+      "[chain]",
+      "[poll]"
+    ]
+  },
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

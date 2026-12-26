@@ -1,0 +1,9 @@
+node_modules/
+.reports/
+test-results/
+
+# PC-practice evidence is a source asset for the core gate (check-pc-practice.mjs --static).
+!.reports/
+.reports/*
+!.reports/pc-practice/
+!.reports/pc-practice/*.json

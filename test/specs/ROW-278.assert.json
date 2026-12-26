@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-278",
+  "spec": "ROW-278.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0456 多件货物中出售一件（寄存架，remote/sharedEstates 当前口径）：出售前寄存架同类成品 drugs_bag_1 ≥2 件；选中 stock:drugs_bag_1 后报价可见（名称/×3 数量徽标/单价 $38,500/主按钮「出售 成熟新制芯片 $38,500」）；单击主按钮仅结算 1 件：寄存架该成品 -1、热钱 +38500（=round(35000×1.1)）、其余寄存货物计数不变、无 confirmDialog",
+    "RN-1127-0453 先取消后重新确认出售一件成品（按产品源码口径适配：寄存架单击直售无取消/确认框，旧取消步骤记 legacyCsvDiff）：出售前 ≥1 件成品；选中后报价可见；点击前等待 700ms 库存/热钱/寄存清单完全不变（替代取消）；单击出售后仅 -1 件、热钱 +38500、其余货物不变",
+    "RN-1127-0455 货仓仅有一件成品时出售：出售前寄存架成品总件数恰为 1（必要时经同一销售 UI 逐个出售多余成品记 preTrim）；选中唯一成品报价可见；单击出售后该成品 0 件、成品总件数 0、tile 消失、热钱 +38500",
+    "证据截图齐全且 >1KB；三行均真实执行（skippedRows=[]）"
+  ],
+  "notes": [
+    "源码证据（redname @ e33eb722bb 只读）：ui/panels/baseSales.ts:204 建筑货仓出售区（bay:<uid>:<id>）受 estateAccess(g).canInspectLocalStock 门禁，backend/sceneAccess.ts:51-58 该值为 !g.remote；ui-mobile/panels/baseSales.ts:230 同样 !sharedEstates 隐藏 → 联机 remote/sharedEstates 不可达。",
+    "game/server/gamesvr/estates.ts projectEstates/newBuilding 不把 economy storage.freight 写入 runtime b.cargoBay（game/server 全目录无 cargoBay 引用）；sellBaseCargo 校验 b.cargoBay[index]===id 会返「货物不存在」；redname-server services/economy 无 sell freight RPC（estate 仅 install/work.start/work.collect/work.refresh）。",
+    "CSV QA-28 0459「搬出再搬回…旧确认框」、0460「单测寄存上限为100时出售一件」、0461「寄存上限边界」指向走私船坞销售面板寄存架（EXCHANGE_CAPACITY=100）；当前源码 ui/panels/baseSales.ts:155-178 寄存架 tile 主按钮「出售 <name> <money>」单击直接 base.exchangeTake{sell:true}（无 confirmDialog/取消；confirmDialog「出售建筑货仓货物」仅本地路径 baseSales.ts:219-228）。",
+    "经 team-lead 确认采用方案 A：按当前产品源码口径改测 remote 可达的寄存架出售真实 UI，守恒与金额硬断言不降低；0453 旧取消→确认替换为「点击前报价可见且库存/现金不变」+ 一次出售对账，不伪造取消框。若实测寄存架出售后热钱/库存未同步或金额不符，保留失败证据按产品缺陷/needs-human 记录。"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(motel)/进入自有聚落失败或无法站到走私船坞销售终端（scene：场景/站位）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败、销售面板或寄存架 tile/主按钮未命中（input：菜单/按钮/option）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "自有地块/住宅无法准备（GM rent1 租地未同步）、GM camp1 货物未入库、寄存架无成品或成品不足、出售居民资格未满足（state：一次性前置/租地）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 1,
+      "specLocation": "ROW-278.spec.mjs:563",
+      "evidence": "screenshot:01-sell-multi-selected.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-278.spec.mjs:564",
+      "evidence": "screenshot:01-sell-multi-selected.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-278.spec.mjs:565",
+      "evidence": "screenshot:01-sell-multi-selected.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-278.spec.mjs:566",
+      "evidence": "screenshot:01-sell-multi-selected.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-278.spec.mjs:567",
+      "evidence": "screenshot:02-sell-multi-done.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": -1,
+      "specLocation": "ROW-278.spec.mjs:568",
+      "evidence": "screenshot:02-sell-multi-done.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 38500,
+      "specLocation": "ROW-278.spec.mjs:569",
+      "evidence": "screenshot:02-sell-multi-done.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-278.spec.mjs:570",
+      "evidence": "screenshot:02-sell-multi-done.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-278.spec.mjs:571",
+      "evidence": "screenshot:01-sell-multi-selected.png,02-sell-multi-done.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-278.spec.mjs:572",
+      "evidence": "screenshot:00-stock-ready.png,01-sell-multi-selected.png,02-sell-multi-done.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-278.spec.mjs:574",
+      "evidence": "screenshot:03-sell-quote-before.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "drugs_bag_1",
+      "specLocation": "ROW-278.spec.mjs:575",
+      "evidence": "screenshot:03-sell-quote-before.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-278.spec.mjs:576",
+      "evidence": "screenshot:03-sell-quote-before.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-278.spec.mjs:577",
+      "evidence": "screenshot:03-sell-quote-before.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-278.spec.mjs:578",
+      "evidence": "screenshot:04-sell-confirmed.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": -1,
+      "specLocation": "ROW-278.spec.mjs:579",
+      "evidence": "screenshot:04-sell-confirmed.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 38500,
+      "specLocation": "ROW-278.spec.mjs:580",
+      "evidence": "screenshot:04-sell-confirmed.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-278.spec.mjs:581",
+      "evidence": "screenshot:04-sell-confirmed.png"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-278.spec.mjs:582",
+      "evidence": "screenshot:03-sell-quote-before.png,04-sell-confirmed.png"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-278.spec.mjs:584",
+      "evidence": "screenshot:05-sell-single-quote.png"
+    },
+    {
+      "id": "A21",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-278.spec.mjs:585",
+      "evidence": "screenshot:05-sell-single-quote.png"
+    },
+    {
+      "id": "A22",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "drugs_bag_1",
+      "specLocation": "ROW-278.spec.mjs:586",
+      "evidence": "screenshot:05-sell-single-quote.png"
+    },
+    {
+      "id": "A23",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-278.spec.mjs:587",
+      "evidence": "screenshot:06-sell-single-done.png"
+    },
+    {
+      "id": "A24",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 38500,
+      "specLocation": "ROW-278.spec.mjs:588",
+      "evidence": "screenshot:06-sell-single-done.png"
+    },
+    {
+      "id": "A25",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-278.spec.mjs:589",
+      "evidence": "screenshot:00-stock-ready.png,05-sell-single-quote.png,06-sell-single-done.png"
+    },
+    {
+      "id": "A26",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-278.spec.mjs:590",
+      "evidence": "screenshots:00-stock-ready.png,01-sell-multi-selected.png,02-sell-multi-done.png,03-sell-quote-before.png,04-sell-confirmed.png,05-sell-single-quote.png,06-sell-single-done.png,99-restored.png"
+    },
+    {
+      "id": "A27",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-278.spec.mjs:591",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-stock-ready.png",
+      "01-sell-multi-selected.png",
+      "02-sell-multi-done.png",
+      "03-sell-quote-before.png",
+      "04-sell-confirmed.png",
+      "05-sell-single-quote.png",
+      "06-sell-single-done.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/ui/panels/baseSales.ts:155-237,240-303,320-363（寄存架 stock:<id> tile：name/badge ×n/state 单件售价；检查器 detail「寄存 n 件 · 每件售价 <money>」；主按钮「出售 <name> <money>」→ base.exchangeTake{sell:true}；remote 不展示 bay:<uid>:<id>）",
+    "game/src/backend/sceneAccess.ts:51-58（estateAccess: canInspectLocalStock = !g.remote） & game/src/ui-mobile/panels/baseSales.ts:230（localCargoBay = !sharedEstates && ...）",
+    "game/src/core/systems/base/exchange.ts:120-146 & settlementMarket.ts:15-53,85-98（base.exchangeTake sell:true → removeExchangeCargo + collectGeneratedCash(saleCargoPrice(id))；saleCargoPrice=round(price*1.1)；exchangeBlock 需站走私船坞终端 6m 内/本据点居民/非载具等）",
+    "game/src/core/util/fmt.ts:1-4（money 格式 $ + en-US 千分位） & shared/dictionaries/items-weapons.json（drugs_bag_1 price=35000 → 售价 38500）",
+    "game/src/core/systems/base/state.ts:80-95（settlementExchangeState：remote 读 p.onlineHomestead.base/exchange 的 exchangeCargo）",
+    "game/server/gamesvr/estates.ts（projectEstates/newBuilding 不灌入 cargoBay） & redname-server/services/economy（无 sell freight RPC）",
+    "test/flows/g3-dev-g3-05.mjs（supplyCargoToExchange GM camp1→走私船坞寄存架；openSalescenter/readSalesPanel/selectSalesTile/clickSalesPrimary/readConfirmDialog）"
+  ]
+}

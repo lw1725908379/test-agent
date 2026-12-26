@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "note": "Android 移动端平台用例目录元数据（与 test/runner/cases.json 独立）。支持的脚本包含 ROW- 与 RN- 编号（最新冒烟表编号 RN-018~RN-058）；默认只暴露跑测通过或 alwaysShow 的 spec。",
+  "cases": [
+    {
+      "id": "012-014",
+      "caseId": "ROW-012-014",
+      "name": "与烙印经纪人交谈推进教程目标 等 3 项（红名号序章串联）",
+      "module": "序章 / 红名号",
+      "scene": "prison",
+      "spec": "android/specs/ROW-012-014.spec.mjs",
+      "tags": [
+        "chain"
+      ],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-012-014.spec.mjs"
+    },
+    {
+      "id": "018",
+      "caseId": "RN-018",
+      "name": "红名活着离城后身份恢复",
+      "module": "04 主城进入与身份切换",
+      "scene": "roam",
+      "spec": "android/specs/RN-018.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-478.spec.mjs"
+    },
+    {
+      "id": "019",
+      "caseId": "RN-019",
+      "name": "特殊状态不能戴面具",
+      "module": "04 主城进入与身份切换",
+      "scene": "roam",
+      "spec": "android/specs/RN-019.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-477.spec.mjs"
+    },
+    {
+      "id": "020",
+      "caseId": "RN-020",
+      "name": "进城默认为普通游客且受保护",
+      "module": "04 主城进入与身份切换",
+      "scene": "roam",
+      "spec": "android/specs/RN-020.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-035.spec.mjs"
+    },
+    {
+      "id": "021",
+      "caseId": "RN-021",
+      "name": "戴面具读条被打断",
+      "module": "04 主城进入与身份切换",
+      "scene": "roam",
+      "spec": "android/specs/RN-021.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-099.spec.mjs"
+    },
+    {
+      "id": "022",
+      "caseId": "RN-022",
+      "name": "按T戴面具转为红名劫匪",
+      "module": "04 主城进入与身份切换",
+      "scene": "roam",
+      "spec": "android/specs/RN-022.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-094.spec.mjs"
+    },
+    {
+      "id": "023",
+      "caseId": "RN-023",
+      "name": "大型劫案缺少工具被拦截",
+      "module": "05 搜刮、劫案与销赃取现",
+      "scene": "roam",
+      "spec": "android/specs/RN-023.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-351.spec.mjs"
+    },
+    {
+      "id": "024",
+      "caseId": "RN-024",
+      "name": "大件货物搬运与放下",
+      "module": "05 搜刮、劫案与销赃取现",
+      "scene": "roam",
+      "spec": "android/specs/RN-024.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-349.spec.mjs"
+    },
+    {
+      "id": "025",
+      "caseId": "RN-025",
+      "name": "容器逐格揭示与拾取",
+      "module": "05 搜刮、劫案与销赃取现",
+      "scene": "roam",
+      "spec": "android/specs/RN-025.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-121.spec.mjs"
+    },
+    {
+      "id": "026",
+      "caseId": "RN-026",
+      "name": "背包已满时无法拾取",
+      "module": "05 搜刮、劫案与销赃取现",
+      "scene": "roam",
+      "spec": "android/specs/RN-026.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-122-134.spec.mjs"
+    },
+    {
+      "id": "027",
+      "caseId": "RN-027",
+      "name": "上锁门缺钥匙提示并使用对应钥匙开门",
+      "module": "05 搜刮、劫案与销赃取现",
+      "scene": "roam",
+      "spec": "android/specs/RN-027.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-481.spec.mjs"
+    },
+    {
+      "id": "028",
+      "caseId": "RN-028",
+      "name": "走私大件货物成交并领取货款",
+      "module": "05 搜刮、劫案与销赃取现",
+      "scene": "roam",
+      "spec": "android/specs/RN-028.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-484.spec.mjs"
+    },
+    {
+      "id": "029",
+      "caseId": "RN-029",
+      "name": "现金区按住取现与中断",
+      "module": "05 搜刮、劫案与销赃取现",
+      "scene": "roam",
+      "spec": "android/specs/RN-029.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-330.spec.mjs"
+    },
+    {
+      "id": "030",
+      "caseId": "RN-030",
+      "name": "销赃成交后货款进入现金区",
+      "module": "05 搜刮、劫案与销赃取现",
+      "scene": "roam",
+      "spec": "android/specs/RN-030.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-190.spec.mjs"
+    },
+    {
+      "id": "038",
+      "caseId": "RN-038",
+      "name": "警局前台开始执勤并选装备",
+      "module": "07 警察执勤与执法",
+      "scene": "roam",
+      "spec": "android/specs/RN-038.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-216.spec.mjs"
+    },
+    {
+      "id": "039",
+      "caseId": "RN-039",
+      "name": "执勤中更换装备与结束执勤确认",
+      "module": "07 警察执勤与执法",
+      "scene": "roam",
+      "spec": "android/specs/RN-039.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-217.spec.mjs"
+    },
+    {
+      "id": "040",
+      "caseId": "RN-040",
+      "name": "对投降目标上铐拘捕",
+      "module": "07 警察执勤与执法",
+      "scene": "roam",
+      "spec": "android/specs/RN-040.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-224.spec.mjs"
+    },
+    {
+      "id": "041",
+      "caseId": "RN-041",
+      "name": "被铐罪犯行贿与警察处理",
+      "module": "07 警察执勤与执法",
+      "scene": "roam",
+      "spec": "android/specs/RN-041.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-224.spec.mjs"
+    },
+    {
+      "id": "042",
+      "caseId": "RN-042",
+      "name": "结束执勤结算与领取薪酬",
+      "module": "07 警察执勤与执法",
+      "scene": "roam",
+      "spec": "android/specs/RN-042.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-218.spec.mjs"
+    },
+    {
+      "id": "043",
+      "caseId": "RN-043",
+      "name": "执勤阵亡只丢配发装备",
+      "module": "07 警察执勤与执法",
+      "scene": "roam",
+      "spec": "android/specs/RN-043.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-246.spec.mjs"
+    },
+    {
+      "id": "044",
+      "caseId": "RN-044",
+      "name": "非执勤与红名无法使用警局服务",
+      "module": "07 警察执勤与执法",
+      "scene": "roam",
+      "spec": "android/specs/RN-044.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-219.spec.mjs"
+    },
+    {
+      "id": "051",
+      "caseId": "RN-051",
+      "name": "用银行存款偿还莱尼债务",
+      "module": "09 经济、银行与洗钱",
+      "scene": "motel",
+      "spec": "android/specs/RN-051.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-224.spec.mjs"
+    },
+    {
+      "id": "052",
+      "caseId": "RN-052",
+      "name": "以物易物与商店购买",
+      "module": "09 经济、银行与洗钱",
+      "scene": "motel",
+      "spec": "android/specs/RN-052.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-021.spec.mjs"
+    },
+    {
+      "id": "053",
+      "caseId": "RN-053",
+      "name": "莱尼热钱寄存上限",
+      "module": "09 经济、银行与洗钱",
+      "scene": "motel",
+      "spec": "android/specs/RN-053.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-319.spec.mjs"
+    },
+    {
+      "id": "054",
+      "caseId": "RN-054",
+      "name": "莱尼固定代洗槽分批洗钱",
+      "module": "09 经济、银行与洗钱",
+      "scene": "motel",
+      "spec": "android/specs/RN-054.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-319.spec.mjs"
+    },
+    {
+      "id": "055",
+      "caseId": "RN-055",
+      "name": "主城银行柜员开户",
+      "module": "09 经济、银行与洗钱",
+      "scene": "roam",
+      "spec": "android/specs/RN-055.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-224.spec.mjs"
+    },
+    {
+      "id": "056",
+      "caseId": "RN-056",
+      "name": "存款与取款 1:1 无手续费",
+      "module": "09 经济、银行与洗钱",
+      "scene": "roam",
+      "spec": "android/specs/RN-056.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-223.spec.mjs"
+    },
+    {
+      "id": "057",
+      "caseId": "RN-057",
+      "name": "非平民不能办理柜面业务",
+      "module": "09 经济、银行与洗钱",
+      "scene": "roam",
+      "spec": "android/specs/RN-057.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-224.spec.mjs"
+    },
+    {
+      "id": "058",
+      "caseId": "RN-058",
+      "name": "研究树脏钱与红名热度限制",
+      "module": "09 经济、银行与洗钱",
+      "scene": "motel",
+      "spec": "android/specs/RN-058.spec.mjs",
+      "tags": [
+        "spec"
+      ],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-412.spec.mjs"
+    },
+    {
+      "id": "065",
+      "caseId": "RN-065",
+      "name": "验证帮派竞标商户并入围开战",
+      "module": "11 帮派与领地",
+      "scene": "roam",
+      "spec": "android/specs/RN-065.spec.mjs",
+      "tags": ["spec"],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-294.spec.mjs"
+    },
+    {
+      "id": "066",
+      "caseId": "RN-066",
+      "name": "验证创建帮派与成员上限",
+      "module": "11 帮派与领地",
+      "scene": "roam",
+      "spec": "android/specs/RN-066.spec.mjs",
+      "tags": ["spec"],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-293.spec.mjs"
+    },
+    {
+      "id": "067",
+      "caseId": "RN-067",
+      "name": "验证帮派战场入场资格与结算",
+      "module": "11 帮派与领地",
+      "scene": "roam",
+      "spec": "android/specs/RN-067.spec.mjs",
+      "tags": ["spec"],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-295.spec.mjs"
+    },
+    {
+      "id": "068",
+      "caseId": "RN-068",
+      "name": "验证帮库存取与帮派频道聊天",
+      "module": "11 帮派与领地",
+      "scene": "roam",
+      "spec": "android/specs/RN-068.spec.mjs",
+      "tags": ["spec"],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-293.spec.mjs"
+    },
+    {
+      "id": "069",
+      "caseId": "RN-069",
+      "name": "验证据点收税与权力层级",
+      "module": "11 帮派与领地",
+      "scene": "roam",
+      "spec": "android/specs/RN-069.spec.mjs",
+      "tags": ["spec"],
+      "alwaysShow": true,
+      "sourceSpec": "test/specs/ROW-294.spec.mjs"
+    }
+  ]
+}

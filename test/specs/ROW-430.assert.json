@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-430",
+  "spec": "ROW-430.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0389 检查全队进入/汇合进入/独自前往：离开场景进入全局州地图，可见目的地列表无 event 类无提供者目的地且 kind 合法；目的地信息卡打开，进入按钮可见，单人（partyMemberCount<2）按当前 partyCityEntryPlan 规则标签为「进入」，旧 CSV 的「汇合进入/独自前往」不存在并记 limitations",
+    "RN-1127-0393 续档首页进入州地图并悬停湾区：经离开场景→全局地图路径进入 realm-map-view/map 面板；真实鼠标悬停扇区区域后 .rn-pc-rm-hover-svg region 轮廓出现（stroke-width=4，源码 outline(4)，CSV 旧口径线宽 3 记 limitations）且选中态（扇区/地点/据点格/信息卡）前后完全一致",
+    "两行均 executed 且无 skippedRows；截图成对且 >1KB（00-realm-map/01-dest-card/02-hover-bay/99-restored）；收尾 travel.go 回火烈鸟礁并清理面板"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-430.spec.mjs:338",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-430.spec.mjs:339",
+      "evidence": "screenshot:01-dest-card.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-430.spec.mjs:340",
+      "evidence": "screenshot:02-hover-bay.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-430.spec.mjs:341",
+      "evidence": "screenshot:01-dest-card.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-430.spec.mjs:342",
+      "evidence": "screenshot:01-dest-card.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-430.spec.mjs:343",
+      "evidence": "screenshot:01-dest-card.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-430.spec.mjs:344",
+      "evidence": "screenshot:02-hover-bay.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "4",
+      "specLocation": "ROW-430.spec.mjs:345",
+      "evidence": "screenshot:02-hover-bay.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-430.spec.mjs:346",
+      "evidence": "screenshot:02-hover-bay.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-430.spec.mjs:347",
+      "evidence": "screenshot:99-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-realm-map.png",
+      "01-dest-card.png",
+      "02-hover-bay.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0389/0393 excelRow 390/394）",
+    "game/src/core/systems/party.ts:48-77,430-433,442-445（partyCityEntryPlan 标签「进入/全队进入/准备并提醒队长/提醒队长出发」；partyMemberCount；requiresGroupDeparture；单人 groupEntry=false → 进入）",
+    "game/src/core/systems/travel.ts:89-115（usesRealmWorldMap 过滤 kind==='event'；realmDestinations 返回全部已知地点）",
+    "game/src/ui/panels/map.ts:1439-1555,1697,1775-1784,1950-1970（buildRealmInfoCard enterLabel/enterDisabledReason；new RealmHover；初始选中迈阿密；g.loc 为空渲染 realm-map-view）",
+    "game/src/ui-components/web/navigation/realm-map-view/cards.ts:72-120,140-320 与 markers.ts:90-135（信息卡 .rn-pc-rm-info/.rn-pc-rm-enter；pin .rn-pc-rm-pin[data-kind]）",
+    "game/src/ui/realmHover.ts:8-16,19-114（.rn-pc-rm-hover-svg 两 path；outline(4) stroke-width=4；悬停只改显示不改 selected）",
+    "test/flows/b01-dev-b01-11.mjs:369-393（leaveToRealmMap：leaveScene→mapUrlOf(?resume&realm&epoch)→waitForReady(realm)→map 面板/realm-map-view）",
+    "说明：CSV「全队进入/汇合进入/独自前往」与当前 partyCityEntryPlan 不一致（无汇合进入/独自前往，单人标签为进入）；CSV 线宽 3 与源码 outline(4) 不一致；续档首页/离开场景二选一采用离开场景→全局地图；均已记录 summary.limitations"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

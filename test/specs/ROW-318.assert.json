@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-318",
+  "spec": "ROW-318.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0509 刷新后停在主菜单并从续档首页出发：隔离单机 slot b09_318 在火烈鸟礁经 GM deposit/cash（setup）+ 产品命令 economy.buy（黑市手枪弹药，失败备选 foundGang）完成一轮交易；刷新前记录现金/存款/背包/枪弹/车辆/教程/待完成批次；g.save 后整页刷新先停在主菜单（续档首页显示出发、建角档导航解禁）；点「出发」续档回火烈鸟礁逐项对账，无重复记账/关键进度未被旧余额误完成（noDoubleBookkeeping=true）",
+    "RN-1127-0510 续档后位置与朝向实际表现记录：刷新前记录火烈鸟礁场景/位置/朝向（player xyz/yaw + 视角 yaw）→ g.save → 刷新先主菜单 → 点「出发」续档（按源码 p.where=motel 落 map 面板，再产品 travel.go 回 motel）→ 记录续档后场景/位置/朝向与差值；记录型，不将未确认落点规则判为通过或失败",
+    "RN-1127-0511 首次无存档打开时的续档表现：全新隔离 context（?backend=local&slot=b09_318_first 空 localStorage）首次打开停在主菜单、无存档键、不出现续档类入口文本、未建角档「红名热度」导航项禁用且原因含「创建角色后开放」；点「出发」可新建角色进入游戏（红名号）",
+    "三行均 executed 且 problems=[]、关键字段（menuFirstAfterReload/homeHasRunButton/authorityEnabled/noDoubleBookkeeping/positionRecorded/menuVisible/savedEmpty/noResumeEntry/authorityDisabled/freshStartOk）为真；截图成对且 >1KB；skippedRows=[]"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-318.spec.mjs:435",
+      "evidence": "screenshot:03-after-resume-motelm.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-318.spec.mjs:436",
+      "evidence": "screenshot:02-mainmenu-after-reload.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-318.spec.mjs:437",
+      "evidence": "screenshot:02-mainmenu-after-reload.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-318.spec.mjs:438",
+      "evidence": "screenshot:02-mainmenu-after-reload.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-318.spec.mjs:439",
+      "evidence": "screenshot:01-motelm-before-refresh.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-318.spec.mjs:440",
+      "evidence": "screenshot:03-after-resume-motelm.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-318.spec.mjs:443",
+      "evidence": "screenshot:06-after-resume-position.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-318.spec.mjs:444",
+      "evidence": "screenshot:04-position-before.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-318.spec.mjs:447",
+      "evidence": "screenshot:07-first-launch-menu.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-318.spec.mjs:448",
+      "evidence": "screenshot:07-first-launch-menu.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-318.spec.mjs:449",
+      "evidence": "screenshot:07-first-launch-menu.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-318.spec.mjs:450",
+      "evidence": "screenshot:07-first-launch-menu.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-318.spec.mjs:451",
+      "evidence": "screenshot:07-first-launch-menu.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-318.spec.mjs:452",
+      "evidence": "screenshot:08-first-launch-after-run.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-318.spec.mjs:461",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-318.spec.mjs:462",
+      "evidence": "screenshot:01-motelm-before-refresh.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-318.spec.mjs:463",
+      "evidence": "screenshot:04-position-before.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-318.spec.mjs:464",
+      "evidence": "screenshot:07-first-launch-menu.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-318.spec.mjs:465",
+      "evidence": "screenshot:99-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env-solo.png",
+      "01-motelm-before-refresh.png",
+      "02-mainmenu-after-reload.png",
+      "03-after-resume-motelm.png",
+      "04-position-before.png",
+      "05-mainmenu-position.png",
+      "06-after-resume-position.png",
+      "07-first-launch-menu.png",
+      "08-first-launch-after-run.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0509/0510/0511，excelRow 510/511/512）",
+    "game/src/core/soloSave.ts:4-89（slot 键 robrun.slot.<slot>.robrun.save={profile,server}）；core/game.ts:492-520,562-606,802,842；main.ts:965-966,1138-1149,1462,1054-1058；main.ts:333-336 slot 存储",
+    "game/src/ui/boot.ts:18-27 showHome；ui/panels/servers.ts:104-116 waitForMenuStart/startSoloFromMenu、390-420 buildMainMenuPatch（profileReady=!accountMenu&&(sp.created||g.hasServer)，未建角 authority unavailableReason「创建角色后开放」）、574-605 mainMenu 面板、1152-1172 registerBootStep（where=prison→travel.go；range→rangebench；否则 hasServer→panels.open('map')）",
+    "game/src/ui-components/web/launch/main-menu-view/index.ts:100-353（button.rn-pc-main-menu-big[data-nav] disabled/aria-disabled、disabledActionField 原因）；rightColumn.ts:241-252（.rn-pc-main-menu-run-btn/.rn-pc-main-menu-run-label）",
+    "game/src/core/systems/economy/index.ts:108 economy.buy；core/systems/economy/shops.ts:106-150,281-329 buyFromShop/shopCatalog（blackmarket 恒含 ammo；单机非 hosted lennyCounterBlock=null）；shared/dictionaries/items-weapons.json pistol_ammo_1(price=2)；core/systems/gangs/management.ts:245-256 foundGang 备选交易",
+    "说明：0509/0510 为单机存档记录型；0511 首次无存档（CSV 备注 BUG task-26120131）按实测记录停在主菜单+无续档项+仅可新建角色；无第二账号需求"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

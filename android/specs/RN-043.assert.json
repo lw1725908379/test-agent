@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-043",
+  "spec": "RN-043.spec.mjs",
+  "sourceSpec": "test/specs/ROW-246.spec.mjs",
+  "expected": [
+    "执勤警察阵亡后失败屏倒计时结束，以警察身份在城内警局重生；个人装备保留，仅配发装备丢失"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "执勤中阵亡并出现产品失败屏（downed/policeEquip）",
+      "kind": "hard",
+      "oracle": "QA player.alive + scene-dom downedOverlay[data-rn-component=downed-overlay]",
+      "op": "verified",
+      "evidence": "police/index.ts:2889-2917 copDied → restoreCopDeathScreen → playerDown(cause=death, locationChoiceIn)；hud.ts:1086-1133 挂 downed overlay"
+    },
+    {
+      "id": "A2",
+      "expected": "失败屏选城后进入装备面板（Death 模式）并完成选择",
+      "kind": "hard",
+      "oracle": "scene-dom panels[downed].buttons + policeEquip 投影",
+      "op": "verified",
+      "evidence": "downed-overlay/result.ts:56-70 duty 分支城市按钮；police/index.ts:595-611 chooseCopDeathLocation(dest=city) → openPanel(policeEquip)；:715-740 selectPreset Death 模式 respawnCop"
+    },
+    {
+      "id": "A3",
+      "expected": "重生后 QA player.alive=true 且 identity 仍为 police",
+      "kind": "hard",
+      "oracle": "QA player.alive/player.identity",
+      "op": "verified",
+      "evidence": "police/index.ts:715-740 与 :2979-2987 respawnCop 保留执勤记录；finishShift 只在结束执勤时把身份改回 civilian"
+    },
+    {
+      "id": "A4",
+      "expected": "个人装备不因阵亡丢失",
+      "kind": "hard",
+      "oracle": "scene-dom bag 格位数量对比基线",
+      "op": "verified",
+      "evidence": "copDied 只清 g.p.equip/g.p.inv（配发副本）与 shift.preset，ownEquip/ownInv 保留；Android 不投影具体个人物品名，故以背包可见格数不少于基线做表面核对并记 limitation"
+    },
+    {
+      "id": "A5",
+      "expected": "配发装备在阵亡时被清空，重选后按新配装重新发放",
+      "kind": "hard",
+      "oracle": "scene-dom weaponSlots 前后对比",
+      "op": "verified",
+      "evidence": "copDied :2909-2911 清 GEAR_SLOTS 与 g.p.inv；重生 selectPreset → outfit/refillAmmo 重新配发"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "用户 RN-043 原表 + PC ROW-246（巡警重生/配发隔离）。GM 仅用 SELF_DAMAGE + 长按放弃走产品 death→copDied；PLAYER_STATE dead 不触发掉装，禁止使用。配发丢失在阵亡后、重选装备前核对；重生后核身份与个人背包格数。",
+    "steps": [
+      {"name": "进入迈阿密并处于执勤警察状态", "evidenceRefs": ["S1", "gates.onDuty"]},
+      {"name": "执勤中阵亡并出现失败屏", "evidenceRefs": ["S2", "gates.death", "gates.deathScreen"]},
+      {"name": "失败屏选择城内警局并重选装备重生", "evidenceRefs": ["S3", "gates.respawn"]},
+      {"name": "核对身份保留与配发装备丢失", "evidenceRefs": ["S4", "gates.identityKept", "gates.personalKept", "gates.issuedLost"]}
+    ],
+    "shots": [
+      {"name": "01-on-duty.png", "label": "执勤警察基线状态", "requires": {"onDuty": "verified"}},
+      {"name": "02-death-screen.png", "label": "执勤阵亡失败屏", "requires": {"death": "verified", "deathScreen": "verified"}},
+      {"name": "03-respawned.png", "label": "警局重生后仍为警察", "requires": {"respawn": "verified", "identityKept": "verified"}}
+    ]
+  }
+}

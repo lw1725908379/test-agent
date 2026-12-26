@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-188",
+  "spec": "ROW-188.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "0071 输入框原样显示含连续两个空格的 Red  Name",
+    "0071 按 nickname.ts 规则核对实际提示（连续空格 → doubleSpace「昵称不能包含两个或更多连续空格」），仍停留建角页、不进入加载页、locId=null、URL 未变、服务端未建档",
+    "该行按隔离专用已激活账号（GM 复位未建角）真实执行（skippedRows 为空），证据截图齐全且 >1KB"
+  ],
+  "skip": [
+    {
+      "when": "隔离页面/realm 入口 PC 建角页加载失败（scene：场景/加载/建角页）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "真实键盘输入回读失败、真实点击建角页「出发」未命中或被遮挡（input：loading/menu/焦点/option 前置未就绪）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "专用账号 GM 复位/登录/激活态失败、档案已建角，或提交被内容安全审核/限流持续拒绝（state：身份/档案/专用账号 前置未满足）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "Red  Name",
+      "specLocation": "ROW-188.spec.mjs:211",
+      "evidence": "screenshot:00-0071-onboard-filled.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-188.spec.mjs:212",
+      "evidence": "screenshot:01-0071-after-submit.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "doubleSpace",
+      "specLocation": "ROW-188.spec.mjs:213",
+      "evidence": "screenshot:01-0071-after-submit.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-188.spec.mjs:214",
+      "evidence": "screenshot:01-0071-after-submit.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-188.spec.mjs:215",
+      "evidence": "screenshot:01-0071-after-submit.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-188.spec.mjs:216",
+      "evidence": "screenshot:01-0071-after-submit.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": null,
+      "specLocation": "ROW-188.spec.mjs:217",
+      "evidence": "screenshot:01-0071-after-submit.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-188.spec.mjs:218",
+      "evidence": "steps"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-188.spec.mjs:210",
+      "evidence": "steps"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-188.spec.mjs:220",
+      "evidence": "steps"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-188.spec.mjs:219",
+      "evidence": "screenshot:01-0071-after-submit.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-0071-onboard-filled.png",
+      "01-0071-after-submit.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname@e33eb722bb: game/src/core/data/nickname.ts:9-31",
+    "D:/codes/redname@e33eb722bb: game/src/ui/panels/servers.ts:252-257,604-640",
+    "D:/codes/redname: game/src/net/realmClient.ts:1749-1763; game/src/ui-shared/pcUiScheme.ts:80-93",
+    "D:/codes/redname-server: services/admin/internal/service/gm/guide.go:124-140; services/lobby/internal/service/progress.go:270-285",
+    "D:/codes/redname-server: services/lobby/internal/service/progress.go:34-61; internal/entity/alias.go:6-21"
+  ]
+}

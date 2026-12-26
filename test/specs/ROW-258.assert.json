@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-258",
+  "spec": "ROW-258.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "连续射四轮后车辆仍能开走",
+    "碰撞部件开关关闭且碰撞后再射掩码不变",
+    "证据截图完整且每张大于 1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "vehicle.inCar",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-258.spec.mjs:183",
+      "evidence": "screenshot:343-after.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "vehicle.hp",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-258.spec.mjs:186",
+      "evidence": "screenshot:345-after.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "vehicle.hp",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-258.spec.mjs:187",
+      "evidence": "screenshot:345-after.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-258.spec.mjs:193",
+      "evidence": "screenshot:z-cleanup.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-258.spec.mjs:190",
+      "evidence": "三行 rows 均须 executed"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "343-shot.png",
+      "343-after.png",
+      "344-after.png",
+      "345-after.png",
+      "z-cleanup.png"
+    ],
+    "logs": []
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "test/flows/g2-dev-g2-08.mjs",
+    "D:\\codes\\redname\\game\\src\\core\\world\\vehiclePanels.ts"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

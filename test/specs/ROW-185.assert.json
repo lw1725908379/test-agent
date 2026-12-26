@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-185",
+  "spec": "ROW-185.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "0060 输入框回读显示 RedName01",
+    "0060 代号校验通过并可继续出发：加载页 location=prison 且背景图命中 ship*.webp、到达监狱船（locId=prison）、服务端生效代号=RedName01",
+    "0061 输入框显示 2 个字符 AB",
+    "0061 代号校验失败反馈与 nickname.ts 规则一致（长度至少 3 字符），仍停留建角页、不进入加载页、locId=null、服务端未建档",
+    "0062 输入框回读显示 RedName",
+    "0062 代号校验通过并可继续出发：加载页 location=prison 且背景图命中 ship*.webp、到达监狱船（locId=prison）、服务端生效代号=RedName",
+    "三行均按隔离一次性账号真实执行（skippedRows 为空），证据截图齐全且 >1KB"
+  ],
+  "skip": [
+    {
+      "when": "隔离页面/裸入口主菜单/建角页加载失败，或加载页/监狱场景未就绪（scene：场景/加载/建角页）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "真实键盘输入回读失败、真实点击主菜单/建角页「出发」未命中或被遮挡（input：loading/menu/焦点/option 前置未就绪）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "一次性 dev 账号不可用/需要激活/注册关闭、档案已建角，或提交被内容安全审核/限流持续拒绝（state：身份/档案/一次性 前置未满足）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "RedName01",
+      "specLocation": "ROW-185.spec.mjs:291",
+      "evidence": "screenshot:00-0060-onboard-filled.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-185.spec.mjs:292",
+      "evidence": "screenshot:01-0060-loading.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-185.spec.mjs:293",
+      "evidence": "screenshot:02-0060-prison.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-185.spec.mjs:294",
+      "evidence": "screenshot:02-0060-prison.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "RedName01",
+      "specLocation": "ROW-185.spec.mjs:295",
+      "evidence": "screenshot:02-0060-prison.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "AB",
+      "specLocation": "ROW-185.spec.mjs:297",
+      "evidence": "screenshot:03-0061-onboard-filled.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-185.spec.mjs:298",
+      "evidence": "screenshot:04-0061-after-submit.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "length",
+      "specLocation": "ROW-185.spec.mjs:299",
+      "evidence": "screenshot:04-0061-after-submit.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-185.spec.mjs:300",
+      "evidence": "screenshot:04-0061-after-submit.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-185.spec.mjs:301",
+      "evidence": "screenshot:04-0061-after-submit.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-185.spec.mjs:302",
+      "evidence": "screenshot:04-0061-after-submit.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": null,
+      "specLocation": "ROW-185.spec.mjs:303",
+      "evidence": "screenshot:04-0061-after-submit.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-185.spec.mjs:304",
+      "evidence": "steps"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "RedName",
+      "specLocation": "ROW-185.spec.mjs:306",
+      "evidence": "screenshot:05-0062-onboard-filled.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-185.spec.mjs:307",
+      "evidence": "screenshot:06-0062-loading.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-185.spec.mjs:308",
+      "evidence": "screenshot:07-0062-prison.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-185.spec.mjs:309",
+      "evidence": "screenshot:07-0062-prison.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "RedName",
+      "specLocation": "ROW-185.spec.mjs:310",
+      "evidence": "steps"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 6,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-185.spec.mjs:290",
+      "evidence": "steps"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 6,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-185.spec.mjs:311",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-0060-onboard-filled.png",
+      "01-0060-loading.png",
+      "02-0060-prison.png",
+      "03-0061-onboard-filled.png",
+      "04-0061-after-submit.png",
+      "05-0062-onboard-filled.png",
+      "06-0062-loading.png",
+      "07-0062-prison.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname@e33eb722bb: game/src/core/data/nickname.ts:9-31",
+    "D:/codes/redname@e33eb722bb: game/src/ui/panels/servers.ts:252-257,604-640",
+    "D:/codes/redname-server: services/lobby/internal/service/progress.go:34-61; internal/entity/alias.go:6-21"
+  ]
+}

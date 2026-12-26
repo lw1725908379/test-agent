@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-208",
+  "spec": "ROW-208.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127_coverage.csv",
+  "expected": [
+    "拿走货物后角色手上持有货物（静态货位 ch.cargo===cargo；动态随机占位 ch.cargo 非空）",
+    "货位被移除/标记已拿"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "cargo",
+      "op": "eq",
+      "value": "= cargoId（运行时：ch.cargo === cargoId）",
+      "specLocation": "ROW-208.spec.mjs:133",
+      "evidence": "ch.cargo 变为货物 id"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "loot.menuReady",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-208.spec.mjs:134",
+      "evidence": "货位 hidden/looted=true"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "cargo",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-208.spec.mjs:138",
+      "evidence": "截图完整（存在且 >1KB）"
+    }
+  ],
+  "skip": [],
+  "oracleSources": [
+    "game/src/core/systems/city/index.ts:1478-1494",
+    "game/src/core/systems/city/index.ts:1500-1506"
+  ],
+  "evidence": {
+    "attach": "ROW-208-summary + result.json",
+    "screenshots": [
+      "00-env.png",
+      "208-carry.png"
+    ],
+    "logs": [
+      "[chain]"
+    ]
+  },
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

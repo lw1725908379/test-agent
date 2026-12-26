@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-436",
+  "spec": "ROW-436.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0583 公共频道发送消息：联机城内 roam → Enter 打开聊天，频道列表含公共（global）→ 切为公共（输入可用）→ 发送消息 → 公共频道记录出现文本一致且 data-self=true 的消息，输入框清空",
+    "RN-1127-0584 单字符消息的实际发送表现：输入单字符 Z 后记录输入框实际值（value=Z、码点 1）→ Enter 发送成功 → 聊天记录实际内容 Z 且 data-self=true，输入框清空",
+    "RN-1127-0585 较长消息输入与发送的实际表现：输入 133 码点长文本后记录输入框实际值（按产品码点上限截断的实际码点数）→ 发送成功 → 记录内容与输入框实际值一致且 data-self=true；不判定未定义的长度阈值（记录 rawLen/inputLen/sentLen）",
+    "三行均 executed 且 skippedRows=[]；各行 problems=[]；0583/0585 matched=true、0584 input=Z 且 text=Z；截图成对且 >1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-436.spec.mjs:380",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-436.spec.mjs:381",
+      "evidence": "screenshot:03-chat-global-sent.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-436.spec.mjs:382",
+      "evidence": "screenshot:06-chat-single-sent.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-436.spec.mjs:383",
+      "evidence": "screenshot:09-chat-long-sent.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-436.spec.mjs:384",
+      "evidence": "screenshot:03-chat-global-sent.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "chat.sent",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-436.spec.mjs:385",
+      "evidence": "screenshot:03-chat-global-sent.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "chat.value",
+      "op": "eq",
+      "value": "Z",
+      "specLocation": "ROW-436.spec.mjs:386",
+      "evidence": "screenshot:05-chat-single-typed.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "chat.sent",
+      "op": "eq",
+      "value": "Z",
+      "specLocation": "ROW-436.spec.mjs:387",
+      "evidence": "screenshot:06-chat-single-sent.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-436.spec.mjs:388",
+      "evidence": "screenshot:05-chat-single-typed.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-436.spec.mjs:389",
+      "evidence": "screenshot:08-chat-long-typed.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "chat.sent",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-436.spec.mjs:390",
+      "evidence": "screenshot:09-chat-long-sent.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-436.spec.mjs:391",
+      "evidence": "screenshot:99-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env-roam.png",
+      "01-chat-global-before.png",
+      "02-chat-global-typed.png",
+      "03-chat-global-sent.png",
+      "04-chat-single-before.png",
+      "05-chat-single-typed.png",
+      "06-chat-single-sent.png",
+      "07-chat-long-before.png",
+      "08-chat-long-typed.png",
+      "09-chat-long-sent.png",
+      "10-chat-closed.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0583/0584/0585 excelRow 584/585/586）",
+    "game/src/ui/panels/social.ts:55-84 与 ui/panels/socialChatData.ts:152-176,184-191,211（在线频道 tabs/公共频道无 block/inputDisabled/maxLength=CHAT_TEXT_LIMIT；global→public）",
+    "game/src/ui-components/web/social/social-chat-view/chatInput.ts:1-190（normalizeChatText/enforceCodePointLimit/limitByCodePoints/prepareSubmit/Enter 提交；无原生 maxlength 属性）与 chatRows.ts:51-95（行 data-self/.rn-pc-sc-txt）",
+    "game/src/core/util/chatText.ts:1-28（CHAT_TEXT_LIMIT=realmRules.multiplayerDefaults.chatMaxChars；normalizeChatText；limitChatText 按码点）与 shared/dictionaries/realm-economy-rules.json multiplayerDefaults.chatMaxChars=120（只记录不硬判）",
+    "game/src/net/realmSocial.ts:103,121-150 与 core/social.ts:97-101,153-190（channel 映射/chat.send/applySocial→pushOnlineChatMirror）",
+    "redname-server services/lobby/internal/service/social.go:532-648,711-789（public 任意发送；cleanChat ≤ chatMaxLen；append 200 条；notify chat.changed）与 social_view.go:60-230（public 流读取）",
+    "说明：CSV 0584/0585 明确「不判定未定义的长度阈值」→ 0585 只记录 rawLen/inputLen/sentLen 与记录/输入框内容一致性，不硬判 120；输入 133 码点按源码 chatMaxChars 截断的实际值记录在 row/summary.limitations"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

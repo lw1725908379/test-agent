@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-334",
+  "spec": "ROW-334.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "S0 A 端联机迈阿密场景与 realm 环境采样：initTestEnv(roam) 成功、sample.ok/remote=true、locId=roam、B 端入场前 playerCount=1/otherPlayers=0、realm 快照可读",
+    "S1 第二真人 B 端经产品账号池/隔离 context 同 realm/epoch 进入迈阿密：b.ok=true、sameRealm=true、两端场景定义零差异、两端均 remote+hasServer",
+    "S2 RN-0562 两端位置身份车辆开火状态一致：两端互见权威角色编号镜像、身份/面具一致、开火/瞄准镜像与车辆清单一致、位置差在场景插值预算内",
+    "S3 RN-0566 YC 记录型：实发 route.enter 并完整记录入房结果/提示原文/是否进入目标房间/世界服容量快照，返回码为成功或产品登记的满员拒绝码",
+    "记录完整性：三行均 executed、executedRows 清单齐全、badShots=[]、6 张截图 >1KB（全 skip 零容忍）"
+  ],
+  "skip": [],
+  "assertions": [
+    { "id": "A1", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-334.spec.mjs:321", "evidence": "screenshot:00-env-roam.png" },
+    { "id": "A2", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-334.spec.mjs:322", "evidence": "screenshot:00-env-roam.png" },
+    { "id": "A3", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": "roam", "specLocation": "ROW-334.spec.mjs:323", "evidence": "screenshot:00-env-roam.png" },
+    { "id": "A4", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-334.spec.mjs:324", "evidence": "screenshot:00-env-roam.png" },
+    { "id": "A5", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-334.spec.mjs:325", "evidence": "screenshot:01-realm-env.png" },
+    { "id": "A6", "expectedIndex": 1, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-334.spec.mjs:326", "evidence": "screenshot:02-b-miami.png" },
+    { "id": "A7", "expectedIndex": 1, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-334.spec.mjs:327", "evidence": "screenshot:02-b-miami.png" },
+    { "id": "A8", "expectedIndex": 1, "kind": "hard", "oracle": "body", "op": "eq", "value": [], "specLocation": "ROW-334.spec.mjs:328", "evidence": "screenshot:03-a-mirror.png" },
+    { "id": "A9", "expectedIndex": 1, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-334.spec.mjs:329", "evidence": "steps" },
+    { "id": "A10", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-334.spec.mjs:330", "evidence": "steps" },
+    { "id": "A11", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-334.spec.mjs:331", "evidence": "steps" },
+    { "id": "A12", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-334.spec.mjs:332", "evidence": "steps" },
+    { "id": "A13", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-334.spec.mjs:333", "evidence": "steps" },
+    { "id": "A14", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-334.spec.mjs:334", "evidence": "steps" },
+    { "id": "A15", "expectedIndex": 3, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-334.spec.mjs:335", "evidence": "screenshot:04-room-entry.png" },
+    { "id": "A16", "expectedIndex": 3, "kind": "hard", "oracle": "body", "op": "eq", "value": 200, "specLocation": "ROW-334.spec.mjs:336", "evidence": "screenshot:04-room-entry.png" },
+    { "id": "A17", "expectedIndex": 3, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-334.spec.mjs:337", "evidence": "screenshot:04-room-entry.png" },
+    { "id": "A18", "expectedIndex": 3, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-334.spec.mjs:338", "evidence": "screenshot:01-realm-env.png" },
+    { "id": "A19", "expectedIndex": 4, "kind": "hard", "oracle": "steps", "op": "eq", "value": ["executed", "executed", "executed"], "specLocation": "ROW-334.spec.mjs:339", "evidence": "steps" },
+    { "id": "A20", "expectedIndex": 4, "kind": "hard", "oracle": "steps", "op": "eq", "value": ["RN-1127-0561", "RN-1127-0562", "RN-1127-0566"], "specLocation": "ROW-334.spec.mjs:340", "evidence": "steps" },
+    { "id": "A21", "expectedIndex": 4, "kind": "hard", "oracle": "steps", "op": "eq", "value": [], "specLocation": "ROW-334.spec.mjs:341", "evidence": "screenshot:99-restored.png" },
+    { "id": "A22", "expectedIndex": 4, "kind": "hard", "oracle": "steps", "op": "eq", "value": ["00-env-roam.png", "01-realm-env.png", "02-b-miami.png", "03-a-mirror.png", "04-room-entry.png", "99-restored.png"], "specLocation": "ROW-334.spec.mjs:342", "evidence": "steps" }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env-roam.png",
+      "01-realm-env.png",
+      "02-b-miami.png",
+      "03-a-mirror.png",
+      "04-room-entry.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0561/0562/0566，excelRows 562-563,567；0566 用例分类 YC 记录型）",
+    "game/src/net/realmClient.ts:326-333（sceneDestination roam→{scene:'city',location:'roam'}）；game/src/net/client.ts:3401-3412（init 快照 this.me/loc.setPrimary）、:4329-4350（charMeta 复制身份）、:3435-3443（远端位置插值）、:3740-3753（intent.aimed/fire 快照标志）、:3578-3581（车辆 driver/passengers 快照）、:4559-4573（syncLocalActionSnapshot）",
+    "test/flows/g5-dev-g5-12.mjs:339-452（provisionSecondPartyAccount：账号池登录 + profile.view 校验 realm/epoch/prison_cleared + openIsolatedGame/seedGameSession/enterScene 同州同场景，隔离 context 不写 bundle）",
+    "game/src/net/gen/errors.gen.ts:234-235（50002 world.full、60001 room.no_capacity）；game/src/net/realmScene.ts:314-324,382-388（reserveScene 以 route.enter 预约入场返回 Allocation）；game/src/net/realmApi.ts:170-190,461-545（响应信封/错误码）；game/src/core/systems/tools.ts:210-330（GM_COMMANDS 无填房/占席命令）",
+    "services/roommgr/internal/entity/config.go:56,99-119（location_capacity）；services/roommgr/internal/service/room_reserve_helpers.go:217,245,301,384（ErrRoomNoCapacity）；services/lobby/internal/service/admission.go:81-94（world_full）；game/src/net/protocol.ts:55",
+    "test/flows/g5-dev-g5-24.mjs（readMiamiMirrorSample/readRealmEnvSnapshot/waitMiamiSample/miamiDualEndSourceFacts/roomFullSourceFacts）",
+    "口径变更：旧 spec 依赖 readSecondAccountCapability().available=false 把三行判为 data-precondition(state) skip 并在末尾 test.skip；按 2026-12-18 全 skip 零容忍与产品源码口径，改为自主构造 B 端 + YC 实发 route.enter 记录，三行 executed、逐 case passed（不伪造满员拒绝）",
+    "2026-12-19 源码核对：api/pb/lobbypb/realm.pb.go:3458-3470 RouteEnterRequest 的 battle/clan 是可选 string（game/src/net/realmScene.ts:383,441-442 同样按字符串发送），旧 spec 传布尔值被 protojson 判 10001 请求参数不合法；services/lobby/internal/service/realm.go:739-744 说明 route.enter 还会返回 ErrScheduleIllegalTransition；test/flows/g5-dev-g5-12.mjs:371 为第二账号首选池，spec 排除 rn_qa_218 及各 lane 主账号避免同账号 session 互踢",
+    "2026-12-19 前置构造：services/roommgr/internal/service/room_reserve.go:63-64 按固定场景池分片索引与贪心拼房阈值预占席位，city/roam 可存在多间场景实例；game/src/core/systems/travel.ts:183-184 说明联机在场景内只能去另一间房；两端独立 route.enter 落到不同 pod 时，spec 以 test/flows/scene.mjs:242,390-408 的 leaveScene→ensureMap→travel.go 强制重入同一房间（最多 2 次，不改变 A10–A14 硬断言）"
+  ]
+}

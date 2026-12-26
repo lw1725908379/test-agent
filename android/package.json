@@ -1,0 +1,30 @@
+{
+  "name": "redname-android-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "list": "playwright test --config playwright.android.config.mjs --list",
+    "test": "playwright test --config playwright.android.config.mjs",
+    "walk:probe": "playwright test --config playwright.walk.config.mjs",
+    "check:movement": "node tools/check-movement-contracts.mjs",
+    "inventory": "node tools/inventory.mjs",
+    "check:framework": "node tools/check-case-contracts.mjs && node tools/check-pc-practice.mjs --static && node tools/check-economy-contracts.mjs && node tools/check-framework.mjs && node tools/check-frontend-display.mjs --static",
+    "check:frontend-display": "node tools/check-frontend-display.mjs",
+    "reset:creation": "node scripts/reset-to-creation.mjs --confirm-run",
+    "create:character": "node scripts/create-character.mjs --probe",
+    "preflight:readonly": "node scripts/preflight.mjs",
+    "test:framework": "node --test framework/framework.test.mjs framework/session-bootstrap.test.mjs framework/device-config.test.mjs framework/runtime-policy.test.mjs framework/error-evidence.test.mjs framework/chain-log.test.mjs framework/state-wait.test.mjs tools/check-framework.test.mjs tools/check-frontend-display.test.mjs tools/replay-walk-run.test.mjs runner/coordinator.test.mjs device/qa-diag.test.mjs device/qa-navigation.test.mjs device/qa-motion.test.mjs device/admin-api.test.mjs device/scene-leave-ui.test.mjs device/scene-leave-cdp.test.mjs device/story-log-supplement.test.mjs device/product-logs.test.mjs device/broker-ui.test.mjs device/walk-touch.test.mjs device/face-adapter.test.mjs flows/account.test.mjs flows/scene-leave.test.mjs flows/scene-leave-ui-contract.test.mjs flows/scene-leave-ui.test.mjs flows/qa-walk-run.test.mjs flows/walk-stability.test.mjs flows/prison-broker.test.mjs flows/prison-reset.test.mjs flows/row-012-first-dialogue.test.mjs flows/broker-state-advance.test.mjs flows/tp-generation-bound.test.mjs flows/spawn-point-config.test.mjs flows/row-012-014-preflight.test.mjs flows/frontend-display.test.mjs flows/reset-to-creation.test.mjs flows/creation-contract.test.mjs flows/lenny-start.test.mjs flows/direct-motel.test.mjs flows/reset-lenny.test.mjs flows/face-lenny.test.mjs flows/face-action.test.mjs flows/face-geometry.test.mjs flows/face-action-stage.test.mjs flows/face-walk-orient.test.mjs flows/live-interact-stage.test.mjs flows/product-key-map.test.mjs flows/product-items.test.mjs flows/city-fence-cash.test.mjs flows/gang-land.test.mjs flows/city-smuggler-put.test.mjs flows/city-cash-actions.test.mjs flows/movement-axes.test.mjs flows/police-desk.test.mjs flows/police-desk-stage.test.mjs flows/police-simulation.test.mjs tools/police-display-fixture.test.mjs scripts/face-verify.test.mjs scripts/rn.test.mjs device/scene-dom.test.mjs flows/direct-city.mjs flows/city-start.mjs flows/resource-tp.test.mjs flows/open-area-tp.mjs flows/hud-semantics.mjs flows/debug-resume.mjs device/product-state.test.mjs device/qa-market.test.mjs flows/economy-rules.test.mjs flows/economy-actions.test.mjs flows/economy-case.test.mjs flows/economy-steps.test.mjs flows/economy-cases.test.mjs flows/economy-simulator.test.mjs sim/sim.test.mjs flows/tp-gate.test.mjs tools/check-pc-practice.test.mjs flows/detention.test.mjs flows/open-area-tp.test.mjs flows/god-guard.test.mjs flows/recording-gate.test.mjs flows/evacuation-guard.test.mjs flows/interact-menu.test.mjs flows/target-prefilter.test.mjs flows/city-walk.test.mjs tools/check-case-contracts.test.mjs device/drive-surface.test.mjs flows/black-market.test.mjs flows/dialogue-state.test.mjs flows/drive-closed-loop.test.mjs flows/drive-cross.test.mjs flows/drive-geometry.test.mjs flows/drive-keys.test.mjs flows/lenny-dialogue.test.mjs flows/on-foot-precondition.test.mjs flows/parking-terminal.test.mjs flows/vehicle-avoid.test.mjs flows/vehicle-boarding.test.mjs flows/walk-avoid.test.mjs",
+    "serve:local": "node runner/server.mjs",
+    "face:verify": "node scripts/face-verify.mjs",
+    "rn": "node scripts/rn.mjs",
+    "adb:connect": "node scripts/rn.mjs connect",
+    "doctor": "node scripts/rn.mjs doctor",
+    "preflight": "node scripts/rn.mjs preflight"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

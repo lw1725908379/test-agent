@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-200",
+  "spec": "ROW-200.spec.mjs",
+  "expected": [
+    "普通门被破开（unlocked/open/stuckOpen）",
+    "穿过门口进入室内"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-200.spec.mjs:155",
+      "evidence": "door.unlocked=true（force 路径）"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-200.spec.mjs:156",
+      "evidence": "door.open=true"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-200.spec.mjs:157",
+      "evidence": "door.stuckOpen=true（破坏表现）"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "zone.entered",
+      "op": "eq",
+      "value": "= door.zone（运行时：zoneAt === door.zone）",
+      "specLocation": "ROW-200.spec.mjs:164",
+      "evidence": "zoneAt===door.zone，穿过门口进入室内"
+    }
+  ],
+  "skip": [],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地",
+  "oracleSources": [
+    "game/src/core/systems/drops.ts:505-518",
+    "game/src/core/world/location.ts:1788-1802,1791,2188"
+  ],
+  "evidence": {
+    "attach": "ROW-200-summary + result.json",
+    "screenshots": [
+      "00-env.png",
+      "200-menu.png",
+      "200-open.png",
+      "200-inside.png"
+    ],
+    "logs": []
+  }
+}

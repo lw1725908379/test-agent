@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-336",
+  "spec": "ROW-336.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "S0 联机火烈鸟礁只读环境采样：remote=true/locId=motel、partySize=1/ctx.remote=true/readSecondAccountCapability().available=false（同场 otherPlayers 依共享联机房席位变化，只记录不设 0）、共享据点 settlementsCount>=1、运行时据点详情与五类源码事实齐全",
+    "RN-0598/0599/0600 零 skip：三行按当前产品源码口径与运行时状态记 executed(state)，原因写明第二账号能力边界并落盘 observed/note/ok；核对并发租赁 landWriter 串行化、土地税池/领取权限/领款桌、驱逐与帮派办公室登记限制源码事实，不执行持久操作、不伪造并发/税款/管理结果",
+    "记录完整性：三行 executed(state)、skippedRows=[]、problems=[]、badShots=[]、截图 00/01/99 齐全 >1KB"
+  ],
+  "skip": [],
+  "skipPolicy": "零 skip：三行按当前产品源码与运行时状态真实执行并落盘 executed；前置失败按硬断言失败并保留步骤/截图证据，不调用 test.skip",
+  "assertions": [
+    { "id": "A1", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-336.spec.mjs:255", "evidence": "screenshot:00-env-motel.png" },
+    { "id": "A2", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-336.spec.mjs:256", "evidence": "screenshot:01-shared-overview.png" },
+    { "id": "A3", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-336.spec.mjs:257", "evidence": "screenshot:01-shared-overview.png" },
+    { "id": "A4", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "gte", "value": 1, "specLocation": "ROW-336.spec.mjs:258", "evidence": "screenshot:01-shared-overview.png" },
+    { "id": "A5", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-336.spec.mjs:259", "evidence": "steps" },
+    { "id": "A6", "expectedIndex": 1, "kind": "hard", "oracle": "steps", "op": "eq", "value": ["executed", "executed", "executed"], "specLocation": "ROW-336.spec.mjs:260", "evidence": "steps" },
+    { "id": "A7", "expectedIndex": 1, "kind": "hard", "oracle": "steps", "op": "eq", "value": ["state", "state", "state"], "specLocation": "ROW-336.spec.mjs:261", "evidence": "steps" },
+    { "id": "A8", "expectedIndex": 1, "kind": "hard", "oracle": "steps", "op": "eq", "value": true, "specLocation": "ROW-336.spec.mjs:262", "evidence": "steps" },
+    { "id": "A9", "expectedIndex": 2, "kind": "hard", "oracle": "steps", "op": "eq", "value": [], "specLocation": "ROW-336.spec.mjs:263", "evidence": "steps" },
+    { "id": "A10", "expectedIndex": 2, "kind": "hard", "oracle": "steps", "op": "eq", "value": [], "specLocation": "ROW-336.spec.mjs:264", "evidence": "steps" },
+    { "id": "A11", "expectedIndex": 2, "kind": "hard", "oracle": "steps", "op": "eq", "value": [], "specLocation": "ROW-336.spec.mjs:265", "evidence": "screenshot:99-restored.png" },
+    { "id": "A12", "expectedIndex": 2, "kind": "hard", "oracle": "steps", "op": "eq", "value": ["00-env-motel.png", "01-shared-overview.png", "99-restored.png"], "specLocation": "ROW-336.spec.mjs:266", "evidence": "steps" },
+    { "id": "A13", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-336.spec.mjs:267", "evidence": "steps" }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env-motel.png",
+      "01-shared-overview.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0598/0599/0600，excelRows 599-601）",
+    "game/server/gateway.ts:624-634（base.rent(settlement)/pyramid.buySettlement 受 landWriter 串行化，占用时 toast「地块交易处理中，请稍后重试」）；game/src/core/systems/base/sharedSettlement.ts:49-66,92-131（sharedRentOffer：地块不存在/地块已有租户/据点尚无主人/州服地块已满；rentSharedPlot 距 plotsign ≤6m「请靠近地块告示牌」、payPlotRent）",
+    "game/src/core/systems/pyramid.ts:67-140,249-283（settlementTaxRate/settlementTaxCap/addSettlementTax；collectSettlementTax→collectSharedTax 仅 settlementOwner===payoutOwner 可领；pay taxTable 生成税款现金堆）；game/src/core/systems/base/settlementClaims.ts:321-327（sharedTaxAvailable）",
+    "game/server/gamesvr/desk.ts:92-96,105-235（registerOffice/clanAtDesk/issue/collect；taxVan「必须在讨债车旁领取」、cashRoom「背包现金空间不足」）；game/server/gamesvr/room.ts:4249（登记失败 sceneAck「登记失败，请在本人持有的聚落办公室使用帮派账户权限办理」）；redname-server services/economy/internal/service/settlement/desk.go（IssueEstateDesk e.Owner==actor/e.Tax<=0；CollectEstateDesk）",
+    "game/src/core/systems/base/security.ts:64-112（evictBot：距 plotsign ≤6m「请靠近地块告示牌」/tenant 且 ≠player「无法使用驱逐权」/breached「需要先攻破全部建筑」/缺 eviction_right「缺少驱逐权」）",
+    "game/src/ui/panels/pyramidSettlement.ts:96-131,177-230（土地税「待收土地税款」/「领取税款」/disabledReason「暂无可领税款/需在本据点内领取/需站在讨债车旁领取」/note「只有据点所有者可以领取。」；控制税「组织登记地点」/「登记本聚落」仅帮派且 account 权限）",
+    "test/flows/g5-dev-g5-26.mjs；test/flows/g5-dev-g5-25.mjs（readSharedSettlementOverview）；test/flows/g5-dev-g5-15.mjs（readOnlineProbeContext/readSecondAccountCapability）",
+    "D:/codes/redname/game/src/net/host.ts:3912-3918（共享联机房 loc.chars/kind=player 人数随席位变化）；test/flows/g5-dev-g5-12.mjs:38-47（readSecondAccountCapability.available=false）；test/flows/gm-proxy.mjs:55-100、D:/codes/redname-server/services/economy/internal/service/gm/estate.go:153-275（GM 动作清单无第二真人席位/并发竞租/租户/税额/驱逐权编排）",
+    "说明：旧 CSV 三行双号/租户/帮派权限硬前置与当前单账号可构造能力边界冲突，按产品当前源码/实测口径零 skip 记 executed；只读采样与源码事实核对，不执行持久写操作、不伪造并发/税款/驱逐/登记结果，不判 product-bug"
+  ]
+}

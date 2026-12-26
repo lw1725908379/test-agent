@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-434",
+  "spec": "ROW-434.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0577 联机逐个可用入口打开：联机火烈鸟礁 ESC 菜单中外观定制/黑市货源/队伍/邮件/玩法指南(codex)/设置 6 个可用入口逐个点击打开并关闭，过程中无面板残留、业务阶段（A/B/C/收尾）无产品未捕获报错（当前源码 6 项联机均可用；图鉴=玩法指南；S0 导航宿主 init script/WebGL 上下文噪声全量记录但不算业务报错）",
+    "RN-1127-0578 Enter打开聊天按身份切频道发消息：Enter 打开在线聊天，频道列表含公共/当前地点/小队/警用/帮派/私信；按当前身份校验受限频道（非警员时警用提示「只有执勤海湾巡警」且输入禁用；无帮派时帮派提示「加入帮派」且禁用）；切公共频道输入发送后记录出现文本一致且 data-self=true 的消息、输入框清空；输入期间角色不移动、不开火、不触发成交",
+    "RN-1127-0579 联机另一端收到消息：单账号无第二真人端，真实执行 A 端路径：产品大厅接口 party.create 建 1 人小队（记录 setup 来源）→ 小队频道发送成功 → A 端小队频道记录出现文本一致且 data-self=true 的消息；B 端（第二账号接收）未覆盖仅按源码事实记录 limitations，不伪造双端断言",
+    "三行均 executed 且 skippedRows=[]；0577 入口数=6、0578/0579 problems=[] 且 matched=true；0579 limitation 含「B 端」；businessPageErrors=[]（S0 前置页错误仅记录于 pageErrors/日志/steps）；截图成对且 >1KB；收尾关闭聊天并退出临时小队"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-434.spec.mjs:501",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-434.spec.mjs:502",
+      "evidence": "screenshot:01-esc-menu-before.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-434.spec.mjs:503",
+      "evidence": "screenshot:17-chat-sent.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-434.spec.mjs:504",
+      "evidence": "screenshot:19-party-channel-sent.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-434.spec.mjs:505",
+      "evidence": "screenshot:01-esc-menu-before.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 6,
+      "specLocation": "ROW-434.spec.mjs:506",
+      "evidence": "screenshot:13-settings-closed.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-434.spec.mjs:507",
+      "evidence": "screenshot:15-chat-police-blocked.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-434.spec.mjs:508",
+      "evidence": "screenshot:17-chat-sent.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-434.spec.mjs:509",
+      "evidence": "screenshot:19-party-channel-sent.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-434.spec.mjs:510",
+      "evidence": "screenshot:19-party-channel-sent.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "match",
+      "value": "B 端",
+      "specLocation": "ROW-434.spec.mjs:511",
+      "evidence": "screenshot:18-party-channel-before.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-434.spec.mjs:512",
+      "evidence": "screenshot:01-esc-menu-before.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-434.spec.mjs:513",
+      "evidence": "screenshot:99-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env-motel.png",
+      "01-esc-menu-before.png",
+      "02-skins-open.png",
+      "03-skins-closed.png",
+      "04-shipments-open.png",
+      "05-shipments-closed.png",
+      "06-party-open.png",
+      "07-party-closed.png",
+      "08-mail-open.png",
+      "09-mail-closed.png",
+      "10-codex-open.png",
+      "11-codex-closed.png",
+      "12-settings-open.png",
+      "13-settings-closed.png",
+      "14-chat-open.png",
+      "15-chat-police-blocked.png",
+      "16-chat-typed.png",
+      "17-chat-sent.png",
+      "18-party-channel-before.png",
+      "19-party-channel-sent.png",
+      "20-chat-closed.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0577/0578/0579 excelRow 578/579/580）",
+    "game/src/ui/panels/escMenu.ts:49-60,84-95,255-274（ESC_ENTRIES 联机可用；handleEntryAction skins→skins/shipments→tree/party→party/mail→mail/codex→codex{guide:true}/settings→settings 且不先关 escMenu）",
+    "game/src/ui/panels/social.ts:55-84,125-190 与 ui/panels/socialChatData.ts:58-67,152-176,184-191（在线 tabs；onlineChatBlock 警用/帮派受限与提示位置；sendChatDraft→party.chat）",
+    "game/src/net/realmSocial.ts:103,121-150 与 core/social.ts:153-190（global→public chat.send；refreshRealmSocial/applySocial 写入 onlineChat mirror；data-self 规则）",
+    "game/src/ui-components/web/social/social-chat-view/{chatSection.ts,chatInput.ts,chatRows.ts} 与 navigation/tab-bar/index.ts（面板/输入/Enter 提交/记录行 data-self/tab button.rn-pc-tab[data-tab-id]）",
+    "game/src/render/input.ts:839-841,978-979 与 core/data/controls.ts:105（输入框聚焦时世界按键屏蔽；Enter=打开聊天）",
+    "game/src/net/realmClient.ts:1165-1335（realm.command→call + party. 后 refreshDomains([\"party\"])）与 backend/remote/social.ts:225-233（leaveParty）",
+    "redname-server services/lobby/internal/service/social.go:589-611,780-787 与 social_view.go:60-230（party 频道成员校验、recipients notify、频道流）；party_route.go:15-49（motel/tavern 允许小队调整）",
+    "tools/recorder/lumine2/dialogs.mjs:29 与 tools/recorder/lumine2/launch-game-chrome.mjs:162（installIntakeAutoDismiss 的 context.addInitScript 在 document-start 对 document.documentElement 调 MutationObserver.observe，空文档时抛 TypeError；属测试宿主噪声）",
+    "game/src/render/appearancePreview.ts:592、game/src/render/engine.ts:1402-1429 与 game/src/render/blackScreenDiag.ts:18（产品主动 WEBGL_lose_context 释放预览/渲染上下文，three r187 compileAsync 在上下文丢失时抛 CONTEXT_LOST_WEBGL；整页导航销毁上下文时属前置渲染噪声）",
+    "game/src/ui-components/web/navigation/tab-bar/index.ts:58-60,75-82 与 game/src/ui/panels/social.ts:156-161（onSelectTab 同步 sync 刷新 aria-selected；点击重试走同一 onclick 路径）",
+    "game/src/net/realmSocial.ts:121-146（party.chat → chat.send(public) → refreshRealmSocial(social.view) 异步镜像；输入清空但记录未刷新时按同一路径重发，matched 文本一致与 data-self=true 仍为硬判据）",
+    "game/src/ui/panels/appearancePreview.ts:8-16,75-103 与 game/src/render/appearancePreview.ts:587-595,820-829（skins 预览 .cz-stage 的 compileAsync 完成后才启用 .cz-reset/写 .cz-backend；编译中 dispose 会 loseContext 并触发 three compileAsync 的 CONTEXT_LOST_WEBGL 未处理拒绝，故先等就绪态再关闭）",
+    "说明：0577「图鉴」对应当前 ESC 条目 codex「玩法指南」；0579 为单账号环境：B 端（第二真人账号）未覆盖，仅执行 A 端小队频道发送与记录并按源码事实写 limitation，不伪造双端断言；party.create 为产品大厅接口前置 setup，收尾 leaveParty 退出"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地；业务阶段产品未捕获报错仍为 0 硬断言，仅排除 S0 整页导航的测试宿主/WebGL 上下文噪声并保留全量证据"
+}

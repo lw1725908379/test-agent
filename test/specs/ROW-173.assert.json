@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-173",
+  "spec": "ROW-173.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "尝试把两个动作绑定到同一键并记录界面实际冲突提示",
+    "记录冲突键是否保存及冲突处理结果（确认重置后键位保存、被占用动作清空）",
+    "点击恢复默认并核对键位（全部恢复默认键位后键帽回默认、覆盖清空）",
+    "聊天中输入 E：输入框显示 E",
+    "聊天中输入 E 不触发交互：角色与交互对象状态未变化",
+    "缩放窗口至窄屏：记录主 HUD 缩放与各界面实际布局（Tab、地图、成交确认、警局菜单）",
+    "记录窄屏下文字遮挡/裁切问题",
+    "记录各界面关闭/退出行为，不据此宣称移动端适配"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panel.ids",
+      "op": "includes",
+      "value": "confirmDialog",
+      "specLocation": "ROW-173.spec.mjs:651",
+      "evidence": "screenshot:01-conflict-dialog.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "info",
+      "oracle": "panel.text",
+      "op": "match",
+      "value": "分配|重置|冲突|警告",
+      "specLocation": "ROW-173.spec.mjs:278",
+      "evidence": "steps"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "hud.keys",
+      "op": "eq",
+      "value": "X",
+      "specLocation": "ROW-173.spec.mjs:652",
+      "evidence": "screenshot:02-conflict-applied.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "hud.keys",
+      "op": "eq",
+      "value": "未绑定",
+      "specLocation": "ROW-173.spec.mjs:653",
+      "evidence": "screenshot:02-conflict-applied.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "hud.keys",
+      "op": "eq",
+      "value": "",
+      "specLocation": "ROW-173.spec.mjs:654",
+      "evidence": "screenshot:02-conflict-applied.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "hud.keys",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-173.spec.mjs:655",
+      "evidence": "screenshot:03-keybind-reset.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "hud.keys",
+      "op": "eq",
+      "value": "V",
+      "specLocation": "ROW-173.spec.mjs:656",
+      "evidence": "screenshot:03-keybind-reset.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "hud.keys",
+      "op": "eq",
+      "value": "Space",
+      "specLocation": "ROW-173.spec.mjs:657",
+      "evidence": "screenshot:03-keybind-reset.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "chat.open",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-173.spec.mjs:660",
+      "evidence": "screenshot:04-chat-open.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "chat.value",
+      "op": "eq",
+      "value": "E",
+      "specLocation": "ROW-173.spec.mjs:661",
+      "evidence": "screenshot:05-chat-typed-e.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "chat.focused",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-173.spec.mjs:662",
+      "evidence": "screenshot:05-chat-typed-e.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "panel.ids",
+      "op": "eq",
+      "value": [
+        "chat"
+      ],
+      "specLocation": "ROW-173.spec.mjs:663",
+      "evidence": "screenshot:05-chat-typed-e.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "action.kind",
+      "op": "eq",
+      "value": null,
+      "specLocation": "ROW-173.spec.mjs:664",
+      "evidence": "screenshot:05-chat-typed-e.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "prompt.title",
+      "op": "unchanged",
+      "value": [
+        "promptBefore"
+      ],
+      "specLocation": "ROW-173.spec.mjs:665",
+      "evidence": "screenshot:06-chat-closed.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "unchanged",
+      "value": [
+        "objectBefore"
+      ],
+      "specLocation": "ROW-173.spec.mjs:666",
+      "evidence": "screenshot:06-chat-closed.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-173.spec.mjs:669",
+      "evidence": "screenshot:07-narrow-hud.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-173.spec.mjs:670",
+      "evidence": "screenshot:07-narrow-hud.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-173.spec.mjs:671",
+      "evidence": "screenshot:08-narrow-inventory.png"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-173.spec.mjs:672",
+      "evidence": "screenshot:09-narrow-map.png"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-173.spec.mjs:673",
+      "evidence": "screenshot:10-narrow-confirm.png"
+    },
+    {
+      "id": "A21",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-173.spec.mjs:674",
+      "evidence": "screenshot:11-narrow-police-menu.png"
+    },
+    {
+      "id": "A22",
+      "expectedIndex": 6,
+      "kind": "info",
+      "oracle": "body",
+      "op": "eq",
+      "value": "recorded-only",
+      "specLocation": "ROW-173.spec.mjs:551",
+      "evidence": "steps"
+    },
+    {
+      "id": "A23",
+      "expectedIndex": 7,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-173.spec.mjs:675",
+      "evidence": "screenshot:08-narrow-inventory.png"
+    },
+    {
+      "id": "A24",
+      "expectedIndex": 7,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-173.spec.mjs:676",
+      "evidence": "screenshot:09-narrow-map.png"
+    },
+    {
+      "id": "A25",
+      "expectedIndex": 7,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-173.spec.mjs:677",
+      "evidence": "screenshot:10-narrow-confirm.png"
+    },
+    {
+      "id": "A26",
+      "expectedIndex": 7,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-173.spec.mjs:678",
+      "evidence": "screenshot:12-narrow-police-panel.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "01-conflict-dialog.png",
+      "02-conflict-applied.png",
+      "03-keybind-reset.png",
+      "04-chat-open.png",
+      "05-chat-typed-e.png",
+      "06-chat-closed.png",
+      "07-narrow-hud.png",
+      "08-narrow-inventory.png",
+      "09-narrow-map.png",
+      "10-narrow-confirm.png",
+      "11-narrow-police-menu.png",
+      "12-narrow-police-panel.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "键位冲突/恢复默认：game/src/ui-shared/controlBindings.ts:7-33；keymap.ts:281-322；keybind-table/index.ts:269-434；controls.ts:50-135",
+    "聊天输入屏蔽：game/src/render/input.ts typing()/panels.isOpen；ui/panels/social.ts:124-198（registerPanel chat/focus/send）；flows/chat.mjs（双端解析 [data-panel=chat] → aria-label → 类名 → 结构）",
+    "世界交互菜单与警局前台：game/src/core/systems/police/index.ts:2432-2503（policedesk deskOptions/stash/dialogue）；miami-gameplay.gen.json policedesk 1 个（x=509.2,z=831.25,label=拉美西斯）；game/src/core/systems/menu.ts worldMenu；flows/multi-option.mjs；站位 flows/stand.mjs::resolveStand",
+    "窄屏布局：game/src/ui/hud.ts:145-210（.hud）；ui/panels/inventory.ts:682（inventory panel）；ui/panels/map.ts:1942-1962 + city-map-view（map panel）；ui/panels/confirmDialog.ts:167-195 + duty-confirm-dialog（data-role=confirm）；ui/panels/settings.ts:33-58 + settingsView.ts:223-266（logoutRealm/resetOnline 打开 confirmDialog）",
+    "说明：assertions 复用 check-assertions.mjs 既有 oracle 白名单名（panel.ids/hud.keys/chat.*/panels/prompt.title/action.kind/body/panel.text），未直接修改共享文件；真实字段与裁切采样在 spec 断言消息与 result.json summary 中记录"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

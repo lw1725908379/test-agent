@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-051",
+  "spec": "RN-051.spec.mjs",
+  "sourceSpec": "test/specs/ROW-224.spec.mjs",
+  "expected": [
+    "从银行存款扣除对应金额，债务同步减少，还清后标记已还清"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "每条用例独立构造场景、GM 前置与产品钱包 oracle，前置动作全部记录证据",
+      "kind": "hard",
+      "oracle": "android/flows/economy-case.mjs prepareEconomySetup/readEconomySnapshot + QA /__qa/status",
+      "op": "verified",
+      "evidence": "game/src/core/state.ts:132-160 PlayerState；GM 命令映射 game/server/gamesvr/room.ts:7460-7483；无 GM 时不整条 skip"
+    },
+    {
+      "id": "A2",
+      "expected": "从银行存款扣除对应金额，债务同步减少，还清后标记已还清",
+      "kind": "hard",
+      "oracle": "device/product-state.mjs 只读投影 PlayerState deposit/lennyDebt/lennyPaid + QA /__qa/status",
+      "op": "verified",
+      "evidence": "game/src/core/systems/economy/bank.ts:125-154 lennyRepayFunds/repayLenny 仅消耗已开户银行存款；game/src/core/config.ts:51-52 初始债务 1,000,000"
+    },
+    {
+      "id": "A3",
+      "expected": "收尾恢复运行前身份基线并回读确认",
+      "kind": "hard",
+      "oracle": "QA /__qa/status player.identity + Admin identity restore",
+      "op": "verified",
+      "evidence": "android/flows/city-case-runtime.mjs restoreIdentityBaseline() 与 cleanup hook；GM 物品/身份前后记录 gmActions"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "PC 参考 ROW-224 的 GM deposit 开户与资金门控；移动端用产品命令 economy.repayLenny 与 PlayerState 差分判据，不解析面板文案",
+    "steps": [
+      {
+        "name": "进入场景并构造经济前置",
+        "evidenceRefs": [
+          "S1",
+          "S2",
+          "gates.entry",
+          "gates.onFoot",
+          "gates.setup"
+        ]
+      },
+      {
+        "name": "用银行存款偿还莱尼债务",
+        "evidenceRefs": [
+          "S3",
+          "gates.repayment"
+        ]
+      },
+      {
+        "name": "恢复测试前身份与状态",
+        "evidenceRefs": [
+          "S4",
+          "gates.restore"
+        ]
+      }
+    ],
+    "shots": [
+      {
+        "name": "01-economy-ready.png",
+        "label": "经济用例场景就绪",
+        "requires": {
+          "entry": "verified",
+          "onFoot": "verified"
+        }
+      },
+      {
+        "name": "02-economy-result.png",
+        "label": "债务用银行存款还清",
+        "requires": {
+          "repayment": "verified"
+        }
+      },
+      {
+        "name": "03-state-restored.png",
+        "label": "测试状态恢复完成",
+        "requires": {
+          "restore": "verified"
+        }
+      }
+    ]
+  }
+}

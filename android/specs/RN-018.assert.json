@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-018",
+  "spec": "RN-018.spec.mjs",
+  "sourceSpec": "test/specs/ROW-478.spec.mjs",
+  "expected": [
+    "红名活着离城后身份恢复：前往东/西跨海大桥撤离区，按住交互完成撤离读条后离开主城并返回火烈鸟礁；身份清除，下次进城为普通游客"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "主城内建立红名劫匪状态（真实戴面具读条，QA 接口身份 criminal）",
+      "kind": "hard",
+      "oracle": "QA /__qa/status player.identity + /__qa/ui action",
+      "op": "verified",
+      "evidence": "移动端真实长按 fire(mask 模式) 触发 maskUp（player.ts MASK_UP_SEC=3），完成后 setIdentity(criminal)；QA player.identity=criminal 且 action 清空，toast 记录 info 不写死匹配"
+    },
+    {
+      "id": "A2",
+      "expected": "实时查询撤离区资源点并后撤半步面向 TP，出现目标撤离菜单",
+      "kind": "hard",
+      "oracle": "QA /__qa/entities + /__qa/stand?id= + Admin teleport + /__qa/ui hudMenu",
+      "op": "verified",
+      "evidence": "selectResourceTargets(entities,kinds=['exit'],ids=['exit_west','exit_east']) 运行时枚举；cityMaps.ts MIAMI_EXITS exit_west/exit_east；computeBackstepStand 交互点后撤 HALF_STEP_BACK_M=0.5m 并限制 radius；真实触控面向 facePoint；hudMenu.id=inter:<exitId> 且 use 选项 hold=true、blocked=null（drops.ts exit 菜单 EXIT_CONFIG.castSec=1.5）"
+    },
+    {
+      "id": "A3",
+      "expected": "真实按住撤离交互完成读条并返回火烈鸟礁（motel）",
+      "kind": "hard",
+      "oracle": "真实触控 hold + 跨场 QA /__qa/status scene.locId/realmScene",
+      "op": "verified",
+      "evidence": "长按场景交互行 3s 触发 hold 读条；net/realmScene.ts:1406-1409 city→tavern pageHop；等待 QA scene.locId=motel 且 connection.realmScene=tavern、player.alive=true"
+    },
+    {
+      "id": "A4",
+      "expected": "再次进城身份清除为普通游客",
+      "kind": "hard",
+      "oracle": "重启壳直达城市 + QA /__qa/status player.identity + scene DOM 语义",
+      "op": "verified",
+      "evidence": "reenterCity 重启壳经同一 direct-city 接口链再次进城并归一步行；QA player.identity=基线 civilian（location.ts:4197 ch.faction=p.identity），DOM fire data-mode=mask 且武器槽 locked"
+    },
+    {
+      "id": "A5",
+      "expected": "收尾状态回归且无 GM 生成物品残留",
+      "kind": "hard",
+      "oracle": "finalize 清理回读（QA status/DOM 武器槽）",
+      "op": "verified",
+      "evidence": "本用例未生成 GM 物品（cleanupGmWeapons 为空）；restoreIdentityBaseline 与 ensureHealRestored 回读身份/HP 与基线一致；cleanup 门校验 forward/lease/cleanup hooks"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "PC ROW-478（离城再进身份结算）与 ROW-342/343（城市撤离回火烈鸟礁）口径；新表要求更严格——离开主城后身份清除、下次进城必须为普通游客。移动端以 QA 接口 player.identity 为权威身份判据，撤离点实时查询并用交互点后撤半步面向 TP。",
+    "steps": [
+      {
+        "name": "进城前置：直达迈阿密并归一为步行开阔点",
+        "evidenceRefs": ["S1", "gates.entry", "gates.onFoot"]
+      },
+      {
+        "name": "建立红名劫匪状态（真实戴面具读条）",
+        "evidenceRefs": ["S2", "gates.criminal"]
+      },
+      {
+        "name": "实时查询撤离区资源点并后撤半步面向TP",
+        "evidenceRefs": ["S3", "gates.exitTp", "gates.exitMenu"]
+      },
+      {
+        "name": "按住交互完成撤离读条并返回火烈鸟礁",
+        "evidenceRefs": ["S4", "gates.evacuated", "gates.motel"]
+      },
+      {
+        "name": "再次进城校验身份清除为普通游客",
+        "evidenceRefs": ["S5", "gates.reenter", "gates.tourist"]
+      },
+      {
+        "name": "收尾：状态回归与无GM残留校验",
+        "evidenceRefs": ["S6", "gates.restore"]
+      }
+    ],
+    "shots": [
+      {
+        "name": "01-start.png",
+        "label": "场景就绪（红名劫匪·迈阿密主城）",
+        "requires": {
+          "entry": "verified",
+          "onFoot": "verified",
+          "criminal": "verified"
+        }
+      },
+      {
+        "name": "02-exit-menu.png",
+        "label": "撤离区交互菜单（后撤半步面向TP）",
+        "requires": {
+          "exitTp": "verified",
+          "exitMenu": "verified"
+        }
+      },
+      {
+        "name": "03-at-motel.png",
+        "label": "撤离完成返回火烈鸟礁",
+        "requires": {
+          "evacuated": "verified",
+          "motel": "verified"
+        }
+      },
+      {
+        "name": "04-reentered-tourist.png",
+        "label": "再次进城为普通游客",
+        "requires": {
+          "reenter": "verified",
+          "tourist": "verified"
+        }
+      }
+    ]
+  }
+}

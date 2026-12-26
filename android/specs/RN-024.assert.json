@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-024",
+  "spec": "RN-024.spec.mjs",
+  "sourceSpec": "test/specs/ROW-349.spec.mjs",
+  "expected": [
+    "拾取大件货物后进入搬运状态，移动和交互受搬运限制；按反引号放下后货物落在脚下并解除搬运"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "真实触控拾取城内大件货物后进入搬运状态",
+      "kind": "hard",
+      "oracle": "同次 QA /__qa/entities 目标与位置 + /__qa/ui action + scene-dom fire mode=drop",
+      "op": "verified",
+      "evidence": "PC ROW-349 对应 RN-1127-0420；产品 city/index.ts:1470-1540 的 city_cargo 拾取流程设置 ch.cargo。城内无 city_cargo 时 GM GIVE_CARGO 后先放下再真实拾取地面货物。QA player 投影当前未包含 cargo/cargoId，须保留该限制"
+    },
+    {
+      "id": "A2",
+      "expected": "真实摇杆输入期间，角色发生位移且搬运速度不超过产品搬运上限并低于空手步行参考",
+      "kind": "hard",
+      "oracle": "QA /__qa/status 同场景 player.x/z/speed + calibrated Android touch hold",
+      "op": "verified",
+      "evidence": "game/src/core/world/movement.ts:43 定义 carry=3.3m/s、standF=4.25m/s；:311-323 选择搬运速度，:507 禁疾跑，:625 禁跳。对比同 run 空手与搬运采样，不使用固定坐标"
+    },
+    {
+      "id": "A3",
+      "expected": "搬运中再次触碰同一货物交互时产品保持阻挡，动作不启动且搬运状态持续",
+      "kind": "hard",
+      "oracle": "真实触控 city_cargo 行 + QA hudMenu.blocked/action + scene-dom fire mode=drop",
+      "op": "verified",
+      "evidence": "game/src/core/world/location.ts:3669 抱货时非白名单交互点直接不进 menusFor（不弹出干扰菜单）；city/index.ts:1470-1518 cargoPickupBlock 先 holdingCargo。因此允许「菜单被藏起」或「可见行 blocked」两种产品阻挡，只要 fire.mode 仍为 drop 且未出现未阻挡的拿走货物。拦截文案只记录，不比对固定字符串"
+    },
+    {
+      "id": "A4",
+      "expected": "真实触控放下后火键离开 drop 模式，并在玩家当前位置附近出现本轮新 ground cargo 实体",
+      "kind": "hard",
+      "oracle": "真实 Android fire-control touch + scene-dom fire.mode + QA /__qa/status position + /__qa/entities(kind=cargo) 前后差分",
+      "op": "verified",
+      "evidence": "game/src/core/world/location.ts:4351-4389 dropCargo 按角色位置创建 kind=cargo 并清除 ch.cargo；QA entity 投影当前不暴露 cargoId，因此用同次空间差分与 drop 控件模式联合判定"
+    },
+    {
+      "id": "A5",
+      "expected": "收尾恢复运行前身份基线",
+      "kind": "hard",
+      "oracle": "QA /__qa/status player.identity + Admin identity restore",
+      "op": "verified",
+      "evidence": "city-case-runtime.mjs restoreIdentityBaseline() 后 QA player.identity 回读"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "原始冒烟 RN-024；PC 对应 ROW-349（RN-1127-0420）。产品依据 city/index.ts:1470-1540、world/movement.ts:43/311-323/507/625、world/cargoWhitelist.ts:36-95、world/location.ts:3551-3740/4351-4389。Android QA 不投影 player.cargo 或 cargoId；本合同将 fire.mode=drop、同场景位置/移速、同 target 的 blocked menu/action 和地面 cargo 实体差分联合使用，仍不能声称读取了服务器 cargoId。",
+    "steps": [
+      {"name": "进入迈阿密并建立红名身份", "evidenceRefs": ["S1", "gates.entry", "gates.onFoot", "gates.criminal"]},
+      {"name": "真实拾取大件货物并观察搬运状态", "evidenceRefs": ["S3", "gates.cityCargo", "gates.cargoHeld"]},
+      {"name": "验证搬运速度上限和再次交互阻挡", "evidenceRefs": ["S4", "S5", "gates.carryMovement", "gates.carryInteraction"]},
+      {"name": "触控放下货物并核对脚边地面实体", "evidenceRefs": ["S5", "gates.cargoDropped"]},
+      {"name": "恢复测试前身份", "evidenceRefs": ["S6", "gates.restore"]}
+    ],
+    "shots": [
+      {"name": "01-cargo-carried.png", "label": "大件货物已进入搬运状态", "requires": {"cityCargo": "verified", "cargoHeld": "verified"}},
+      {"name": "02-cargo-restriction.png", "label": "搬运中再次交互被产品阻挡", "requires": {"carryInteraction": "verified"}},
+      {"name": "03-cargo-put-down.png", "label": "大件货物已放在角色脚边", "requires": {"cargoDropped": "verified"}}
+    ]
+  }
+}

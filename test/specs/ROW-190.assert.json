@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-190",
+  "spec": "ROW-190.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0196 室内外上下层桥上桥下各走一段：运行时找到室内/室外/桥上/桥下四类可行走落点并各真实按 W 走一段，四段位移最小值 >0.6 米",
+    "RN-1127-0196 室内/室外/桥下脚底相对地面高度在 [-0.4,+1.25] 米且未落水/存活；桥上前后保持高架桥面层（isOnElevatedDeck=true）且高度变化≤1.25米；室内仍在同一建筑 zone；桥下不在高架桥面层",
+    "RN-1127-0196 行 status=executed",
+    "RN-1127-0197 沿街逐段行走（YC 记录型）：记录 ≥2 条街段且各段坐标有限；异常按实际记录（不把零异常当通过条件）",
+    "RN-1127-0197 门洞真实尝试 ≥1（可通行或记录不通位置），每个记录异常附 M 局部地图位置截图，最终地图截图成功；行 status=executed",
+    "RN-1127-0198 按 T 戴面具后身份为 criminal 且 masked=true",
+    "RN-1127-0198 搜刮一个普通容器拿到可售物品：背包对应物品计数增加≥1、背包+容器守恒=true",
+    "RN-1127-0198 到销赃人成交：背包对应物品计数减少，关联现金区待领货款 data.cash 增加（>成交前）",
+    "RN-1127-0198 到现金区长按领取热钱：随身现金增加（>领取前），现金区余额下降",
+    "RN-1127-0196/0197/0198 三行均执行（rows.*.status=executed，skippedRows=[]）且证据截图齐全 >1KB"
+  ],
+  "skip": [
+    {
+      "when": "环境初始化失败（initTestEnv(roam) 场景 travel 无法建立 scene 未就绪）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "行走/门洞 setup 前置场景未就绪（precheck/tpToPoint 失败 scene 前置）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "四类行走落点缺失或某段 setup 失败（state：容器/门/门洞前置 walk spots 未找到）",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "无可用无锁门或门洞站位失败（state：门 前置）",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "无法建立红名（state：identity 无法建立 criminal 身份）",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "无带现金区的销赃人或销赃菜单不可用（state：menu/option 前置）",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "容器候选耗尽或无新鲜可售物品（inventory：背包 空格 格 一次性容器 资源耗尽）",
+      "reason": "data-precondition",
+      "kind": "inventory"
+    },
+    {
+      "when": "ensureInput 失败（输入被阻塞/遮挡/焦点）或行走/开门/点击面板/长按 E 被遮挡未进入动作（input 门禁未生效）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "现金区站位/菜单未就绪（input：站位 stand/menu 未就绪）",
+      "reason": "data-precondition",
+      "kind": "input"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-190.spec.mjs:578",
+      "evidence": "screenshot:196-indoor-before.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 0.6,
+      "specLocation": "ROW-190.spec.mjs:579",
+      "evidence": "steps"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gte",
+      "value": -0.4,
+      "specLocation": "ROW-190.spec.mjs:580",
+      "evidence": "steps"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "near",
+      "value": {
+        "max": 1.25
+      },
+      "specLocation": "ROW-190.spec.mjs:581",
+      "evidence": "steps"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-190.spec.mjs:582",
+      "evidence": "steps"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-190.spec.mjs:583",
+      "evidence": "screenshot:196-bridge-after.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "near",
+      "value": {
+        "max": 1.25
+      },
+      "specLocation": "ROW-190.spec.mjs:584",
+      "evidence": "steps"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-190.spec.mjs:585",
+      "evidence": "screenshot:196-indoor-after.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-190.spec.mjs:586",
+      "evidence": "screenshot:196-under-after.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-190.spec.mjs:587",
+      "evidence": "steps"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gte",
+      "value": 2,
+      "specLocation": "ROW-190.spec.mjs:590",
+      "evidence": "screenshot:197-walk-after.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-190.spec.mjs:591",
+      "evidence": "steps"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gte",
+      "value": 1,
+      "specLocation": "ROW-190.spec.mjs:592",
+      "evidence": "screenshot:197-door-after.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-190.spec.mjs:593",
+      "evidence": "steps"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-190.spec.mjs:594",
+      "evidence": "screenshot:197-final-map.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-190.spec.mjs:595",
+      "evidence": "steps"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "identity",
+      "op": "eq",
+      "value": "criminal",
+      "specLocation": "ROW-190.spec.mjs:597",
+      "evidence": "screenshot:198-masked.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "masked",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-190.spec.mjs:598",
+      "evidence": "screenshot:198-masked.png"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 6,
+      "kind": "hard",
+      "oracle": "loot.conserved",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-190.spec.mjs:599",
+      "evidence": "screenshot:198-container-after.png"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 6,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-190.spec.mjs:600",
+      "evidence": "screenshot:198-container-after.png"
+    },
+    {
+      "id": "A21",
+      "expectedIndex": 7,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-190.spec.mjs:601",
+      "evidence": "screenshot:198-fence-after.png"
+    },
+    {
+      "id": "A22",
+      "expectedIndex": 7,
+      "kind": "hard",
+      "oracle": "loot.cash",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-190.spec.mjs:602",
+      "evidence": "screenshot:198-fence-after.png"
+    },
+    {
+      "id": "A23",
+      "expectedIndex": 8,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-190.spec.mjs:603",
+      "evidence": "screenshot:198-cash-after.png"
+    },
+    {
+      "id": "A24",
+      "expectedIndex": 8,
+      "kind": "hard",
+      "oracle": "loot.cash",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-190.spec.mjs:604",
+      "evidence": "screenshot:198-cash-after.png"
+    },
+    {
+      "id": "A25",
+      "expectedIndex": 9,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-190.spec.mjs:605",
+      "evidence": "steps"
+    },
+    {
+      "id": "A26",
+      "expectedIndex": 9,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-190.spec.mjs:606",
+      "evidence": "steps"
+    },
+    {
+      "id": "A27",
+      "expectedIndex": 9,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-190.spec.mjs:607",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "196-indoor-before.png",
+      "196-indoor-after.png",
+      "196-outdoor-before.png",
+      "196-outdoor-after.png",
+      "196-bridge-before.png",
+      "196-bridge-after.png",
+      "196-under-before.png",
+      "196-under-after.png",
+      "197-walk-before.png",
+      "197-walk-after.png",
+      "197-door-before.png",
+      "197-door-after.png",
+      "197-final-map.png",
+      "198-masked.png",
+      "198-container-before.png",
+      "198-container-after.png",
+      "198-fence-before.png",
+      "198-fence-after.png",
+      "198-cash-before.png",
+      "198-cash-after.png",
+      "198-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/game/src/core/world/location.ts:762-860,2116-2130",
+    "D:/codes/redname/game/src/core/world/geom.ts:595-623",
+    "D:/codes/redname/game/src/core/world/actionInterrupt.ts:105",
+    "D:/codes/redname/game/src/core/systems/drops.ts:637-725",
+    "D:/codes/redname/game/src/core/systems/city/index.ts:1641-1748",
+    "D:/codes/redname/game/src/core/systems/city/cashSettlement.ts:29-55,174-180,239-338,393-418",
+    "D:/codes/redname/game/src/ui/panels/fenceView.ts:163-320",
+    "D:/codes/redname/game/src/ui-components/web/economy/fence-trade-view/index.ts:138-146,276-308,353",
+    "test/flows/b02-dev-b02-10.mjs",
+    "test/flows/door.mjs",
+    "test/flows/container.mjs",
+    "test/flows/loot-interact.mjs",
+    "test/flows/loot-state.mjs"
+  ]
+}

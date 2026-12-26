@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-150",
+  "spec": "ROW-150.spec.mjs",
+  "caseSource": "case-packs/red_name_RN-1127-0130-0136/plan.md",
+  "expected": [
+    "同一启用电箱世界菜单中的唯一「停用」选项可见、选中且可操作；只读检查不执行停用"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "security.panelOptionReady",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-150.spec.mjs:110",
+      "evidence": "同一 panel ID 的 DOM 与 loc.menuOf 模型一致；标题按产品 city_alarm 菜单标题「报警电箱」核对（非 def.label）；唯一 use/停用 selected、enabled、blocked=null"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "alarm.panelDisabled",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-150.spec.mjs:112",
+      "evidence": "菜单只读观察开始时同一 live city_alarm inter 的 data.alarm=false"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "alarm.panelDisabled",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-150.spec.mjs:117",
+      "evidence": "不发送 E 后同一 live panel 仍 alarm=false"
+    }
+  ],
+  "skip": [
+    {
+      "kind": "scene",
+      "when": "initTestEnv(roam) 失败或 ensureScene 当前 locId !== roam"
+    },
+    {
+      "kind": "state",
+      "when": "没有 live enabled city_alarm 或 criminal setup 不可用"
+    },
+    {
+      "kind": "input",
+      "when": "没有 1.5m 安全站位、菜单不唯一/未选中/不可操作或 facing/reach 校验失败"
+    },
+    {
+      "kind": "oracle",
+      "when": "live panel、menuOf 或 DOM oracle-invalid 状态不可读取"
+    }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/city/security.ts:273-303",
+    "game/src/ui-shared/worldMenuTitle.ts:4-6",
+    "game/src/ui/hudEquipment.ts:241-282",
+    "game/src/ui-components/web/hud/interaction-menu/index.ts:199-200",
+    "game/src/core/locations/miami-buildings.gen.json:20062-20065",
+    "game/src/core/systems/hints.ts:104-121",
+    "game/src/ui/panels.ts:467",
+    "game/src/render/input.ts:1805-1826",
+    "game/src/core/systems/city/alarmPanels.ts:23-31",
+    "game/src/render/input.ts:1086-1137,1713",
+    "game/src/ui/hud.ts:2299-2318",
+    "test/flows/security-panel.mjs",
+    "test/flows/stand.mjs",
+    "test/flows/multi-option.mjs",
+    "recording/sessions/rn-1127-0130-0136-electricbox-20261215T202737Z/meta.json"
+  ],
+  "evidence": {
+    "attach": "ROW-150-summary + result.json",
+    "screenshots": [
+      "00-disable-option-ready.png",
+      "99-cleanup.png"
+    ],
+    "logs": [
+      "[chain]"
+    ]
+  }
+}

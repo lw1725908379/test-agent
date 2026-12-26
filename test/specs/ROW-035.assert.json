@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-035",
+  "spec": "ROW-035.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-035/case.json",
+  "expectedSource": "expected+successCriteria",
+  "expected": [
+    "进入迈阿密海滨特区（travel.go 服务端交接，locId=roam；州地图 UI 由 ROW-032 覆盖）",
+    "进城后 identity=civilian、HUD 显示普通游客/特区市民（2026-12-14 rn-test 文案已改为「特区市民」）",
+    "Tab 背包打开时 HUD 仍为普通游客/特区市民",
+    "左键开火不产生射击（lastShotT 不变、无手持武器）"
+  ],
+  "skip": [
+    {
+      "when": "环境初始化失败（travel.go 场景无法建立：scene / travel 失败）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "场景未就绪（loading-visible / no-server / player-not-ready / loc-mismatch）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput !ok（输入被阻塞）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "身份状态读取失败（页面导航中，3s 内读不到 identity）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "debug": {
+    "skipAlreadyComplete": false,
+    "assertions": [
+      {
+        "id": "D1",
+        "oracle": "locId",
+        "kind": "hard"
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "roam",
+      "specLocation": "ROW-035.spec.mjs:302",
+      "evidence": "steps"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "loc.name",
+      "op": "eq",
+      "value": "迈阿密海滨特区",
+      "specLocation": "ROW-035.spec.mjs:303",
+      "evidence": "steps"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "identity",
+      "op": "eq",
+      "value": "civilian",
+      "specLocation": "ROW-035.spec.mjs:305",
+      "evidence": "screenshot:01-ingame.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "hud.identity",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-035.spec.mjs:306",
+      "evidence": "screenshot:01-ingame.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-035.spec.mjs:309",
+      "evidence": "screenshot:02-tab.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "hud.identity.tab",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-035.spec.mjs:310",
+      "evidence": "screenshot:02-tab.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "weapon.active",
+      "op": "eq",
+      "value": -1,
+      "specLocation": "ROW-035.spec.mjs:312",
+      "evidence": "screenshot:03-fire.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "weapon.lastShotT",
+      "op": "unchanged",
+      "value": [],
+      "specLocation": "ROW-035.spec.mjs:313",
+      "evidence": "steps"
+    }
+  ],
+  "stateFields": [
+    "locId",
+    "locName",
+    "pos",
+    "panelIds",
+    "pausePanels",
+    "quest",
+    "guideDone",
+    "vehicles",
+    "garage",
+    "inCar",
+    "subs",
+    "clockLeftH",
+    "stats",
+    "camera",
+    "hudDrive",
+    "hudKeys",
+    "realmOpen",
+    "loading",
+    "terminals",
+    "activeStep"
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "01-ingame.png",
+      "02-tab.png",
+      "03-fire.png"
+    ],
+    "logs": []
+  },
+  "oracleSources": [
+    "case-packs/red_name_rows-035/case.json",
+    "case-packs/red_name_rows-035/points/ROW-035/verifier.md",
+    "case-packs/red_name_rows-035/points/ROW-035/success.md",
+    "case-packs/red_name_rows-035/impl/ROW-035.mjs",
+    "test/flows/env-init.mjs",
+    "test/flows/gm.mjs",
+    "test/flows/scene.mjs",
+    "test/flows/identity.mjs",
+    "test/flows/vehicle-state.mjs",
+    "test/specs/ROW-019-032.spec.mjs",
+    "D:/codes/redname/game/src/core/locations/miami.ts",
+    "D:/codes/redname/game/src/core/systems/city/index.ts"
+  ]
+}

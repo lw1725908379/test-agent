@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-312",
+  "spec": "ROW-312.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0076 已有档进入续档首页并显示出发入口：lane 页经产品 travel.go 停在火烈鸟礁(motel) 后整页导航裸入口（同标签页保留 sessionStorage 会话），记录续档首页（onlineOnboard 内 main-menu-view：红名热度/外观定制/商城/玩法指南/设置/退出 + 续档主按钮及去向）；硬断言续档首页可见、按钮可见且文案为「出发」或产品 lobbyProgress(server).primary=「继续比赛/返回红名号」（realm-ui/lobbyProgress.ts:5-7；ui/panels/servers.ts:435-439）、续档项含红名热度与玩法指南；不对文档未列明菜单项作断言",
+    "RN-1127-0077 续档点出发回到上次地点：记录上次地点=火烈鸟礁 motel 及坐标 → 真实点击续档首页「出发」→ 记录加载页采样并轮询场景就绪（locId=motel、loading 隐藏、玩家坐标就绪 ≤90s）→ 落点仍在火烈鸟礁且与上次位置距离 ≤30 米",
+    "RN-1127-0078 无存档时续档首页只剩出发：全新隔离 incognito context 首次打开裸入口（记录空 localStorage/sessionStorage 与落地屏幕；realm 构建未登录为登录框，写 limitation 后按 ROW-311 同口径回退产品 legacy 非 realm 联机入口 ?online&backend=local&desktop=1&pcUi=pc 的主菜单→真实点击「出发」→建角页；legacy 仍落登录框时才尝试一次性 dev 账号会话，activation-required 记 limitation）→ 最终进入建角页（profile-onboard-view/角色代号/出发按钮可见）而非续档首页，且不出现「红名热度」「图鉴/玩法指南」续档项",
+    "三行均 executed 且 skippedRows=[]；各行 problems=[]；0076 homeShown=true；0077 locationMatched=true 且 nearEnough=true；0078 onboardReached=true、homeShown=false；收尾恢复 motel 并截图；截图成对且 >1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-312.spec.mjs:398",
+      "evidence": "screenshot:01-resume-home.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-312.spec.mjs:399",
+      "evidence": "screenshot:01-resume-home.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-312.spec.mjs:402",
+      "evidence": "screenshot:02-resume-arrived.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-312.spec.mjs:403",
+      "evidence": "screenshot:02-resume-arrived.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-312.spec.mjs:404",
+      "evidence": "screenshot:02-resume-arrived.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-312.spec.mjs:407",
+      "evidence": "screenshot:03-no-save-onboard.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-312.spec.mjs:408",
+      "evidence": "screenshot:03-no-save-onboard.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-312.spec.mjs:409",
+      "evidence": "screenshot:03-no-save-onboard.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-312.spec.mjs:420",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-312.spec.mjs:421",
+      "evidence": "screenshot:01-resume-home.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-312.spec.mjs:422",
+      "evidence": "screenshot:02-resume-arrived.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-312.spec.mjs:423",
+      "evidence": "screenshot:03-no-save-onboard.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-312.spec.mjs:424",
+      "evidence": "screenshot:99-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env-motel.png",
+      "01-resume-home.png",
+      "02-resume-arrived.png",
+      "03-no-save-onboard.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0076/0077/0078，excelRow 77/78/79）",
+    "game/src/net/realmClient.ts:350-358,1638-1660,1972-1986,1990-1999,2080-2090,2135-2180,2243-2255；net/realmSession.ts:12,58-110（sessionStorage redname.realm.session）",
+    "game/src/ui/panels/servers.ts:400-443,513-560,665-745,771-800（buildMainMenuPatch navItems：authority 红名热度 / codex 玩法指南；mountHomeShell contestLobby runButtonLabel=progress.primary）；realm-ui/lobbyProgress.ts:5-7（primary=「继续比赛」/「返回红名号」）",
+    "game/src/ui-components/web/launch/main-menu-view/index.ts:109-118,238-250,314-320（main-menu-view / button[data-nav] / .rn-pc-main-menu-run-btn / .rn-pc-main-menu-run-label）；profile-onboard-view/index.ts:169-274；realm-sign-in-form/index.ts:143-190,287-289",
+    "game/src/core/locations/motel.ts 与 core/systems/travel.ts:192-196（motel = REEF_CAY_NAME 火烈鸟礁）；test/flows/env-init.mjs#initTestEnv（travel.go 归一）",
+    "redname-site/site/edge.mjs:70-74,270-274；redname-site/site/server.mjs:1388-1392,1410-1415（入口重定向与站点根门户，仅作来源说明）",
+    "game/src/realm-ui/lobbyProgress.ts:5-7（已有档 contestLobby 按钮实际文案：有州服「继续比赛」/无州服「返回红名号」）；game/src/backend/factory.ts:14-23（rn-test 默认 backend=realm）；game/src/main.ts:264,1148-1149,1206-1220（legacy non-realm online 主菜单→建角页）"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

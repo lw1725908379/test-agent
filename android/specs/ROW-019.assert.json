@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "research": {
+    "experienceRefs": [
+      "docs/redname-workflow/经验与迭代.md:109",
+      "docs/redname-workflow/经验与迭代.md:1562"
+    ],
+    "pcSpec": "test/specs/ROW-019.spec.mjs:1-1",
+    "productSources": [
+      "game/src/core/systems/economy/shops.ts:58-64",
+      "game/src/platform/qaReadonlyDiag.ts:383-392",
+      "game/src/platform/qaReadonlyDiag.ts:437-483"
+    ],
+    "oracle": "QA /__qa/entities 语义实体 + /__qa/ui hudMenu 语义选项 + /__qa/status guide.done；零副作用",
+    "actionChannel": "Admin RESET_LENNY + hybrid realm-scene=tavern 直达 + 真实 scrcpy 触控步行/面向；本用例不按交互键",
+    "fallbackPolicy": "只读 QA 投影为主；DOM 不参与（无坐标动作需求），缺判据 fail closed 不猜场景/状态",
+    "primaryChannel": "qa-or-product-state",
+    "knownPitfalls": [
+      "RESET_LENNY 的 cycle_epoch 取 world.list.realms[realm].epoch（不是 sentence.epoch）",
+      "window.__game 被 VITE_STRIP_DEBUG_GLOBALS 剥离，必须用 hybrid route 等价直达",
+      "openWalkTouch 的 release() 只发 safety UP，还需 close() 清 forward"
+    ],
+    "pcPractices": [
+      {
+        "source": "test/flows/tp.mjs:64-137",
+        "adopted": "requireMenu 站位判据；Android 以 QA hudMenu/entities canInteractNow 校验交互可达"
+      },
+      {
+        "source": "test/specs/ROW-019.spec.mjs:1-120",
+        "adopted": "对话前置与只读提示、零副作用业务合同"
+      }
+    ]
+  },
+  "caseId": "ROW-019",
+  "spec": "ROW-019.spec.mjs",
+  "sourceSpec": "test/specs/ROW-019.spec.mjs",
+  "expected": [
+    "RESET_LENNY 后从火烈鸟礁起点真实步行到莱尼停点，可交互并出现「莱尼 / 交谈」语义提示，全程不交互且零副作用"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "RESET_LENNY 后 motel 起点归一且 guide 无 lenny_talk",
+      "kind": "hard",
+      "oracle": "QA /__qa/status + Admin RESET_LENNY ACK",
+      "op": "verified",
+      "evidence": "Admin ackEval(prisonReset=false, accountUpdated=true, realm/epoch 匹配) + verifyLennyResetReadback(guide.done 无 lenny_talk/lenny_finish) + evaluateMotelStart(locId=motel, realmScene=tavern, 起点(111,2.08,288.8) 3m 内, onFoot)；QA 未暴露 guide.done 判 oracle-invalid"
+    },
+    {
+      "id": "A2",
+      "expected": "真实触控步行到达莱尼停点且可交互",
+      "kind": "hard",
+      "oracle": "QA /__qa/stand + /__qa/path + walk-coach + /__qa/entities",
+      "op": "verified",
+      "evidence": "runQaWalkToTarget(targetId=lenny, expectedScene=motel, expectedRealmScene=tavern, flatPlaneY=2.08) arrived-at-stand-point + live canInteractNow=true；/__qa/entities 中 id=lenny 的 canInteractNow=true"
+    },
+    {
+      "id": "A3",
+      "expected": "出现莱尼交互提示且含交谈语义选项",
+      "kind": "hard",
+      "oracle": "QA /__qa/ui hudMenu",
+      "op": "verified",
+      "evidence": "projectQaUi.hudMenu.id='inter:lenny' 且 options 中存在语义 id 为 speak/talk/interact/use 的选项；不匹配显示文案，QA 未暴露 hudMenu 判 oracle-invalid"
+    },
+    {
+      "id": "A4",
+      "expected": "零副作用：guide/dialogue/panels/vehicle 未变化",
+      "kind": "hard",
+      "oracle": "QA /__qa/status + /__qa/ui",
+      "op": "verified",
+      "evidence": "走位前后 guide.done 完全一致且不含 lenny_talk，dialogue.open=false，panelsOpen=false，player.inVehicle=false；不按交互键、不对话、不开黑市"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "PC 冒烟 test/specs/ROW-019.spec.mjs 的中文业务步骤与业务截图标签；移动端以只读 QA 实体/交互菜单语义判据替代 PC 的 window.__game 与显示文案匹配，全程只读、不按 E、不对话、不开黑市。",
+    "steps": [
+      {
+        "name": "剧情前置：重置莱尼并进入火烈鸟礁",
+        "evidenceRefs": [
+          "S0",
+          "S1",
+          "gates.reset",
+          "gates.entry"
+        ]
+      },
+      {
+        "name": "场景就绪：确认火烈鸟礁起点与初始状态",
+        "evidenceRefs": [
+          "S1",
+          "gates.start",
+          "gates.guide"
+        ]
+      },
+      {
+        "name": "步行前往莱尼停点",
+        "evidenceRefs": [
+          "S2",
+          "gates.walk"
+        ]
+      },
+      {
+        "name": "核验莱尼可交互提示且无副作用",
+        "evidenceRefs": [
+          "S3",
+          "S4",
+          "gates.lenny",
+          "gates.sideEffects"
+        ]
+      }
+    ],
+    "shots": [
+      {
+        "name": "01-start.png",
+        "label": "场景就绪（火烈鸟礁起点）",
+        "requires": {
+          "start": "verified"
+        }
+      },
+      {
+        "name": "02-lenny.png",
+        "label": "到达莱尼停点",
+        "requires": {
+          "lenny": "verified"
+        }
+      }
+    ]
+  }
+}

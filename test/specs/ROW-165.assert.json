@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-165",
+  "spec": "ROW-165.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "新鲜 break_glass 展柜展示唯一可用「砸开」",
+    "真实 E 后展柜进入 3 步可拿取态",
+    "每次拿取恰好结算 1 份并令 displayLeft/stepLeft 各减 1",
+    "全部拿完后 displayLeft/stepLeft=0、looted=true 且菜单不可用",
+    "空柜再次按 E 不启动 collect 且不重复结算"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "loot.displayBreakMenuReady",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-165.spec.mjs:86",
+      "evidence": "展柜菜单标题=蓝图名，唯一 option id=break/砸开 且 blocked=null"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "loot.displayBroken",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-165.spec.mjs:110",
+      "evidence": "真实 E 后 broken=true/unlocked=true/looted=false 且 displayLeft=stepLeft=stepMax=3"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "loot.displayStepReward",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-165.spec.mjs:168",
+      "evidence": "每步拿取仅结算 1 份（普通物品 +1 或现金 200），displayLeft/stepLeft 同步减 1"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "loot.displayEmptyBlocked",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-165.spec.mjs:188",
+      "evidence": "全部拿完后 displayLeft=stepLeft=0、looted=true，菜单为空或全 blocked"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "loot.displayRepeatNoSideEffect",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-165.spec.mjs:203",
+      "evidence": "空柜第 4 次 E 不启动 collect，背包/现金差量为 0"
+    }
+  ],
+  "skip": [
+    { "kind": "scene", "when": "initTestEnv(roam) 失败或 ensureScene 当前 locId !== roam" },
+    { "kind": "inventory", "when": "背包空格不足（freeSlots<3）" },
+    { "kind": "state", "when": "没有新鲜 Studio break_glass 展柜（容器已 broken/looted 或缺失 data.glass）" },
+    { "kind": "input", "when": "目标站位/菜单未就绪，或第 N 步「拿取」option 未就绪" },
+    { "kind": "oracle", "when": "inReach/live inter、展柜状态或背包 oracle-invalid" }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/city/studioLootRules.ts",
+    "shared/dictionaries/loot-blueprints.json",
+    "test/flows/loot-interact.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-165-summary + result.json",
+    "screenshots": [
+      "ROW-165-break-menu.png",
+      "ROW-165-broken.png",
+      "ROW-165-step-1.png",
+      "ROW-165-step-2.png",
+      "ROW-165-step-3.png",
+      "ROW-165-empty.png",
+      "ROW-165-repeat.png",
+      "ROW-165-cleanup.png"
+    ],
+    "logs": ["[chain]"]
+  }
+}

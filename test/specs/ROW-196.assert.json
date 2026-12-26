@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-196",
+  "spec": "ROW-196.spec.mjs",
+  "expected": [
+    "商店钥匙门被打开（unlocked/open，非 stuckOpen，开锁器未消耗）",
+    "穿过门进入商店室内"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-196.spec.mjs:213",
+      "evidence": "door.unlocked=true（key 路径开锁）"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-196.spec.mjs:214",
+      "evidence": "door.open=true"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-196.spec.mjs:215",
+      "evidence": "door.stuckOpen=false（key 路径，破门才 stuckOpen）"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "inv.counts",
+      "op": "eq",
+      "value": "= lockBefore（运行时：开锁器未消耗）",
+      "specLocation": "ROW-196.spec.mjs:216",
+      "evidence": "开锁器数量不变（非 lockpick 路径）"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "zone.entered",
+      "op": "eq",
+      "value": "= door.zone（运行时：zoneAt === door.zone）",
+      "specLocation": "ROW-196.spec.mjs:223",
+      "evidence": "zoneAt===door.zone，进入商店室内"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-196.spec.mjs:227",
+      "evidence": "截图缺失或过小"
+    }
+  ],
+  "skip": [],
+  "oracleSources": [
+    "game/src/core/world/location.ts:1788-1802,2188",
+    "game/src/core/systems/drops.ts:487,500,479-482,564-570",
+    "game/src/core/locations/miami-gameplay.gen.json"
+  ],
+  "evidence": {
+    "attach": "ROW-196-summary + result.json",
+    "screenshots": [
+      "00-env.png",
+      "196-menu.png",
+      "196-open.png",
+      "196-inside.png"
+    ],
+    "logs": []
+  },
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

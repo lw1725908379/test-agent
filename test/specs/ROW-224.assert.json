@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-224",
+  "spec": "ROW-224.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0284：送监资产核对及受贿双方余额（单账号双端分段执行）：A 段玩家执勤巡警对已按 Q 投降的 camper 真实上铐→自动弹出 bribeOffer 面板（AI 报价 X>0）→真实点「拒绝」（面板关闭）→选「送监」→jail 读条（7s「正在收监」）完成→目标从场内移除、shift.arrests+1、shift.earnings 增加（证物收监+拘捕奖励入账；源码无场景加载，旧「回监狱船」口径记 legacy）；B 段另开一轮玩家红名被 AI 巡警上铐（逮捕令面板）→真实点击「贿赂 $X」（默认一档 10000，被拒按面板价加一档、等 retrySec≥3s 重试 ≤3 档）→AI 巡警接受→bribe 结算屏标题「贿赂」、描述「巡警 X 收下了 $X 买路钱，你成功撤离了城市。背包物品与装备均已保留。」且回执金额=出价→真实点击 bribe-exit→加载回旅馆 motel：存活、cuffed/surrendered 清除、装备/背包保留、银行存款 deposit 减少 X、cash 不变、身份记录实际值（不预设）；双真人同笔「双方余额」对账记 limitation",
+    "RN-1127-0282：余额不足时贿赂失败（源码口径仅银行存款可受贿，旧 CSV「随身现金 100/500」记 legacyCsvDiff）：红名被 AI 巡警上铐后——未开户/零存款时逮捕令面板贿赂按钮禁用并显示原因「未开通银行账户：贿赂只接受银行存款」/「没有可用于贿赂的银行存款」；或存款>0 但不足一档(10000)时先产品命令 offerBribe 出价 > 存款且 ≤ 上限 1.5M 被 bribeBlock 拒绝（ack/ret 含「资金不足」，状态未变），再真实点击默认金额（=全部存款 all-in）被 AI 拒收（toast「巡警拒绝了你的贿赂」，面板转为「上次出价…被拒，银行存款不够再加价」且按钮禁用）；或存款≥10000 时同一逮捕回合以 >存款≤上限出价被拒（回执「资金不足」）；全程未成交、无 bribe 结算屏、仍被铐、逮捕令面板仍在、deposit 与 cash 不变",
+    "RN-1127-0281：贿赂金额正好等于随身现金→按源码口径为「正好等于全部存款」（all-in remainder）：再次进城后红名被 AI 巡警上铐，真实在 .rn-pc-amount-input 填入 min(deposit,1.5M) 并确认逮捕令面板按钮金额同步（未同步则回退产品命令 offerBribe 记 via）→真实点击成交→回执金额=出价且含「收下了 $X 买路钱…背包物品与装备均已保留」→deposit 清零（deposit≤1.5M）或按上限 1.5M 成交并保留差额（deposit>1.5M 记 limitation）→cash 不变→点击 bribe-exit 放行回 motel 存活且非被铐",
+    "证据截图完整且 >1KB（全部行执行路径）：00-cop-reject-offer.png、01-cop-jailing.png、02-cop-target-gone.png、04-arrest-before-bribe.png、05-robber-bribe-receipt.png、06-robber-bribe-motel.png、07-allin-before-bribe.png、08-allin-receipt.png、09-allin-motel.png；银行未开户/存款不足时先用产品 GM deposit 开户存款构造独立可执行前置（前后记录 bankOpen/deposit/cash 基线，按 custodySettlement.bribeDemand 逐档真实加价到 AI 门槛），LOW 余额分支仅作为 GM 前置构造失败时的失败证据并另截 03-insufficient-panel.png/04-insufficient-after.png（有 state skip 行按 skip 路径提报，不进入全部执行行断言）"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(roam) 失败/无法进入 roam 城市场景；reenterRoam（motel→roam 产品 travel）失败（scene：场景/剧情初始化失败）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败；世界交互站位/菜单未就绪；上铐/送监/逮捕令面板按钮点击失败；金额输入框未同步且命令回退失败（input：焦点/菜单/站位）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "初始身份非普通游客/被铐/已投降/拘留中；锁血守卫未就绪；GM 身份切换失败；GM 刷警失败；目标未按喊话投降；上铐未落库/逮捕令面板未出现；产品 GM deposit 开户存款后仍未开户或存款不足（需附源码/实测证据）；行贿被 AI 拒收（按 bribeDemand 逐档加价 ≤10 档仍被拒）；offerBribe「资金不足」回执未捕获（ack=null 且状态未变）；放行后未落回旅馆/自由态无法重新进城（state：identity/银行/拘捕前置不足）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-224.spec.mjs:663",
+      "evidence": "screenshot:02-cop-target-gone.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-224.spec.mjs:674",
+      "evidence": "screenshot:05-robber-bribe-receipt.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-224.spec.mjs:683",
+      "evidence": "screenshot:04-insufficient-after.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-224.spec.mjs:696",
+      "evidence": "screenshot:08-allin-receipt.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-224.spec.mjs:707",
+      "evidence": "steps"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-cop-reject-offer.png",
+        "01-cop-jailing.png",
+        "02-cop-target-gone.png",
+        "04-arrest-before-bribe.png",
+        "05-robber-bribe-receipt.png",
+        "06-robber-bribe-motel.png",
+        "07-allin-before-bribe.png",
+        "08-allin-receipt.png",
+        "09-allin-motel.png"
+      ],
+      "specLocation": "ROW-224.spec.mjs:708",
+      "evidence": "screenshot:09-allin-motel.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-224.spec.mjs:709",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-cop-reject-offer.png",
+      "01-cop-jailing.png",
+      "02-cop-target-gone.png",
+      "04-arrest-before-bribe.png",
+      "05-robber-bribe-receipt.png",
+      "06-robber-bribe-motel.png",
+      "07-allin-before-bribe.png",
+      "08-allin-receipt.png",
+      "09-allin-motel.png",
+      "03-insufficient-panel.png",
+      "04-insufficient-after.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/game/src/core/systems/police/custodyState.ts:164-207（arrestView/nextBribeMin/bribeBlock：仅 bankOpen+deposit、BRIBE.step=10000 整档或 allIn=BRIBE.remainder && amount===deposit、NOTICE.bribeFunds「资金不足」、被拒后 rejected/nextOfferAt 加价与 retrySec=3s）",
+    "D:/codes/redname/game/src/core/systems/police/index.ts:776-824（offerBribe：aiRefusesBribe；amount<bribeDemand→refuseBribe；else bankTransact action=bribe→finishBribe）；custodySettlement.ts:186-210（bribeDemand=min(1.5M, ceil(max(arrestReward, stake*35%)/10000)*10000)）",
+    "D:/codes/redname/game/src/core/systems/police/human.ts:365-380,593-612,424-446,619-642（refuseBribe toast「巡警拒绝了你的贿赂」+openArrest；finishBribe/confirmBribeExit；startJail 7s；jailBot 证物收监+rewardArrest+removeChar）",
+    "D:/codes/redname/game/src/core/data/notices.ts:44,93,103-107（bribeFunds「资金不足」、DOWN_SCREEN.bribeTitle「贿赂」、bribeEscaped「巡警 X 收下了 $X 买路钱，你成功撤离了城市。背包物品与装备均已保留。」）",
+    "D:/codes/redname/game/src/ui/panels/policeCustody.ts:54-169,202-206（arrestNow floor/limit、arrestBribeBlock 未开户/无存款/被拒原因、onBribe→g.act offerBribe sync toast）；ui-components/web/police/arrest-dialog/index.ts:199,288（bribeBtn disabled=Boolean(reason)）；cards.ts:150（.rn-pc-arrest-card-reason）",
+    "D:/codes/redname/game/src/ui/hudDowned.ts:242-255（bribe-exit）；D:/codes/redname/game/src/net/host.ts:344-350,2332-2337,2513,2290-2300（白名单、bribeDeparture→travel 不没收、motel identity free）",
+    "D:/codes/redname/game/src/core/game.ts:473-483（g.act(name,args,acknowledged)：单机同步返回错误串并回调 ack；联机 link.submit 异步 ack）",
+    "D:/codes/redname/game/src/backend/remote/gm.ts:21-33,183-197（GM_COMMAND_KIND_DEPOSIT→economy.gm.apply，回执 bank_delta/bank_open 自动开户）；D:/codes/redname/game/server/gamesvr/room.ts:3752-3783,5952（applyReadOnlyColdView/applyGMReceiptFields 冷轨 bank/bank_open 落库）；test/flows/gm.mjs#gmRunCommand、test/flows/gm-proxy.mjs#ECO_CMDS.deposit（产品已有 GM 前置构造，ROW-223 同模式）",
+    "D:/codes/redname-server/services/economy/internal/service/gm/grant.go:31-85、services/admin/internal/service/gm/economy.go:422-453（GMGrantDelivery 写不可变待领快递柜，持席直推 best-effort、下次 OpenScene 兜底；delivery_id 非空即 pending_inbox）；test/flows/gm.mjs#reenterSceneForClaim（leaveScene→map→travel.go 重进签收，与 gmGiveItemWithClaim 同模式）",
+    "D:/codes/redname/game/src/core/systems/police/custodySettlement.ts:186-197（bribeDemand=min(1.5M, ceil(max(arrestReward, stake*35%)/10000)*10000)；shared/dictionaries/police-identity-rules.json#police.rewards.arrest=8000/arrestRate=0.25；真实出价须逐档加价到门槛，retryOnReject=10 为到达检查点方式非断言放宽）",
+    "test/flows/b04-dev-b04-06.mjs（readCustodyState/waitCustody/setIdentityAndWait/spawnTrackedBots/pressSurrenderKey/watchCuffSequence/clickUi/clickDownedAction/waitArriveMotel/cleanupCustody）",
+    "test/flows/b04-dev-b04-07.mjs（sendCamperToJailAsCop：拒绝 bribeOffer→送监 jail 7s→目标移除+arrests/earnings 增量）",
+    "test/flows/b04-dev-b04-09.mjs（readArrestBribeView/prepareRobberBribeRound/setArrestAmount/clickBribeButton/commandOfferBribe/waitBribeOutcome/completeBribeExit/executeRobberBribe/reenterRoam）"
+  ]
+}

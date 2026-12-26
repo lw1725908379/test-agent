@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-052",
+  "spec": "RN-052.spec.mjs",
+  "sourceSpec": "test/specs/ROW-021.spec.mjs",
+  "expected": [
+    "成交扣除材料与现金并获得产物；购买扣除热钱；材料/现金/背包不足时拒绝且不扣款"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "每条用例独立构造场景、GM 前置与产品钱包 oracle，前置动作全部记录证据",
+      "kind": "hard",
+      "oracle": "android/flows/economy-case.mjs prepareEconomySetup/readEconomySnapshot + QA /__qa/status",
+      "op": "verified",
+      "evidence": "game/src/core/state.ts:132-160 PlayerState；GM 命令映射 game/server/gamesvr/room.ts:7460-7483；无 GM 时不整条 skip"
+    },
+    {
+      "id": "A2",
+      "expected": "成交扣除材料与现金并获得产物；购买扣除热钱；材料/现金/背包不足时拒绝且不扣款",
+      "kind": "hard",
+      "oracle": "device/product-state.mjs PlayerState cash + QA /__qa/ui market.cards 语义报价；产物入包未由 QA 投影，合同保留该限制",
+      "op": "verified",
+      "evidence": "game/src/core/systems/economy/barter.ts:130-198 canBarter/doBarter；shops.ts:285-333 buyFromShop 检查顺序；game/src/platform/qaReadonlyDiag.ts:537-552 market 卡片投影"
+    },
+    {
+      "id": "A3",
+      "expected": "收尾恢复运行前身份基线并回读确认",
+      "kind": "hard",
+      "oracle": "QA /__qa/status player.identity + Admin identity restore",
+      "op": "verified",
+      "evidence": "android/flows/city-case-runtime.mjs restoreIdentityBaseline() 与 cleanup hook；GM 物品/身份前后记录 gmActions"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "PC 参考 ROW-021 的莱尼黑市入口与 ROW-279/280 的守恒范式；移动端用 QA market.cards 选语义商品、产品命令成交，背包产物数量因 QA 未投影只记 limitation，不伪造通过",
+    "steps": [
+      {
+        "name": "进入场景并构造经济前置",
+        "evidenceRefs": [
+          "S1",
+          "S2",
+          "gates.entry",
+          "gates.onFoot",
+          "gates.setup"
+        ]
+      },
+      {
+        "name": "以物易物与商店购买",
+        "evidenceRefs": [
+          "S3",
+          "gates.barter"
+        ]
+      },
+      {
+        "name": "恢复测试前身份与状态",
+        "evidenceRefs": [
+          "S4",
+          "gates.restore"
+        ]
+      }
+    ],
+    "shots": [
+      {
+        "name": "01-economy-ready.png",
+        "label": "经济用例场景就绪",
+        "requires": {
+          "entry": "verified",
+          "onFoot": "verified"
+        }
+      },
+      {
+        "name": "02-economy-result.png",
+        "label": "配方与商店购买结果",
+        "requires": {
+          "barter": "verified"
+        }
+      },
+      {
+        "name": "03-state-restored.png",
+        "label": "测试状态恢复完成",
+        "requires": {
+          "restore": "verified"
+        }
+      }
+    ]
+  }
+}

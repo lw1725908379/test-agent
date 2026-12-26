@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-183",
+  "spec": "ROW-183.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0007：自主构造账号级前置（Admin gm.guide.reset(RESET_PRISON) 清 alias/alias_locked → /api/realm/login 校验已激活 → ?realm-online=1&pcUi=pc 直抵 realm 建角页）输入 RedTester02 回读一致后点出发 → 加载页 data-location=prison、背景 ship.webp → 最终进入监狱船（locId=prison、loading 隐藏）；rn-test require_activation=true 不再走无账号 legacy /game-ws 回退，提交若落产品致命页 service-notice-modal 则记 failed 行并保留证据（legacyCsvDiff/blocker 附源码），不得放宽 A5 的 prison 断言；行后 cleanup 复位账号基线",
+    "RN-1127-0008：服务器大区选择 EU——当前源码 game/src/ui/panels/servers.ts:701,745 固定 regionOptions: [] → game/src/ui-components/web/launch/profile-onboard-view/index.ts:261 regionField hidden、388 regions 为空；旧 CSV EU/美东已过期，执行行断言 regionControlPresent=false/regionChoices=[] 并写 legacyCsvDiff（附源码 file:line）",
+    "RN-1127-0009：服务器大区选择美东——同 0008，执行行校验无大区控件/无 eu·use 选项并写 legacyCsvDiff（不再 state skip）",
+    "证据截图完整且 >1KB：按实际执行路径 00-onboard.png、01-onboard-RedTester02.png、02-loading.png（提交即产生，含致命页现场）、03-prison.png（仅到达监狱船时产生）；skippedRows 为空（末尾 hard 断言）"
+  ],
+  "skip": [
+    {
+      "when": "隔离 incognito context 创建失败 / 主菜单或建角页 scene 未可见（场景未就绪，页面致命错误）/ 加载后进入监狱船场景未就绪",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "真实点击主菜单或建角页「出发」未命中（焦点/遮挡）、键盘输入回读不一致、提交后未捕获到加载页 loading 可见样本、大区选项点击未命中",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "专用已激活账号身份档案前置失败（GM RESET_PRISON / /api/realm/login / profile.view 未建角）、realm 入口未进入建角页、提交被 ACE 审核/内容安全持续拒绝",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-183.spec.mjs:325",
+      "evidence": "screenshot:00-onboard.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "RedTester02",
+      "specLocation": "ROW-183.spec.mjs:326",
+      "evidence": "screenshot:01-onboard-RedTester02.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "prison",
+      "specLocation": "ROW-183.spec.mjs:327",
+      "evidence": "screenshot:02-loading.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "match",
+      "value": "ship[^/\"')]*\\.webp",
+      "specLocation": "ROW-183.spec.mjs:328",
+      "evidence": "screenshot:02-loading.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "prison",
+      "specLocation": "ROW-183.spec.mjs:329",
+      "evidence": "screenshot:03-prison.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "loading",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-183.spec.mjs:330",
+      "evidence": "screenshot:03-prison.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 0,
+      "kind": "info",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-183.spec.mjs:333",
+      "evidence": "steps"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-183.spec.mjs:341",
+      "evidence": "screenshot:00-onboard.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-183.spec.mjs:348",
+      "evidence": "steps"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-onboard.png",
+        "01-onboard-RedTester02.png",
+        "02-loading.png",
+        "03-prison.png（仅到达时）"
+      ],
+      "specLocation": "ROW-183.spec.mjs:358",
+      "evidence": "screenshot:02-loading.png; screenshot:03-prison.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-onboard.png",
+      "01-onboard-RedTester02.png",
+      "02-loading.png",
+      "03-prison.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/net/realmClient.ts:1609-1650,1639(profile.alias/defaultName \"\")（D:/codes/redname @ c911bce52c）",
+    "game/src/ui/panels/servers.ts:214-219,701,745,955（mountOnlineOnboard 固定 regionOptions: []；regionChoices 仅州服列表使用）",
+    "game/src/ui-components/web/launch/profile-onboard-view/index.ts:261,388（regionField hidden:!options.regionOptions?.length；regions 为空）",
+    "game/src/main.ts:264,303,1148-1149,1197-1234（legacy ?online 入口/主菜单；legacy 提交 endpoint=/game-ws）; src/platform/bootFatalPresentation.ts:45-58 + ui-components/web/dialog/service-notice-modal/index.ts:49-64（产品致命页 service-notice-modal）",
+    "game/src/net/realmClient.ts:1749-1763（require_activation && !activated 需 account.activate 邀请码）, 1972-1989（needsRealmCreation → runRealmAliasCreation）, 1610-1629（profile.alias + saveArrival）；game/src/ui/panels/servers.ts:615-640,701,745（realmIdentity 提交链与 regionOptions: []）",
+    "admin/internal/service/gm/guide.go:124-140 → lobby progress.go:283 → realmstore/profile_progress.go:567-577,669-686（RESET_PRISON 清 alias/alias_locked）；test/flows/b02-dev-b02-05.mjs#openIsolatedOnboard（opt-in provisioning，槽位 10 专用已激活账号 + ?pcUi=pc，finally cleanup）",
+    "test/flows/b02-dev-b02-01.mjs / b02-dev-b02-02.mjs / b02-dev-b02-03.mjs（隔离建角页读取/输入、提交+加载观察、大区控件探测与点击、致命页检测）"
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-344",
+  "spec": "ROW-344.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0172 前置：戴面具红名（criminal/masked）→搜刮容器→销赃成交产生待领货款→现金区长按领取后随身现金增加",
+    "RN-1127-0172 领取完所有货款后货款余额归零：全部 city_cash 交互点 data.cash 投影合计为 0",
+    "RN-1127-0172 撤离回到火烈鸟礁成功（locId=motel）且撤离后现金与撤离前一致（差 0）",
+    "RN-1127-0172 再次出发进城成功（locId=roam）且待领货款仍为 0、随身现金等于撤离前（未重复增加，差 0）",
+    "行 status=executed、skippedRows=[] 且证据截图齐全 >1KB"
+  ],
+  "skip": [
+    {
+      "when": "环境初始化失败（initTestEnv(roam)/enterScene(roam) 场景未就绪 scene）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "无法建立红名/无可用销赃人+现金区/领取后仍有非本人受保护残留/无城市 exit（state：identity 身份/menu 前置）",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "容器候选耗尽或无新鲜可售物品（inventory：背包 一次性容器 格 资源耗尽）",
+      "reason": "data-precondition",
+      "kind": "inventory"
+    },
+    {
+      "when": "ensureInput 失败（输入被阻塞/遮挡/焦点）或容器E/面板点击/长按E领款/撤离读条/滚轮选不中（input）",
+      "reason": "data-precondition",
+      "kind": "input"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "identity",
+      "op": "eq",
+      "value": "criminal",
+      "specLocation": "ROW-344.spec.mjs:355",
+      "evidence": "screenshot:01-masked.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "masked",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-344.spec.mjs:356",
+      "evidence": "screenshot:01-masked.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "loot.cash",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-344.spec.mjs:357",
+      "evidence": "screenshot:04-fence-after.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-344.spec.mjs:358",
+      "evidence": "screenshot:06-cash-after.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "loot.cash",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-344.spec.mjs:359",
+      "evidence": "screenshot:07-cash-zones-zero.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "loot.cash",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-344.spec.mjs:360",
+      "evidence": "screenshot:07-cash-zones-zero.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "motel",
+      "specLocation": "ROW-344.spec.mjs:361",
+      "evidence": "screenshot:10-arrived-motel.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "near",
+      "value": {
+        "max": 0
+      },
+      "specLocation": "ROW-344.spec.mjs:362",
+      "evidence": "steps"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "roam",
+      "specLocation": "ROW-344.spec.mjs:363",
+      "evidence": "screenshot:11-reenter-roam.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "loot.cash",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-344.spec.mjs:364",
+      "evidence": "screenshot:12-cash-zones-reenter.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "near",
+      "value": {
+        "max": 0
+      },
+      "specLocation": "ROW-344.spec.mjs:365",
+      "evidence": "steps"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-344.spec.mjs:366",
+      "evidence": "steps"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-344.spec.mjs:367",
+      "evidence": "steps"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-344.spec.mjs:368",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "01-masked.png",
+      "02-loot.png",
+      "03-fence-before.png",
+      "04-fence-after.png",
+      "05-cash-before.png",
+      "06-cash-after.png",
+      "07-cash-zones-zero.png",
+      "08-city-exit-menu.png",
+      "09-cast.png",
+      "10-arrived-motel.png",
+      "11-reenter-roam.png",
+      "12-cash-zones-reenter.png",
+      "13-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/game/src/core/systems/city/index.ts:1641-1748",
+    "D:/codes/redname/game/src/core/systems/city/cashSettlement.ts:29-55,174-180,206-227,239-338,393-418",
+    "D:/codes/redname/game/src/net/host.ts:4522",
+    "D:/codes/redname/game/src/core/game.ts:304-305",
+    "D:/codes/redname/game/src/core/data/cityMaps.ts:58-73",
+    "D:/codes/redname/game/src/core/systems/drops.ts:852-889",
+    "D:/codes/redname/game/src/net/realmScene.ts:1295-1300",
+    "D:/codes/redname/game/src/core/locations/miami.ts:24-35",
+    "test/flows/g6-dev-g6-04.mjs",
+    "test/flows/g6-dev-g6-03.mjs",
+    "test/flows/g6-dev-g6-02.mjs",
+    "test/flows/b02-dev-b02-10.mjs"
+  ]
+}

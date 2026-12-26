@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-243",
+  "spec": "ROW-243.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "致命伤后进入倒地、死亡或被捕之一（不预设必倒地）",
+    "记录倒地或死亡面板数值",
+    "满血用药后 HP 不超过 maxHp，并记录是否允许使用",
+    "证据截图完整且每张大于 1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "hp",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-243.spec.mjs:149",
+      "evidence": "screenshot:240-after.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "overlay",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-243.spec.mjs:153",
+      "evidence": "screenshot:241-panel.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "hp",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-243.spec.mjs:157",
+      "evidence": "screenshot:242-after.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "inv.counts",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-243.spec.mjs:158",
+      "evidence": "screenshot:242-after.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-243.spec.mjs:164",
+      "evidence": "screenshot:z-cleanup.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-243.spec.mjs:161",
+      "evidence": "三行 rows 均须 status=executed（不允许行跳过冒充通过）"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "240-before.png",
+      "240-after.png",
+      "241-panel.png",
+      "242-before.png",
+      "242-after.png",
+      "z-cleanup.png"
+    ],
+    "logs": []
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "test/flows/g1-dev-g1-08.mjs",
+    "D:\\codes\\redname\\game\\src\\core\\systems\\downed.ts"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

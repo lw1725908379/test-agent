@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-146",
+  "spec": "ROW-146.spec.mjs",
+  "caseSource": "case-packs/red_name_RN-1127-0130-0136/plan.md",
+  "expected": [
+    "同店启用电箱的停用项可用，且通过一组真实 E down/up 使同一电箱 alarm 结算为 true",
+    "玩家从电箱到同店新鲜容器通过真实 walk-coach 键鼠步行",
+    "对目标容器按产品搜索动作后，mirrorBox.key 指向该容器且揭示/面板已开始"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "security.panelOptionReady",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-146.spec.mjs:154",
+      "evidence": "同一 enabled panel 的 use/停用 DOM 与产品模型一致，选中且未 blocked"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "alarm.panelDisabled",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-146.spec.mjs:156",
+      "evidence": "被测开始前同一 live panel alarm=false"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "security.eKeyPair",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-146.spec.mjs:197",
+      "evidence": "只发送一组可信 KeyE down/up，不重试"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "alarm.panelDisabled",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-146.spec.mjs:205",
+      "evidence": "真实 E 动作完成后轮询同一 live panel alarm=true"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "walk.done",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-146.spec.mjs:306",
+      "evidence": "walk-coach 通过真实键鼠输入沿运行时产品碰撞网格（loc.grid.circleBlocked）A* 规划路径到达容器附近（途中未上锁门用真实 E 打开并回读 door.open）；不 teleport 跳过该段"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "container.opened",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-146.spec.mjs:348",
+      "evidence": "mirrorBox.key===city:<targetId> 且 pending>0 或容器面板打开；不取物"
+    }
+  ],
+  "skip": [
+    {
+      "kind": "scene",
+      "when": "initTestEnv(roam) 失败或 ensureScene 当前 locId !== roam"
+    },
+    {
+      "kind": "state",
+      "when": "没有同店启用电箱和新鲜可搜容器，或当前身份不能建立 criminal setup"
+    },
+    {
+      "kind": "input",
+      "when": "没有 1.5m 安全电箱站位、面板菜单不可用、walk-coach 输入未到位或容器 prompt/reach 不成立"
+    },
+    {
+      "kind": "oracle",
+      "when": "live panel、menu、nav.findPath 或 mirrorBox oracle-invalid 判据无效"
+    }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/city/security.ts:135-205",
+    "game/src/core/systems/city/index.ts:1088-1199,1427",
+    "game/src/core/systems/boxes.ts:47,100-127",
+    "game/src/net/client.ts:1394-1404",
+    "test/flows/security-panel.mjs",
+    "test/flows/container.mjs",
+    "test/flows/loot-state.mjs",
+    "test/flows/prologue.mjs",
+    "recording/sessions/rn-1127-0130-0136-electricbox-20261215T202737Z/meta.json"
+  ],
+  "evidence": {
+    "attach": "ROW-146-summary + result.json + panel-to-container.walk.log",
+    "screenshots": [
+      "00-panel-enabled.png",
+      "01-panel-disabled.png",
+      "02-container-search-ready.png",
+      "03-container-search-complete.png",
+      "99-cleanup.png"
+    ],
+    "logs": [
+      "[chain]",
+      "panel-to-container.walk.log"
+    ]
+  }
+}

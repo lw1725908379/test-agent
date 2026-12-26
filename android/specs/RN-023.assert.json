@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-023",
+  "spec": "RN-023.spec.mjs",
+  "sourceSpec": "test/specs/ROW-351.spec.mjs",
+  "expected": [
+    "大型劫案缺少对应工具时被拦截，不进入作业读条且不产生劫案进度"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "运行时枚举到可交互 city_heist，产品菜单出现 blocked 且 missingTool=true 的作业选项，提示中含对应工具名称",
+      "kind": "hard",
+      "oracle": "Android QA /__qa/entities(kind=city_heist) + /__qa/ui hudMenu.options",
+      "op": "verified",
+      "evidence": "game/src/core/systems/city/heists.ts:250-267 根据当前库存和劫案配置生成 missingTool 与 blocked；不写死目标 id/坐标"
+    },
+    {
+      "id": "A2",
+      "expected": "真实触控尝试后动作未启动，目标菜单仍显示缺少工具",
+      "kind": "hard",
+      "oracle": "真实 Android 场景交互行触控 + QA /__qa/ui hudMenu/action",
+      "op": "verified",
+      "evidence": "game/src/core/systems/city/heists.ts:651-675 在开始作业前重查权限、货物与所需工具；Android QA 未投影 heist phase，故这里只能断言动作未启动且菜单仍被缺工具门禁拦截，不能宣称读回了 phase 差值"
+    },
+    {
+      "id": "A3",
+      "expected": "收尾恢复运行前身份基线",
+      "kind": "hard",
+      "oracle": "QA /__qa/status player.identity + Admin identity restore",
+      "op": "verified",
+      "evidence": "android/flows/city-case-runtime.mjs restoreIdentityBaseline() 并由 QA player.identity 回读确认"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "原始冒烟 RN-023 与产品 heists.ts:244-267、:651-675；PC 对应 ROW-351（RN-1127-0424）。Android 用真实场景交互行触控，使用 QA hudMenu 的 blocked/missingTool 与 action.active 判定；产品 QA 当前未暴露 heist phase，因此阶段无变化只能由作业动作未启动和菜单仍 blocked 间接验证，必须在真机验收报告中保留该限制。",
+    "steps": [
+      {"name": "进入迈阿密并建立红名劫匪身份", "evidenceRefs": ["S1", "S2", "gates.entry", "gates.criminal"]},
+      {"name": "定位劫案点并确认缺少工具提示", "evidenceRefs": ["S3", "gates.heistTarget", "gates.missingTool"]},
+      {"name": "触控尝试后作业未启动", "evidenceRefs": ["S4", "gates.blockedAttempt"]},
+      {"name": "恢复测试前身份", "evidenceRefs": ["S5", "gates.restore"]}
+    ],
+    "shots": [
+      {"name": "01-heist-tool-blocked.png", "label": "劫案缺少工具且作业未启动", "requires": {"heistTarget": "verified", "missingTool": "verified", "blockedAttempt": "verified"}},
+      {"name": "02-state-restored.png", "label": "测试身份恢复完成", "requires": {"restore": "verified"}}
+    ]
+  }
+}

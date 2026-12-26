@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-435",
+  "spec": "ROW-435.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0580 小队频道发送消息：联机 motel 经产品大厅接口 party.create 进入 1 人小队（setup 来源记录，客户端无建队 UI）→ Enter 打开聊天显示频道列表 → 切为小队频道（input 可用）→ 发送消息 → 小队频道记录出现文本一致且 data-self=true 的消息 → 输入框清空 → 退出临时小队",
+    "RN-1127-0581 警用频道发送消息：城内 roam + GM setup ensurePolice 切为海湾巡警 → Enter 打开聊天，频道列表含警用 → 切为警用（无受限提示、输入可用）→ 发送消息 → 警用频道记录出现文本一致的消息（经场景 host party.chat 广播；记录 self 实际值）→ 行后恢复基线身份",
+    "RN-1127-0582 附近频道发送消息：城内 roam → Enter 打开聊天，频道列表含当前地点（server nearby）→ 切为当前地点 → 发送消息 → 当前地点频道记录出现文本一致且 data-self=true 的消息 → 输入框清空",
+    "三行均 executed 且 skippedRows=[]；各行 problems=[] 且 matched=true；收尾 identityRestored=true、partyLeft=true；截图成对且 >1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-435.spec.mjs:513",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-435.spec.mjs:514",
+      "evidence": "screenshot:03-chat-party-sent.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-435.spec.mjs:515",
+      "evidence": "screenshot:07-chat-police-sent.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-435.spec.mjs:516",
+      "evidence": "screenshot:10-chat-nearby-sent.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-435.spec.mjs:517",
+      "evidence": "screenshot:03-chat-party-sent.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-435.spec.mjs:518",
+      "evidence": "screenshot:03-chat-party-sent.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-435.spec.mjs:519",
+      "evidence": "screenshot:07-chat-police-sent.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-435.spec.mjs:520",
+      "evidence": "screenshot:07-chat-police-sent.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-435.spec.mjs:521",
+      "evidence": "screenshot:10-chat-nearby-sent.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-435.spec.mjs:522",
+      "evidence": "screenshot:10-chat-nearby-sent.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-435.spec.mjs:523",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-435.spec.mjs:524",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-435.spec.mjs:525",
+      "evidence": "screenshot:99-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env-motel.png",
+      "01-chat-party-before.png",
+      "02-chat-party-typed.png",
+      "03-chat-party-sent.png",
+      "04-env-roam.png",
+      "05-chat-police-before.png",
+      "06-chat-police-typed.png",
+      "07-chat-police-sent.png",
+      "08-chat-nearby-before.png",
+      "09-chat-nearby-typed.png",
+      "10-chat-nearby-sent.png",
+      "11-chat-closed.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0580/0581/0582 excelRow 581/582/583）",
+    "game/src/ui/panels/socialChatData.ts:58-67,152-176,184-191（在线频道 tabs：global 公共/location 当前地点/party 小队/police 警用/clan 帮派/private 私信；onlineChatBlock police/clan 受限）",
+    "game/src/ui/panels/social.ts:55-84 与 net/realmSocial.ts:103,121-150（party.chat 发送；location→nearby、global→public 映射）",
+    "game/src/net/realmClient.ts:1348-1353,1447-1453 与 net/host.ts:2961、net/party.ts:988-1015（police 频道经 downstream 到场景 host PartyCoordinator.sendChat：校验身份并广播 chat；fromId=host publicId）",
+    "game/src/net/client.ts:1282-1294 与 core/systems/party.ts:377-383（chat WS→pushOnlineChatMirror→聊天面板同步）",
+    "game/src/core/systems/police/index.ts:280-292 与 core/systems/tools.ts:578-600、flows/g1-dev-g1-11.mjs:11-22（城内入职/ensurePolice GM switchIdentity police）",
+    "game/src/core/systems/hints.ts:104-121、ui-shared/panelHints.ts:160-190、ui/panels/hintCard.ts:41-78、ui/panels.ts:449-451、render/input.ts:962-993（切警员/入城后模态教学卡消费 Enter；openChatFor435 点产品「知道了」再重试真实 Enter，不改频道/消息硬断言）",
+    "game/src/net/host.ts:2275,2287-2292 与 core/systems/tools.ts:579-600、server/gamesvr/room.ts:6271-6278（城内基线 civilian 为身份恢复目标；free 非 GM 合法目标，b09-dev-b09-10.mjs#restoreIdentityTo 归一）",
+    "game/src/ui/panels.ts:363-379（locLeave/playerDown 关闭 locationPanels）与 game/src/ui/panels/social.ts:125-190（chat 面板 live/close）：GM 切警员后部署态异步「身份/装备补发中」会关闭聊天面板；waitChatStableFor435 轮询面板连续可见，发送后若面板关闭则重开并切警用 tab 补读产品记录，仍要求记录文本精确一致（不改硬断言）",
+    "game/src/net/realmClient.ts:1165-1335 与 backend/remote/social.ts:225-233（party.create 经 realm.command + refreshDomains；leaveParty 退出）；redname-server services/lobby/internal/service/party_route.go:15-49（motel/tavern 允许小队调整）、social.go:589-611,780-787（party 频道成员校验与 notify）、social.go:613-623 与 social_view.go:138-170（nearby/public 频道流）",
+    "说明：CSV「附近频道」= 当前 UI 标签「当前地点」（location→nearby）；0581 警用消息经场景 host 广播（fromId=host publicId），记录行 self 实际值不断言 data-self=true；0580 用产品大厅接口 party.create 作「已组队」前置 setup 并在发送后退出"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-326",
+  "spec": "ROW-326.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0532：协同行动超时未响应（双号真实执行）：用 provisionSecondPartyAccount 拉起同 realm/epoch 联机火烈鸟礁的 B 端，经产品 party.invite/acceptPartyInvite 组成 2 人队；A 发 travel.go{id:roam} 发起全队进入，B 端不操作等待≥15s（net/party.ts:30 PARTY_READY_MS=15000、:749-790 proposeEnterCity、:1088-1091 tick 清 readyCheck + toastParty「小队集结确认超时，行动已取消」、:1129-1155 镜像 prompt）；正式州服另有 net/realmClient.ts:2143-2151 waitForGroupSeat 路径，部署态确认框是否出现以实测为准（observed.promptAt/promptAfter，不伪造）；硬判据：确认框最终消失、两端仍在 motel、同一 2 人小队、不 dispatchEnterCity/不转房",
+    "RN-1127-0533：独自前往不拉队友（双号真实执行 + legacyCsvDiff）：2 人队中 A 发产品命令 travel.go{id:roam,solo:true}（core/systems/travel.ts:170-189）→ net/host.ts:1441-1445 party.size>=2 → toast PARTY_SOLO_CITY_BLOCKED「单独进城前请先退出小队」拦截（州地图侧 net/realmClient.ts:1488-1491 同口径）；无「独自前往」按钮（core/systems/drops.ts:867-886）；硬判据：拦截 toast、B 端无确认框、两端仍在 motel、同一 2 人小队、不读条不转房",
+    "RN-1127-0534：城市中调整编成提示锁定（单账号在联机 roam 真实执行）：真实按 P 打开小队面板（API 兜底记 via）；面板打开、锁定条 .rn-pc-pm-lock-bar 可见、pill 文案「行动中已锁定」(title=lockTip「主城行动或红名号羁留期间锁定小队编成；返回火烈鸟礁后可邀请或调整成员。」)、desc「返回火烈鸟礁或大地图后可邀请或离队」、邀请输入框/邀请按钮禁用（调整编成被拦截）；源码 locked=isCityMap(curRoom)||prison||battle（backend/partyHud.ts:227，仅由房间决定）；limitation：单账号城内仅本人，踢人/转让等多人调整不可覆盖",
+    "全 skip 零容忍：三行逐行 executed、0 skip、0 fail；第二真人账号与 A 不同 openid、同 realm/epoch、同联机火烈鸟礁且组成 A 为队长的 2 人队；证据截图 7 张均 >1KB 且与清单一致；前置失败硬失败、不落地 test.skip/data-precondition 行级 skip"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-326.spec.mjs:435",
+      "evidence": "screenshot:01-city-party-locked.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-326.spec.mjs:441",
+      "evidence": "screenshot:01-city-party-locked.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-326.spec.mjs:452",
+      "evidence": "screenshot:04-b-timeout.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-326.spec.mjs:460",
+      "evidence": "screenshot:05-a-solo-blocked.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-326.spec.mjs:467",
+      "evidence": "screenshot:02-a-two-party.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-326.spec.mjs:473",
+      "evidence": "steps"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-env-roam.png",
+        "01-city-party-locked.png",
+        "02-a-two-party.png",
+        "03-b-coop-wait.png",
+        "04-b-timeout.png",
+        "05-a-solo-blocked.png",
+        "99-restored.png"
+      ],
+      "specLocation": "ROW-326.spec.mjs:474",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-326.spec.mjs:475",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env-roam.png",
+      "01-city-party-locked.png",
+      "02-a-two-party.png",
+      "03-b-coop-wait.png",
+      "04-b-timeout.png",
+      "05-a-solo-blocked.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/game/src/backend/partyHud.ts:48-59（currentRoomOf motel/roam）,227（locked = isCityMap(curRoom)||prison||battle）; core/data/cityMaps.ts:7（isCityMap=c city/roam）",
+    "D:/codes/redname/game/src/ui/panels/party.ts:302（canInvite=!locked&&!full&&(!partyId||leader）),315-318（lockPillLabel 行动中已锁定/lockDescText 返回火烈鸟礁或大地图后可邀请或离队/lockTip 主城行动或红名号羁留期间锁定小队编成；返回火烈鸟礁后可邀请或调整成员。）,326（idInputDisabled）,329-330（inviteDisabled/inviteDisabledReason）",
+    "D:/codes/redname/game/src/ui-components/web/social/party-modal-view/index.ts:197-200,284-286（.rn-pc-pm-lock-bar/.rn-pc-pm-lock-pill(title=lockTip)/.rn-pc-pm-lock-desc）; ui/panels/partyData.ts:164-205 buildPartyFooter（locked hint/leaveDisabled）",
+    "D:/codes/redname/game/src/net/party.ts:30（PARTY_READY_MS=15000）,749-790（proposeEnterCity：party<2→solo/readyCheck kind enterCity/totalSec 15/expiresAtMs now+15s/发起 toast「已发起全队进入迈阿密海滨特区，等待队友确认」/全员 ready→dispatchEnterCity）,1088-1091（tick 超时 readyCheck=null + toastParty「小队集结确认超时，行动已取消」）,1129-1155（镜像 prompt）; ui/hudParty.ts:98-125（确认框 DOM）; net/realmClient.ts:2143-2151（waitForGroupSeat 正式州服等待队长席位路径）",
+    "D:/codes/redname/game/src/core/systems/drops.ts:867-886（火烈鸟礁出口菜单 打开全局地图/前往迈阿密海滨特区，无独自前往）; core/systems/travel.ts:145-151,170-189（travel.go solo?:boolean）; core/systems/party.ts:31,35-77（PARTY_SOLO_CITY_BLOCKED/partyCityEntryBlocked/partyCityEntryPlan 标签）; net/host.ts:1437-1472（interceptCityTravel：solo&&party>=2→toast PARTY_SOLO_CITY_BLOCKED 拦截；非 solo party>=2→proposeEnterCity）; net/realmClient.ts:1484-1495（大厅侧同拦截/enter）",
+    "test/flows/g5-dev-g5-12.mjs:339-452（provisionSecondPartyAccount：账号池登录→profile.view 校验 realm/epoch/prison_cleared→隔离 context 注 session→enterScene）,454-461（leavePartyViaApi）; test/flows/session.mjs#realmApiCall（party.invite/leave）; test/flows/g5-dev-g5-16.mjs（probeCityPartyLock/analyzeCityPartyLock）; test/flows/g5-dev-g5-15.mjs（readPartyLockView/readOnlineProbeContext/partyCityLockSourceFacts/partyCoopSourceFacts）; g6-dev-g6-16.mjs（readPartyCapability/partyTravelSourceFacts）"
+  ]
+}

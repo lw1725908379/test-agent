@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-252",
+  "spec": "ROW-252.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "驶向地图边界后车辆仍在地图内且接近边界",
+    "后备箱打开后背包一件移入后备箱",
+    "后备箱与货物页签可切换",
+    "证据截图完整且每张大于 1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "vehicle.distance",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-252.spec.mjs:140",
+      "evidence": "screenshot:308-after.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "vehicle.distance",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-252.spec.mjs:147",
+      "evidence": "screenshot:308-after.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-252.spec.mjs:145",
+      "evidence": "screenshot:309-after.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "inv.counts",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-252.spec.mjs:146",
+      "evidence": "screenshot:309-after.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-252.spec.mjs:150",
+      "evidence": "screenshot:310-after.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-252.spec.mjs:156",
+      "evidence": "screenshot:z-cleanup.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-252.spec.mjs:148",
+      "evidence": "三行 rows 均须 executed"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "308-before.png",
+      "308-after.png",
+      "309-before.png",
+      "309-after.png",
+      "310-before.png",
+      "310-after.png",
+      "z-cleanup.png"
+    ],
+    "logs": []
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "test/flows/g2-dev-g2-02.mjs",
+    "D:\\codes\\redname\\game\\src\\core\\world\\location.ts",
+    "D:\\codes\\redname\\game\\src\\core\\systems\\trunk.ts"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

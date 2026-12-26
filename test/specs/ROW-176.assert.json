@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-176",
+  "spec": "ROW-176.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0369 中型商户信息卡内容正确：规模显示「中型商户」，名称与可找到条目与建筑资料一致；室内无物资时按源码提示「无室内可搜刮物资」且奖励为 0",
+    "RN-1127-0370 大型商户信息卡内容正确：规模显示「大型商户」，名称与可找到条目与建筑资料一致；室内无物资时按源码提示「无室内可搜刮物资」且奖励为 0",
+    "RN-1127-0371 建筑物信息卡内容正确：规模显示「建筑物」，名称与可找到条目与建筑资料一致；室内无物资时按源码提示「无室内可搜刮物资」且奖励为 0"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-176.spec.mjs:212",
+      "evidence": "screenshot:02-0369-medium.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": "声浪海滩影音",
+      "specLocation": "ROW-176.spec.mjs:213",
+      "evidence": "screenshot:02-0369-medium.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": "中型商户",
+      "specLocation": "ROW-176.spec.mjs:214",
+      "evidence": "screenshot:02-0369-medium.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "match",
+      "value": "可以找到|can be found",
+      "specLocation": "ROW-176.spec.mjs:216",
+      "evidence": "screenshot:02-0369-medium.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "items.count",
+      "op": "eq",
+      "value": 2,
+      "specLocation": "ROW-176.spec.mjs:217",
+      "evidence": "screenshot:02-0369-medium.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-176.spec.mjs:220",
+      "evidence": "screenshot:03-0370-large.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": "九号霓虹夜总会",
+      "specLocation": "ROW-176.spec.mjs:221",
+      "evidence": "screenshot:03-0370-large.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": "大型商户",
+      "specLocation": "ROW-176.spec.mjs:222",
+      "evidence": "screenshot:03-0370-large.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "match",
+      "value": "可以找到|can be found",
+      "specLocation": "ROW-176.spec.mjs:224",
+      "evidence": "screenshot:03-0370-large.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "items.count",
+      "op": "eq",
+      "value": 2,
+      "specLocation": "ROW-176.spec.mjs:225",
+      "evidence": "screenshot:03-0370-large.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-176.spec.mjs:228",
+      "evidence": "screenshot:04-0371-building.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": "老椰林海螺木屋",
+      "specLocation": "ROW-176.spec.mjs:229",
+      "evidence": "screenshot:04-0371-building.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": "建筑物",
+      "specLocation": "ROW-176.spec.mjs:230",
+      "evidence": "screenshot:04-0371-building.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "match",
+      "value": "可以找到|can be found",
+      "specLocation": "ROW-176.spec.mjs:232",
+      "evidence": "screenshot:04-0371-building.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "items.count",
+      "op": "eq",
+      "value": 2,
+      "specLocation": "ROW-176.spec.mjs:233",
+      "evidence": "screenshot:04-0371-building.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "01-map-open.png",
+      "02-0369-medium.png",
+      "03-0370-large.png",
+      "04-0371-building.png",
+      "05-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/ui/panels/map.ts:565-593,1030-1067,1942-1964（zone 建筑标记与点击选卡）",
+    "game/src/ui/panels/mapInfo.ts:31-55（信息卡模型 title/size/rewardsHeader/rewards）",
+    "game/src/ui-shared/mapInfoData.ts:110-248（zoneSummary/zoneInfo/MAP_SIZE_TEXT/applyIdentityToInfo）；:188-195 totalLoot=0 清空 rewards 并提示无室内可搜刮物资",
+    "game/src/core/data/mapBuildings.ts:42-330,367-378（MAP_BUILDINGS：ElectronicsStore medium / StripClub_01 large / Cottage_05 building；MAP_SIZE_TEXT；mapRewardItems）",
+    "shared/dictionaries/items-weapons.json（奖励道具存在性：miami_3 2 条、miami_19 2 条、miami_27 2 条）",
+    "game/src/core/locations/miami-gameplay.gen.json（zone 名称与 infoRoot：miami_3=声浪海滩影音/ElectronicsStore、miami_19=九号霓虹夜总会/StripClub_01、miami_27=老椰林海螺木屋/Cottage_05）",
+    "game/src/core/locations/miami-base.ts:461-463（MIAMI_ID=roam、kind=city、miami=true）",
+    "game/src/ui-components/web/navigation/city-map-view/infoCard.ts:19-130,150-170 & markers.ts:144-170,371-376（信息卡/标记 DOM 与选中态）",
+    "game/src/ui-components/web/navigation/city-map-view/pubgmRail.ts:78-120（全屏切换与缩放滑杆/按钮）"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

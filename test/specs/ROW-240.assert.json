@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-240",
+  "spec": "ROW-240.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "下车完成且不在车内，开火推进 lastShotT，弹匣减少 1",
+    "右键瞄准开/关生效，KeyX 翻转越肩（CSV 写 N，源码 KeyX）",
+    "换弹中受击后 HP 下降且仍大于 0，换弹按规则继续",
+    "证据截图完整且每张大于 1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "vehicle.inCar",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-240.spec.mjs:172",
+      "evidence": "screenshot:232-after.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "weapon.lastShotT",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-240.spec.mjs:173",
+      "evidence": "screenshot:232-after.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "weapon.ammo",
+      "op": "eq",
+      "value": -1,
+      "specLocation": "ROW-240.spec.mjs:174",
+      "evidence": "screenshot:232-after.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "camera.mode",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-240.spec.mjs:178",
+      "evidence": "screenshot:233-aimed.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "camera.mode",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-240.spec.mjs:179",
+      "evidence": "screenshot:233-after.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "camera.mode",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-240.spec.mjs:180",
+      "evidence": "screenshot:233-after.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "hp",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-240.spec.mjs:186",
+      "evidence": "screenshot:234-after.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "action.kind",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-240.spec.mjs:185",
+      "evidence": "screenshot:234-after.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "hp",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-240.spec.mjs:184",
+      "evidence": "screenshot:234-after.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-240.spec.mjs:193",
+      "evidence": "screenshot:z-cleanup.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "232-before.png",
+      "232-after.png",
+      "233-before.png",
+      "233-aimed.png",
+      "233-after.png",
+      "234-before.png",
+      "234-after.png",
+      "z-cleanup.png"
+    ],
+    "logs": []
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "test/flows/g1-dev-g1-05.mjs",
+    "D:\\codes\\redname\\game\\src\\core\\world\\vehicle.ts",
+    "D:\\codes\\redname\\game\\src\\core\\world\\combat.ts",
+    "D:\\codes\\redname\\game\\src\\core\\data\\controls.ts"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

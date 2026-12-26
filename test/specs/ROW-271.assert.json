@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-271",
+  "spec": "ROW-271.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "进入自有聚落：locId=settlement:<settlementId>、场景类型 settlement、自有地块 plotId 与租赁结果一致",
+    "RN-1127-0394 自有住宅规划桌 owner 菜单含 plan 选项，真实交互后 building 规划面板打开且 data-building-page=modules（拖车为房屋规划面板）",
+    "RN-1127-0394 自有地块告示牌 prompt 含「土地规划」，真实交互后 build 土地规划面板打开：plot-scheme-view 可见、槽位覆盖 main/wall/left/right、统计含已建/建筑件/施工条件",
+    "RN-1127-0394 土地规划面板点选已建建筑后 inspector 含 owner 五页动作 open-security/open-modules/open-storage/open-cash/open-cargo",
+    "RN-1127-0395 自己地块有归属标识（plotsign prompt 含土地规划）且自有建筑在场景呈现：zone(id=uid)、basepanel panel_<uid>、base:<uid> 碰撞体、structurepart/basefixture 至少 1 项",
+    "RN-1127-0396 他人或无主地块：真实站在非本人地块，告示牌 prompt 非「土地规划」，按 B 不打开 build 面板/plot-scheme-view、可见面板无 build、myPlotId 不变",
+    "三行均真实执行（skippedRows=[]），证据截图齐全且 >1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-271.spec.mjs:393",
+      "evidence": "screenshot:00-own-home.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "settlement",
+      "specLocation": "ROW-271.spec.mjs:394",
+      "evidence": "screenshot:00-own-home.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-271.spec.mjs:395",
+      "evidence": "screenshot:00-own-home.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "includes",
+      "value": "plan",
+      "specLocation": "ROW-271.spec.mjs:396",
+      "evidence": "screenshot:01-planning-table-panel.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-271.spec.mjs:397",
+      "evidence": "screenshot:01-planning-table-panel.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "modules",
+      "specLocation": "ROW-271.spec.mjs:398",
+      "evidence": "screenshot:01-planning-table-panel.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "includes",
+      "value": "土地规划",
+      "specLocation": "ROW-271.spec.mjs:399",
+      "evidence": "screenshot:02-land-planning-panel.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-271.spec.mjs:400",
+      "evidence": "screenshot:02-land-planning-panel.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-271.spec.mjs:401",
+      "evidence": "screenshot:02-land-planning-panel.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": ["plot:left", "plot:main", "plot:right", "plot:wall"],
+      "specLocation": "ROW-271.spec.mjs:402",
+      "evidence": "screenshot:02-land-planning-panel.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": ["built", "cond", "parts"],
+      "specLocation": "ROW-271.spec.mjs:403",
+      "evidence": "screenshot:02-land-planning-panel.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": ["open-cargo", "open-cash", "open-modules", "open-security", "open-storage"],
+      "specLocation": "ROW-271.spec.mjs:404",
+      "evidence": "screenshot:02-land-planning-panel.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "includes",
+      "value": "土地规划",
+      "specLocation": "ROW-271.spec.mjs:405",
+      "evidence": "screenshot:04-own-building-prompt.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-271.spec.mjs:406",
+      "evidence": "screenshot:03-own-plot-building.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-271.spec.mjs:407",
+      "evidence": "screenshot:04-own-building-prompt.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-271.spec.mjs:408",
+      "evidence": "screenshot:03-own-plot-building.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-271.spec.mjs:409",
+      "evidence": "screenshot:03-own-plot-building.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-271.spec.mjs:410",
+      "evidence": "screenshot:05-foreign-plot-before.png"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "notIncludes",
+      "value": "土地规划",
+      "specLocation": "ROW-271.spec.mjs:411",
+      "evidence": "screenshot:05-foreign-plot-before.png"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-271.spec.mjs:412",
+      "evidence": "screenshot:06-foreign-plot-after-b.png"
+    },
+    {
+      "id": "A21",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-271.spec.mjs:413",
+      "evidence": "screenshot:06-foreign-plot-after-b.png"
+    },
+    {
+      "id": "A22",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-271.spec.mjs:414",
+      "evidence": "screenshot:06-foreign-plot-after-b.png"
+    },
+    {
+      "id": "A23",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-271.spec.mjs:415",
+      "evidence": "screenshot:06-foreign-plot-after-b.png"
+    },
+    {
+      "id": "A24",
+      "expectedIndex": 6,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-271.spec.mjs:416",
+      "evidence": "screenshots:00-own-home.png,01-planning-table-panel.png,02-land-planning-panel.png,03-own-plot-building.png,04-own-building-prompt.png,05-foreign-plot-before.png,06-foreign-plot-after-b.png,99-restored.png"
+    },
+    {
+      "id": "A25",
+      "expectedIndex": 6,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-271.spec.mjs:417",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-own-home.png",
+      "01-planning-table-panel.png",
+      "02-land-planning-panel.png",
+      "03-own-plot-building.png",
+      "04-own-building-prompt.png",
+      "05-foreign-plot-before.png",
+      "06-foreign-plot-after-b.png",
+      "99-restored.png"
+    ],
+    "logs": ["run.log"]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/systems/base/structureParts.ts:32-40,53-63,103-108（planning 结构件标签/plan 菜单/planningOnly 打开 building modules）",
+    "game/src/core/systems/base/index.ts:86-92,397-421（withinPlotControls、plotsign prompt 土地规划/租用或搬迁地块、basepanel menu=buildingPages）",
+    "game/src/ui/panels/base.ts:34-52（build 键 KeyB、build/building 面板注册）",
+    "game/src/ui/panels/plotScheme.ts:41-43,100-111,146-185,206-258（槽位 main/wall/left/right、owner open-* 动作、build 面板模型）",
+    "game/src/core/data/controls.ts:82（build=KeyB 仅 place=plot）",
+    "game/src/core/data/trailerPreset.ts:11-21（canSeeTrailerPlan 站位朝向）",
+    "game/src/core/locations/settlement.ts:61-90（plotsign/basepanel/建筑 zone 挂载）"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

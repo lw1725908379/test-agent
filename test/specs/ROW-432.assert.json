@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-432",
+  "spec": "ROW-432.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0571 单机逐个可用入口打开：隔离单机档 motel 逐个打开并关闭 9 个可用入口（authority→authority、skins→skins、mall→mall、shipments→tree、land→pyramid、clan→gang、mail→mail、codex→codex、settings→settings），面板均可见且关闭后无残留",
+    "RN-1127-0572 监狱船状态下核对前 6 项置灰：首次到达红名号（prison）按 ESC 打开菜单，前 6 项=authority/skins/mall/shipments/land/party；authority/skins/shipments/land 置灰「被捕受限」，party 置灰「仅联机可用」，mall 无 greyWhenArrested 仍可用（源码口径，CSV 全灰旧口径记 limitations）",
+    "RN-1127-0573 被铐状态下核对前 6 项置灰：城内以本地 GM 切红名+刷警（建红名前 beginSoloGodGuard）+产品投降流程由 AI 警察上铐（cuffed=true/surrendered=true）；按 ESC 打开菜单前 6 项表现与源码一致（authority/skins/shipments/land 被捕受限、party 仅联机、mall 可用）",
+    "三行均 executed 且无 skippedRows（被铐构造失败按 state skip 不伪造）；截图成对且 >1KB；收尾按基线恢复锁血并关闭隔离 context"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-432.spec.mjs:425",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-432.spec.mjs:426",
+      "evidence": "screenshot:01-esc-motel.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-432.spec.mjs:427",
+      "evidence": "screenshot:00-prison-esc.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-432.spec.mjs:428",
+      "evidence": "screenshot:11-cuffed-esc.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-432.spec.mjs:429",
+      "evidence": "screenshot:00-prison-esc.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-432.spec.mjs:430",
+      "evidence": "screenshot:02-panel-authority.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-432.spec.mjs:431",
+      "evidence": "screenshot:11-cuffed-esc.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-432.spec.mjs:432",
+      "evidence": "screenshot:11-cuffed-esc.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-432.spec.mjs:433",
+      "evidence": "screenshot:99-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-prison-esc.png",
+      "01-esc-motel.png",
+      "02-panel-authority.png",
+      "03-panel-skins.png",
+      "04-panel-mall.png",
+      "05-panel-shipments.png",
+      "06-panel-land.png",
+      "07-panel-clan.png",
+      "08-panel-mail.png",
+      "09-panel-codex.png",
+      "10-panel-settings.png",
+      "11-cuffed-esc.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0571/0572/0573 excelRow 572/573/574）",
+    "game/src/ui/panels/escMenu.ts:49-60,73-77,84-95,261-268（ESC_ENTRIES 前6项；isArrestedOrPrisoner；灰化规则：authority/skins/shipments/land greyWhenArrested→被捕受限；party 单机→仅联机可用；mall 无 greyWhenArrested 仍可用；点击条目打开对应面板）",
+    "game/src/ui-components/web/navigation/esc-menu-view/index.ts:122,334（button.rn-pc-em-item[data-esc]/aria-disabled/.rn-pc-em-reason）",
+    "game/src/ui/panels/{authority,skins,econ,pyramid,gang,mail,codex,settings}.ts（registerPanel 对应 panel id：authority/skins/mall/tree/pyramid/gang/mail/codex/settings）",
+    "game/src/core/systems/police/index.ts:826-874,1014-1020,1815-1824,2168-2182 与 human.ts:146-213（投降→AI 警察 arrestStep→startCuffing 2.5s→completeCuff 设 ch.cuffed/surrendered）；core/systems/tools.ts:999-1085（GM botSpawn police→gmSpawnCop）",
+    "game/src/backend/local/gm.ts 与 core/systems/tools.ts:782-797,888-895,999-1085（本地 GM runCommand god_on/god_off、switchIdentity、spawnBots/clearBots）；core/world/god.ts:13-24（p.godMode）",
+    "game/src/freightArrival.ts:36-55（首次登船创建 iframe.freight-arrival 并 frame.focus()；过场结束 cancel() + canvas.focus()）、game/src/render/input.ts:236,953-959（父 window 的 Escape 分发）；test/flows/g5-dev-g5-07.mjs#waitFreightIntroClear（门禁轮询过场帧卸载/焦点回游戏页后才放行按键）",
+    "test/flows/b09-dev-b09-06.mjs（隔离单机 openSoloGame/soloTravelTo/soloBackendGm/beginSoloGodGuard/restoreSoloGodGuard/soloPrepareCuffed/readEscMenuDetailed/openEscMenuByKey/closeAllVisiblePanels）",
+    "说明：CSV「前6项置灰」与当前源码 mall 无 greyWhenArrested 冲突（mall 仍可用，authority/skins/shipments/land 被捕受限，party 仅联机可用），按源码断言并记 summary.limitations；被铐态由本地 GM+产品流程构造，失败按 state skip 不直接改 ch.cuffed"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

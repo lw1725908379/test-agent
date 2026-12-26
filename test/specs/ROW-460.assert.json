@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-460",
+  "spec": "ROW-460.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0218 自动采集记录型 spec：硬断言仅「无渲染异常抛错（pageerror + 渲染 console.error=0）」与「四类采样项（渲染视图摆件清单/迈阿密交互点渲染根/背包与商店图标加载/控制台记录）均产出记录」；显示失败回退、兜底与通用包裹标记、图标 img.complete/naturalWidth/fallback src、节点名/网格数/材质色/来源全部写入 result.json summary，视觉表现不判通过、不由显示结果推断功能规则",
+    "人工视觉验收清单单独交付（营地家具/工作台升级件、据点商店与实体建筑设施、可建造聚落资产与烘焙物品图标、货物/战利品/读条工具的挂点/朝向/穿模/比例/缺图错图），写入 summary.manualVisualChecklist 与交付文档，由视觉验收人/工具按截图逐项记录缺陷，不改断言",
+    "LFS 工作树子阻塞已不成立（5468 个 .glb、无 <1KB LFS pointer、shared/asset-registry/prop-models.merged.gen.json 602506B），记 summary.lfsSourceTruth/legacyCsvDiff；runner/部署侧与浏览器实际加载的资源完整性未实测，完整据点测试档/安装态 GM 与万能钥匙读条子集仍不可构造，写 summary.limitations，不据此放宽断言",
+    "记录型 spec 执行与证据合同：RN-1127-0218 行 status=executed、expect(unmetRows).toEqual([]) 末尾硬守卫、截图 >1KB 且采样前后成对、GM 不发物品/钱/车/武器且精确读回身份/位置/库存/现金/通缉、红名锁血 beginGodGuard/restoreGodGuard 成对、result.json 中文 steps/shots 增量与独立 sampling.log、长链 trace:\"off\""
+  ],
+  "skip": [],
+  "skipPolicy": "零 skip：记录型 spec 由 initTestEnv(roam) + observer + 只读产品视图测试接口/DOM 采集构造，无需 GM 物品或双号；前置失败一律 rowFailed + 抛错或末尾 expect(unmetRows).toEqual([]) 硬失败，不落地 test.skip、不以视觉判读/像素推断替代真值、不放宽判定阈值",
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-460.spec.mjs:386",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-460.spec.mjs:387",
+      "evidence": "screenshot:460-02-sample-after.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-460.spec.mjs:388",
+      "evidence": "log:sampling.log"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-460.spec.mjs:389",
+      "evidence": "steps"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-460.spec.mjs:390",
+      "evidence": "steps"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-460.spec.mjs:391",
+      "evidence": "steps"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-460.spec.mjs:392",
+      "evidence": "screenshot:460-02-sample-after.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-460.spec.mjs:393",
+      "evidence": "steps"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-460.spec.mjs:394",
+      "evidence": "steps"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-460.spec.mjs:395",
+      "evidence": "log:sampling.log"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-460.spec.mjs:396",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "460-01-sample-before.png",
+      "460-02-sample-after.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log",
+      "sampling.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0218 excelRow 219；预期「记录各类模型和图标的显示缺陷，不由显示结果推断功能规则 / 显示问题仅记表现缺陷，未经视觉验收 / 无渲染报错；如原版 GLB 读取失败退回棕黄方块，记录资源状态」）",
+    "case-packs/_automation-batches/B11-product-contract/plan.md §4 门禁；docs/tmp/gap-plans/DEV-B11-05.md §5 拆分建议；docs/tmp/test/b11-blocked-recheck.md §3.4/§5（PM 裁决：拆自动采集记录型 spec + 人工视觉验收清单；LFS 工作树子阻塞不成立，runner 侧未实测）",
+    "game/src/render/campFurniture.ts:646-655（placed()/rootOf() 测试接口）；game/src/render/locationView.ts:478,889,1608 与 game/src/main.ts:1554（window.__view）",
+    "game/src/render/groundCargo.ts / channelTools.ts / heistTools.ts（placed()/rootOf() 只读视图接口）；game/src/render/miami/interactions.ts:4317-4321（builtSite.root.name = name）与 :2813-2895（reward/* 多级回退）",
+    "game/src/render/procItems/index.ts:96-108,200-236（hasProcItemModel / 加载构建失败 console.warn）；game/src/render/procProps.ts:351,358-438（FNA GLB 失败回退 procedural / failedIds）；game/src/render/sceneProps.ts:287-301（loadLootTemplate 回退）",
+    "game/src/ui-components/web/economy/market-trade-view/inventoryPane.ts:261-279（[data-rn-inv-cell][data-slot] 与 img.rn-pc-mt-cell-img artSrc/onerror fallback）；game/src/ui/hudArt/itemArt.ts 与 inventoryRenders.ts（烘焙物品图标）",
+    "test/flows/b11-dev-b11-05.mjs（readDisplaySampling/readIconSampling，本 WI 独占只读采样）；test/flows/b11-dev-b11-02.mjs:66-148,150-197,316-321（readDisplayState/readMiamiSiteDisplay/listScatterCandidates）；test/flows/b11-dev-b11-04.mjs:30-149,150-163（readDisplayState/readGroundCargoTargets）；test/flows/god-guard.mjs；test/flows/mask.mjs；test/flows/env-init.mjs",
+    "说明：断言复用已注册 oracle（steps/body），真实节点名/网格数/材质色/图标加载/控制台与回退告警/人工视觉验收清单全部写入 result.json summary 与 sampling.log；硬断言只判「无渲染异常抛错」与「采样项均产出记录」"
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-347",
+  "spec": "ROW-347.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0412 持 drill 在银行金库案点架设后进入 attempt（drill 消耗 1）；外库未完成前黄金库交互点菜单 blocked（不能跳过外库）、gold phase=idle、bank_vault_door 未解锁；外库作业完成后 bank phase=open 且 bank_vault_door 解锁常开；持 idcard_bank 按真实阶段开启黄金库（gold phase=open、gold_vault_door 解锁打开、idcard 消耗 1）",
+    "RN-1127-0413 未持有钻机时银行案点仍展示 place 选项且 blocked 非空、missingTool=true；按 E 后 bank phase 仍 idle、drill 数量不变（不预设具体提示文案，提示原样记录）",
+    "RN-1127-0414 钻机 attempt 进行中离开案点并返回：能重新返回案点（dist≤半径+0.8），阶段取值合法且 leftAfter≤leftBefore，实际恢复/重置规则（continues/completed/reset）已记录，不预设重置规则",
+    "三行 RN-1127-0412/0413/0414 均 executed、skippedRows=[]、证据截图齐全 >1KB 且清单一致"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(roam) 失败或场景未就绪（scene：locId/场景/终端）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "红名身份无法建立/初始银行或黄金库非可重开 idle（menu 阶段/门/冷却）/基线已持有钻机无法构造缺工具前置/外库作业被中止或超时/黄金库 needs 前置未满足（state：identity/身份/工具/门/menu/option/阶段）",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "GM 补齐 drill/idcard_bank 失败或未落袋（inventory：背包 工具 库存）",
+      "reason": "data-precondition",
+      "kind": "inventory"
+    },
+    {
+      "when": "ensureInput 失败；findExitStand/prepareCityLootStand 无合法站位或菜单未就绪；滚轮/按住 E 未启动读条动作（input：overlay/焦点/站位/menu/exit/option）",
+      "reason": "data-precondition",
+      "kind": "input"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "identity",
+      "op": "eq",
+      "value": "criminal",
+      "specLocation": "ROW-347.spec.mjs:497",
+      "evidence": "screenshot:00b-masked.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "masked",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-347.spec.mjs:498",
+      "evidence": "screenshot:00b-masked.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "includes",
+      "value": "place",
+      "specLocation": "ROW-347.spec.mjs:499",
+      "evidence": "screenshot:01-no-drill-menu.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "menu.blocked",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-347.spec.mjs:500",
+      "evidence": "screenshot:01-no-drill-menu.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "menu.missingTool",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-347.spec.mjs:501",
+      "evidence": "screenshot:01-no-drill-menu.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "idle",
+      "specLocation": "ROW-347.spec.mjs:502",
+      "evidence": "screenshot:02-no-drill-after.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-347.spec.mjs:503",
+      "evidence": "screenshot:02-no-drill-after.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "attempt",
+      "specLocation": "ROW-347.spec.mjs:504",
+      "evidence": "screenshot:04-bank-drill-attempt.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-347.spec.mjs:505",
+      "evidence": "steps"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.blocked",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-347.spec.mjs:506",
+      "evidence": "screenshot:05-gold-blocked-before-outer.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "idle",
+      "specLocation": "ROW-347.spec.mjs:507",
+      "evidence": "screenshot:05-gold-blocked-before-outer.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-347.spec.mjs:508",
+      "evidence": "screenshot:05-gold-blocked-before-outer.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-347.spec.mjs:509",
+      "evidence": "screenshot:07-left-return-after.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "match",
+      "value": "idle|attempt|open",
+      "specLocation": "ROW-347.spec.mjs:510",
+      "evidence": "screenshot:07-left-return-after.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-347.spec.mjs:511",
+      "evidence": "screenshot:07-left-return-after.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-347.spec.mjs:512",
+      "evidence": "screenshot:07-left-return-after.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "open",
+      "specLocation": "ROW-347.spec.mjs:513",
+      "evidence": "screenshot:08-outer-open.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-347.spec.mjs:514",
+      "evidence": "screenshot:08-outer-open.png"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-347.spec.mjs:515",
+      "evidence": "screenshot:08-outer-open.png"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "open",
+      "specLocation": "ROW-347.spec.mjs:516",
+      "evidence": "screenshot:10-gold-open.png"
+    },
+    {
+      "id": "A21",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-347.spec.mjs:517",
+      "evidence": "screenshot:10-gold-open.png"
+    },
+    {
+      "id": "A22",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-347.spec.mjs:518",
+      "evidence": "screenshot:10-gold-open.png"
+    },
+    {
+      "id": "A23",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-347.spec.mjs:519",
+      "evidence": "steps"
+    },
+    {
+      "id": "A24",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-347.spec.mjs:520",
+      "evidence": "steps"
+    },
+    {
+      "id": "A25",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-347.spec.mjs:521",
+      "evidence": "steps"
+    },
+    {
+      "id": "A26",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-347.spec.mjs:522",
+      "evidence": "steps"
+    },
+    {
+      "id": "A27",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-347.spec.mjs:523",
+      "evidence": "steps"
+    },
+    {
+      "id": "A28",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-347.spec.mjs:524",
+      "evidence": "screenshot:11-restored.png"
+    },
+    {
+      "id": "A29",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-env.png",
+        "00b-masked.png",
+        "01-no-drill-menu.png",
+        "02-no-drill-after.png",
+        "03-bank-drill-before.png",
+        "04-bank-drill-attempt.png",
+        "05-gold-blocked-before-outer.png",
+        "06-left-return-before.png",
+        "07-left-return-after.png",
+        "08-outer-open.png",
+        "09-gold-menu.png",
+        "10-gold-open.png",
+        "11-restored.png"
+      ],
+      "specLocation": "ROW-347.spec.mjs:525",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "00b-masked.png",
+      "01-no-drill-menu.png",
+      "02-no-drill-after.png",
+      "03-bank-drill-before.png",
+      "04-bank-drill-attempt.png",
+      "05-gold-blocked-before-outer.png",
+      "06-left-return-before.png",
+      "07-left-return-after.png",
+      "08-outer-open.png",
+      "09-gold-menu.png",
+      "10-gold-open.png",
+      "11-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/game/src/core/systems/city/heists.ts:131-133,225-235,242-262,268-315,320-360,618-706,740-830",
+    "D:/codes/redname/game/src/core/data/heists.ts:114-170,283-305,351",
+    "D:/codes/redname/shared/dictionaries/heist-event-rules.json",
+    "D:/codes/redname/game/src/core/systems/city/buildingReset.ts:200-245,600-665,735-770",
+    "D:/codes/redname/game/src/core/systems/drops.ts:618,656-657",
+    "D:/codes/redname/game/src/core/systems/grandHeist/lifecycle.ts:298-310",
+    "D:/codes/redname/game/src/core/world/sceneSnapshot.ts:492-499,880-893",
+    "D:/codes/redname/game/src/core/locations/miami-gameplay.gen.json",
+    "test/flows/g6-dev-g6-07.mjs",
+    "test/flows/loot-interact.mjs",
+    "test/flows/multi-option.mjs",
+    "test/flows/b11-dev-b11-04.mjs"
+  ]
+}

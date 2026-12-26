@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-317",
+  "spec": "ROW-317.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0502 不满足可进入条件时检查战场入口：单机隔离 slot b09_317 经 GM deposit（setup）+ 产品命令 gangs.foundGang 建帮；运行期键位打开帮派面板并真实点击「冲突」页；记录预约状态（wars/bids/时钟/冲突页空态或卡面原文/claims）与 HUD 是否有可进入提示；在无可用入口时尝试进入（记录无入口 + 产品命令 gangs.joinWar 返回原文）；确认提前进入被阻止",
+    "不将联机托管地盘战纳入支持性结论：onlineHostedConclusion=false，limitations 记录联机托管地盘战（第二账号/共享据点）不在本单机行结论范围；HUD 源码文案「公会战可进入」与 CSV「地盘战可进入」按源码两者扫描记录",
+    "单行 executed、problems=[]、recorded=true、entryBlocked=true、hudEntryHintVisible=false、onlineHostedConclusion=false；截图成对且 >1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-317.spec.mjs:314",
+      "evidence": "screenshot:01-conflict-tab.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-317.spec.mjs:315",
+      "evidence": "screenshot:02-entry-attempt.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-317.spec.mjs:316",
+      "evidence": "screenshot:02-entry-attempt.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-317.spec.mjs:317",
+      "evidence": "screenshot:03-hud-no-entry.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-317.spec.mjs:318",
+      "evidence": "screenshot:01-conflict-tab.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-317.spec.mjs:327",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-317.spec.mjs:328",
+      "evidence": "screenshot:01-conflict-tab.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-317.spec.mjs:329",
+      "evidence": "screenshot:99-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env-solo.png",
+      "01-conflict-tab.png",
+      "02-entry-attempt.png",
+      "03-hud-no-entry.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log",
+      "intro-gate.jsonl"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0502，excelRow 503）",
+    "game/src/ui/panels/gang.ts:248-345,390-407（mode=syncing|gate|main；main 四页签 帮派/冲突/生意控制/成员；registerHudChip war_entry：本地 worldContests:false 走 wars.find(canJoinWar)，label「公会战可进入」）",
+    "game/src/ui/panels/gangLive.ts:221-278 realmConflicts；ui-components/web/gang-land/gang-view/conflictTab.ts:159-367（article.rn-pc-gv-war[data-war-id]、空态「当前没有进行中的战争」、join 按钮 onJoin/disabled）",
+    "game/src/realm-ui/realmContest.ts:519-528 buildRealmConflictsData；core/realm.ts:262-292 contestRole/canRegisterForContest；backend/local/clan.ts:107-196 LocalClanBackend.contests/battleOffers（worldContests:false）",
+    "game/src/core/systems/gangs/wars.ts:36-67 warEntryStatus/warJoinBlock/canJoinWar；core/systems/gangs/index.ts:127-132 gangs.joinWar（无未结算战争→「战争不存在」）；core/systems/gangs/management.ts:245-256 foundGang（bankOpen+存款≥5500）；shared/dictionaries/realm-economy-rules.json gang.foundCost=5500",
+    "game/src/ui/boot.ts:18-27；ui/panels/servers.ts:104-116,1152-1172（单机启动先主菜单→出发→红名号）；flows/g5-dev-g5-07.mjs；flows/b09-dev-b09-13.mjs readRuntimeKeymap/pressCode/readGangPanelState/clickGangTab"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

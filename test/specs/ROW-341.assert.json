@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-341",
+  "spec": "ROW-341.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0051 步行在火烈鸟礁跨海港口大桥（exit_w）打开菜单：标题含「跨海港口大桥」，显示「打开全局地图」「前往迈阿密海滨特区」两项且均可操作（非 blocked），不误触发离开/读条",
+    "RN-1127-0052 驾车在跨海港口大桥打开撤离区菜单：处于车内且玩家为驾驶者，载具世界菜单附加 targetId=exit_w 的「打开全局地图」「前往迈阿密海滨特区」两项且均可操作，不误触发离开",
+    "两行均执行（rows.*.status=executed、skippedRows=[]）且证据截图齐全 >1KB"
+  ],
+  "skip": [],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地",
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-341.spec.mjs:275",
+      "evidence": "screenshot:01-walk-exit-menu.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "prompt.title",
+      "op": "includes",
+      "value": "跨海港口大桥",
+      "specLocation": "ROW-341.spec.mjs:276",
+      "evidence": "screenshot:01-walk-exit-menu.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-341.spec.mjs:277",
+      "evidence": "screenshot:01-walk-exit-menu.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "includes",
+      "value": "打开全局地图",
+      "specLocation": "ROW-341.spec.mjs:278",
+      "evidence": "screenshot:01-walk-exit-menu.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-341.spec.mjs:279",
+      "evidence": "screenshot:01-walk-exit-menu.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "includes",
+      "value": "前往迈阿密海滨特区",
+      "specLocation": "ROW-341.spec.mjs:280",
+      "evidence": "screenshot:01-walk-exit-menu.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "motel",
+      "specLocation": "ROW-341.spec.mjs:281",
+      "evidence": "steps"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-341.spec.mjs:282",
+      "evidence": "steps"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-341.spec.mjs:283",
+      "evidence": "steps"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-341.spec.mjs:286",
+      "evidence": "screenshot:02-drive-car-near-exit.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-341.spec.mjs:287",
+      "evidence": "screenshot:03-drive-exit-menu.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-341.spec.mjs:288",
+      "evidence": "screenshot:03-drive-exit-menu.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-341.spec.mjs:289",
+      "evidence": "screenshot:03-drive-exit-menu.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-341.spec.mjs:290",
+      "evidence": "screenshot:03-drive-exit-menu.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-341.spec.mjs:291",
+      "evidence": "screenshot:03-drive-exit-menu.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "motel",
+      "specLocation": "ROW-341.spec.mjs:292",
+      "evidence": "steps"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-341.spec.mjs:293",
+      "evidence": "steps"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-341.spec.mjs:294",
+      "evidence": "steps"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-341.spec.mjs:295",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "01-walk-exit-menu.png",
+      "02-drive-car-near-exit.png",
+      "03-drive-exit-menu.png",
+      "04-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/game/src/core/locations/motelV2.ts:139-142",
+    "D:/codes/redname/game/src/core/systems/drops.ts:619-621,852-889",
+    "D:/codes/redname/game/src/core/systems/menu.ts:102-107,248-262",
+    "D:/codes/redname/game/src/core/systems/tools.ts:386-401",
+    "D:/codes/redname/game/src/core/data/levelBlueprints.ts:520-521",
+    "test/flows/g6-dev-g6-01.mjs",
+    "test/flows/b00-dev-b00-03.mjs",
+    "test/flows/g2-dev-g2-02.mjs"
+  ]
+}

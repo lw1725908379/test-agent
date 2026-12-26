@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-019",
+  "spec": "RN-019.spec.mjs",
+  "sourceSpec": "test/specs/ROW-477.spec.mjs",
+  "expected": [
+    "特殊状态不能戴面具：执勤、搬货、水中、藏身时按 T 均被拦截并提示对应原因，身份保持不变"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "执勤（police）状态按 T 戴面具被拦截且身份保持 police",
+      "kind": "hard",
+      "oracle": "Admin SIM_COMMAND_KIND_IDENTITY(police) + 产品 act player.becomeCriminal + QA /__qa/status player.identity + /__qa/ui action",
+      "op": "verified",
+      "evidence": "player.ts maskBlock: identity==='police' 返回执勤期间无法戴面具；overlay act 触发同一产品命令后 QA player.identity 仍 police、action 保持 inactive、DOM 出现新拦截 toast；验证后 IDENTITY 恢复基线"
+    },
+    {
+      "id": "A2",
+      "expected": "搬货（cargo）状态按 T 戴面具被拦截且身份保持普通游客",
+      "kind": "hard",
+      "oracle": "QA /__qa/entities + /__qa/stand + Admin teleport + 真实触控拿货 + QA identity/action + DOM fire data-mode",
+      "op": "verified",
+      "evidence": "实时 city_cargo 资源点后撤半步面向 TP，产品拿货动作后 DOM fire data-mode=drop（ch.cargo 生效语义）；GM 切回 civilian 后 product becomeCriminal 被 maskBlock cargo 拦截：identity 仍 civilian、action inactive、新 toast；随后真实触控丢货回读 fire data-mode 恢复 mask"
+    },
+    {
+      "id": "A3",
+      "expected": "水中（swimming）状态按 T 戴面具被拦截且身份保持不变",
+      "kind": "hard",
+      "oracle": "Admin SIM_COMMAND_KIND_TELEPORT + QA /__qa/status player.swimming/identity + /__qa/ui action",
+      "op": "verified",
+      "evidence": "miami-layout.gen.json water=-1.2 与 PC 实测水域点 (500,252) 构造 swimming=true（QA 回读确认）；product becomeCriminal 被 maskBlock swimming 拦截：identity 不变、action inactive、新 toast；随后 TP 回开阔点回读 swimming=false"
+    },
+    {
+      "id": "A4",
+      "expected": "藏身（hide_object）状态按 T 戴面具被拦截且身份保持不变",
+      "kind": "hard",
+      "oracle": "QA /__qa/entities + /__qa/stand + Admin teleport + 真实触控躲藏 + /__qa/ui hudMenu leave 语义",
+      "op": "verified",
+      "evidence": "实时 hide_object 资源点后撤半步面向 TP，隐藏态以 hudMenu 同目标仅 leave 选项+action idle 判定；product becomeCriminal 被 maskBlock hidden/hideSpotId 拦截：identity 不变、action inactive、新 toast；随后 ctl.interact leave 并回读 leave 选项消失"
+    },
+    {
+      "id": "A5",
+      "expected": "收尾状态回归：特殊状态清理、身份恢复基线、无 GM 生成物品残留",
+      "kind": "hard",
+      "oracle": "finalize 清理 hook + QA status/DOM 回读",
+      "op": "verified",
+      "evidence": "cleanup hooks 兜底丢货/离开藏身 → cleanupGmWeapons（本用例未发物品）→ restoreIdentityBaseline（QA player.identity=基线）→ ensureHealRestored（未受伤跳过）；cleanup 门验证 forward/lease/资源清理"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "最新冒烟表 RN-019（特殊状态不能戴面具）与产品 player.ts maskBlock 源码（cargo/police/swimming/hidden/hideSpotId）；移动端无键盘 T，使用产品 keymap maskUp 等价命令 player.becomeCriminal 通过受控 overlay act 触发，断言只看产品状态与新 toast 存在，不写死文案。",
+    "steps": [
+      {
+        "name": "进城前置：直达迈阿密并归一为步行开阔点",
+        "evidenceRefs": [
+          "S1",
+          "gates.entry",
+          "gates.onFoot"
+        ]
+      },
+      {
+        "name": "执勤状态按T戴面具被拦截（身份不变）",
+        "evidenceRefs": [
+          "S2",
+          "gates.statePolice"
+        ]
+      },
+      {
+        "name": "搬货状态按T戴面具被拦截（身份不变）",
+        "evidenceRefs": [
+          "S3",
+          "gates.stateCargo"
+        ]
+      },
+      {
+        "name": "水中状态按T戴面具被拦截（身份不变）",
+        "evidenceRefs": [
+          "S4",
+          "gates.stateSwim"
+        ]
+      },
+      {
+        "name": "藏身状态按T戴面具被拦截（身份不变）",
+        "evidenceRefs": [
+          "S5",
+          "gates.stateHide"
+        ]
+      },
+      {
+        "name": "收尾：特殊状态清理与基线状态回归",
+        "evidenceRefs": [
+          "S6",
+          "gates.restore"
+        ]
+      }
+    ],
+    "shots": [
+      {
+        "name": "01-start.png",
+        "label": "场景就绪（迈阿密主城步行态）",
+        "requires": {
+          "entry": "verified",
+          "onFoot": "verified"
+        }
+      },
+      {
+        "name": "02-police-blocked.png",
+        "label": "执勤状态戴面具被拦截",
+        "requires": {
+          "statePolice": "verified"
+        }
+      },
+      {
+        "name": "03-cargo-blocked.png",
+        "label": "搬货状态戴面具被拦截",
+        "requires": {
+          "stateCargo": "verified"
+        }
+      },
+      {
+        "name": "04-swimming-blocked.png",
+        "label": "水中状态戴面具被拦截",
+        "requires": {
+          "stateSwim": "verified"
+        }
+      },
+      {
+        "name": "05-hidden-blocked.png",
+        "label": "藏身状态戴面具被拦截",
+        "requires": {
+          "stateHide": "verified"
+        }
+      },
+      {
+        "name": "06-restored.png",
+        "label": "收尾状态回归",
+        "requires": {
+          "restore": "verified"
+        }
+      }
+    ]
+  }
+}

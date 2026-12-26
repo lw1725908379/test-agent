@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-273",
+  "spec": "ROW-273.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "离开据点前取得权威快照且含可核对数据：储物 watch≥1、建筑热钱>0、estate.buildings 非空",
+    "可核对数据为真实构造：部署版 v9925 储物页主按钮「打开 建筑储物」→ loot 双栏容器窗 Ctrl+点击背包 watch（产品 put verb）存入 1 件成功；建筑热钱由 base.deposit 存入成功（或已有余额）——不以 0→0 假装覆盖现金",
+    "离开到 motel（locId=motel）并重新返回自有据点（locId=settlement:<settlementId>）",
+    "返回后 estate.buildings 与离开前完全一致",
+    "返回后 estate.storage[ledgerSlot].items 与离开前完全一致",
+    "返回后 estate.storage[ledgerSlot].cash 与离开前完全一致",
+    "返回后自有建筑场景仍呈现：投影建筑存在、zone(id=uid) 挂载、base:<uid> 碰撞体存在",
+    "证据截图齐全 >1KB；本行业务真实执行（skippedRows=[]）"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(motel) 失败、进入自有聚落 settlement:<st> 失败，或离开 motel / 返回 settlement 场景失败（scene：场景/travel）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败、自有建筑 basepanel 交互站位/菜单未就绪或建筑储物页未打开（input：菜单/站位/option）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "自有地块/住宅无法准备（GM rent1 租地未同步）或无自有建筑、GM 手表/现金未落袋、建筑储物单元不可用或储物已满（state：一次性前置/租地）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-273.spec.mjs:410",
+      "evidence": "screenshot:02-before-leave.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gte",
+      "value": 1,
+      "specLocation": "ROW-273.spec.mjs:411",
+      "evidence": "screenshot:00-storage-deposited.png,02-before-leave.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-273.spec.mjs:412",
+      "evidence": "screenshot:01-cash-deposited.png,02-before-leave.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-273.spec.mjs:413",
+      "evidence": "screenshot:02-before-leave.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-273.spec.mjs:414",
+      "evidence": "screenshot:00-storage-deposited.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-273.spec.mjs:415",
+      "evidence": "screenshot:01-cash-deposited.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-273.spec.mjs:416",
+      "evidence": "screenshot:03-at-motel.png,04-after-return.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "motel",
+      "specLocation": "ROW-273.spec.mjs:417",
+      "evidence": "screenshot:03-at-motel.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-273.spec.mjs:418",
+      "evidence": "screenshot:04-after-return.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-273.spec.mjs:419",
+      "evidence": "screenshot:02-before-leave.png,04-after-return.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-273.spec.mjs:420",
+      "evidence": "screenshot:00-storage-deposited.png,05-after-panel.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-273.spec.mjs:421",
+      "evidence": "screenshot:01-cash-deposited.png,05-after-panel.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 6,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-273.spec.mjs:422",
+      "evidence": "screenshot:04-after-return.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 6,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-273.spec.mjs:423",
+      "evidence": "screenshot:04-after-return.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 6,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-273.spec.mjs:424",
+      "evidence": "screenshot:05-after-panel.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 6,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-273.spec.mjs:425",
+      "evidence": "screenshot:04-after-return.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 7,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-273.spec.mjs:426",
+      "evidence": "screenshots:00-storage-deposited.png,01-cash-deposited.png,02-before-leave.png,03-at-motel.png,04-after-return.png,05-after-panel.png,99-restored.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 7,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-273.spec.mjs:427",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-storage-deposited.png",
+      "01-cash-deposited.png",
+      "02-before-leave.png",
+      "03-at-motel.png",
+      "04-after-return.png",
+      "05-after-panel.png",
+      "99-restored.png"
+    ],
+    "logs": ["run.log"]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/realm.ts:335-365（PropertyView/Estate.buildings/storage items+cash/mine）",
+    "game/src/net/realmScene.ts:1203-1208（receivePropertyView 缓存写入）",
+    "game/src/backend/remote/economy.ts:79-93（scene.propertyView / scene.property 提交）",
+    "game/src/ui/panels/baseBuilding.ts:490-566（sharedEstates 储物页 put/take 与热钱页 deposit/withdraw 主按钮）",
+    "game/src/ui/panels/baseBuilding.ts:123-176（buildStorageTab 储物单元与「打开 建筑储物」主按钮；部署版 sharedEstates 同款模型）",
+    "game/src/ui/panels/inventory.ts:614,631-635,844-891（loot 双栏容器窗、mountPureBagView quick=Ctrl+点击 → player.transfer）",
+    "game/src/ui/panels/inventory.ts:807-812（容器窗 Ctrl+点击/双击 → take 转移）",
+    "game/src/ui/panels/itemWindow.ts:142-185,268-285（bag/container 格 data-slot 与 dragStackJson=JSON.stringify(stack)）",
+    "部署 bundle v9925 pcPresentation-Baegv6I4.js:jL（storage 页 primary「打开 建筑储物」→ loot，key=estateStorage:<plot>/<slot>/storage）、mapPinGuides-CPFE9pso.js:sn/Sn（put/take → economy.propertyAction）；deployed>local",
+    "game/src/core/realm.ts:329-331（Stock.items 声明 Record<string,number>）；实测部署版 put verb 回执为字符串计数 {\"watch\":\"1\"}（deployed>local），spec 用 normalizeStockSnapshot 归一为数字后仍按 A2/A10-A13 原判据精确比对",
+    "game/src/core/systems/base/index.ts:344-360（depositBaseCash → sceneAuthority.depositBaseCash）",
+    "game/server/gamesvr/room.ts:601-620,816-880,6981-6992（realmLedger estate 提交、depositBaseCash custody.putBaseCash、roomFor settlement:stN）",
+    "game/server/gamesvr/property.ts:38-50（propertyViewPlot 需站在地块 zone 内或告示牌 6m 内）",
+    "redname-server/services/economy/internal/service/estate/security.go:97-300,325-425（put/take 与 take_cash；本地 HEAD 未见 put_cash 分支，列为本 WI 风险）"
+  ]
+}

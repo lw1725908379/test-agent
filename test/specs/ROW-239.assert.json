@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-239",
+  "spec": "ROW-239.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "弹匣剩 1 发开火后弹匣为 0，第二次开火不发射并自动换弹",
+    "打空弹匣换弹：弹匣按容量补满，合计不变",
+    "备弹为 0 时换弹：弹匣仍为 0（无备弹提示只 info）",
+    "证据截图完整且每张大于 1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "weapon.ammo",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-239.spec.mjs:179",
+      "evidence": "screenshot:229-after.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "weapon.lastShotT",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-239.spec.mjs:180",
+      "evidence": "screenshot:229-after.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "weapon.lastShotT",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-239.spec.mjs:181",
+      "evidence": "screenshot:229-after.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "action.kind",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-239.spec.mjs:182",
+      "evidence": "screenshot:229-after.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "weapon.ammo",
+      "op": "eq",
+      "value": 14,
+      "specLocation": "ROW-239.spec.mjs:186",
+      "evidence": "screenshot:230-after.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "pistol.total",
+      "op": "eq",
+      "value": 28,
+      "specLocation": "ROW-239.spec.mjs:187",
+      "evidence": "screenshot:230-after.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "weapon.ammo",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-239.spec.mjs:191",
+      "evidence": "screenshot:231-after.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "inv.pistol_ammo_1",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-239.spec.mjs:192",
+      "evidence": "screenshot:231-after.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-239.spec.mjs:196",
+      "evidence": "screenshot:z-cleanup.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "229-before.png",
+      "229-after.png",
+      "230-before.png",
+      "230-after.png",
+      "231-before.png",
+      "231-after.png",
+      "z-cleanup.png"
+    ],
+    "logs": []
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "test/flows/g1-dev-g1-04.mjs",
+    "D:\\codes\\redname\\game\\src\\core\\world\\combat.ts",
+    "D:\\codes\\redname\\game\\src\\core\\world\\location.ts",
+    "D:\\codes\\redname\\game\\src\\core\\systems\\controls.ts"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

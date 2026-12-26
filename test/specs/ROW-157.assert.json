@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-157",
+  "spec": "ROW-157.spec.mjs",
+  "caseSource": "case-packs/red_name_RN-1127-0130-0136/plan.md",
+  "expected": [
+    "停用后首次真实搜索完成",
+    "窗口结束时可读取同一电箱 alarm 状态",
+    "有界状态观察窗口完整无断档",
+    "按实际状态分类终态（仍停用/已恢复且原因可辨）"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "security.searchResult",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-157.spec.mjs:100",
+      "evidence": "真实 E 停用、真实步行到首柜并完成首次搜索（summary.ok=true）"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "security.panelStateReadable",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-157.spec.mjs:101",
+      "evidence": "30s 有界窗口结束时 readRepairWatch 仍能返回同一 panel.alarm"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "security.observerComplete",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-157.spec.mjs:102",
+      "evidence": "watchSamples>=2 且 maxGapMs<=1500，持续读取 alarm/repair 与楼栋 cycle"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "security.repairClassification",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-157.spec.mjs:103",
+      "evidence": "终态分类为 still-disabled 或 recovered-*；恢复但无法排除 buildingReset/其他操作者时归为 reason-unknown/cycle-reset"
+    }
+  ],
+  "skip": [
+    {
+      "kind": "scene",
+      "when": "initTestEnv(roam) 失败或 ensureScene 当前 locId !== roam"
+    },
+    {
+      "kind": "state",
+      "when": "没有启用电箱+同店摄像头+新鲜容器的商店候选，或停用后同一电箱未回到 alarm=true"
+    },
+    {
+      "kind": "input",
+      "when": "menu 未就绪、真实 E 停用未结算、真实步行未到达首柜或首次搜索未完成"
+    },
+    {
+      "kind": "oracle",
+      "when": "live panel 或楼栋 cycle oracle-invalid"
+    }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/city/security.ts",
+    "game/src/core/systems/city/securityState.ts",
+    "game/src/core/systems/city/alarmPanels.ts",
+    "game/src/core/systems/city/buildingReset.ts",
+    "test/flows/security-case.mjs",
+    "test/flows/security-observe.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-157-summary + result.json",
+    "screenshots": [
+      "ROW-157-repair-state-start.png",
+      "ROW-157-repair-state-end.png",
+      "ROW-157-cleanup.png"
+    ],
+    "logs": [
+      "[chain]"
+    ]
+  }
+}

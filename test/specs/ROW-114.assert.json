@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-114",
+  "spec": "ROW-114.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-114/case.json",
+  "expected": [
+    "门打开",
+    "成功进入建筑内部",
+    "再次进入无需重复开锁，门保持开启状态"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-114.spec.mjs:252",
+      "evidence": "door.unlocked=true（location.ts:1788-1802）"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-114.spec.mjs:253",
+      "evidence": "door.open=true"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-114.spec.mjs:254",
+      "evidence": "door.stuckOpen=false（key 路径；破门才 stuckOpen，location.ts:1791）"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "inv.counts",
+      "op": "eq",
+      "value": "= lockBefore（运行时：开锁器未消耗）",
+      "specLocation": "ROW-114.spec.mjs:255",
+      "evidence": "开锁器未消耗（非 lockpick 路径）"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "zone.entered",
+      "op": "eq",
+      "value": "= door.zone（运行时：zoneAt === door.zone）",
+      "specLocation": "ROW-114.spec.mjs:263",
+      "evidence": "进入室内用 zoneAt（location.ts:2188；loc.def.id 恒 roam 不切）"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "menu.actions",
+      "op": "notIncludes",
+      "value": "key",
+      "specLocation": "ROW-114.spec.mjs:282",
+      "evidence": "再次靠近菜单无 key（已解锁门 → open/close，drops.ts:479-482）"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-114.spec.mjs:283",
+      "evidence": "door.open 保持 true（city+key → closeAt=Infinity 常开）"
+    }
+  ],
+  "skip": [
+    {
+      "kind": "scene",
+      "when": "当前不在目标场景（locId=roam，迈阿密）"
+    },
+    {
+      "kind": "state",
+      "when": "identity 无法建立红名（门交互为红名专属）"
+    },
+    {
+      "kind": "state",
+      "when": "无上锁的 RoomKey door / 无法解析钥匙 id / 钥匙未生效"
+    },
+    {
+      "kind": "input",
+      "when": "找不到可交互站位（resolveStand）"
+    },
+    {
+      "kind": "inventory",
+      "when": "背包无对应钥匙（inv.<keyId>=0）"
+    },
+    {
+      "kind": "state",
+      "when": "无法穿过 door 进入室内（enterThroughDoor / zoneAt）"
+    },
+    {
+      "kind": "input",
+      "when": "再次靠近 door 失败（resolveStand 站位）"
+    }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/drops.ts:487,500,479-482,564-570",
+    "game/src/core/world/location.ts:1788-1802,2188",
+    "game/src/core/data/index.ts:18"
+  ],
+  "evidence": {
+    "attach": "ROW-114-summary + result.json",
+    "screenshots": [
+      "00-env.png",
+      "114-menu.png",
+      "114-open.png",
+      "114-inside.png"
+    ],
+    "logs": []
+  }
+}

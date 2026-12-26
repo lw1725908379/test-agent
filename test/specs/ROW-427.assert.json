@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-427",
+  "spec": "ROW-427.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0381 面具27切换验证：面板选中宽檐面罩（aria-pressed=true、studioTitle=宽檐面罩）并应用 look=mask_27_type_1_paint_1；城内按 T 佩戴后 identity=criminal、masked=true、稳定 maskLook/lookMask 为 mask_27_type_1_paint_1；外观以 04-worn-mask27.png 关键画面人读为准",
+    "RN-1127-0382 面具34切换验证：面板选中软帽面罩（aria-pressed=true、studioTitle=软帽面罩）并应用 look=mask_34_type_1_paint_1；城内佩戴后 identity=criminal、masked=true、稳定 maskLook/lookMask 为 mask_34_type_1_paint_1；外观以 05-worn-mask34.png 关键画面人读为准",
+    "RN-1127-0383 面具38切换验证：面板选中浅色面罩（aria-pressed=true、studioTitle=浅色面罩）并应用 look=mask_38_type_1_paint_1；城内佩戴后 identity=criminal、masked=true、稳定 maskLook/lookMask 为 mask_38_type_1_paint_1；外观以 06-worn-mask38.png 关键画面人读为准",
+    "三行均 executed 且无 skippedRows；maskUp 动作出现；截图成对且 >1KB；每款先在火烈鸟礁用产品命令 shop.setLook 换装、再 travel.go 进城按 T 佩戴（城内外观冻结：net/realmClient.ts:1399-1408,1429-1431 与 game/server/gamesvr/room.ts:4382-4387），收尾若不在火烈鸟礁先回 motel 再恢复面具外观/身份/锁血"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-427.spec.mjs:442",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-427.spec.mjs:443",
+      "evidence": "screenshot:01-mask27.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-427.spec.mjs:444",
+      "evidence": "screenshot:02-mask34.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-427.spec.mjs:445",
+      "evidence": "screenshot:03-mask38.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-427.spec.mjs:446",
+      "evidence": "screenshot:01-mask27.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": "宽檐面罩",
+      "specLocation": "ROW-427.spec.mjs:447",
+      "evidence": "screenshot:01-mask27.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "mask_27_type_1_paint_1",
+      "specLocation": "ROW-427.spec.mjs:448",
+      "evidence": "screenshot:01-mask27.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "identity",
+      "op": "eq",
+      "value": "criminal",
+      "specLocation": "ROW-427.spec.mjs:449",
+      "evidence": "screenshot:04-worn-mask27.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "masked",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-427.spec.mjs:450",
+      "evidence": "screenshot:04-worn-mask27.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "mask_27_type_1_paint_1",
+      "specLocation": "ROW-427.spec.mjs:451",
+      "evidence": "screenshot:04-worn-mask27.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "mask_27_type_1_paint_1",
+      "specLocation": "ROW-427.spec.mjs:452",
+      "evidence": "screenshot:04-worn-mask27.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-427.spec.mjs:453",
+      "evidence": "screenshot:02-mask34.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": "软帽面罩",
+      "specLocation": "ROW-427.spec.mjs:454",
+      "evidence": "screenshot:02-mask34.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "mask_34_type_1_paint_1",
+      "specLocation": "ROW-427.spec.mjs:455",
+      "evidence": "screenshot:02-mask34.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "identity",
+      "op": "eq",
+      "value": "criminal",
+      "specLocation": "ROW-427.spec.mjs:456",
+      "evidence": "screenshot:05-worn-mask34.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "masked",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-427.spec.mjs:457",
+      "evidence": "screenshot:05-worn-mask34.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "mask_34_type_1_paint_1",
+      "specLocation": "ROW-427.spec.mjs:458",
+      "evidence": "screenshot:05-worn-mask34.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "mask_34_type_1_paint_1",
+      "specLocation": "ROW-427.spec.mjs:459",
+      "evidence": "screenshot:05-worn-mask34.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-427.spec.mjs:460",
+      "evidence": "screenshot:03-mask38.png"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": "浅色面罩",
+      "specLocation": "ROW-427.spec.mjs:461",
+      "evidence": "screenshot:03-mask38.png"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "mask_38_type_1_paint_1",
+      "specLocation": "ROW-427.spec.mjs:462",
+      "evidence": "screenshot:03-mask38.png"
+    },
+    {
+      "id": "A21",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "identity",
+      "op": "eq",
+      "value": "criminal",
+      "specLocation": "ROW-427.spec.mjs:463",
+      "evidence": "screenshot:06-worn-mask38.png"
+    },
+    {
+      "id": "A22",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "masked",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-427.spec.mjs:464",
+      "evidence": "screenshot:06-worn-mask38.png"
+    },
+    {
+      "id": "A23",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "mask_38_type_1_paint_1",
+      "specLocation": "ROW-427.spec.mjs:465",
+      "evidence": "screenshot:06-worn-mask38.png"
+    },
+    {
+      "id": "A24",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "mask_38_type_1_paint_1",
+      "specLocation": "ROW-427.spec.mjs:466",
+      "evidence": "screenshot:06-worn-mask38.png"
+    },
+    {
+      "id": "A25",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "action.kind",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-427.spec.mjs:467",
+      "evidence": "screenshot:04-worn-mask27.png"
+    },
+    {
+      "id": "A26",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-427.spec.mjs:468",
+      "evidence": "screenshot:99-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env-motel.png",
+      "01-mask27.png",
+      "02-mask34.png",
+      "03-mask38.png",
+      "04-worn-mask27.png",
+      "05-worn-mask34.png",
+      "06-worn-mask38.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0381/0382/0383 excelRow 382/383/384）",
+    "game/src/core/data/appearance.ts:84-88（mask_27_type_1_paint_1 宽檐面罩 / mask_34_type_1_paint_1 软帽面罩 / mask_38_type_1_paint_1 浅色面罩，纯外观无 gate）",
+    "game/src/core/data/workshop.ts:34-36（wearableModel）与 render/wearables.ts:121-124,400-402（maskModelOf 与贴合参数）",
+    "game/src/ui/panels/skins.ts:92-104,285（lookBlocked 联机仅 motel/tavern 放行）与 ui/panels/customizationView.ts:68-130,206-216（选项选中/应用 shop.setLook）",
+    "game/src/ui-components/web/appearance/customization-view/characterMode.ts:92-107,129-152（槽位/选项按钮 aria-pressed/data-selected）",
+    "game/src/core/systems/shop.ts:463-476,608-614（setLook 写 look 与 pl.maskLook；remote 保存 redname.online.appearance.v1）",
+    "game/src/core/systems/player.ts:660-707（maskBlock 需城内；becomeCriminal maskUp 3s → criminal）",
+    "game/src/render/actors.ts:5840-5845 / game/src/core/world/location.ts:3836（remote 本地玩家按 ch.maskLook/ch.masked 渲染）",
+    "说明：旧用例在城内佩戴中热切 shop.setLook 与当前产品冻结规则冲突（已按源码改为火烈鸟礁→城内循环）；火烈鸟礁换装使用与面板「应用」相同的产品命令 shop.setLook（非 GM），外观表现以 04/05/06 关键截图人读为准",
+    "2026-12-18 源码复核（行动场景外观冻结）：game/src/net/realmClient.ts:1399-1408,1429-1431（scene!==tavern 时 shop.setLook 返回「请在大地图或火烈鸟礁换装」）；game/server/gamesvr/room.ts:4382-4387（executeSyncGameplayCmd 拒绝 shop.* 并忽略 player.maskLook）；game/src/ui/panels/skins.ts:92-104（lookBlocked 仅 motel/tavern 放行）；因此每款面具在火烈鸟礁应用 look 后进城按 T 佩戴，旧用例城内热切外观假设已废弃"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

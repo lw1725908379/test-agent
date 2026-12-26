@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-164",
+  "spec": "ROW-164.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "新鲜 break_glass 展柜展示唯一可用「砸开」",
+    "真实 E 后展柜进入破损可拿取态：broken/unlocked 且 displayLeft=stepLeft=stepMax=3",
+    "目标玻璃写入 brokenGlass",
+    "破玻后菜单出现唯一可用「拿取」"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "loot.displayBreakMenuReady",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-164.spec.mjs:87",
+      "evidence": "展柜菜单标题=蓝图名，唯一 option id=break/砸开 且 blocked=null"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "loot.displayBroken",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-164.spec.mjs:130",
+      "evidence": "break_glass 默认 actionSec=0，真实 E 后 broken=true/unlocked=true/looted=false 且 3 步可拿取"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "loot.displayBrokenGlass",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-164.spec.mjs:131",
+      "evidence": "loc.brokenGlass 命中目标 glass 精确 tag 或 tag#all"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "loot.displayTakeReady",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-164.spec.mjs:132",
+      "evidence": "破玻后菜单唯一 option id=take/拿取 且 blocked=null（Studio 不生成 _item_N）"
+    }
+  ],
+  "skip": [
+    { "kind": "scene", "when": "initTestEnv(roam) 失败或 ensureScene 当前 locId !== roam" },
+    { "kind": "state", "when": "没有新鲜 Studio break_glass 展柜（容器已 broken/looted 或缺失 data.glass）" },
+    { "kind": "input", "when": "目标站位/菜单未就绪，或真实 E 后未进入破损态" },
+    { "kind": "oracle", "when": "inReach/live inter、展柜状态或 brokenGlass oracle-invalid" }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/city/studioLootRules.ts",
+    "shared/dictionaries/loot-blueprints.json",
+    "test/flows/loot-interact.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-164-summary + result.json",
+    "screenshots": ["ROW-164-menu.png", "ROW-164-broken.png", "ROW-164-glass.png", "ROW-164-cleanup.png"],
+    "logs": ["[chain]"]
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-023",
+  "spec": "ROW-023.spec.mjs",
+  "sourceSpec": "test/specs/ROW-019-032.spec.mjs",
+  "expected": [
+    "已出现玩家自有车辆后，按 PC 车门站位成熟做法到车门并上车，以产品 inCar/inVehicle 权威状态判通过"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "运行时按 uid 重解析玩家车辆并等坐标稳定",
+      "kind": "hard",
+      "oracle": "QA /__qa/entities vehicles[].{id,uid,defId,owner,door,body,speed}",
+      "op": "verified",
+      "status": "not-run"
+    },
+    {
+      "id": "A2",
+      "expected": "按门点外扩 1m approach 真实走位到车门，不走车心",
+      "kind": "hard",
+      "oracle": "QA /__qa/entities vehicles[].door + /__qa/path?x=&y=&z=",
+      "op": "verified",
+      "status": "not-run"
+    },
+    {
+      "id": "A3",
+      "expected": "产品交互菜单 enter 动作送达并以 inVehicle=true 上车",
+      "kind": "hard",
+      "oracle": "QA /__qa/status player.inVehicle/vehicleId + ctl.interact 回执",
+      "op": "verified",
+      "status": "not-run"
+    },
+    {
+      "id": "A4",
+      "expected": "无面板/对话副作用、forward 与 lease 清理、证据与截图齐备",
+      "kind": "hard",
+      "oracle": "QA /__qa/ui panelsOpen + cleanup",
+      "op": "verified",
+      "status": "not-run"
+    }
+  ],
+  "research": {
+    "experienceRefs": [
+      "docs/redname-workflow/经验与迭代.md:104",
+      "docs/redname-workflow/经验与迭代.md:109",
+      "docs/redname-workflow/经验与迭代.md:112",
+      "docs/redname-workflow/经验与迭代.md:123",
+      "docs/redname-workflow/经验与迭代.md:134",
+      "docs/redname-workflow/经验与迭代.md:148",
+      "docs/redname-workflow/经验与迭代.md:156",
+      "docs/redname-workflow/经验与迭代.md:355",
+      "docs/redname-workflow/经验与迭代.md:750",
+      "docs/redname-workflow/经验与迭代.md:1579",
+      "docs/redname-workflow/经验与迭代.md:1608"
+    ],
+    "pcSpec": "test/specs/ROW-019-032.spec.mjs:485-622",
+    "productSources": [
+      "game/src/platform/qaReadonlyDiag.ts:820-860",
+      "game/src/core/systems/boarding.ts:55-75",
+      "game/src/core/world/location.ts:4245-4245",
+      "game/src/core/systems/controls.ts:209-215",
+      "game/src/core/systems/garage.ts:530-545"
+    ],
+    "oracle": "QA /__qa/entities vehicles[].{id,uid,defId,owner,door,body,speed,yaw}（door 为产品 seat0 门点的 QA 等价，qaReadonlyDiag.ts:828-845）+ /__qa/status player.inVehicle/vehicleId；终态 inVehicle===true，且以 uid 优先重解析、不写死 rental",
+    "actionChannel": "真实触控走位（approach→entry，PC 站位口径）+ 产品白名单 ctl.interact {menu:'veh:<id>:door', option:'enter'}；ctl.vehicle 仅作 HUD 受限兜底（controls.ts:209-215），不写游戏状态、不 GM TP",
+    "fallbackPolicy": "QA/产品状态为主通道；CDP DOM 仅在 QA 无语义 rect 时兜底并记 domFallbacks；显示文本只作 info，不做硬校验；车辆实体重建时按 uid 重解析，不猜坐标",
+    "primaryChannel": "qa-or-product-state",
+    "knownPitfalls": [
+      "车辆上车用 seatEntryPoint(player, car, 0) 取门点，从门点沿车心方向外扩 1m 作 approach，走「当前位置→approach→门点」绕过车宽；车门不要走车心（:112/:123/:134）",
+      "召唤后产品可能重建车辆实体（实测 id 2→15、uid 不变，坐标 133.8→150.4）：按旧 id 找车会 entry=null、veh:<旧id>:door 无 ack；必须 uid 优先重解析并输出 car-settle/car-reid（:156）",
+      "先等坐标稳定（|Δx|,|Δz|≤0.15 且至少两次采样）再取门点；到点后车移动 >1m 重算；boardDist ≤2.0m（:148、PC :556-590）",
+      "上车前 faceTarget(entry, tolerance 0.08, maxRounds 4) 对齐车门朝向（产品 enter 判朝向，:156）；产品 F 键不绑定上车，走交互菜单 enter 或 ctl.vehicle（:750）",
+      "PC findStandFor(requireMenu:true) / computeStand 半径内候选 + menuOf 判据同样适用于车门站位（:355-359、packages/precise-interact/index.mjs:108-211）",
+      "Android 无同场景 TP 兜底，走位优先；allowElevationChange 处理 motel 微地形高差（见 ROW-022 实测）",
+      "断点回归/消耗预算按默认工作流 §2：不重置、独立 runId、先过静态门禁再实机（:1608）"
+    ],
+    "pcPractices": [
+      {
+        "source": "test/flows/vehicle-stand.mjs:1-170",
+        "adopted": "findVehicleStandFor 用 seatEntryPoint 预计算门点 + boardReach 车心 2m + 碰撞/视线 + faceTarget 门锚点/车心 + own menu enter 轮询，落地为 runVehicleBoardingStage"
+      },
+      {
+        "source": "test/specs/ROW-019-032.spec.mjs:485-622",
+        "adopted": "add 10-11 等车坐标稳定、uid 重解析、approach 外扩 1m、boardDist<=2.0 与 inCar 判据"
+      },
+      {
+        "source": "packages/precise-interact/index.mjs:108-211",
+        "adopted": "computeStand 半径内候选与 requireMenu 判据同样用于车门站位"
+      }
+    ]
+  },
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "PC 冒烟 test/specs/ROW-019-032.spec.mjs add 6-11 的中文业务步骤与业务截图标签：黑市领枪 → 停车终端租车/召唤 → 到车门上车；移动端以产品只读 QA 实体/菜单/状态与 ctl.interact 白名单动作为主，门点站位沿用 PC seatEntryPoint + 1m approach 与 requireMenu 判据，无 DOM 依赖，显示文案只作 info。",
+    "steps": [
+      {
+        "name": "剧情前置：重置莱尼并进入火烈鸟礁",
+        "evidenceRefs": [
+          "S0",
+          "S1",
+          "gates.reset",
+          "gates.entry",
+          "gates.start"
+        ]
+      },
+      {
+        "name": "真实步行并面向莱尼",
+        "evidenceRefs": [
+          "S2",
+          "S2b",
+          "gates.walk",
+          "gates.face",
+          "gates.lenny"
+        ]
+      },
+      {
+        "name": "真实触控打开莱尼对话并逐段推进",
+        "evidenceRefs": [
+          "S3",
+          "gates.dialogue",
+          "dialogue-events.jsonl"
+        ]
+      },
+      {
+        "name": "校验对话关闭、任务推进与无副作用",
+        "evidenceRefs": [
+          "S4",
+          "gates.task",
+          "gates.sideEffects"
+        ]
+      },
+      {
+        "name": "打开黑市并领取免费起步手枪",
+        "evidenceRefs": [
+          "S5",
+          "gates.market",
+          "gates.claim",
+          "market-events.jsonl"
+        ]
+      },
+      {
+        "name": "校验领枪结果与黑市关闭",
+        "evidenceRefs": [
+          "S6",
+          "gates.marketOutcome"
+        ]
+      },
+      {
+        "name": "到停车终端并租车或召唤车辆",
+        "evidenceRefs": [
+          "S7",
+          "gates.terminal",
+          "gates.vehicle",
+          "terminal-events.jsonl"
+        ]
+      },
+      {
+        "name": "校验运行时玩家车辆与零副作用",
+        "evidenceRefs": [
+          "S8",
+          "gates.terminalOutcome"
+        ]
+      },
+      {
+        "name": "到车门并交互上车",
+        "evidenceRefs": [
+          "S9",
+          "gates.boarding",
+          "gates.inVehicle",
+          "boarding-events.jsonl"
+        ]
+      },
+      {
+        "name": "校验上车状态与零副作用",
+        "evidenceRefs": [
+          "S10",
+          "gates.boardingOutcome"
+        ]
+      }
+    ],
+    "shots": [
+      {
+        "name": "01-start.png",
+        "label": "场景就绪（火烈鸟礁起点）",
+        "requires": {
+          "start": "verified"
+        }
+      },
+      {
+        "name": "03-dialogue.png",
+        "label": "莱尼对话逐段推进",
+        "requires": {
+          "dialogue": "verified"
+        }
+      },
+      {
+        "name": "05-market-claim.png",
+        "label": "黑市领取结果",
+        "requires": {
+          "claim": "verified"
+        }
+      },
+      {
+        "name": "06-terminal.png",
+        "label": "停车终端",
+        "requires": {
+          "terminal": "verified"
+        }
+      },
+      {
+        "name": "07-car.png",
+        "label": "召唤出的玩家车辆",
+        "requires": {
+          "vehicle": "verified"
+        }
+      },
+      {
+        "name": "08-in-car.png",
+        "label": "到达车门",
+        "requires": {
+          "boarding": "verified"
+        }
+      }
+    ]
+  }
+}

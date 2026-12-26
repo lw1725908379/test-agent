@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-175",
+  "spec": "ROW-175.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0366 点击建筑弹出信息卡：地图打开、建筑标记被选中，信息卡显示名称与规模",
+    "RN-1127-0367 信息卡显示可以找到的内容：奖励区「可以找到：」显示条目且数量与建筑资料一致",
+    "RN-1127-0368 小型商户信息卡内容正确：规模显示「小型商户」且名称正确；有室内物资时可找到条目与建筑资料一致（2 条），零物资时按源码显示「无室内可搜刮物资」且奖励 0 条"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-175.spec.mjs:227",
+      "evidence": "screenshot:02-0366-card.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panel.ids",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-175.spec.mjs:228",
+      "evidence": "screenshot:02-0366-card.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": "声浪海滩影音",
+      "specLocation": "ROW-175.spec.mjs:229",
+      "evidence": "screenshot:02-0366-card.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": "中型商户",
+      "specLocation": "ROW-175.spec.mjs:230",
+      "evidence": "screenshot:02-0366-card.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-175.spec.mjs:233",
+      "evidence": "screenshot:03-0367-card.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": "枫丹湾大酒店",
+      "specLocation": "ROW-175.spec.mjs:234",
+      "evidence": "screenshot:03-0367-card.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-175.spec.mjs:235",
+      "evidence": "screenshot:03-0367-card.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "match",
+      "value": "可以找到|can be found",
+      "specLocation": "ROW-175.spec.mjs:236",
+      "evidence": "screenshot:03-0367-card.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "items.count",
+      "op": "eq",
+      "value": 4,
+      "specLocation": "ROW-175.spec.mjs:237",
+      "evidence": "screenshot:03-0367-card.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-175.spec.mjs:240",
+      "evidence": "screenshot:04-0368-card.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": "小型商户",
+      "specLocation": "ROW-175.spec.mjs:241",
+      "evidence": "screenshot:04-0368-card.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": "海洋晨报咖啡馆",
+      "specLocation": "ROW-175.spec.mjs:242",
+      "evidence": "screenshot:04-0368-card.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": "无室内可搜刮物资",
+      "specLocation": "ROW-175.spec.mjs:245",
+      "evidence": "screenshot:04-0368-card.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "items.count",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-175.spec.mjs:246",
+      "evidence": "screenshot:04-0368-card.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "match",
+      "value": "可以找到|can be found",
+      "specLocation": "ROW-175.spec.mjs:248",
+      "evidence": "screenshot:04-0368-card.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "items.count",
+      "op": "eq",
+      "value": 2,
+      "specLocation": "ROW-175.spec.mjs:249",
+      "evidence": "screenshot:04-0368-card.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "01-map-open.png",
+      "02-0366-card.png",
+      "03-0367-card.png",
+      "04-0368-card.png",
+      "05-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/ui/panels/map.ts:565-593,1030-1067,1942-1964（zone 建筑标记与点击选卡）",
+    "game/src/ui/panels/mapInfo.ts:31-55（信息卡模型：title/size/desc/stats/notice/rewardsHeader/rewards）",
+    "game/src/ui-shared/mapInfoData.ts:110-248（zoneSummary/zoneInfo/MAP_SIZE_TEXT/applyIdentityToInfo/applyReconFog）",
+    "game/src/ui-shared/mapInfoData.ts:191-194（summary.totalLoot===0 时提示「无室内可搜刮物资」并清空 rewards，applyIdentityToInfo）",
+    "game/src/ui/panels/mapInfo.ts:34-52（rewards 为空时 rewardsHeader=null、rewards=[]）",
+    "game/src/ui-components/web/navigation/city-map-view/infoCard.ts:90-93（rewards 为空时隐藏奖励区）",
+    "game/src/core/data/mapBuildings.ts:42-330,367-378（MAP_BUILDINGS / MAP_SIZE_TEXT / mapRewardItems）",
+    "shared/dictionaries/items-weapons.json（奖励道具存在性：grandhotel 4 条、miami_3 2 条、miami_1 2 条）",
+    "game/src/core/locations/miami-gameplay.gen.json（zone 名称与 infoRoot：miami_3=声浪海滩影音/ElectronicsStore、grandhotel=枫丹湾大酒店/GrandHotel、miami_1=海洋晨报咖啡馆/Cafe_02）",
+    "game/src/core/locations/miami-base.ts:461-463（MIAMI_ID=roam、kind=city、miami=true）",
+    "game/src/ui-components/web/navigation/city-map-view/infoCard.ts:19-130,150-170 & markers.ts:144-170,371-376（信息卡/标记 DOM 与选中态）",
+    "game/src/ui-components/web/navigation/city-map-view/pubgmRail.ts:78-120（全屏切换与缩放滑杆/按钮）"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

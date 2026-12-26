@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-321",
+  "spec": "ROW-321.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "S0 隔离单机 slot b09_321 就绪（remote=false/hasServer=true）；GM setup 发放 watch 1 件；产品 travel.go 进入迈阿密海滨特区 roam；锁血守卫 + 真实 T（失败 GM switchIdentity 兜底）戴面具成为红名（identity=criminal）",
+    "销赃人真实成交（未领取）：现金区 data.cash 待领货款 > 0、背包 watch 减少、随身现金不变；到现金区读菜单提示原文（title/note/option，不点击领取）",
+    "flush g.save 落盘后 F5 刷新 → 主菜单真实点「出发」续档 → travel.go 回 roam；CSV 不预设恢复规则：刷新后现金区投影/提示原文可读，待领货款保留与否以布尔/前后数值如实记录（不断言 preserved=true）；刷新前后随身现金与背包一致",
+    "记录完整性：problems=[]、行 0519 executed、skippedRows=[]、截图 00/01/02/03/04/05/06/07/99 齐全 >1KB"
+  ],
+  "skip": [
+    {
+      "when": "openSoloGame 隔离单机档失败；产品 travel.go 进城失败；刷新后启动/续档回城失败（scene：场景/交互点/入口）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "GM 发放 watch 未落袋（inventory：背包 库存）",
+      "reason": "data-precondition",
+      "kind": "inventory"
+    },
+    {
+      "when": "站位/交互菜单/销赃面板/按钮或命令兜底失败（input：menu/option/站位）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "无法戴面具成为罪犯、销赃成交未产生待领货款、现金区缺失或菜单前置未满足（state：身份/面具/一次性前置/交互点）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    { "id": "A1", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": false, "specLocation": "ROW-321.spec.mjs:407", "evidence": "screenshot:00-env-solo.png" },
+    { "id": "A2", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-321.spec.mjs:408", "evidence": "screenshot:00-env-solo.png" },
+    { "id": "A3", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": "roam", "specLocation": "ROW-321.spec.mjs:409", "evidence": "screenshot:01-solo-city.png" },
+    { "id": "A4", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-321.spec.mjs:410", "evidence": "screenshot:01-solo-city.png" },
+    { "id": "A5", "expectedIndex": 1, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-321.spec.mjs:411", "evidence": "screenshot:03-deal-pending-toast.png" },
+    { "id": "A6", "expectedIndex": 1, "kind": "hard", "oracle": "body", "op": "gt", "value": 0, "specLocation": "ROW-321.spec.mjs:412", "evidence": "screenshot:03-deal-pending-toast.png" },
+    { "id": "A7", "expectedIndex": 1, "kind": "hard", "oracle": "body", "op": "gt", "value": 0, "specLocation": "ROW-321.spec.mjs:413", "evidence": "screenshot:03-deal-pending-toast.png" },
+    { "id": "A8", "expectedIndex": 1, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-321.spec.mjs:414", "evidence": "screenshot:03-deal-pending-toast.png" },
+    { "id": "A9", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-321.spec.mjs:415", "evidence": "screenshot:04-pending-before-reload.png" },
+    { "id": "A10", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-321.spec.mjs:416", "evidence": "screenshot:06-after-reload-city.png" },
+    { "id": "A11", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "gt", "value": 0, "specLocation": "ROW-321.spec.mjs:417", "evidence": "screenshot:07-after-reload-cashzone.png" },
+    { "id": "A12", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-321.spec.mjs:418", "evidence": "screenshot:07-after-reload-cashzone.png" },
+    { "id": "A13", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "match", "value": "现金", "specLocation": "ROW-321.spec.mjs:419", "evidence": "screenshot:07-after-reload-cashzone.png" },
+    { "id": "A14", "expectedIndex": 1, "kind": "hard", "oracle": "body", "op": "match", "value": "现金", "specLocation": "ROW-321.spec.mjs:420", "evidence": "screenshot:04-pending-before-reload.png" },
+    { "id": "A15", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "match", "value": "长按|取现", "specLocation": "ROW-321.spec.mjs:421", "evidence": "screenshot:07-after-reload-cashzone.png" },
+    { "id": "A16", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-321.spec.mjs:422", "evidence": "screenshot:07-after-reload-cashzone.png" },
+    { "id": "A17", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-321.spec.mjs:423", "evidence": "screenshot:07-after-reload-cashzone.png" },
+    { "id": "A18", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "eq", "value": "boolean", "specLocation": "ROW-321.spec.mjs:424", "evidence": "screenshot:07-after-reload-cashzone.png" },
+    { "id": "A19", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": [], "specLocation": "ROW-321.spec.mjs:425", "evidence": "steps" },
+    { "id": "A20", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": "executed", "specLocation": "ROW-321.spec.mjs:426", "evidence": "steps" },
+    { "id": "A21", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": [], "specLocation": "ROW-321.spec.mjs:427", "evidence": "steps" },
+    { "id": "A22", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": [], "specLocation": "ROW-321.spec.mjs:428", "evidence": "screenshot:99-restored.png" },
+    { "id": "A23", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": ["00-env-solo.png", "01-solo-city.png", "02-fence-before-deal.png", "03-deal-pending-toast.png", "04-pending-before-reload.png", "05-after-reload-boot.png", "06-after-reload-city.png", "07-after-reload-cashzone.png", "99-restored.png"], "specLocation": "ROW-321.spec.mjs:429", "evidence": "steps" }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env-solo.png",
+      "01-solo-city.png",
+      "02-fence-before-deal.png",
+      "03-deal-pending-toast.png",
+      "04-pending-before-reload.png",
+      "05-after-reload-boot.png",
+      "06-after-reload-city.png",
+      "07-after-reload-cashzone.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0519，excelRow 520）",
+    "game/src/core/systems/city/index.ts:1641-1748 completeFenceDeal（putCash 写入待领货款 + toast「成交 $X，货款已放至买家旁待领」；fenceRoleBlock 非罪犯提示需戴面具）",
+    "game/src/core/systems/city/cashSettlement.ts:29-55（CASH step 15000/reach 3/seconds 0.75/protectSec 60）、:110-227 putCash/syncZone/projectCashZoneData、:239-338 settle/addCash 长按领取、:424-441 city_cash 菜单（title=label、Miami note「长按交互领取货款。」、option「领取现金」）、:446+ restoreCashZones",
+    "game/src/core/soloSave.ts:5-13,51-88（slot 键 robrun.slot.<slot>.robrun.save={profile,server}）；game/src/core/game.ts:500-524,562-606（load/advance/save）；main.ts:1054-1058 pagehide→g.save；ui/boot.ts:18-28 showHome；core/locations/miami.ts:24-28 pick=enterCity(g,civilian,MIAMI_ID=roam)",
+    "game/src/core/systems/player.ts:825-842 setIdentity/applyIdentity→loc.refreshLoadout（ch.faction/ch.masked）；game/src/core/world/location.ts:3976-4013；game/src/core/systems/tools.ts:580-600 gmSwitchIdentity、:786-793 tools.gm god_on/god_off；game/src/backend/local/gm.ts giveItem/switchIdentity/toggleGod",
+    "test/flows/g5-dev-g5-11.mjs；test/flows/b09-dev-b09-06.mjs openSoloGame/soloTravelTo；test/flows/b02-dev-b02-10.mjs pickFenceTargets/openFencePanel/stageFenceGoods/clickFencePrimary/readCashZoneState；test/flows/loot-interact.mjs prepareCityLootStand；test/flows/mask.mjs；test/flows/god-guard.mjs",
+    "说明：CSV 预期明确「记录实际表现及提示原文，不预设恢复规则，也不判通过或失败」→ 待领货款是否保留仅作布尔/数值记录（写入 observed/diff），不作硬断言"
+  ]
+}

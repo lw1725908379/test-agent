@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-013",
+  "spec": "ROW-013.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-013/case.json",
+  "expected": [
+    "餐区可到达并出现长按提示",
+    "餐盘被踢翻并出现立威反馈",
+    "对话再次打开",
+    "教程目标变为乘偷渡艇突围"
+  ],
+  "skip": [
+    {
+      "when": "stats.prison_spit > 0 || guideFlags.kol >= 2",
+      "reason": "already-complete",
+      "kind": "state"
+    },
+    {
+      "when": "!hasInter('tattooist') || !hasInter('prison_spit')",
+      "reason": "data-precondition",
+      "kind": "input"
+    }
+  ],
+  "debug": {
+    "skipAlreadyComplete": false,
+    "assertions": [
+      {
+        "id": "D1",
+        "oracle": "walk.done",
+        "kind": "soft"
+      },
+      {
+        "id": "D2",
+        "oracle": "inReach",
+        "kind": "soft"
+      },
+      {
+        "id": "D3",
+        "oracle": "prompt.title",
+        "kind": "soft"
+      },
+      {
+        "id": "D4",
+        "oracle": "opened",
+        "kind": "soft"
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "soft",
+      "oracle": "prompt.title",
+      "op": "match",
+      "value": "/甲板餐区|挑衅转播镜头/",
+      "specLocation": "ROW-013.spec.mjs:233",
+      "evidence": "steps"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "stats.prison_spit",
+      "op": "increased",
+      "value": null,
+      "specLocation": "ROW-013.spec.mjs:231",
+      "evidence": "screenshot:spit.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "soft",
+      "oracle": "opened",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-013.spec.mjs:232",
+      "evidence": "steps"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "guideFlags.kol",
+      "op": "gte",
+      "value": 2,
+      "timeoutMs": 4000,
+      "specLocation": "ROW-013.spec.mjs:161",
+      "evidence": "steps"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 3,
+      "kind": "soft",
+      "oracle": "quest",
+      "op": "match",
+      "value": "/乘艇|快艇/",
+      "specLocation": "ROW-013.spec.mjs:234",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshot": "spit.png",
+    "logs": [
+      "recording/drive-lab/interact-prison_spit.log"
+    ]
+  },
+  "oracleSources": [
+    "game/src/core/systems/guide.ts:203-205",
+    "game/src/core/locations/prison.ts:324",
+    "game/src/core/systems/talks.ts:70-71"
+  ]
+}

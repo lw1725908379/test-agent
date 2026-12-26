@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-236",
+  "spec": "ROW-236.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expectedSource": "expected+successCriteria",
+  "expected": [
+    "RN-1127-0220：按 1 切换后主手为 USP Mk1（dp9_mk1），HUD 显示 USP Mk1，弹匣 14 发且备弹与取得时一致",
+    "RN-1127-0221：四把重点枪依次切换均可装备并显示对应弹匣数（14/24/30/5）",
+    "RN-1127-0222：按 2 切换后主手为 MAC-10 Mk1（mc10_mk1），HUD 显示 MAC-10 Mk1 并显示对应弹匣数（24 发）"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "weapon.active",
+      "op": "eq",
+      "value": "dp9_mk1",
+      "specLocation": "ROW-236.spec.mjs:281",
+      "evidence": "readCombatState().activeWeapon / weapons[active]；按 1 后 waitForCombatState 等 active===0"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "weapon.ammo",
+      "op": "eq",
+      "value": 14,
+      "specLocation": "ROW-236.spec.mjs:282",
+      "evidence": "readG1WeaponView().weapon.ammo，字典 dp9_mk1.weapon.mag=14（items-weapons.json）"
+    },
+    {
+      "id": "A2b",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "hud.present",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-236.spec.mjs:283",
+      "evidence": "HUD 快捷栏选中格可见（readG1WeaponView().hud.present）；screenshot:ROW-236-220-after.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "hud.mag",
+      "op": "eq",
+      "value": "14",
+      "specLocation": "ROW-236.spec.mjs:284",
+      "evidence": "HUD 快捷栏 [data-rn-component=quickbar] .rn-pc-quick-item.is-selected .rn-pc-quick-wpn-mag；screenshot:ROW-236-220-after.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "hud.res",
+      "op": "eq",
+      "value": "bagReserve",
+      "specLocation": "ROW-236.spec.mjs:285",
+      "evidence": "HUD 快捷栏备弹文本等于背包手枪弹药件数；screenshot:ROW-236-220-after.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "info",
+      "oracle": "hud.name",
+      "op": "eq",
+      "value": "USP Mk1",
+      "specLocation": "ROW-236.spec.mjs:198",
+      "evidence": "text-check annotation：字典名 vs HUD .rn-pc-quick-wpn-name 实际文本（归一化空白，容忍表现层文案变更）"
+    },
+    {
+      "id": "B1",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "weapon.active",
+      "op": "eq",
+      "value": "dp9_mk1",
+      "specLocation": "ROW-236.spec.mjs:291",
+      "evidence": "四把枪第 1 把：player.moveEquipment 后按 1 切换，读 activeWeapon"
+    },
+    {
+      "id": "B2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "weapon.ammo",
+      "op": "eq",
+      "value": 14,
+      "specLocation": "ROW-236.spec.mjs:292",
+      "evidence": "四把枪第 1 把：dp9_mk1 字典 mag=14"
+    },
+    {
+      "id": "B2b",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "hud.present",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-236.spec.mjs:293",
+      "evidence": "四把枪切换后快捷栏可见；screenshot:ROW-236-221-dp9.png"
+    },
+    {
+      "id": "B3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "hud.mag",
+      "op": "eq",
+      "value": "14",
+      "specLocation": "ROW-236.spec.mjs:294",
+      "evidence": "四把枪第 1 把：HUD 快捷栏弹匣文本；screenshot:ROW-236-221-dp9.png"
+    },
+    {
+      "id": "B4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "weapon.active",
+      "op": "eq",
+      "value": "mc10_mk1",
+      "specLocation": "ROW-236.spec.mjs:291",
+      "evidence": "四把枪第 2 把：player.moveEquipment 后按 2 切换，读 activeWeapon"
+    },
+    {
+      "id": "B5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "weapon.ammo",
+      "op": "eq",
+      "value": 24,
+      "specLocation": "ROW-236.spec.mjs:292",
+      "evidence": "四把枪第 2 把：mc10_mk1 字典 mag=24"
+    },
+    {
+      "id": "B6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "hud.mag",
+      "op": "eq",
+      "value": "24",
+      "specLocation": "ROW-236.spec.mjs:294",
+      "evidence": "四把枪第 2 把：HUD 快捷栏弹匣文本；screenshot:ROW-236-221-mc10.png"
+    },
+    {
+      "id": "B7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "weapon.active",
+      "op": "eq",
+      "value": "kl545_mk1",
+      "specLocation": "ROW-236.spec.mjs:291",
+      "evidence": "四把枪第 3 把：player.moveEquipment 后按 2 切换，读 activeWeapon"
+    },
+    {
+      "id": "B8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "weapon.ammo",
+      "op": "eq",
+      "value": 30,
+      "specLocation": "ROW-236.spec.mjs:292",
+      "evidence": "四把枪第 3 把：kl545_mk1 字典 mag=30"
+    },
+    {
+      "id": "B9",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "hud.mag",
+      "op": "eq",
+      "value": "30",
+      "specLocation": "ROW-236.spec.mjs:294",
+      "evidence": "四把枪第 3 把：HUD 快捷栏弹匣文本；screenshot:ROW-236-221-kl545.png"
+    },
+    {
+      "id": "B10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "weapon.active",
+      "op": "eq",
+      "value": "harris500_mk1",
+      "specLocation": "ROW-236.spec.mjs:291",
+      "evidence": "四把枪第 4 把：player.moveEquipment 后按 2 切换，读 activeWeapon"
+    },
+    {
+      "id": "B11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "weapon.ammo",
+      "op": "eq",
+      "value": 5,
+      "specLocation": "ROW-236.spec.mjs:292",
+      "evidence": "四把枪第 4 把：harris500_mk1 字典 mag=5"
+    },
+    {
+      "id": "B12",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "hud.mag",
+      "op": "eq",
+      "value": "5",
+      "specLocation": "ROW-236.spec.mjs:294",
+      "evidence": "四把枪第 4 把：HUD 快捷栏弹匣文本；screenshot:ROW-236-221-harris.png"
+    },
+    {
+      "id": "C1",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "weapon.active",
+      "op": "eq",
+      "value": "mc10_mk1",
+      "specLocation": "ROW-236.spec.mjs:298",
+      "evidence": "按 2 后 waitForCombatState 等 active===1，读 activeWeapon"
+    },
+    {
+      "id": "C2",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "weapon.ammo",
+      "op": "eq",
+      "value": 24,
+      "specLocation": "ROW-236.spec.mjs:299",
+      "evidence": "字典 mc10_mk1.weapon.mag=24；readG1WeaponView().weapon.ammo"
+    },
+    {
+      "id": "C2b",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "hud.present",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-236.spec.mjs:300",
+      "evidence": "切到 MAC-10 Mk1 后快捷栏可见；screenshot:ROW-236-222-mc10.png"
+    },
+    {
+      "id": "C3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "hud.mag",
+      "op": "eq",
+      "value": "24",
+      "specLocation": "ROW-236.spec.mjs:301",
+      "evidence": "HUD 快捷栏弹匣文本；screenshot:ROW-236-222-mc10.png"
+    },
+    {
+      "id": "C4",
+      "expectedIndex": 2,
+      "kind": "info",
+      "oracle": "hud.name",
+      "op": "eq",
+      "value": "MAC-10 Mk1",
+      "specLocation": "ROW-236.spec.mjs:260",
+      "evidence": "text-check annotation：字典名 vs HUD 名称实际文本"
+    }
+  ],
+  "skip": [],
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "shared/dictionaries/items-weapons.json",
+    "game/src/core/world/entities.ts",
+    "game/src/core/systems/tools.ts",
+    "game/src/core/systems/controls.ts",
+    "game/src/core/systems/player.ts",
+    "game/src/core/world/location.ts",
+    "game/src/core/world/ammo.ts",
+    "game/src/ui/hudEquipment.ts",
+    "game/src/ui-components/web/hud/quickbar/index.ts",
+    "test/flows/g1-dev-g1-01.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-236-summary + result.json（中文 steps/shots）",
+    "screenshots": [
+      "ROW-236-00-env.png",
+      "ROW-236-220-before.png",
+      "ROW-236-220-after.png",
+      "ROW-236-221-dp9.png",
+      "ROW-236-221-mc10.png",
+      "ROW-236-221-kl545.png",
+      "ROW-236-221-harris.png",
+      "ROW-236-222-mc10.png",
+      "ROW-236-cleanup.png"
+    ],
+    "logs": [
+      "[chain]",
+      "[poll]"
+    ]
+  },
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

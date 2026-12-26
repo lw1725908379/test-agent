@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-042",
+  "spec": "RN-042.spec.mjs",
+  "sourceSpec": "test/specs/ROW-218.spec.mjs",
+  "expected": [
+    "完成一次执勤并产生合法收入后结束执勤，薪酬进入罚没箱；平民身份在前台领取到背包；罚没箱未清空时开始执勤被拦截"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "执勤中经产品拘捕链路取得合法收入（投降→真实上铐→送监）",
+      "kind": "hard",
+      "oracle": "QA npcs[].surrendered/cuffed + police_cuffed 目标消失 + 结束执勤页 earnings 读数",
+      "op": "verified",
+      "evidence": "human.ts:190-205 completeCuff、:620-643 jailBot→rewardArrest→pay(\"arrest\")；QA 不投影 shift.earnings，仅用产品结束执勤确认页 earnings 记录"
+    },
+    {
+      "id": "A2",
+      "expected": "结束执勤确认后身份恢复 civilian，收入折入罚没箱",
+      "kind": "hard",
+      "oracle": "QA player.identity + policeDuty 确认触控",
+      "op": "verified",
+      "evidence": "policeDesk.ts:81-87 onConfirm=police.endShift；salary.ts:16-28 settlePoliceSalary 把 earnings 折进 chest"
+    },
+    {
+      "id": "A3",
+      "expected": "平民在前台 salary 未被 blocked，奖励箱打开且标题为执勤奖励",
+      "kind": "hard",
+      "oracle": "QA hudMenu.options.salary.blocked=null + scene-dom bagViews(mode=loot)",
+      "op": "verified",
+      "evidence": "police/index.ts:2552-2556 salary blocked 取决于 copSalaryWaiting；:2588 openBox(`policeSalary:<id>`, DUTY_REWARDS_TITLE)；ui-mobile/panels/inventory.ts:548 标题分支"
+    },
+    {
+      "id": "A4",
+      "expected": "点「全部拿走」后奖励箱关闭且货币栏 cash 增加",
+      "kind": "hard",
+      "oracle": "scene-dom bagViews.takeAllRect + currencyBalances[kind=cash]",
+      "op": "verified",
+      "evidence": "bag-inventory-view/containerColumn.ts:47-58 takeAllSlot；claimSalary 入存款或现金（police/index.ts:420-453），cash 或 deposit 任一增加即可"
+    },
+    {
+      "id": "A5",
+      "expected": "罚没箱未清空时 duty 仍 blocked 且真实触控不打开装备/确认面板",
+      "kind": "hard",
+      "oracle": "QA hudMenu.options.duty.blocked + scene-dom panelIds 前后差分",
+      "op": "verified",
+      "evidence": "roleChangeBlock（police/index.ts:248-258）→ joinPoliceBlock → deskOptions duty.blocked；location.ts blocked 选项不执行 done"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "用户 RN-042 原表 + PC ROW-218（下班结算与平民领薪）。收入由产品拘捕/送监链路产生，GM 只刷目标 AI。罚没箱与 earnings 在 Android 无 QA 字段，用产品结束执勤页读数与 cash/deposit 增量代替；若一次领完箱空，再跑一轮产品执勤收入构造剩余后断言 duty.blocked，不把空箱记通过。",
+    "steps": [
+      {"name": "执勤中取得合法收入", "evidenceRefs": ["S1", "gates.onDuty", "gates.income"]},
+      {"name": "结束执勤后收入进入罚没箱并恢复平民", "evidenceRefs": ["S2", "gates.settled", "gates.civilian"]},
+      {"name": "平民身份领取薪酬到背包", "evidenceRefs": ["S3", "gates.salaryBox", "gates.salaryClaimed"]},
+      {"name": "罚没箱未清空时开始执勤被拦截", "evidenceRefs": ["S4", "gates.chestBlock"]}
+    ],
+    "shots": [
+      {"name": "01-shift-income.png", "label": "本班已产生合法收入", "requires": {"income": "verified"}},
+      {"name": "02-salary-box.png", "label": "执勤奖励领取面板", "requires": {"salaryBox": "verified"}},
+      {"name": "03-salary-claimed.png", "label": "薪酬已领取到背包", "requires": {"salaryClaimed": "verified"}},
+      {"name": "04-chest-blocked.png", "label": "罚没箱未清空时入职被拦截", "requires": {"chestBlock": "verified"}}
+    ]
+  }
+}

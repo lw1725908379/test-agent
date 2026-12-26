@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-442",
+  "spec": "ROW-442.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "黑市货源面板打开（data-panel=tree）",
+    "dp9_mk1 节点解锁方式与运行时一致（未解锁显示「免费解锁」；账号已解锁时显示「已解锁」并记录实际）",
+    "七日收网重置说明悬停文案可读并记录原话"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panel.ids",
+      "op": "includes",
+      "value": "tree",
+      "specLocation": "ROW-442.spec.mjs:160",
+      "evidence": "screenshot:00-tree.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "match",
+      "value": "/已解锁|免费解锁/",
+      "specLocation": "ROW-442.spec.mjs:195",
+      "evidence": "screenshot:00-tree.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "match",
+      "value": "/七日收网.*重置/",
+      "specLocation": "ROW-442.spec.mjs:196",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-tree.png",
+      "01-closed.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/data/tree.ts:112（dp9_mk1 research:0 level:0 基础免费节点）",
+    "game/src/ui/panels/econ.ts:270-300（节点 subText：cost===0 显示「免费解锁」，已解锁显示买价/已解锁）",
+    "game/src/ui/panels/econ.ts:449（ruleTooltip：黑市货源只解锁购买权…七日收网后货源解锁重置。）",
+    "game/src/ui-components/web/navigation/supply-tree-view/graph.ts:60,235,296（节点 [data-node]、ruleTip title 悬停原文）"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

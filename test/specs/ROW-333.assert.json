@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-333",
+  "spec": "ROW-333.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "隔离 context 打开 legacy online 恢复码入口（?online&backend=local→主菜单出发→onlineOnboard）；真实点击恢复码链接显示 [data-section=recovery] 输入区（label/placeholder/aria-label）",
+    "RN-0558 输入 rt_000000 点「恢复存档并进入」：输入框保留 rt_000000；错误文案严格匹配当前源码「请输入有效的存档恢复码（以 rt_ 开头）」且可见；仍停留 onboard 未恢复；未写入 robrun.online.session/token/recover",
+    "RN-0559 同角色另一窗口在线的冲突：按当前源码/CSV 记录型口径真实打开第二隔离窗口恢复码入口，提交格式合法（rt_+32 hex）但服务端不存在的恢复码；硬校验客户端格式校验放行、面板关闭、未进游戏/不生成重复角色、两端 robrun.online.* 凭据守恒、第一窗口 0558 错误现场保留，并记录结果分类/提示原文（不预设冲突处理方式、不伪造同角色在线结论）",
+    "记录完整性：0558/0559 均 executed、零 skip（skippedRows=[]）、problems=[]、截图 00/01/02/03/99 齐全 >1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    { "id": "A1", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-333.spec.mjs:310", "evidence": "screenshot:00-recovery-entry.png" },
+    { "id": "A2", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-333.spec.mjs:311", "evidence": "screenshot:00-recovery-entry.png" },
+    { "id": "A3", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-333.spec.mjs:312", "evidence": "screenshot:00-recovery-entry.png" },
+    { "id": "A4", "expectedIndex": 1, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-333.spec.mjs:313", "evidence": "screenshot:01-recovery-error.png" },
+    { "id": "A5", "expectedIndex": 1, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-333.spec.mjs:314", "evidence": "screenshot:01-recovery-error.png" },
+    { "id": "A6", "expectedIndex": 1, "kind": "hard", "oracle": "body", "op": "match", "value": "^请输入有效的存档恢复码（以 rt_ 开头）$", "specLocation": "ROW-333.spec.mjs:315", "evidence": "screenshot:01-recovery-error.png" },
+    { "id": "A7", "expectedIndex": 1, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-333.spec.mjs:316", "evidence": "screenshot:01-recovery-error.png" },
+    { "id": "A8", "expectedIndex": 1, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-333.spec.mjs:317", "evidence": "screenshot:01-recovery-error.png" },
+    { "id": "A9", "expectedIndex": 1, "kind": "hard", "oracle": "body", "op": "eq", "value": false, "specLocation": "ROW-333.spec.mjs:318", "evidence": "steps" },
+    { "id": "A10", "expectedIndex": 1, "kind": "hard", "oracle": "steps", "op": "eq", "value": "executed", "specLocation": "ROW-333.spec.mjs:319", "evidence": "steps" },
+    { "id": "A11", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-333.spec.mjs:320", "evidence": "screenshot:02-second-window-recovery.png" },
+    { "id": "A12", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "eq", "value": "valid-shape", "specLocation": "ROW-333.spec.mjs:321", "evidence": "steps" },
+    { "id": "A13", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-333.spec.mjs:322", "evidence": "screenshot:03-second-window-after-recover.png" },
+    { "id": "A14", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "eq", "value": "", "specLocation": "ROW-333.spec.mjs:323", "evidence": "screenshot:03-second-window-after-recover.png" },
+    { "id": "A15", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-333.spec.mjs:324", "evidence": "screenshot:03-second-window-after-recover.png" },
+    { "id": "A16", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-333.spec.mjs:325", "evidence": "steps" },
+    { "id": "A17", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-333.spec.mjs:326", "evidence": "screenshot:99-restored.png" },
+    { "id": "A18", "expectedIndex": 2, "kind": "hard", "oracle": "steps", "op": "eq", "value": "executed", "specLocation": "ROW-333.spec.mjs:327", "evidence": "steps" },
+    { "id": "A19", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": [], "specLocation": "ROW-333.spec.mjs:328", "evidence": "steps" },
+    { "id": "A20", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": [], "specLocation": "ROW-333.spec.mjs:329", "evidence": "screenshot:99-restored.png" },
+    { "id": "A21", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": ["00-recovery-entry.png", "01-recovery-error.png", "02-second-window-recovery.png", "03-second-window-after-recover.png", "99-restored.png"], "specLocation": "ROW-333.spec.mjs:330", "evidence": "steps" },
+    { "id": "A22", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": [], "specLocation": "ROW-333.spec.mjs:331", "evidence": "steps" }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-recovery-entry.png",
+      "01-recovery-error.png",
+      "02-second-window-recovery.png",
+      "03-second-window-after-recover.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0558/0559，excelRows 559-560）",
+    "game/src/ui-shared/onlineSession.ts:1-30,140-147（TOKEN_RE=/^rt_[0-9a-f]{16,64}$/i；isValidRecoveryToken；switchOnlineTokenAndReload 失败「请输入有效的存档恢复码（以 rt_ 开头）」）",
+    "game/src/ui/panels/servers.ts:612-668,684-760（createOnlineOnboardActions.submitRecover：!isValidRecoveryToken → setRecoveryError 并 return 不 onSubmit；mountOnlineOnboard legacy non-realm 恢复码链接/输入区/按钮/错误 .rn-pc-profile-onboard-err；realmIdentity 无恢复码入口）",
+    "game/src/ui-components/web/launch/profile-onboard-view/index.ts:163-195（[data-section=recovery] label/input aria-label=存档恢复码/placeholder/错误 role=alert/按钮 恢复存档并进入）",
+    "game/src/main.ts:1148-1149,1206-1228,1231-1234,1413-1416（isOnlineEntry&&!realmMode 主菜单出发→onlineOnboard；/game-ws endpoint；recovering 连接失败 toast「恢复失败：恢复码无效或角色在线」persistLocal=false 不覆盖主凭证）；game/src/backend/factory.ts:14-23（?backend=local）",
+    "game/src/ui-shared/onlineSession.ts:11,42-44,56-91,98-114（TOKEN_RE 与 pendingRecover/recovering、recordOnlineConnected 持久化条件）；game/src/net/host.ts:1863-1866,2050-2160,2075-2076（rt_ 仅 legacy host mintToken 铸造、resumed/recoveryRejected 由服务端裁定）",
+    "test/flows/g5-dev-g5-23.mjs；test/flows/g5-dev-g5-01.mjs（baseQueryOnlineUrl/openEntryIsolated/readEntryScreen/clickHomeRun/closeIsolated）；test/flows/g5-dev-g5-22.mjs（generateSyntheticInvalidToken/maskToken/fillRecoveryInputAndSubmit/classifyInvalidAttempt/readOnlineSlotStorage）",
+    "说明：0559 CSV 为记录型（记录第二窗口恢复结果/两端会话状态/提示原文，不预设冲突处理方式）；部署态 /game-ws 无服务、无 GM/Admin/产品接口可构造同角色第二在线席位，按当前源码可达路径以第二隔离窗口真实恢复并硬校验两端状态，不伪造冲突结论、不 skip"
+  ]
+}

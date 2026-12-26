@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-227",
+  "spec": "ROW-227.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0291 货物三身份权限对照（city_cargo，cargo_carry allowedFactions [\"criminal\"]）：普通游客菜单「拿走货物」blocked=「你必须先戴面具成为红名劫匪」，真实按 E/ctl.interact 未搬起、未持有货物；巡警菜单 blocked=「海湾巡警无法使用」，按 E/ctl.interact 无动作；红名菜单 blocked 为空，真实按 E 进入搬运动作 kind=cargoPickup / label「搬起中...」，ch.cargo 置位、货位 data.looted/隐藏；收尾真实按反引号放下货物（地面件数记录）并登记消耗",
+    "RN-1127-0292 安防面板三身份权限对照（city_alarm，sec_alarm_panel allowedFactions [\"criminal\",\"police\"]，初始 alarm=false）：普通游客菜单「停用」blocked=「你必须先戴面具成为红名劫匪」，真实按 E 无动作、alarm 仍 false；巡警（GM 切 police）alarm=false 时菜单返回 null（入口隐藏：无停用/无修复），真实按 E 无动作、ctl.interact 经联机 toast 返回「不可用」（host.ts:3949-3960；断言读 ack+toast 的 rejectText）、alarm 仍 false（旧 CSV「巡警提示无法使用」记 legacyCsvDiff）；红名菜单「停用」blocked 为空，真实按 E 进入动作 kind=breach / method=hack / label「破坏中...」（dur≈5s），完成后 data.alarm=false→true、面板复读 blocked「警报已关闭」；收尾执勤巡警同面板读「修复安保电箱」修复（alarm→false，earnings 副作用记录）",
+    "RN-1127-0293 寄存柜游客身份点击（源码口径：无独立 city_locker，以可达 city_container+bp_cupboard「储物柜」承载并记 legacyCsvDiff）：普通游客菜单「搜索」blocked=「你必须先戴面具成为红名劫匪」，真实按 E 后寄存柜未打开（无 container-window-view/box key）、无动作、身份仍 civilian",
+    "证据截图完整且 >1KB：00-cargo-civilian.png、01-cargo-civilian-after.png、02-cargo-police.png、03-cargo-criminal-menu.png、04-cargo-taken.png、05-panel-civilian.png、06-panel-police.png、07-panel-criminal-menu.png、08-panel-disabled.png、09-locker-civilian-menu.png、10-locker-civilian-after-e.png"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(roam) 失败/无法进入 roam 城市场景（scene：场景/剧情初始化失败）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败；对象站位/菜单未就绪；真实 E 输入门禁失败（input：焦点/菜单/站位）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "初始身份非普通游客/被铐/已投降/拘留中；锁血守卫未就绪；GM 身份切换失败；无可拿取货物候选（动态未 roll 出/已消耗/锁闭区）；无 alarm=false 可达安防面板；无 fresh 可达寄存柜（bp_cupboard）；红名后菜单仍 blocked（state：identity/货物/面板/容器前置不足）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-227.spec.mjs:490",
+      "evidence": "screenshot:02-cargo-police.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-227.spec.mjs:498",
+      "evidence": "screenshot:04-cargo-taken.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-227.spec.mjs:508",
+      "evidence": "screenshot:06-panel-police.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-227.spec.mjs:514",
+      "evidence": "screenshot:08-panel-disabled.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-227.spec.mjs:521",
+      "evidence": "screenshot:10-locker-civilian-after-e.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-227.spec.mjs:532",
+      "evidence": "steps"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-cargo-civilian.png",
+        "01-cargo-civilian-after.png",
+        "02-cargo-police.png",
+        "03-cargo-criminal-menu.png",
+        "04-cargo-taken.png",
+        "05-panel-civilian.png",
+        "06-panel-police.png",
+        "07-panel-criminal-menu.png",
+        "08-panel-disabled.png",
+        "09-locker-civilian-menu.png",
+        "10-locker-civilian-after-e.png"
+      ],
+      "specLocation": "ROW-227.spec.mjs:533",
+      "evidence": "screenshot:10-locker-civilian-after-e.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-227.spec.mjs:534",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-cargo-civilian.png",
+      "01-cargo-civilian-after.png",
+      "02-cargo-police.png",
+      "03-cargo-criminal-menu.png",
+      "04-cargo-taken.png",
+      "05-panel-civilian.png",
+      "06-panel-police.png",
+      "07-panel-criminal-menu.png",
+      "08-panel-disabled.png",
+      "09-locker-civilian-menu.png",
+      "10-locker-civilian-after-e.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/game/src/core/systems/city/index.ts:708-732（theftBlocked/lootBlocked）,1450-1535（cargoIdOf/cargoPickupBlock/grabCityCargo/city_cargo menu「拿走货物」begin 搬起中... kind cargoPickup mid grab）; core/systems/drops.ts:586-602（putDownCargo dropCargo=Backquote）",
+    "D:/codes/redname/game/src/core/systems/city/security.ts:193-265（city_alarm menu：police 仅 alarm&&playerShift 给 repair 否则 null；civilian blocked becomeCriminal；criminal 停用/alarmDisabled；begin breach/hack 破坏中... 5s / repair unlock unlock「修复中...」5s；done data.alarm/disablePanelAlarm/cityCrime hack+12/noise；repair done alarm=false + pay panel_repair）",
+    "D:/codes/redname/game/src/core/data/notices.ts:8,50,57,64（becomeCriminal「你必须先戴面具成为红名劫匪」、notForPolice「海湾巡警无法使用」、unavailable「不可用」、alarmDisabled「警报已关闭」）",
+    "D:/codes/redname/shared/dictionaries/loot-blueprints.json（cargo_carry defaults allowedFactions [\"criminal\"]/animKey carry/castSec 0.5、open_search defaults 1.5s）；shared/dictionaries/security-blueprints.json（sec_alarm_panel allowedFactions [\"criminal\",\"police\"]）",
+    "D:/codes/redname/game/src/core/data/security.ts:352-368（securityFactionBlockNotice）；core/world/location.ts:3544-3599（interact/interactAs）；core/systems/controls.ts:184-197（ctl.interact）",
+    "D:/codes/redname/game/src/render/input.ts:1094-1153（真实 E 由 worldMenu(g,loc,view.yaw) 取菜单后发 ctl.interact）；core/systems/menu.ts:88-110,248-262（worldMenu/chooseWorldOption）；core/world/location.ts:3434-3537（menusFor 的 minFacing/优先级决定当前交互点，city_alarm minFacing=0）；net/host.ts:3949-3960（联机命令拒绝文案经 ev toast warn 下发，同步 ack 为空）",
+    "D:/codes/redname/game/src/core/systems/city/dynamicCargo.ts:581-646（isDynamicCargoEmpty/settleDynamicCargoGrab：组/点 cooldown、applyHiddenBackroomSpot/applyLootedSecretSpot）",
+    "test/flows/b04-dev-b04-12.mjs（findPreparedCargo/runCargoThreeIdentity/dropCargoAfterRun/findPreparedAlarmPanel/runAlarmPanelThreeIdentity/repairAlarmPanelAsCop/runLockerCivilianClick/cleanupCargoAndPanels）",
+    "test/flows/b04-dev-b04-10.mjs（readPermState/pressEAndObserve/commandInteract/waitPermMenu/switchPermIdentity/observePoliceHiddenMenu/cleanupPerm）；b04-dev-b04-11.mjs（findPreparedFreshTarget/observeBlockedAttempt/BLOCKED_NOW_RE/BLOCKED_POLICE_RE）",
+    "test/flows/b00-dev-b00-13.mjs（waitUsableCargoCandidates/dropHeldCargoByBackquote）；t1-safe-cargo.mjs（countGroundCargo/waitStudioActionEnd）；security-panel.mjs（listSecurityPanels/computeSecurityPanelStand）；resource-budget.mjs（registryKey/markConsumed）"
+  ]
+}

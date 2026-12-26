@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-163",
+  "spec": "ROW-163.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "新鲜 Studio 散件展示具体物品名预览且唯一可用「拿取」",
+    "真实拾取后目标隐藏/已拾取，背包实得与预览一致（普通物品 +1 或现金 +200）"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "loot.scatterPreviewReady",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-163.spec.mjs:83",
+      "evidence": "menu.modelTitle/domTitle=resolveRewardName(data.reward)，唯一拿取 option 且 blocked=null"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "loot.scatterRewardGained",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-163.spec.mjs:116",
+      "evidence": "拾取后 hidden/looted=true，背包差量为 reward +1 或现金 +200（1 份）"
+    }
+  ],
+  "skip": [
+    { "kind": "scene", "when": "initTestEnv(roam) 失败或 ensureScene 当前 locId !== roam" },
+    { "kind": "inventory", "when": "普通物品路径背包没有空位（freeSlots<1）；现金路径不占格" },
+    { "kind": "state", "when": "没有新鲜 Studio city_scatter 容器且带有效 data.reward" },
+    { "kind": "input", "when": "目标站位/菜单未就绪，或真实 E 后目标未隐藏/已拾取" },
+    { "kind": "oracle", "when": "inReach/live inter、菜单模型或背包 oracle-invalid" }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/city/studioLootRules.ts",
+    "game/src/core/systems/city/index.ts",
+    "shared/dictionaries/items-weapons.json",
+    "test/flows/loot-interact.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-163-summary + result.json",
+    "screenshots": ["ROW-163-menu.png", "ROW-163-picked.png", "ROW-163-cleanup.png"],
+    "logs": ["[chain]"]
+  }
+}

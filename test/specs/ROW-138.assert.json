@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-138",
+  "spec": "ROW-138.spec.mjs",
+  "caseSource": "case-packs/red_name_RN-1127-0130-0136/plan.md",
+  "expected": [
+    "自然摄像头警报后，目标楼外圈出现此前在圈外、非基线的新警员进入",
+    "该警员进入外圈后继续被采样到位姿",
+    "观察窗口完整无断档",
+    "自然警报建立目标组 pending/ringing"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "security.officerArrival",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-138.spec.mjs:68",
+      "evidence": "firstOfficerEntry 返回 previouslyOutside=true 且 baselineId=false，summarizeOfficerArrival 确认进入 rootZone 外圈"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "security.officerInZoneSamples",
+      "op": "gte",
+      "value": 1,
+      "specLocation": "ROW-138.spec.mjs:69",
+      "evidence": "进入后 observer 采样中该警员仍在 rootZone 内至少 1 帧"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "security.observerComplete",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-138.spec.mjs:70",
+      "evidence": "observeWindow 整个窗口无超过 maxGapMs 的断档"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "security.alarmPhaseObserved",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-138.spec.mjs:71",
+      "evidence": "站到摄像头覆盖位后目标组 alarmSources 出现 pending 或 ringing"
+    }
+  ],
+  "skip": [
+    {
+      "kind": "scene",
+      "when": "initTestEnv(roam) 失败或 ensureScene 当前 locId !== roam"
+    },
+    {
+      "kind": "state",
+      "when": "没有启用电箱+同店摄像头+新鲜容器的商店候选，或目标组未出现自然报警"
+    },
+    {
+      "kind": "input",
+      "when": "摄像头覆盖站位未就绪（stand/站位校验失败）或不满足动作前置"
+    },
+    {
+      "kind": "oracle",
+      "when": "observer 不可用或 alarmSources/run oracle-invalid 不可读取"
+    }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/city/security.ts",
+    "game/src/core/systems/city/securityState.ts",
+    "game/src/core/systems/city/alarmPanels.ts",
+    "game/src/core/systems/city/ai.ts",
+    "test/flows/security-case.mjs",
+    "test/flows/security-observe.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-138-summary + result.json",
+    "screenshots": [
+      "ROW-138-alarm-baseline.png",
+      "ROW-138-officer-arrival.png",
+      "ROW-138-cleanup.png"
+    ],
+    "logs": [
+      "[chain]"
+    ]
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-324",
+  "spec": "ROW-324.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "联机火烈鸟礁 motel（remote=true）真实按 P 打开小队面板；未组队单人基线 partyId=null、第二账号能力 available=false；本人完整 openid 为 32 位小写十六进制",
+    "RN-0528 邀请自己：输入框粘贴本人完整 openid 点邀请 → 输入框保留原文、错误文案匹配 /不能邀请自己|无法邀请自己/（当前源码「不能邀请自己」）、aria-invalid=true、errorVisible、不发送邀请（outgoingInvites 增量 0、partyId 不变）、成员槽仍仅本人 1 个",
+    "RN-0526/0527 双号硬前置行级 state skipped（需第二真人账号组成 2 人/满员小队，原因含「第二」），skippedRows=[RN-1127-0526, RN-1127-0527]",
+    "记录完整性：badShots=[]、截图 00/01/99 齐全 >1KB"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(motel) 失败/非联机火烈鸟礁（scene：场景/交互点 locId）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败；openPartyPanel 失败；输入框 fill 未生效/邀请按钮禁用或未命中（input：焦点/输入框/menu/option）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "残留小队/待回应邀请无法清除、本人完整 openid 不可读；0526/0527 需第二真人账号（state：身份/identity/一次性前置/联机）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-324.spec.mjs:299",
+      "evidence": "screenshot:00-solo-party-panel.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-324.spec.mjs:300",
+      "evidence": "screenshot:00-solo-party-panel.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "motel",
+      "specLocation": "ROW-324.spec.mjs:301",
+      "evidence": "screenshot:00-solo-party-panel.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-324.spec.mjs:302",
+      "evidence": "screenshot:00-solo-party-panel.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-324.spec.mjs:303",
+      "evidence": "screenshot:00-solo-party-panel.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-324.spec.mjs:304",
+      "evidence": "steps"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "match",
+      "value": "^[0-9a-f]{32}$",
+      "specLocation": "ROW-324.spec.mjs:305",
+      "evidence": "screenshot:00-solo-party-panel.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-324.spec.mjs:306",
+      "evidence": "steps"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-324.spec.mjs:307",
+      "evidence": "screenshot:01-invite-self-rejected.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "match",
+      "value": "不能邀请自己|无法邀请自己",
+      "specLocation": "ROW-324.spec.mjs:308",
+      "evidence": "screenshot:01-invite-self-rejected.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-324.spec.mjs:309",
+      "evidence": "screenshot:01-invite-self-rejected.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-324.spec.mjs:310",
+      "evidence": "screenshot:01-invite-self-rejected.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-324.spec.mjs:311",
+      "evidence": "steps"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-324.spec.mjs:312",
+      "evidence": "screenshot:01-invite-self-rejected.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-324.spec.mjs:313",
+      "evidence": "screenshot:01-invite-self-rejected.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-324.spec.mjs:314",
+      "evidence": "screenshot:01-invite-self-rejected.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "skipped",
+        "skipped"
+      ],
+      "specLocation": "ROW-324.spec.mjs:315",
+      "evidence": "steps"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "state",
+        "state"
+      ],
+      "specLocation": "ROW-324.spec.mjs:316",
+      "evidence": "steps"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "RN-1127-0526",
+        "RN-1127-0527"
+      ],
+      "specLocation": "ROW-324.spec.mjs:317",
+      "evidence": "steps"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-324.spec.mjs:318",
+      "evidence": "steps"
+    },
+    {
+      "id": "A21",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-324.spec.mjs:319",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A22",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-solo-party-panel.png",
+        "01-invite-self-rejected.png",
+        "99-restored.png"
+      ],
+      "specLocation": "ROW-324.spec.mjs:320",
+      "evidence": "steps"
+    },
+    {
+      "id": "A23",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-324.spec.mjs:325",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-solo-party-panel.png",
+      "01-invite-self-rejected.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0526/0527/0528，excelRows 527-529）",
+    "game/src/core/openid.ts:1-15（32 位小写十六进制 openid）；game/src/backend/partyHud.ts:257-289 validatePartyInviteInput（!isValidOpenId→「玩家 ID 格式不正确」；target===myId→「不能邀请自己」；count>=3→「小队人数已满（上限 3 人）」；count+outgoing>=3→「待回应的邀请已满」）",
+    "game/src/ui/panels/party.ts:246-255,288-295,329-340（idMaxLength=40、placeholder「粘贴好友完整 ID」、客户端校验失败 idError=tr(check.error); sync(); return 不发请求；inviteDisabledReason「小队已满（3/3）」；tab「小队 (n/3)」）",
+    "game/src/ui-components/web/social/party-modal-view/index.ts:218-232,300-330；controls.ts:67-100,235-325（.rn-pc-pm-reason 错误可见、aria-invalid=true、输入保留 idDraft）",
+    "game/src/backend/remote/social.ts:191-230（inviteToParty 本地同口径校验；count>=PARTY_SLOTS.length；clean===v.openid→backendFail「不能邀请自己」）；services/lobby/internal/service/social.go:143-145 ErrLobbySquadSelfInvite「不能邀请自己加入小队」、:203-205 ErrLobbySquadFull「小队最多三人」",
+    "game/src/backend/partyHud.ts:329-338 partyPanelStateOf/buildRealmPartyView（未组队 ids=[openid] 仅本人 1 人）；core/config.ts PARTY_SLOTS 长度 3",
+    "test/flows/g5-dev-g5-12.mjs（ROW-322/323/324 共用）",
+    "说明：RN-1127-0526 需 2 人小队、RN-1127-0527 需满员小队（3 人或 1 人+2 待回应邀请）→ 均需第二/第三真人账号同联机火烈鸟礁在线接受邀请（不同 slot ≠ 服务端角色隔离），单账号按 data-precondition(state) skip，不伪造满员提示与双号成员列表"
+  ]
+}

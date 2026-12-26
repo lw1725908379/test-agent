@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-156",
+  "spec": "ROW-156.spec.mjs",
+  "caseSource": "case-packs/red_name_RN-1127-0130-0136/plan.md",
+  "expected": [
+    "巡警修复观察窗口完整无断档",
+    "停用后首次真实搜索完成",
+    "窗口内可读取警员采样",
+    "窗口结束时可读取同一电箱 alarm/repair 状态"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "security.observerComplete",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-156.spec.mjs:72",
+      "evidence": "首次搜索后的 30s 修复观察窗口 maxGapMs<=1200"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "security.searchResult",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-156.spec.mjs:73",
+      "evidence": "真实 E 停用后首次真实搜索完成（summary.ok=true）"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "security.observerSamples",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-156.spec.mjs:74",
+      "evidence": "窗口内 samples.length>=1，按 analyzeRepairAttempts 区分 bbPanelId/repair 动作/读条与路过"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "security.panelStateReadable",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-156.spec.mjs:75",
+      "evidence": "窗口结束时 readRepairWatch 仍能读取同一 panel 的 alarm/repair"
+    }
+  ],
+  "skip": [
+    {
+      "kind": "scene",
+      "when": "initTestEnv(roam) 失败或 ensureScene 当前 locId !== roam"
+    },
+    {
+      "kind": "state",
+      "when": "没有启用电箱+同店摄像头+新鲜容器的商店候选，或停用后同一电箱未回到 alarm=true"
+    },
+    {
+      "kind": "input",
+      "when": "menu 未就绪、真实 E 停用未结算、真实步行未到达首柜或首次搜索未完成"
+    },
+    {
+      "kind": "oracle",
+      "when": "observer 不可用或 live panel/officers oracle-invalid"
+    }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/city/security.ts",
+    "game/src/core/systems/city/securityState.ts",
+    "game/src/core/systems/city/ai.ts",
+    "test/flows/security-case.mjs",
+    "test/flows/security-panel.mjs",
+    "test/flows/security-observe.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-156-summary + result.json",
+    "screenshots": [
+      "ROW-156-repair-attempt-start.png",
+      "ROW-156-repair-attempt-end.png",
+      "ROW-156-cleanup.png"
+    ],
+    "logs": [
+      "[chain]"
+    ]
+  }
+}

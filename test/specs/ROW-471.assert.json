@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-471",
+  "spec": "ROW-471.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "关闭入场说明后露出监狱船场景：入场说明（intake）完整显示在屏幕中央，点击关闭后面板关闭，露出红名号内部场景（locId=prison）与教程目标",
+    "走货舱水密门突围：出现突围交互提示→按 E 弹出「乘偷渡艇突围」确认框→选「从可选项中挑选」并选一座州服确认→加载结束到达火烈鸟礁（locId=motel、prison_escaped 增加、guide.done 含 prison_escape；船 v2/v3 交互点与实际文案差异只记 info）",
+    "长按 E 踢餐盘中途松手：按住约 0.3 秒出现长按进度（prison_spit 动作 0.8s），按产品源码 prison.ts:253-264 未声明 hold、location.ts:3601/actionInterrupt.ts:103 仅 hold 动作受 ReleaseKey 取消，松手不中断且读条跑完 prison_spit+1、教程目标不变（2026-12-18 实机确认；旧 CSV「松手中断」口径按源码更新）",
+    "证据截图完整：00-intake-open.png、01-after-intake-close.png、02-tray-ready.png、03-tray-after-release.png、04-quest-escape.png、05-escape-prompt.png、06-break-dialog.png、07-realm-select.png、08-arrived-motel.png 共 9 张存在且 >1KB（顺序与清单一致；00/01 由产品单机新服首次登船前置构造产生）"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-471.spec.mjs:639",
+      "evidence": "screenshot:00-intake-open.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-471.spec.mjs:640",
+      "evidence": "screenshot:01-after-intake-close.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "prison",
+      "specLocation": "ROW-471.spec.mjs:641",
+      "evidence": "screenshot:01-after-intake-close.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-471.spec.mjs:642",
+      "evidence": "screenshot:01-after-intake-close.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-471.spec.mjs:646",
+      "evidence": "screenshot:02-tray-ready.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "gt",
+      "value": 0.5,
+      "specLocation": "ROW-471.spec.mjs:647",
+      "evidence": "steps"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-471.spec.mjs:648",
+      "evidence": "screenshot:03-tray-after-release.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-471.spec.mjs:649",
+      "evidence": "screenshot:03-tray-after-release.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "unchanged",
+      "value": [
+        "trayData.before.quest"
+      ],
+      "specLocation": "ROW-471.spec.mjs:650",
+      "evidence": "screenshot:03-tray-after-release.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-471.spec.mjs:654",
+      "evidence": "screenshot:05-escape-prompt.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-471.spec.mjs:655",
+      "evidence": "screenshot:06-break-dialog.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-471.spec.mjs:656",
+      "evidence": "screenshot:07-realm-select.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "motel",
+      "specLocation": "ROW-471.spec.mjs:657",
+      "evidence": "screenshot:08-arrived-motel.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "stats.prison_escaped",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-471.spec.mjs:658",
+      "evidence": "steps"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "guideDone",
+      "op": "includes",
+      "value": "prison_escape",
+      "specLocation": "ROW-471.spec.mjs:659",
+      "evidence": "steps"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 1,
+      "kind": "info",
+      "oracle": "body",
+      "op": "eq",
+      "value": "recorded",
+      "specLocation": "ROW-471.spec.mjs:660",
+      "evidence": "steps"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": [
+        "00-intake-open.png",
+        "01-after-intake-close.png",
+        "02-tray-ready.png",
+        "03-tray-after-release.png",
+        "04-quest-escape.png",
+        "05-escape-prompt.png",
+        "06-break-dialog.png",
+        "07-realm-select.png",
+        "08-arrived-motel.png"
+      ],
+      "specLocation": "ROW-471.spec.mjs:663",
+      "evidence": "screenshot:08-arrived-motel.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-intake-open.png",
+      "01-after-intake-close.png",
+      "02-tray-ready.png",
+      "03-tray-after-release.png",
+      "04-quest-escape.png",
+      "05-escape-prompt.png",
+      "06-break-dialog.png",
+      "07-realm-select.png",
+      "08-arrived-motel.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "game/src/core/world/location.ts:3601（startAction hold=b.hold??false）、game/src/core/world/actionInterrupt.ts:103（仅 hold 动作受 ReleaseKey 取消）：2026-12-18 实测松键后 t=0.78 读条继续、prison_spit 0→1，旧 CSV「松手中断」口径按产品源码更新",
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/locations/prison.ts:55,102（prison_spit 坐标/数据）、:151,181-184（v2 exit_e 快艇码头 / v3 exit_w 货舱水密门）、:246-260（prison_prop duration 0.8s/begin search/done bumpStat prison_spit；未声明 hold）、:262-272（prison_escape menu/打开 prisonBreak）、:297-336（prison.escape/escapeTo→prison_escaped+motel）、:339-357（prison_intake===1 触发 intake / intakeDone→2）",
+    "game/src/ui/panels/prison.ts:43-97（intake 文案/阶段）、:100-190（intake 面板按键：Space 推进、ESC 跳过/关闭、阶段3 Enter/交互键关闭、onClose 发 prison.intakeDone）、:208-268（prisonBreak 弹窗：choose→servers{escape:true}，closest→prison.escape）",
+    "game/src/ui-components/web/police/prison-intake-view/index.ts:161-171,117-132；dossier.ts:135-138（intake DOM 契约）；prison-break-dialog/index.ts:127-160,214（[data-role=choose|closest]、data-rn-component=prison-break-dialog）",
+    "game/src/ui/panels/servers.ts:795-830,867-949,997-1014；ui-components/web/launch/server-list-view/index.ts:154,245-252（.rn-pc-server-card[data-realm]、input[name=escape-realm]、[data-role=escape-confirm]、[data-role=join]）",
+    "game/src/core/systems/guide.ts:191-216（prison_talk/prison_spit「挑衅转播镜头」/prison_escape「前往快艇码头」/escaped）",
+    "game/src/net/host.ts:2064,2259-2261；game/src/core/systems/servers.ts:134-135（fresh 才算 prison_intake=1）；redname-server/services/economy/internal/entity/guide_patch.go:50-52（RESET_PRISON 删除 prison_intake）",
+    "game/src/core/world/location.ts:3507；game/src/core/world/actionInterrupt.ts:103（hold=b.hold??false；ReleaseKey 仅对 hold 动作生效）",
+    "test/flows/b00-dev-b00-01.mjs；test/flows/story.mjs；test/flows/prologue.mjs；test/flows/interact-ui.mjs；test/flows/ui-bridge.mjs",
+    "game/src/backend/factory.ts:14-23；game/src/main.ts:1148-1149,1462；game/src/ui/panels/servers.ts:111-115；game/src/ui-shared/joinFreshServer.ts:7-19；game/src/core/systems/servers.ts:125-138,229-232；game/src/core/locations/prison.ts:354-359：?solo&backend=local 选 LocalBackend，主菜单真实点击「出发」→ startSoloFromMenu → servers.joinListed → prison_intake=1 + enter(prison,intake) → intake 面板；ROW-471 用隔离单机新服页自主构造首次登船前置，操作后 finally 关闭 context",
+    "game/src/ui/hudEquipment.ts:268-276；game/src/ui-components/web/hud/interaction-menu/index.ts:178-181；game/src/core/systems/controls.ts:184-195；game/src/core/world/location.ts:3581-3584：PC HUD 提示按钮是展示层（update 未传 onSelect），点击不发出 ctl.interact；prison_escape 的 done=openPanel(prisonBreak) 必须经真实交互键或产品命令 ctl.interact 触发",
+    "game/src/core/systems/hints.ts:67；game/src/core/data/hints.ts:18；game/src/ui-shared/panelHints.ts:116-151；game/src/ui/panels/hintCard.ts:41-83；game/src/ui-components/web/dialog/hint-card-view/index.ts:156,167：prison_escape 是 MODAL_HINTS，PanelHints.defer 先开 hintCard 并把 prisonBreak 延后到 onConfirm；真实点击 [data-role=acknowledge] 后 onClose 才打开 prisonBreak"
+  ],
+  "skipPolicy": "零 skip：产品单机新服入口（主菜单出发 → servers.joinListed）/ GM 接口 / travel.go / 运行时 TP 自主构造前置；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

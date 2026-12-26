@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-295",
+  "spec": "ROW-295.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0499 HUD 可进入后从冲突页进入战场：HUD 任务栈显示 war_entry 可进入提示；冲突页存在本帮场次卡片且进入按钮可用；进入战场后 loc 含 warLayout 与 war_rally_a/war_rally_b/war_flag_zone，玩家位于本方集结区且处于准备阶段（0<倒计时≤7 分钟+容差）",
+    "RN-1127-0500 查看销售中心一号机库战场：准备结束后战况 HUD 可见并显示交战/结束阶段与倒计时格式，占旗进度条 aria-valuenow 可读且 max=1200，战场 loc 含 warLayout 与旗区；当前战场名与 CSV 旧称「销售中心一号机库」差异仅记录",
+    "两行业务均实际执行（skippedRows=[]）、证据截图完整（>1KB）"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(motel) 场景无法建立",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败；ESC 菜单/帮派面板入口不可达；冲突页页签或进入按钮打不开（menu/option）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "无帮派身份；无可用帮战预约（未预约/单账号无法构造 Admin clan.battle.schedule 需 ≥2 账号/场次不在入场窗口）；冲突页进入按钮禁用或进入战场未完成（一次性场次/身份/时段前置）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-295.spec.mjs:335",
+      "evidence": "screenshots:01-hud-entry.png,02-conflicts-page.png,03-war-entry-dialog.png,04-battle-prep.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-295.spec.mjs:336",
+      "evidence": "screenshot:05-battle-live.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-295.spec.mjs:342",
+      "evidence": "screenshot:06-restored.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-295.spec.mjs:344",
+      "evidence": "screenshots:00-env.png,01-no-offer.png,01-hud-entry.png,02-conflicts-page.png,03-war-entry-dialog.png,04-battle-prep.png,05-battle-live.png,06-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "01-no-offer.png",
+      "01-hud-entry.png",
+      "02-conflicts-page.png",
+      "03-war-entry-dialog.png",
+      "04-battle-prep.png",
+      "05-battle-live.png",
+      "06-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/ui/panels/gang.ts:386-410（registerHudChip id=war_entry：联机 battleOffers 倒计时 +「在直播公会的冲突页进入」）",
+    "game/src/ui/hudRegistry.ts:112-195 & ui/components/web/hud/task-list/index.ts:104-120,291（tone=war 任务行 li.rn-pc-task-row[data-task-id]）",
+    "game/src/ui/panels/gangLive.ts:330-430（联机冲突页 realmConflicts：contests scheduled、进入=backend.clan.enterBattle）",
+    "game/src/net/realmClient.ts:1171-1190（battle.enter：sides 含本帮且 roster[openid]=clan；merchant_battle/sector_battle）",
+    "game/src/core/realm.ts:246,291-296（BATTLE_ENTRY_MS=7min；realmBattleOffers 条件）",
+    "game/src/core/locations/warMap.ts:82-96,157-200（war:<target> 房间、merchantLayout、zones war_rally_a/b/war_flag_zone、loc.kind=encounter、name=业务名+地盘战）",
+    "game/server/gamesvr/battle.ts:64-67,150-180（merchant_battle → merchantWarLocation；battleState 准备/交战/结束与 remaining）",
+    "game/src/ui/battleHud.ts:12-46 & ui-components/web/hud/battle-hud/index.ts（.rn-pc-battle-hud/.rn-pc-bh-text/.rn-pc-bh-track[role=progressbar] aria-valuenow/max=1200）",
+    "game/src/ui/panels/war.ts:242-255（registerHudChip id=war_progress：在集结区待命/全灭对手或占领旗帜/公会战结束）",
+    "redname-server services/admin/internal/service/gm/clan.go:186-250 & proto admin.proto:904-915（clan.battle.schedule 需 roster≥2 账号，单账号无法构造）",
+    "game/src/ui/panels/gangLive.ts:246-261 & ui-components/web/gang-land/gang-view/conflictTab.ts:191（冲突页卡片进入按钮直接 clan.enterBattle(match.id,target.kind)，不需要旧 clanWarEntry 面板）",
+    "game/src/ui/panels/realmContest.ts:137-160 & realm-ui/realmContest.ts:554-600,618,647 & ui-components/web/gang-land/war-entry-dialog/index.ts:245-253（入场确认弹窗挂 realmSummon 面板，root=.rn-pc-war-entry-dialog，主按钮 .rn-pc-notice-actions [data-rn-component=\"action-button\"]）"
+  ]
+}

@@ -1,0 +1,643 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-322",
+  "spec": "ROW-322.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "双真人联机火烈鸟礁 motel：A 端 P 面板输入 B 的完整 32 位 openid 发邀成功（无校验错误、outgoingInvites 含 B）；B 端隔离 context 真实收到邀请并点击 banner「接受」；两端 partyId 相同非空、leaderOpenId=A、memberCount=2、成员集合={A,B}、A outgoingInvites 清空",
+    "2 人小队面板（两端）：memberSlots=2、emptySlots=1、页签「小队 (2/3)」/「附近玩家 (0)」；队长槽图标为 icons:Leader（leader.svg 或 Vite 内联同形 SVG data URI）且仅 A 槽 isLeader，另一槽为 icons:PartyMember（person.svg 或同形内联 SVG）；底栏按本人准备态含「准备出发/取消准备」与「离开小队」；A 端 inviteBox 可见、B 端不可见",
+    "两端成员名称集合/页签人数/partyId 一致；三行业务行均 executed 且含实测 observed；截图 00/01/02/03/99 齐全 >1KB；skippedRows=[]"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(motel) 失败/非联机火烈鸟礁场景（scene：场景 locId）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败；真实 KeyP 与面板 API 均未能打开小队面板（input：焦点/menu/overlay）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "残留小队/待回应邀请无法清除；账号池无同 realm/epoch 可用的第二真人账号或 B 隔离 context 未就绪（state：身份/一次性前置/联机 identity）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-322.spec.mjs:352",
+      "evidence": "screenshot:00-solo-party-panel.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-322.spec.mjs:353",
+      "evidence": "screenshot:00-solo-party-panel.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "motel",
+      "specLocation": "ROW-322.spec.mjs:354",
+      "evidence": "screenshot:00-solo-party-panel.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-322.spec.mjs:355",
+      "evidence": "screenshot:00-solo-party-panel.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-322.spec.mjs:356",
+      "evidence": "screenshot:00-solo-party-panel.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-322.spec.mjs:357",
+      "evidence": "screenshot:00-solo-party-panel.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-322.spec.mjs:358",
+      "evidence": "screenshot:00-solo-party-panel.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "未组队",
+      "specLocation": "ROW-322.spec.mjs:359",
+      "evidence": "screenshot:00-solo-party-panel.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 2,
+      "specLocation": "ROW-322.spec.mjs:360",
+      "evidence": "screenshot:00-solo-party-panel.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": null,
+      "specLocation": "ROW-322.spec.mjs:361",
+      "evidence": "screenshot:00-solo-party-panel.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": null,
+      "specLocation": "ROW-322.spec.mjs:362",
+      "evidence": "screenshot:00-solo-party-panel.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 32,
+      "specLocation": "ROW-322.spec.mjs:363",
+      "evidence": "steps"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 32,
+      "specLocation": "ROW-322.spec.mjs:364",
+      "evidence": "steps"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-322.spec.mjs:365",
+      "evidence": "steps"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-322.spec.mjs:366",
+      "evidence": "screenshot:01-b-invite-banner.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "<B_OPENID>",
+      "specLocation": "ROW-322.spec.mjs:367",
+      "evidence": "screenshot:01-b-invite-banner.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "",
+      "specLocation": "ROW-322.spec.mjs:368",
+      "evidence": "screenshot:01-b-invite-banner.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-322.spec.mjs:369",
+      "evidence": "steps"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-322.spec.mjs:370",
+      "evidence": "screenshot:01-b-invite-banner.png"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-322.spec.mjs:371",
+      "evidence": "screenshot:01-b-invite-banner.png"
+    },
+    {
+      "id": "A21",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-322.spec.mjs:372",
+      "evidence": "screenshot:02-a-party-panel.png"
+    },
+    {
+      "id": "A22",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-322.spec.mjs:373",
+      "evidence": "steps"
+    },
+    {
+      "id": "A23",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 2,
+      "specLocation": "ROW-322.spec.mjs:374",
+      "evidence": "steps"
+    },
+    {
+      "id": "A24",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 2,
+      "specLocation": "ROW-322.spec.mjs:375",
+      "evidence": "steps"
+    },
+    {
+      "id": "A25",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-322.spec.mjs:376",
+      "evidence": "steps"
+    },
+    {
+      "id": "A26",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": [
+        "<A_OPENID>",
+        "<B_OPENID>"
+      ],
+      "specLocation": "ROW-322.spec.mjs:377",
+      "evidence": "steps"
+    },
+    {
+      "id": "A27",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": [
+        "<A_OPENID>",
+        "<B_OPENID>"
+      ],
+      "specLocation": "ROW-322.spec.mjs:378",
+      "evidence": "steps"
+    },
+    {
+      "id": "A28",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 2,
+      "specLocation": "ROW-322.spec.mjs:379",
+      "evidence": "screenshot:02-a-party-panel.png"
+    },
+    {
+      "id": "A29",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 2,
+      "specLocation": "ROW-322.spec.mjs:380",
+      "evidence": "screenshot:03-b-party-panel.png"
+    },
+    {
+      "id": "A30",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-322.spec.mjs:381",
+      "evidence": "screenshot:02-a-party-panel.png"
+    },
+    {
+      "id": "A31",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-322.spec.mjs:382",
+      "evidence": "screenshot:03-b-party-panel.png"
+    },
+    {
+      "id": "A32",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "小队 (2/3)",
+      "specLocation": "ROW-322.spec.mjs:383",
+      "evidence": "screenshot:02-a-party-panel.png"
+    },
+    {
+      "id": "A33",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "小队 (2/3)",
+      "specLocation": "ROW-322.spec.mjs:384",
+      "evidence": "screenshot:03-b-party-panel.png"
+    },
+    {
+      "id": "A34",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": [
+        "小队 (2/3)",
+        "附近玩家 (0)"
+      ],
+      "specLocation": "ROW-322.spec.mjs:385",
+      "evidence": "screenshot:02-a-party-panel.png"
+    },
+    {
+      "id": "A35",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": [
+        "小队 (2/3)",
+        "附近玩家 (0)"
+      ],
+      "specLocation": "ROW-322.spec.mjs:386",
+      "evidence": "screenshot:03-b-party-panel.png"
+    },
+    {
+      "id": "A36",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-322.spec.mjs:387",
+      "evidence": "screenshot:02-a-party-panel.png"
+    },
+    {
+      "id": "A37",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-322.spec.mjs:388",
+      "evidence": "screenshot:03-b-party-panel.png"
+    },
+    {
+      "id": "A38",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-322.spec.mjs:389",
+      "evidence": "screenshot:02-a-party-panel.png"
+    },
+    {
+      "id": "A39",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-322.spec.mjs:390",
+      "evidence": "screenshot:03-b-party-panel.png"
+    },
+    {
+      "id": "A40",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "match",
+      "value": "leader",
+      "specLocation": "ROW-322.spec.mjs:391",
+      "evidence": "screenshot:02-a-party-panel.png"
+    },
+    {
+      "id": "A41",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "match",
+      "value": "leader",
+      "specLocation": "ROW-322.spec.mjs:392",
+      "evidence": "screenshot:03-b-party-panel.png"
+    },
+    {
+      "id": "A42",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-322.spec.mjs:393",
+      "evidence": "screenshot:02-a-party-panel.png"
+    },
+    {
+      "id": "A43",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-322.spec.mjs:394",
+      "evidence": "screenshot:03-b-party-panel.png"
+    },
+    {
+      "id": "A44",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-322.spec.mjs:395",
+      "evidence": "screenshot:02-a-party-panel.png"
+    },
+    {
+      "id": "A45",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-322.spec.mjs:396",
+      "evidence": "screenshot:03-b-party-panel.png"
+    },
+    {
+      "id": "A46",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-322.spec.mjs:397",
+      "evidence": "screenshot:02-a-party-panel.png"
+    },
+    {
+      "id": "A47",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-322.spec.mjs:398",
+      "evidence": "screenshot:03-b-party-panel.png"
+    },
+    {
+      "id": "A48",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-322.spec.mjs:399",
+      "evidence": "steps"
+    },
+    {
+      "id": "A49",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": [
+        true,
+        false
+      ],
+      "specLocation": "ROW-322.spec.mjs:400",
+      "evidence": "screenshot:02-a-party-panel.png"
+    },
+    {
+      "id": "A50",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": [
+        false,
+        true
+      ],
+      "specLocation": "ROW-322.spec.mjs:401",
+      "evidence": "screenshot:03-b-party-panel.png"
+    },
+    {
+      "id": "A51",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-322.spec.mjs:402",
+      "evidence": "steps"
+    },
+    {
+      "id": "A52",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-322.spec.mjs:403",
+      "evidence": "screenshot:02-a-party-panel.png"
+    },
+    {
+      "id": "A53",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "executed",
+        "executed",
+        "executed"
+      ],
+      "specLocation": "ROW-322.spec.mjs:404",
+      "evidence": "steps"
+    },
+    {
+      "id": "A54",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-322.spec.mjs:405",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A55",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-solo-party-panel.png",
+        "01-b-invite-banner.png",
+        "02-a-party-panel.png",
+        "03-b-party-panel.png",
+        "99-restored.png"
+      ],
+      "specLocation": "ROW-322.spec.mjs:406",
+      "evidence": "steps"
+    },
+    {
+      "id": "A56",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-322.spec.mjs:407",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-solo-party-panel.png",
+      "01-b-invite-banner.png",
+      "02-a-party-panel.png",
+      "03-b-party-panel.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0520/0521/0522，excelRows 521-523）",
+    "game/src/core/data/controls.ts:107 menuAction(\"party\")=KeyP；game/src/ui/panels/party.ts:91-112 sendPartyInvite、:114-127 respondIncomingInvite、:233-277 回调、:279-342 buildPartyProps（tab 小队 (n/3)、showInviteBox、footer）、:345-380 registerPanel(\"party\")",
+    "game/src/ui/panels/partyData.ts:70-87 buildIncomingInvite、:92-140 buildPartySlots（isLeader=Boolean(m.leader && st.partyId)，Leader/PartyMember 图标）、:164-205 buildPartyFooter；game/src/realm-ui/realmParty.ts:19-39 partyLeaveCopy",
+    "game/src/ui-components/web/social/party-modal-view/index.ts:107-117 syncBanner、:176-237 syncPartyContent、:284-341 banner/accept 按钮 DOM；slots.ts:139-199 成员槽 DOM（.rn-pc-pm-slot-id title=完整 id、.rn-pc-pm-id-copy 本人、.rn-pc-pm-slot-icon）；game/src/ui-assets/hud/catalog.ts:29-30 person/leader、:150 spriteGlyphUrl",
+    "game/src/ui-assets/hud/catalog.ts:140-154 hudIconUrl/spriteGlyphUrl（new URL(\"./<name>.svg\", import.meta.url)）、game/src/hudArt/itemArt.ts:97-99 spriteUrl、game/src/ui/panels/partyData.ts:34-43 resolvePartyIcon：部署版 v10053 把 leader.svg/person.svg 内联成 data:image/svg+xml，按 path d 前缀（M3 18.5 / M9.4 3h5.2）归一 iconKind；game/src/ui/panels/partyData.ts:186-206 buildPartyFooter readyLabel=readyOn?取消准备:准备出发",
+    "game/src/ui-components/web/social/party-modal-view/index.ts:219-232,310-329 原因格在输入为空时显示 idPlaceholder（非校验错误）；game/src/ui-shared/pcUiScheme.ts:6,68-93 桌面空存储默认 mobile、game/src/main.ts:219-246 按 scheme 选 presentation，隔离第二账号需 ?pcUi=pc + localStorage 偏好 robrun.pc-ui-scheme=pc 才有 party-modal-view DOM",
+    "game/src/core/openid.ts:1-15（32 位小写十六进制 openid）；game/src/backend/partyHud.ts:257-289 validatePartyInviteInput、:329-338 partyPanelStateOf/buildRealmPartyView；game/src/backend/remote/social.ts:123-231 party()/acceptPartyInvite/inviteToParty/leaveParty",
+    "services/lobby/internal/service/social.go:135-230 PartyInvite/PartyAccept（同 realm/epoch 在线目标、自邀/满员/仅队长校验）、party_route.go:45 validatePartyRoutes（全员须在 map 或 tavern/settlement）；repo/party/memory.go:256-330 leaveLocked（剩<=1 人解散）",
+    "test/flows/g5-dev-g5-12.mjs（ROW-322/323/324 共用；新增 provisionSecondPartyAccount/leavePartyViaApi 仅 ROW-322 使用，readSecondAccountCapability 语义未变）",
+    "说明：执行时由账号池动态选取同 realm/epoch 且无租约的第二真人账号（优先 rn_qa_218/220），在 browser.newContext() 隔离页内 seedGameSession（不写 bundle、不打印凭据）；旧 CSV「6 位玩家 ID」为旧口径，实际为 32 位 openid"
+  ]
+}

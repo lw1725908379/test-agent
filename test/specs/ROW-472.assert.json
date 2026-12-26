@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-472",
+  "spec": "ROW-472.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "对话弹窗保持打开（每次按 E 后仍 open）",
+    "不会叠加打开多个对话窗口（每次可见 dialogue 面板恰好 1 个）",
+    "场景交互未被穿透触发（每次面板仅 dialogue，关闭后再按 E 不重开交互）"
+  ],
+  "skip": [
+    {
+      "when": "preparePrisonStory 失败（剧情重置/进入红名号场景失败）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput !ok、无 tattooist 交互点、走位未到、tattooist 菜单无可选 option 或对话无法打开",
+      "reason": "data-precondition",
+      "kind": "input"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "dialog",
+      "op": "eq",
+      "value": [
+        true,
+        true,
+        true
+      ],
+      "specLocation": "ROW-472.spec.mjs:172",
+      "evidence": "screenshot:04-after-e3.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "panel.ids",
+      "op": "eq",
+      "value": [
+        1,
+        1,
+        1
+      ],
+      "specLocation": "ROW-472.spec.mjs:173",
+      "evidence": "screenshot:04-after-e3.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "panel.ids",
+      "op": "eq",
+      "value": [
+        [
+          "dialogue"
+        ],
+        [
+          "dialogue"
+        ],
+        [
+          "dialogue"
+        ]
+      ],
+      "specLocation": "ROW-472.spec.mjs:174",
+      "evidence": "screenshot:04-after-e3.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "prison",
+      "specLocation": "ROW-472.spec.mjs:175",
+      "evidence": "screenshot:04-after-e3.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-reach.png",
+      "01-dialogue-open.png",
+      "02-after-e1.png",
+      "03-after-e2.png",
+      "04-after-e3.png",
+      "05-closed.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/ui/panels/dialogue.ts:246-269（对话键盘处理：confirm=Space/Enter/interact；settled 后选中答案）",
+    "game/src/core/systems/shop.ts:758-765（tattooist 交互菜单：无服务时仅 speak 选项）",
+    "game/src/ui/panels/dialogue.ts:270-300（registerPanel dialogue：单一面板实例/按 args 保活 stage）",
+    "test/flows/ui-bridge.mjs（readInteraction/actMenu/readDialogueUi 产品交互与可访问性读取）",
+    "test/flows/story.mjs（preparePrisonStory：gm.guide.reset(prison) + direct intro prison）"
+  ]
+}

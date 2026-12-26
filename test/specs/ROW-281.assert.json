@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-281",
+  "spec": "ROW-281.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0486 出售整叠后修改叠数再确认旧报价：背包住宅产物 weedbag_* 整叠报价可见（×n 徽标/整叠金额/主按钮含 ×n 与金额）且整叠出售成功（件数/金额匹配）；再新增一叠并通过背包右键「拆分堆叠」真实修改叠数（UI 未命中同源命令兜底记 via）且总件数守恒；用旧 offer 发 base.sellItem 确认探针后热钱/背包各叠不变（旧报价失效、未误售新叠）且无 confirmDialog；新叠逐个真实 UI 出售件数等于修改后总件数且累计结算匹配",
+    "RN-1127-0487 非本据点居民或突袭封锁期尝试出售（以非本据点居民条件执行；突袭封锁分支 limitation 未触发）：成功进入非自有据点（locId=settlement:<foreign>）；当地销售面板打开且权限阻断提示非空、selling 段不渲染、无可用出售主按钮；base.exchangeTake 出售探针被拒且外据点寄存架/热钱/背包均不变",
+    "证据截图齐全且 >1KB；两行均真实执行（skippedRows=[]）"
+  ],
+  "notes": [
+    "源码证据（redname @ e33eb722bb 只读）：整叠出售 baseSales.ts:43,190-201（PRODUCE=/^(weedbag|crystal|powder)_/；inv:<slot>；badge ×n；金额=saleItemPrice=round(sell×1.1×n)；base.sellItem offer{settlement,slot,id,count:n,revision:produceSaleRevision}）→ settlementMarket.ts:31-42 sellBaseItem（revision===produceSaleRevision、stack.id/stack.n===count、isSaleProduce/^weedbag_/、整叠扣除、collectGeneratedCash、markProduceSold(revision+1)、saveSettlementAssets）；无 confirmDialog（旧『尝试用旧报价确认』以同源产品命令探针等价，硬断言看权威热钱/背包）。",
+    "修改叠数：ui/panels/inventory.ts:243-339（背包右键菜单『拆分堆叠』→ itemAmount 弹窗 `.rn-pc-amount-dialog-view`/`.rn-pc-amount-input`/确认『拆出 N 件』）→ core/systems/boxCommands.ts:239-254 player.splitBagStack（sameStack 校验原叠后拆出）；UI 未命中用同源命令兜底并记 via。",
+    "权限边界：settlementMarket.ts:85-93 exchangeBlock（出售/存入需 world.settlements[...plots].some(p=>p.id===myPlotId(g))，否则『只有本据点居民可出售』；ownBase.raidLockUntilH>clockH→『突袭封锁期间无法使用商人』）；baseSales.ts:204,333-334 + base-sales-view:116,168（blockText `.rn-pc-base-sales-block`；block 时 selling 段不渲染、shelf tile primary 为空）；exchangeTake/base.sellItem 命令先经 exchangeBlock。",
+    "突袭封锁分支 limitation：GM raid（backend/remote/gm.ts:258 → admin economy.gm.estate TRIGGER_RAID → gm/economy.go:236-346 现场 SIM_COMMAND_KIND_TRIGGER_RAID 刷 raider 攻基地 或 离线结算；estate_actions.go:473-540 现场先锁 5 分钟、破防延长 1 小时并可能洗劫仓内物品）在共享账号队列下触发会污染后续用例与持久基地，未执行；CSV 条件为『非本据点居民或突袭封锁期』，同一 exchangeBlock 检查已由非本据点居民分支覆盖，不伪造状态。",
+    "若实测旧 offer 被错误接受并出售新叠/误卖、或外据点非居民出售未被拒、或客户端 produceSaleRevision 镜像不同步导致新叠 UI 出售被拒，保留失败截图与权威读回证据（product-bug/needs-human 候选），不改断言。"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(motel)/进入自有聚落失败、无法进入任一非自有据点（scene：场景/站位）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败、销售面板/tile/主按钮未命中、背包拆分 UI 与同源命令兜底均失败（input：菜单/按钮/option）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "自有地块/住宅无法准备（GM rent1 租地未同步）、GM 物品/货物未落袋、无可形成叠的产成品、拆分前置不满足（state：一次性前置/租地）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-281.spec.mjs:465",
+      "evidence": "screenshot:01-stack-sold.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-281.spec.mjs:466",
+      "evidence": "screenshot:00-stack-quote-before-sale.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-281.spec.mjs:467",
+      "evidence": "screenshot:00-stack-quote-before-sale.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-281.spec.mjs:468",
+      "evidence": "screenshot:00-stack-quote-before-sale.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-281.spec.mjs:469",
+      "evidence": "screenshot:00-stack-quote-before-sale.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 1,
+      "specLocation": "ROW-281.spec.mjs:470",
+      "evidence": "screenshot:00-stack-quote-before-sale.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-281.spec.mjs:471",
+      "evidence": "screenshot:01-stack-sold.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-281.spec.mjs:472",
+      "evidence": "screenshot:01-stack-sold.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-281.spec.mjs:473",
+      "evidence": "screenshot:02-after-stack-modified.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-281.spec.mjs:474",
+      "evidence": "screenshot:02-after-stack-modified.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-281.spec.mjs:475",
+      "evidence": "screenshot:02-after-stack-modified.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-281.spec.mjs:476",
+      "evidence": "screenshot:03-stale-quote-after.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-281.spec.mjs:477",
+      "evidence": "screenshot:03-stale-quote-after.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-281.spec.mjs:478",
+      "evidence": "screenshot:04-fresh-stack-sold.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-281.spec.mjs:479",
+      "evidence": "screenshot:04-fresh-stack-sold.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-281.spec.mjs:480",
+      "evidence": "screenshot:04-fresh-stack-sold.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-281.spec.mjs:481",
+      "evidence": "screenshot:00-stack-quote-before-sale.png,01-stack-sold.png,02-after-stack-modified.png,03-stale-quote-after.png,04-fresh-stack-sold.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-281.spec.mjs:483",
+      "evidence": "screenshot:05-foreign-panel-blocked.png"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-281.spec.mjs:484",
+      "evidence": "screenshot:05-foreign-panel-blocked.png"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-281.spec.mjs:485",
+      "evidence": "screenshot:05-foreign-panel-blocked.png"
+    },
+    {
+      "id": "A21",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-281.spec.mjs:486",
+      "evidence": "screenshot:05-foreign-panel-blocked.png"
+    },
+    {
+      "id": "A22",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-281.spec.mjs:487",
+      "evidence": "screenshot:05-foreign-panel-blocked.png"
+    },
+    {
+      "id": "A23",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-281.spec.mjs:488",
+      "evidence": "screenshot:06-foreign-sell-attempt-after.png"
+    },
+    {
+      "id": "A24",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-281.spec.mjs:489",
+      "evidence": "screenshot:05-foreign-panel-blocked.png,06-foreign-sell-attempt-after.png"
+    },
+    {
+      "id": "A25",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-281.spec.mjs:490",
+      "evidence": "screenshots:00-stack-quote-before-sale.png,01-stack-sold.png,02-after-stack-modified.png,03-stale-quote-after.png,04-fresh-stack-sold.png,05-foreign-panel-blocked.png,06-foreign-sell-attempt-after.png,99-restored.png"
+    },
+    {
+      "id": "A26",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-281.spec.mjs:491",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-stack-quote-before-sale.png",
+      "01-stack-sold.png",
+      "02-after-stack-modified.png",
+      "03-stale-quote-after.png",
+      "04-fresh-stack-sold.png",
+      "05-foreign-panel-blocked.png",
+      "06-foreign-sell-attempt-after.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/ui/panels/baseSales.ts:43,190-201,204,320-363（PRODUCE=/^(weedbag|crystal|powder)_/；inv:<slot> 整叠报价/出售；blockReason；block 时 selling 段不渲染/shelf primary 为空）",
+    "game/src/core/systems/base/settlementMarket.ts:24-53,85-98（sellBaseItem revision/stack.id+count/isSaleProduce/整叠扣除/入账/markProduceSold；exchangeBlock 居民/突袭封锁/只有本据点居民可出售/突袭封锁期间无法使用商人）",
+    "game/src/ui/panels/inventory.ts:243-339（背包右键菜单『拆分堆叠』→ itemAmount 弹窗/拆出 N 件）& game/src/core/systems/boxCommands.ts:239-254（player.splitBagStack sameStack 校验）",
+    "game/src/ui-components/web/inventory/amount-dialog-view/index.ts & forms/amount-slider/index.ts（.rn-pc-amount-dialog-view/.rn-pc-amount-input/.rn-pc-ad-actions 确认按钮）",
+    "game/src/ui-components/web/base/base-sales-view/index.ts:35-41,116,168 & station-board/index.ts:340-352（.rn-pc-base-sales-block/.rn-pc-station-block 阻断提示）",
+    "game/src/backend/remote/gm.ts:258 & redname-server/services/economy/internal/service/gm/{economy.go:236-346,estate_actions.go:473-540}（GM raid 触发 raider/离线洗劫 + raid_until 5min–1h，本轮 selection 未触发，limitation）",
+    "shared/dictionaries/items-weapons.json（weedbag_common/epic/legendary sell 4000/6000/8000 stack 10）；soft_crystal_1 price 10000；test/flows/g3-dev-g3-01.mjs#enterOwnSettlement（travel.go 产品路径）"
+  ]
+}

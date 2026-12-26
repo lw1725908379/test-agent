@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-280",
+  "spec": "ROW-280.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0460 单测寄存上限为100时出售一件：GM 分块补足寄存架 soft_crystal_1 达实测容量 100/100（面板 stats cap=100/100）；选中报价可见（×n/单价 $11,000/主按钮含金额）；单击出售 1 件后寄存架总数 99、该 id -1、热钱 +11000（round(10000×1.1)）、其余货物不变、无 confirmDialog",
+    "RN-1127-0461 达到寄存上限后观察后续存入：搬出 1 件制造手持货并补仓回到 100/100 且手持仍在；面板记录满仓「存入」主按钮状态/禁用原因或点击/探针回执/toast（不预设固定文案）；存入尝试后寄存架仍 100（未超容/未减少）、手持仍在、背包与热钱不变、寄存+手持守恒 101",
+    "证据截图齐全且 >1KB；两行均真实执行（skippedRows=[]）"
+  ],
+  "notes": [
+    "源码证据（redname @ e33eb722bb 只读）：EXCHANGE_CAPACITY=100（settlementMarket.ts:8）；storeExchangeCargo 按 stock.length 截断到 100 并返回实际入账数（:103-112）；销售面板 stats cap=`${stock.length}/${EXCHANGE_CAPACITY}`（baseSales.ts:288-292）；满仓 hold 主按钮「存入」reason=tr('寄存已满') 并禁用（baseSales.ts:106,130-140；station-panel-shell/index.ts:130-136；disabled-action-field `.rn-pc-disabled-action-reason`）。",
+    "寄存架出售单击直售 1 件（baseSales.ts:155-178 → base.exchangeTake{sell:true} → exchange.ts:139-146 removeExchangeCargo + collectGeneratedCash(saleCargoPrice=round(price×1.1))）；soft_crystal_1 price=10000 → 11000。",
+    "存入：base.exchangePut{settlement}（exchange.ts:105-113：exchangeBlock → ch.cargo → storeExchangeCargo 返回 0 时返回『货仓已满』）。GM camp1 count 1–99（gmSupplies.ts:147-152），depot=当前据点，line.given=实际入账；fillExchangeToTarget 每次按剩余容量≤99分块请求避免 pending missing。",
+    "若实测寄存架超过 100、满仓存入被放行导致手持入架/复制/丢失或不守恒，保留失败截图与权威读回证据（product-bug/needs-human 候选），不改断言。"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(motel)/进入自有聚落失败（scene：场景/站位）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败、销售面板/tile/主按钮/搬出/存入 UI 未命中（input：菜单/按钮/option）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "自有地块/住宅无法准备（GM rent1 租地未同步）、GM 填仓未达 100、搬出失败、补仓未回到 100、未形成满仓+手持前置（state：一次性前置/租地）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-280.spec.mjs:374",
+      "evidence": "screenshot:00-cap100-selected.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 100,
+      "specLocation": "ROW-280.spec.mjs:375",
+      "evidence": "screenshot:00-cap100-selected.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 100,
+      "specLocation": "ROW-280.spec.mjs:376",
+      "evidence": "screenshot:00-cap100-selected.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-280.spec.mjs:377",
+      "evidence": "screenshot:00-cap100-selected.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-280.spec.mjs:378",
+      "evidence": "screenshot:00-cap100-selected.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-280.spec.mjs:379",
+      "evidence": "screenshot:00-cap100-selected.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-280.spec.mjs:380",
+      "evidence": "screenshot:01-cap-sold-one.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 99,
+      "specLocation": "ROW-280.spec.mjs:381",
+      "evidence": "screenshot:01-cap-sold-one.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": -1,
+      "specLocation": "ROW-280.spec.mjs:382",
+      "evidence": "screenshot:01-cap-sold-one.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 11000,
+      "specLocation": "ROW-280.spec.mjs:383",
+      "evidence": "screenshot:01-cap-sold-one.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-280.spec.mjs:384",
+      "evidence": "screenshot:01-cap-sold-one.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-280.spec.mjs:385",
+      "evidence": "screenshot:00-cap100-selected.png,01-cap-sold-one.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-280.spec.mjs:386",
+      "evidence": "screenshot:00-cap100-selected.png,01-cap-sold-one.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-280.spec.mjs:388",
+      "evidence": "screenshot:02-cap-full-deposit-attempt.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-280.spec.mjs:389",
+      "evidence": "screenshot:02-cap-full-deposit-attempt.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 100,
+      "specLocation": "ROW-280.spec.mjs:390",
+      "evidence": "screenshot:02-cap-full-deposit-attempt.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "soft_crystal_1",
+      "specLocation": "ROW-280.spec.mjs:391",
+      "evidence": "screenshot:02-cap-full-deposit-attempt.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-280.spec.mjs:392",
+      "evidence": "screenshot:02-cap-full-deposit-attempt.png"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-280.spec.mjs:393",
+      "evidence": "screenshot:02-cap-full-deposit-attempt.png,03-after-deposit-attempt.png"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 100,
+      "specLocation": "ROW-280.spec.mjs:394",
+      "evidence": "screenshot:03-after-deposit-attempt.png"
+    },
+    {
+      "id": "A21",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "soft_crystal_1",
+      "specLocation": "ROW-280.spec.mjs:395",
+      "evidence": "screenshot:03-after-deposit-attempt.png"
+    },
+    {
+      "id": "A22",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-280.spec.mjs:396",
+      "evidence": "screenshot:03-after-deposit-attempt.png"
+    },
+    {
+      "id": "A23",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-280.spec.mjs:397",
+      "evidence": "screenshot:02-cap-full-deposit-attempt.png,03-after-deposit-attempt.png"
+    },
+    {
+      "id": "A24",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-280.spec.mjs:398",
+      "evidence": "screenshot:03-after-deposit-attempt.png"
+    },
+    {
+      "id": "A25",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-280.spec.mjs:399",
+      "evidence": "screenshot:02-cap-full-deposit-attempt.png,03-after-deposit-attempt.png"
+    },
+    {
+      "id": "A26",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-280.spec.mjs:400",
+      "evidence": "screenshots:00-cap100-selected.png,01-cap-sold-one.png,02-cap-full-deposit-attempt.png,03-after-deposit-attempt.png,99-restored.png"
+    },
+    {
+      "id": "A27",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-280.spec.mjs:401",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-cap100-selected.png",
+      "01-cap-sold-one.png",
+      "02-cap-full-deposit-attempt.png",
+      "03-after-deposit-attempt.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/systems/base/settlementMarket.ts:8,20-53,76-112（EXCHANGE_CAPACITY=100；storeExchangeCargo 截断并返回实际入账；saleCargoPrice=round(price×1.1)；removeExchangeCargo）",
+    "game/src/core/systems/base/exchange.ts:105-146（base.exchangePut『货仓已满』；base.exchangeTake 搬出/出售；exchangeRevision）",
+    "game/src/ui/panels/baseSales.ts:106,130-140,155-178,288-303（full=stock.length>=100；hold 主按钮 reason『寄存已满』；stock 单击直售；stats cap `${n}/100`）",
+    "game/src/ui-components/web/base/station-board/index.ts:240-308（stats/tile/empty DOM）& station-panel-shell/index.ts:130-136,163-173（reason→disabled）& actions/disabled-action-field/index.ts:88-115（.rn-pc-disabled-action-reason）",
+    "game/src/core/systems/gmSupplies.ts:95-180（camp1 货物落当前据点寄存架，count 1–99，line.given=实际入账）& room.ts:6176-6214",
+    "shared/dictionaries/items-weapons.json（soft_crystal_1 price 10000 → 居民售价 11000）"
+  ]
+}

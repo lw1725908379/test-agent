@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-256",
+  "spec": "ROW-256.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "SHOT_PANEL_DAMAGE 关闭时前灯两发不改变部件掩码（不得把脱落写成通过）",
+    "记录碎件实际：开关关闭无脱落碎件",
+    "车门两发后掩码仍不变",
+    "证据截图完整且每张大于 1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "vehicle.hp",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-256.spec.mjs:149",
+      "evidence": "screenshot:337-after.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "vehicle.hp",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-256.spec.mjs:153",
+      "evidence": "screenshot:337-after.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "overlay",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-256.spec.mjs:151",
+      "evidence": "screenshot:338-after.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "vehicle.hp",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-256.spec.mjs:152",
+      "evidence": "screenshot:339-after.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-256.spec.mjs:149",
+      "evidence": "screenshot:z-cleanup.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "337-after.png",
+      "338-after.png",
+      "339-after.png",
+      "z-cleanup.png"
+    ],
+    "logs": []
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "test/flows/g2-dev-g2-06.mjs",
+    "D:\\codes\\redname\\game\\src\\core\\world\\vehiclePanels.ts"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

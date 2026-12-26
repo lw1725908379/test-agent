@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-219",
+  "spec": "ROW-219.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0270：罚没箱非空（salaryValue>0）且普通游客在前台时，「开始执勤」选项被 blocked 且原因含「执勤奖励」（请先领完执勤奖励）；真实选择被产品拒绝、不打开 policeEquip/policeDuty 面板，身份/装备/背包/薪资保持基线不变",
+    "RN-1127-0271：产品领薪清空罚没箱后，前台开始执勤→确认免费巡警 patrol 落地 identity=police/shift.preset=patrol，装备/补给与 PATROL_STAGES[stage] 一致；执勤中按 Tab 出现「个人物品取用受限」提示、背包面板不驻留且仍执勤；警站补给点真实「补充补给」动作完成、备弹缺口补回且出现补满提示；结束执勤先取消→仍执勤装备未变，再确认→下班恢复私人装备/背包（配发收回、私人标记保留、mask=null）且下班后 Tab 背包可见",
+    "证据截图完整且 >1KB：00-chest-blocked-menu.png、01-chest-blocked-after.png、02-ready.png、03-equip-join.png、04-tab-restricted.png、05-refill-before.png、06-refill-after.png、07-end-confirm.png、08-after-cancel.png、09-after-confirm.png、10-restored-bag.png"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(roam) 失败/无法进入 roam 城市场景（场景/剧情初始化失败）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败；preparePoliceDeskMenu 前台世界菜单/站位未就绪；GM 标记重进后前台未恢复；入职面板/点击失败；警站补给点站位或菜单未就绪；回前台准备结束执勤失败（input：焦点/菜单/站位）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "初始身份非普通游客；初始罚没箱为空且合法收入构造失败；GM 私人标记发放失败；罚没箱产品领薪清空失败；加入巡警未落库（identity/shift 不满足）；GM 移除备弹制造缺口失败；skipEndDuty=true 无确认框",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-219.spec.mjs:523",
+      "evidence": "screenshot:00-chest-blocked-menu.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-219.spec.mjs:524",
+      "evidence": "screenshot:01-chest-blocked-after.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-219.spec.mjs:525",
+      "evidence": "screenshot:01-chest-blocked-after.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-219.spec.mjs:526",
+      "evidence": "screenshot:01-chest-blocked-after.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-219.spec.mjs:535",
+      "evidence": "screenshot:03-equip-join.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-219.spec.mjs:536",
+      "evidence": "screenshot:03-equip-join.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-219.spec.mjs:537",
+      "evidence": "screenshot:04-tab-restricted.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-219.spec.mjs:538",
+      "evidence": "screenshot:04-tab-restricted.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-219.spec.mjs:539",
+      "evidence": "screenshot:06-refill-after.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-219.spec.mjs:540",
+      "evidence": "screenshot:06-refill-after.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-219.spec.mjs:541",
+      "evidence": "screenshot:06-refill-after.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-219.spec.mjs:542",
+      "evidence": "screenshot:07-end-confirm.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-219.spec.mjs:543",
+      "evidence": "screenshot:08-after-cancel.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-219.spec.mjs:544",
+      "evidence": "screenshot:09-after-confirm.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-219.spec.mjs:545",
+      "evidence": "screenshot:10-restored-bag.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-219.spec.mjs:546",
+      "evidence": "screenshot:10-restored-bag.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-219.spec.mjs:547",
+      "evidence": "screenshot:10-restored-bag.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-219.spec.mjs:558",
+      "evidence": "steps"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-chest-blocked-menu.png",
+        "01-chest-blocked-after.png",
+        "02-ready.png",
+        "03-equip-join.png",
+        "04-tab-restricted.png",
+        "05-refill-before.png",
+        "06-refill-after.png",
+        "07-end-confirm.png",
+        "08-after-cancel.png",
+        "09-after-confirm.png",
+        "10-restored-bag.png"
+      ],
+      "specLocation": "ROW-219.spec.mjs:559",
+      "evidence": "screenshot:10-restored-bag.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-chest-blocked-menu.png",
+      "01-chest-blocked-after.png",
+      "02-ready.png",
+      "03-equip-join.png",
+      "04-tab-restricted.png",
+      "05-refill-before.png",
+      "06-refill-after.png",
+      "07-end-confirm.png",
+      "08-after-cancel.png",
+      "09-after-confirm.png",
+      "10-restored-bag.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/core/data/police.ts:218-249,291-340,370-420（CHEST_NOT_EMPTY_TEXT=请先领完执勤奖励、DESK_ROWS、PATROL_STAGES、POLICE_REFILL.sec、PRESETS）",
+    "D:/codes/redname/core/systems/police/index.ts:248-258,294-350,420-520,618-742,2525-2635,2773-2830（roleChangeBlock/joinPoliceBlock、endShift/restore、claimSalary、selectPreset、deskOptions、registerInteraction police_refill/补充补给 7s、joinPolice）",
+    "D:/codes/redname/core/world/location.ts:3565-3570（blocked 选项返回原因不执行 done）",
+    "D:/codes/redname/core/systems/playerBagAccess.ts:33-56; ui/panels/inventory.ts:682-693; render/input.ts:984-988; core/data/notices.ts:50-52（NOTICE.bagRestricted 个人物品取用受限；render toast+close 不驻留；Tab→toggleInventory）",
+    "D:/codes/redname/core/systems/police/loadout.ts:12-96,139-168; police/patrolCars.ts:10-20; police/salary.ts:4-28（refillAmmo 补回 kit 配发量、refillTrunkBlock、settlePoliceSalary）",
+    "D:/codes/redname/ui/panels/policeDesk.ts:55-125; core/systems/guide.ts:347-350（policeDuty 确认框 stats/copy、cancel=close、confirm=police.endShift、endDutyNeedsConfirm）",
+    "test/flows/b04-dev-b04-01.mjs（readPoliceState/readDutyDialog/joinPoliceViaDesk/expectedLoadout/equipMatchesGear/kitDiff/privateBaselineOf/cleanupPoliceDuty）",
+    "test/flows/b04-dev-b04-03.mjs（createSalaryChestWithShift/verifyOffDutyBagRestored）",
+    "test/flows/b04-dev-b04-04.mjs（verifyBlockedJoinWithChest/tabRestrictedOnDuty/refillAtStationAndReadback/endDutyCancelConfirmAndVerifyRestore/closeRowPanels）"
+  ]
+}

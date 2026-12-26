@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-047",
+  "spec": "ROW-047.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-047/case.json",
+  "expectedSource": "expected+successCriteria（+ 负向/不变量）",
+  "expected": [
+    "出现可按 E 的交互提示",
+    "提示指向面前的莱尼（最近交互物 id=lenny，距离≤2.5m）",
+    "当前地图全部人物可枚举且可近身交互（不对话）"
+  ],
+  "skip": [
+    {
+      "when": "地图加载中/pending（场景/地图未就绪）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "当前不在目标场景（场景/地图：locId 不匹配）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "场景里找不到交互物（loc.inter 缺失）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "站位解析失败（场景/站位 resolveStand reason=...）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "遮挡未清（environment：layout-overlay / 面板栈）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "读不到提示状态（场景/页面导航中）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "当前地图无可识别人物（场景/地图未就绪，或需更新 npc-classify 白名单）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "过滤后无可扫描人物（场景/站位：ONLY/SHARD/LIMIT）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "环境初始化失败（场景/地图：initTestEnv 未通过）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    }
+  ],
+  "debug": {
+    "skipAlreadyComplete": false,
+    "assertions": [
+      {
+        "id": "D1",
+        "oracle": "npc.prompt",
+        "kind": "hard"
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "npc.facing",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-047.spec.mjs:268",
+      "evidence": "steps"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "npc.oracleValid",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-047.spec.mjs:269",
+      "evidence": "steps"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "npc.inReach",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-047.spec.mjs:270",
+      "evidence": "steps"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "npc.env",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-047.spec.mjs:271",
+      "evidence": "steps"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "npc.distRadiusMargin",
+      "op": "gte",
+      "value": 0,
+      "specLocation": "ROW-047.spec.mjs:272",
+      "evidence": "steps"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "npc.distCaseMargin",
+      "op": "gte",
+      "value": 0,
+      "specLocation": "ROW-047.spec.mjs:273",
+      "evidence": "steps"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "npc.prompt",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-047.spec.mjs:274",
+      "evidence": "screenshot:prompt.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "npc.titleMatchesTarget",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-047.spec.mjs:275",
+      "evidence": "screenshot:prompt.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "npc.promptCount",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-047.spec.mjs:276",
+      "evidence": "steps"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "npc.actionCount",
+      "op": "gte",
+      "value": 1,
+      "specLocation": "ROW-047.spec.mjs:277",
+      "evidence": "steps"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "npc.action",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-047.spec.mjs:278",
+      "evidence": "steps"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "npc.promptGoneBlocked",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-047.spec.mjs:279",
+      "evidence": "steps"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "npc.total",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-047.spec.mjs:400",
+      "evidence": "npc-summary"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "npc.reachable",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-047.spec.mjs:407",
+      "evidence": "npc-summary"
+    }
+  ],
+  "stateFields": [
+    "locId",
+    "pos",
+    "panels",
+    "pausePanels",
+    "quest",
+    "guideDone",
+    "vehicles",
+    "inCar"
+  ],
+  "evidence": {
+    "attach": "steps + npc-summary",
+    "screenshots": [
+      "00-env.png",
+      "prompt.png",
+      "prompt-blocked.png",
+      "prompt-away.png"
+    ],
+    "logs": []
+  },
+  "oracleSources": [
+    "case-packs/red_name_rows-047/case.json",
+    "case-packs/red_name_rows-047/points/ROW-047/verifier.md",
+    "tools/recorder/lumine2/npc-manifest-lib.mjs",
+    "packages/precise-interact/index.mjs",
+    "test/flows/stand.mjs",
+    "test/flows/guard.mjs"
+  ]
+}

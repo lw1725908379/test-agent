@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-096",
+  "spec": "ROW-096.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-096/case.json",
+  "expected": [
+    "过程中出现戴面具读条（文案「正在戴上面具」/ 引导语「撤离前无法恢复普通游客」只做软校验，不计失败）",
+    "完成后 action=null 且读条不再显示",
+    "masked=true",
+    "动作期间 identity 保持 civilian（身份只在完成时切换）"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "info",
+      "oracle": "hud.action",
+      "op": "match",
+      "value": "正在戴上面具",
+      "specLocation": "ROW-096.spec.mjs:262",
+      "evidence": "文案软校验（info，不判失败）：读条 `.rn-pc-action-bar-text`（PC）/ `.hud-action`（Mobile）；匹配 /正在戴上面具|装备中/ 容忍 2026-12-08 文案变更（commit 924a917fa0）"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "action.gone",
+      "op": "eq",
+      "value": null,
+      "specLocation": "ROW-096.spec.mjs:247",
+      "evidence": "完成后 ch.action=null（player.ts:744-762 的动作结束即清空）"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "hud.action",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-096.spec.mjs:253",
+      "evidence": "读条不再显示：PC `.rn-pc-action-progress-bar`（hidden/is-bar-hidden）+ `.rn-pc-action-bar-text`，Mobile `.hud-action.on`（hudStatus.ts:428-443）；隐藏元素残留文案不算可见提示，故以读条隐藏 + action=null 判定「不再显示」"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "masked",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-096.spec.mjs:254",
+      "evidence": "ch.masked（location.ts:3202）"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "info",
+      "oracle": "hud.action",
+      "op": "match",
+      "value": "撤离前无法恢复普通游客",
+      "specLocation": "ROW-096.spec.mjs:263",
+      "evidence": "引导语软校验（info，不判失败）：`.rn-pc-action-bar-hint`（PC）/ 读条整块文本（Mobile）；源码 hudStatus.ts:429 maskHint"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "identity",
+      "op": "eq",
+      "value": "civilian",
+      "specLocation": "ROW-096.spec.mjs:256",
+      "evidence": "动作期间 g.p.identity：身份只在 maskUp done（putOnMask）时切 criminal，用例核心判据"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "hud.action",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-096.spec.mjs:258",
+      "evidence": "动作期间读条可见（readMaskState.hudAction.on）：防止 UI 选择器失配时 A3 的「读条隐藏」空过"
+    }
+  ],
+  "skip": [
+    {
+      "kind": "scene",
+      "when": "环境初始化失败（剧情/场景/travel 无法建立）"
+    },
+    {
+      "kind": "scene",
+      "when": "当前不在目标场景（locId=roam，迈阿密）"
+    },
+    {
+      "kind": "state",
+      "when": "identity 复位普通游客失败 / 起始 identity 非 civilian"
+    },
+    {
+      "kind": "input",
+      "when": "开阔点/站位未命中（open-spot/tpToPoint）"
+    },
+    {
+      "kind": "input",
+      "when": "按 T 未进入 maskUp 动作（overlay/输入门禁）"
+    },
+    {
+      "kind": "input",
+      "when": "maskUp 未在超时内结束（overlay/输入门禁）"
+    }
+  ],
+  "oracleSources": [
+    "game/src/ui/hudStatus.ts:428-443",
+    "game/src/core/systems/player.ts:744-762",
+    "game/src/core/world/location.ts:3202",
+    "game/src/ui-components/web/hud/action-progress-bar/index.ts",
+    "test/flows/mask.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-096-summary + result.json",
+    "screenshots": [
+      "00-env.png",
+      "096-maskup.png",
+      "096-done.png"
+    ],
+    "logs": []
+  }
+}

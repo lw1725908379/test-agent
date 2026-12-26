@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-139",
+  "spec": "ROW-139.spec.mjs",
+  "caseSource": "case-packs/red_name_RN-1127-0130-0136/plan.md",
+  "expected": [
+    "目标楼外圈出现此前在圈外、非基线的新警员",
+    "同一警员在外圈内至少 2 个采样",
+    "同一警员在外圈活动达到 active",
+    "观察窗口完整无断档"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "security.officerArrival",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-139.spec.mjs:59",
+      "evidence": "firstActivityOfficer 返回此前在圈外、非基线的新进警员"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "security.officerInZoneSamples",
+      "op": "gte",
+      "value": 2,
+      "specLocation": "ROW-139.spec.mjs:60",
+      "evidence": "同一警员在 rootZone 外圈内至少被采样 2 次"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "security.officerActivity",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-139.spec.mjs:61",
+      "evidence": "活动阈值 inactive/active 判定为 active（外圈位移/动作达到阈值）"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "security.observerComplete",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-139.spec.mjs:62",
+      "evidence": "观察窗口最大采样间隔不超过 maxGapMs"
+    }
+  ],
+  "skip": [
+    {
+      "kind": "scene",
+      "when": "initTestEnv(roam) 失败或 ensureScene 当前 locId !== roam"
+    },
+    {
+      "kind": "state",
+      "when": "没有启用电箱+同店摄像头+新鲜容器的商店候选，或目标组未出现自然报警"
+    },
+    {
+      "kind": "input",
+      "when": "摄像头覆盖站位未就绪（stand/站位校验失败）"
+    },
+    {
+      "kind": "oracle",
+      "when": "observer 不可用或 alarmSources/officer 快照 oracle-invalid"
+    }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/city/security.ts",
+    "game/src/core/systems/city/ai.ts",
+    "test/flows/security-case.mjs",
+    "test/flows/security-observe.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-139-summary + result.json",
+    "screenshots": [
+      "ROW-139-officer-perimeter-start.png",
+      "ROW-139-officer-perimeter-activity.png",
+      "ROW-139-cleanup.png"
+    ],
+    "logs": [
+      "[chain]"
+    ]
+  }
+}

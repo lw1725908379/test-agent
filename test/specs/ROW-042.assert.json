@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-042",
+  "spec": "ROW-042.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-042/case.json",
+  "expectedSource": "expected+successCriteria",
+  "expected": [
+    "移动速度明显快于步行",
+    "松开 Shift 后回落为步行"
+  ],
+  "skip": [
+    {
+      "when": "地图加载中/pending（场景/地图未就绪）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "找不到开阔地点（场景/站位 open-spot 未命中）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "起点 TP 失败（场景/起点归一 tpToPoint reason=...）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "遮挡未清（environment：layout-overlay / 世界菜单 / 面板栈）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "ensureInput !ok（输入被阻塞）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "输入未激活（environment：焦点/输入链路无响应）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "姿态归一失败（environment：焦点/输入链路无响应，仍为蹲姿）",
+      "reason": "data-precondition",
+      "kind": "input"
+    }
+  ],
+  "debug": {
+    "skipAlreadyComplete": false,
+    "assertions": [
+      {
+        "id": "D1",
+        "oracle": "action.sprint.ratio",
+        "kind": "hard"
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "action.sprint.walkSpeed",
+      "op": "gt",
+      "value": 0.5,
+      "specLocation": "ROW-042.spec.mjs:216",
+      "evidence": "steps"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "action.sprint.sprinting",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-042.spec.mjs:217",
+      "evidence": "screenshot:sprint-after.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "action.sprint.ratio",
+      "op": "gt",
+      "value": 1.25,
+      "specLocation": "ROW-042.spec.mjs:218",
+      "evidence": "steps"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "action.sprint.releasedSprinting",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-042.spec.mjs:219",
+      "evidence": "screenshot:release-after.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "action.sprint.releaseRatio",
+      "op": "gt",
+      "value": 1.15,
+      "specLocation": "ROW-042.spec.mjs:220",
+      "evidence": "steps"
+    }
+  ],
+  "stateFields": [
+    "locId",
+    "pos",
+    "panels",
+    "pausePanels",
+    "quest",
+    "guideDone",
+    "vehicles",
+    "inCar"
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "sprint-before.png",
+      "sprint-after.png",
+      "release-before.png",
+      "release-after.png"
+    ],
+    "logs": []
+  },
+  "oracleSources": [
+    "case-packs/red_name_rows-042/case.json",
+    "case-packs/red_name_rows-042/points/ROW-042/verifier.md",
+    "case-packs/red_name_rows-042/points/ROW-042/success.md",
+    "tools/recorder/lumine2/input-checks.mjs",
+    "test/flows/action-prep.mjs",
+    "test/flows/input.mjs",
+    "test/flows/guard.mjs"
+  ]
+}

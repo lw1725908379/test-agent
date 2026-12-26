@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-222",
+  "spec": "ROW-222.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0275：玩家执勤巡警对已投降 AI 劫匪（camper）真实选「逮捕」上铐（2.5s）→拒绝/关闭行贿面板→在被铐目标菜单选「送监」→「正在收监」jail 读条（method=jail/dur 7s）完成→目标从场景消失、拘捕奖励入账（shift.arrests+1 且 shift.earnings 增加）",
+    "RN-1127-0276：玩家红名被 AI 巡警上铐（arrest 逮捕令）→ AI 巡警按 AI_JAIL_DELAY(20s) 自动送监（jail 读条）→被捕失败屏出现（title 被捕！/desc 背包物品已没收、已装备物品保留）→真实点击重生→加载完成落点=旅馆 motel 且角色存活、cuffed/surrendered 清除、不出现监狱船 intake 面板（旧 CSV 监狱船/入场说明按源码记 legacyCsvDiff）",
+    "RN-1127-0277：送监后现金与物品按源码处置：主背包物品与现金被没收（GM 标记 painkiller 清零、现金清零、未新增物品、保留项位置无错位）、装备 5 槽保留；旅馆「被捕结算回执」显示「没收热钱 $X / 没收背包物资 N」且 lostCash/lostItems 与送监前快照对账一致，回执可关闭",
+    "证据截图完整且 >1KB：00-cuffed-target.png、01-jailing-action.png、02-target-gone.png、03-before-arrest.png、04-cuffed-arrest-panel.png、05-arrest-downed.png、06-arrived-motel.png、07-arrest-receipt.png、08-receipt-dismissed.png"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(roam) 失败/无法进入 roam 城市场景（场景/剧情初始化失败）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败；世界交互站位/菜单未就绪；面板/重生按钮点击失败（input：焦点/菜单/站位）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "初始身份非普通游客/被铐/已投降/拘留中；锁血守卫未就绪；GM 身份切换/刷警/刷敌失败；目标未按喊话投降；上铐未落库/送监菜单缺失；GM 标记物品发放未落袋；AI 送监/被捕屏未出现（state：identity/menu/送监链前置不足）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-222.spec.mjs:523",
+      "evidence": "screenshot:02-target-gone.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-222.spec.mjs:527",
+      "evidence": "screenshot:06-arrived-motel.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-222.spec.mjs:529",
+      "evidence": "screenshot:06-arrived-motel.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-222.spec.mjs:533",
+      "evidence": "screenshot:05-arrest-downed.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-222.spec.mjs:535",
+      "evidence": "screenshot:07-arrest-receipt.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-222.spec.mjs:537",
+      "evidence": "screenshot:07-arrest-receipt.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-222.spec.mjs:548",
+      "evidence": "steps"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-cuffed-target.png",
+        "01-jailing-action.png",
+        "02-target-gone.png",
+        "03-before-arrest.png",
+        "04-cuffed-arrest-panel.png",
+        "05-arrest-downed.png",
+        "06-arrived-motel.png",
+        "07-arrest-receipt.png",
+        "08-receipt-dismissed.png"
+      ],
+      "specLocation": "ROW-222.spec.mjs:549",
+      "evidence": "screenshot:08-receipt-dismissed.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-cuffed-target.png",
+      "01-jailing-action.png",
+      "02-target-gone.png",
+      "03-before-arrest.png",
+      "04-cuffed-arrest-panel.png",
+      "05-arrest-downed.png",
+      "06-arrived-motel.png",
+      "07-arrest-receipt.png",
+      "08-receipt-dismissed.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/game/src/core/systems/police/human.ts:144-213,424-446,544-565,619-642（startCuffing/completeCuff、startJail JAIL_SEC 7s/正在收监、jailBot removeChar、finishArrest/confiscate/queueMotelRespawn）",
+    "D:/codes/redname/game/src/core/systems/police/index.ts:1960-1995,2630-2680,2987-3031（escortStep AI_JAIL_DELAY 20s、registerInteraction police_prisoner/police_cuffed、arrestStep）",
+    "D:/codes/redname/game/src/core/systems/police/custodySettlement.ts:114-139（rewardArrest→pay(\"arrest\",share)、shift.arrests++）",
+    "D:/codes/redname/game/src/core/systems/carriedItems.ts:6-17（takeBackpack keep 主背包+现金没收、口袋保留）",
+    "D:/codes/redname/game/src/core/data/notices.ts:88-91（DOWN_SCREEN.arrested 文案）；ui/hudDowned.ts:84-100,163-320；ui-components/web/hud/downed-screen",
+    "D:/codes/redname/game/src/core/systems/motelRespawn.ts:139-203；game/server/gamesvr/room.ts:167-176,6984（tavernExitTarget/town motel）；net/host.ts:2290-2300,2513（motel identity free）",
+    "D:/codes/redname/game/src/core/locations/prison.ts registerSystem prisonIntake（intake 仅 prison 且 prison_intake===1）；systems/servers.ts:134",
+    "shared/dictionaries/police-identity-rules.json#police.arrest{waitSec:180,jailSec:7,aiJailDelaySec:20}、#motelRespawn.arrestSec=8",
+    "test/flows/b04-dev-b04-06.mjs（readCustodyState/setIdentityAndWait/clickDownedAction/waitDownedScreen/waitArriveMotel/cleanupCustody）",
+    "test/flows/b04-dev-b04-07.mjs（prepareSurrenderedCamper/cuffCamperAndRejectOffer/sendCamperToJailAsCop/arrestPlayerByAiAndWaitJail）"
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-145",
+  "spec": "ROW-145.spec.mjs",
+  "caseSource": "case-packs/red_name_RN-1127-0130-0136/plan.md",
+  "expected": [
+    "同一启用电箱的「停用」选项在 DOM 与产品菜单模型中唯一、选中且可操作",
+    "只发送一组真实 E down/up 后，同一电箱 alarm 从 false 结算为 true"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "security.panelOptionReady",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-145.spec.mjs:119",
+      "evidence": "同一 panel ID 的 DOM 与 loc.menuOf 模型一致；标题按产品 city_alarm 菜单标题「报警电箱」核对（非 def.label）；唯一 use/停用 selected、enabled、blocked=null"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "alarm.panelDisabled",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-145.spec.mjs:121",
+      "evidence": "同一 live city_alarm inter 在 E 前 data.alarm=false"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "security.eKeyPair",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-145.spec.mjs:141",
+      "evidence": "浏览器捕获一组可信 KeyE keydown/keyup；输入由真实 Playwright keyboard 发送"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "alarm.panelDisabled",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-145.spec.mjs:149",
+      "evidence": "轮询同一 live city_alarm inter，动作结算后 data.alarm=true"
+    }
+  ],
+  "skip": [
+    {
+      "kind": "scene",
+      "when": "initTestEnv(roam) 失败或 ensureScene 当前 locId !== roam"
+    },
+    {
+      "kind": "state",
+      "when": "没有 live 且 alarm=false 的 city_alarm，或 GM setup 后 identity 仍非 criminal"
+    },
+    {
+      "kind": "input",
+      "when": "没有 1.5m 安全站位、TP/朝向校验失败，或停用菜单不唯一/未选中/不可用；hold 语义改变时不输入"
+    },
+    {
+      "kind": "oracle",
+      "when": "live panel/menu/interaction oracle-invalid（readSecurityPanel/readMenuModel/readInReach 判据不可读取）"
+    }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/city/security.ts:273-303",
+    "game/src/ui/hudEquipment.ts:241-282",
+    "game/src/ui-components/web/hud/interaction-menu/index.ts:199-200",
+    "game/src/ui-shared/worldMenuTitle.ts:4-6",
+    "game/src/core/locations/miami-buildings.gen.json:20062-20065",
+    "game/src/core/systems/city/alarmPanels.ts:23-31",
+    "game/src/render/input.ts:1086-1137,1713",
+    "game/src/ui/hud.ts:2299-2318",
+    "test/flows/security-panel.mjs",
+    "test/flows/stand.mjs",
+    "test/flows/multi-option.mjs",
+    "recording/sessions/rn-1127-0130-0136-electricbox-20261215T202737Z/meta.json"
+  ],
+  "evidence": {
+    "attach": "ROW-145-summary + result.json",
+    "screenshots": [
+      "00-panel-menu-ready.png",
+      "01-disable-progress.png",
+      "02-panel-disabled.png",
+      "99-cleanup.png"
+    ],
+    "logs": [
+      "[chain]"
+    ]
+  }
+}

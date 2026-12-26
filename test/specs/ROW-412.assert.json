@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-412",
+  "spec": "ROW-412.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0407 同一节点重复操作：已解锁节点界面保持已解锁/无解锁按钮，再次 economy.research 同步端返回「已研究」、异步权威返回 null（提交成功，由 tree/余额/UI 判定），五源脏钱与 deposit 不变且 tree 中该节点仍唯一",
+    "RN-1127-0471 货源面板入口：H 键、ESC「黑市货源」、莱尼菜单「黑市货源」、莱尼「黑市」→商品卡货源入口均打开同一黑市货源面板，标题与 8 分支页签一致",
+    "RN-1127-0472 五源脏钱解锁：确认弹窗后节点写入 g.p.tree，五源按 spendDirtyCash 顺序逐源扣款且落到 portable，deposit 不参与",
+    "三行业务均实际执行（skippedRows=[]）、证据截图完整"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-412.spec.mjs:451",
+      "evidence": "screenshot:06-repeat-attempt.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-412.spec.mjs:452",
+      "evidence": "screenshots:05-repeat-before.png,06-repeat-attempt.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-412.spec.mjs:453",
+      "evidence": "screenshots:01-entry-h.png,02-entry-esc.png,03-entry-lenny.png,04-entry-shop-tree.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-412.spec.mjs:454",
+      "evidence": "screenshots:01-entry-h.png,02-entry-esc.png,03-entry-lenny.png,04-entry-shop-tree.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-412.spec.mjs:455",
+      "evidence": "screenshot:08-unlock.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-412.spec.mjs:456",
+      "evidence": "screenshots:07-sources-before.png,09-sources-after.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-412.spec.mjs:457",
+      "evidence": "screenshots:07-sources-before.png,09-sources-after.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-412.spec.mjs:458",
+      "evidence": "screenshot:10-restored.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-412.spec.mjs:460",
+      "evidence": "screenshot:10-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "01-entry-h.png",
+      "02-entry-esc.png",
+      "03-entry-lenny.png",
+      "04-entry-shop-tree.png",
+      "05-repeat-before.png",
+      "06-repeat-attempt.png",
+      "07-sources-before.png",
+      "08-unlock.png",
+      "09-sources-after.png",
+      "10-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/data/controls.ts:106-108（menu.tree=KeyH、menu.gang=KeyL）",
+    "game/src/ui/panels/escMenu.ts:50 & ui-components/web/navigation/esc-menu-view/index.ts:116-135（shipments→tree，data-esc）",
+    "game/src/core/systems/economy/bank.ts:246-281（Lenny 菜单 market/tree/stash/launder/speak）",
+    "game/src/ui/panels/market.ts:716 & ui-components/web/economy/market-trade-view/index.ts:298（shop [data-foot-btn=tree]）",
+    "game/src/ui/panels/econ.ts:145-156,542-611（树面板/8 分支/registerPanel tree）",
+    "game/src/core/systems/economy/research.ts:54-115,135-210（dirtyCashBreakdown 五源、spendDirtyCash 顺序、canResearch「已研究」/「热钱不足」）",
+    "game/src/core/game.ts:181（isAsyncAuthority=remote，命令返回 null 表示已提交）",
+    "game/src/ui-shared/supplyUnlock.ts:79-91（异步权威提交后 tree 延迟写入，需轮询状态判定）",
+    "game/src/core/systems/base/index.ts:120-150,249-279,876-880,1036-1039 & base/laundering.ts:108-125 & base/buildings.ts:16-36（bld_trailer 内置 bench_launder、base.deposit/base.launder）",
+    "game/src/core/systems/economy/bank.ts:181-188 & portableLaundering.ts:117-158（stashCash、loadLaunderer 待洗批次）",
+    "game/src/ui-shared/supplyUnlock.ts:75-125 & game/src/ui/panels/confirmDialog.ts:90-99（确认解锁弹窗）"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP / 产品入口构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

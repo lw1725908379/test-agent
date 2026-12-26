@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-264",
+  "spec": "ROW-264.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "侧倾 90° 行：记录按键前后实测侧倾且按键后四轮着地（联机远端无翻车 GM，记录实际）",
+    "乘员回正行：记录 A/D 后车内乘员实际状态（单账号以玩家本人驾驶座作为乘员，按键后仍在车内）",
+    "回正途中被撞行：执行真实前向行驶并记录碰撞前后 hp/速度/位移状态",
+    "三行业务均执行（无行跳过）",
+    "证据截图完整且每张大于 1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "stats",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-264.spec.mjs:154",
+      "evidence": "screenshot:363-after.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "stats",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-264.spec.mjs:155",
+      "evidence": "screenshot:363-after.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "vehicle.inCar",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-264.spec.mjs:156",
+      "evidence": "screenshot:364-after.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "stats",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-264.spec.mjs:157",
+      "evidence": "screenshot:365-after.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-264.spec.mjs:159",
+      "evidence": "三行 rows 均 executed"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-264.spec.mjs:162",
+      "evidence": "screenshot:z-cleanup.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "363-after.png",
+      "364-after.png",
+      "365-after.png",
+      "z-cleanup.png"
+    ],
+    "logs": []
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "test/flows/g2-dev-g2-14.mjs"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

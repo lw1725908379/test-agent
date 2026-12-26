@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-169",
+  "spec": "ROW-169.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "新档默认画质为「高」、分辨率上限为 2K、立体草叶默认开启（按当前产品源码 prefs.ts:24-25/198-228；旧 CSV 的中/1080p/草叶关 仅作 info 差异记录，不判失败）",
+    "逐项调整画质设置并记录即时表现：画质档位 low/medium/high/ultra、分辨率上限运行时选项全序列、渲染比例 50%–150%、8 个后处理开关、MSAA 0/2/4/8 均可切换生效，画布绘制像素随分辨率与渲染比例变化",
+    "收尾点击「恢复默认画质」后回到 high/2k/草叶开；证据截图 13 张存在且 >1KB（顺序与清单一致）"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(motel) 失败 / 不在 motel 场景（locId/场景未就绪）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput !ok / 设置菜单 menu 或画面页签/控件 option 无法打开（input：loading/overlay 焦点未就绪）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "画面设置前置 key/option 不满足（URL 强制参数使控件缺失或 MSAA 选项被锁定，state 前置不满足）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "high",
+      "specLocation": "ROW-169.spec.mjs:492",
+      "evidence": "screenshot:00-graphics-default.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "2k",
+      "specLocation": "ROW-169.spec.mjs:493",
+      "evidence": "screenshot:00-graphics-default.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-169.spec.mjs:494",
+      "evidence": "screenshot:00-graphics-default.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": [
+        "low",
+        "medium",
+        "high",
+        "ultra"
+      ],
+      "specLocation": "ROW-169.spec.mjs:497",
+      "evidence": "screenshots:01-tier-low.png,02-tier-medium.png,03-tier-high.png,04-tier-ultra.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": [
+        "device",
+        "540p",
+        "720p",
+        "1080p",
+        "1.5k",
+        "2k",
+        "4k"
+      ],
+      "specLocation": "ROW-169.spec.mjs:498",
+      "evidence": "screenshots:05-rescap-min.png,06-rescap-max.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-169.spec.mjs:499",
+      "evidence": "screenshot:05-rescap-min.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": [
+        0.5,
+        1.5
+      ],
+      "specLocation": "ROW-169.spec.mjs:500",
+      "evidence": "screenshots:07-scale-50.png,08-scale-150.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-169.spec.mjs:501",
+      "evidence": "screenshot:07-scale-50.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 8,
+      "specLocation": "ROW-169.spec.mjs:502",
+      "evidence": "screenshots:09-post-before.png,10-post-after.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": [
+        "0",
+        "2",
+        "4",
+        "8"
+      ],
+      "specLocation": "ROW-169.spec.mjs:503",
+      "evidence": "screenshot:11-msaa.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "high",
+      "specLocation": "ROW-169.spec.mjs:504",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "2k",
+      "specLocation": "ROW-169.spec.mjs:505",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-169.spec.mjs:506",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": [
+        "00-graphics-default.png",
+        "01-tier-low.png",
+        "02-tier-medium.png",
+        "03-tier-high.png",
+        "04-tier-ultra.png",
+        "05-rescap-min.png",
+        "06-rescap-max.png",
+        "07-scale-50.png",
+        "08-scale-150.png",
+        "09-post-before.png",
+        "10-post-after.png",
+        "11-msaa.png",
+        "99-restored.png"
+      ],
+      "specLocation": "ROW-169.spec.mjs:507",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 0,
+      "kind": "info",
+      "oracle": "body",
+      "op": "eq",
+      "value": "recorded-only",
+      "specLocation": "ROW-169.spec.mjs:508",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-graphics-default.png",
+      "01-tier-low.png",
+      "02-tier-medium.png",
+      "03-tier-high.png",
+      "04-tier-ultra.png",
+      "05-rescap-min.png",
+      "06-rescap-max.png",
+      "07-scale-50.png",
+      "08-scale-150.png",
+      "09-post-before.png",
+      "10-post-after.png",
+      "11-msaa.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/ui-shared/prefs.ts:24-31（DEFAULT_GRAPHICS_TIER=high、DEFAULT_RESOLUTION_CAP=2k、档位/分辨率列表）",
+    "game/src/ui-shared/prefs.ts:198-228,293-299（graphicsPreset high→2k/grassEnabled=true；startupGraphics）",
+    "game/src/ui-shared/prefs.ts:439,486-488,597-649（画质不落盘、每次重开默认、setGraphics/applyGraphicsPreset/resetGraphics）",
+    "game/src/render/graphicsSettings.ts:24-67；game/src/render/engine.ts:1453（applyGameResolution → renderer.setPixelRatio）",
+    "game/src/ui/panels/settingsView.ts:76-168,390-409（画面页控件/恢复默认/脚注）",
+    "game/src/ui-components/web/forms/settings-panel-view/{sectionList.ts:28-34,fieldBuilder.ts:31-163}；segmented-control/index.ts:60-95；range-slider/index.ts:113-135；toggle-switch/index.ts:29-67；actions/action-button/index.ts:206（DOM 契约）",
+    "test/flows/b01-dev-b01-03.mjs（画面页快照/控件操作/画布读取 helper）"
+  ]
+}

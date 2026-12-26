@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-428",
+  "spec": "ROW-428.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0384 未拥有面具不可选：静默火烈鸟（mask_41_type_1_paint_1）等不可用面具项 disabled=true 且 data-locked=true；尝试点击后该项未被选中（aria-pressed=false），当前选中项与落库外观未变；原因文案（灰色款式暂无可用模型）与无「未拥有」toast 记 info/limitations",
+    "RN-1127-0385 更换枪涂装（单账号产品可观测路径）：武器页涂装项真实选中；当前源码每枪族仅保留「原厂涂装」一个可选项且默认已应用（shop.ts:460-462 currentWeaponSkin 回退 weaponPaints[0]），选中项===current 时应用按钮 disabled 且显示「已应用」（customizationView.ts:299-301,340-342；paintMode.ts:185-199；disabled-action-field/index.ts:53-64,111-120），不写 weaponSkins/weaponFinishes/设备存储（记录 appliedVia=already-applied-default、stateUnchanged、finishMatches/storageMatches）；若存在点击应用路径则要求 *_s_0 id 与镜像/存储一致；记录外网仅自己可见且 externalCycle 不发布 player.weaponLooks，另一端未覆盖（covered=false）",
+    "RN-1127-0386 外观定制面板显示已拥有项：已拥有面具项 ≥4 且均可选（无 disabled/locked），点击进入选中态且试穿不改落库外观；未拥有项显示为不可用（disabled/locked）",
+    "三行均 executed 且无 skippedRows；截图成对且 >1KB；收尾关闭面板/切回角色页，武器涂装恢复基线或等价默认原厂并回读；0384/0386 不改落库外观"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-428.spec.mjs:464",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-428.spec.mjs:465",
+      "evidence": "screenshot:01-mask-locked.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-428.spec.mjs:466",
+      "evidence": "screenshot:04-weapons-applied.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-428.spec.mjs:467",
+      "evidence": "screenshot:02-owned-option.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-428.spec.mjs:468",
+      "evidence": "screenshot:01-mask-locked.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-428.spec.mjs:469",
+      "evidence": "screenshot:01-mask-locked.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-428.spec.mjs:470",
+      "evidence": "screenshot:01-mask-locked.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-428.spec.mjs:471",
+      "evidence": "screenshot:01-mask-locked.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "gte",
+      "value": 4,
+      "specLocation": "ROW-428.spec.mjs:472",
+      "evidence": "screenshot:02-owned-option.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-428.spec.mjs:473",
+      "evidence": "screenshot:02-owned-option.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-428.spec.mjs:474",
+      "evidence": "screenshot:02-owned-option.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "gte",
+      "value": 1,
+      "specLocation": "ROW-428.spec.mjs:475",
+      "evidence": "screenshot:02-owned-option.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-428.spec.mjs:476",
+      "evidence": "screenshot:02-owned-option.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-428.spec.mjs:477",
+      "evidence": "screenshot:03-weapons-tab.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-428.spec.mjs:478",
+      "evidence": "screenshot:04-weapons-applied.png"
+    },
+    {
+      "id": "A14b",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-428.spec.mjs:479",
+      "evidence": "screenshot:04-weapons-applied.png"
+    },
+    {
+      "id": "A14c",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-428.spec.mjs:480",
+      "evidence": "screenshot:04-weapons-applied.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-428.spec.mjs:481",
+      "evidence": "screenshot:04-weapons-applied.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-428.spec.mjs:482",
+      "evidence": "screenshot:04-weapons-applied.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-428.spec.mjs:483",
+      "evidence": "screenshot:04-weapons-applied.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-428.spec.mjs:484",
+      "evidence": "screenshot:99-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env-panel.png",
+      "01-mask-locked.png",
+      "02-owned-option.png",
+      "03-weapons-tab.png",
+      "04-weapons-applied.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0384/0385/0386 excelRow 385/386/387）",
+    "game/src/core/data/appearance.ts:76-94（MASKS 含 mask_41_type_1_paint_1 静默火烈鸟 gate authorityReward 且无模型；mask_10/27/34/38/44 有模型）与 :213-243（WEAPON_BASES/weaponPaints 原厂 *_s_0）",
+    "game/src/core/data/workshop.ts:34-36（wearableModel 仅接受 mask_10/27/34/38/44 与 bag_1）",
+    "game/src/ui/panels/customizationView.ts:22-26,35-37,68-130,206-216,274-352（weaponFactoryPaints slice 0,1 仅原厂涂装；availableLook；选项 missing/lockedBadge/disabled；onApplyLook→shop.setLook；onApplyPaint→shop.setWeaponSkin）",
+    "game/src/ui-components/web/appearance/customization-view/characterMode.ts:92-107,129-152（槽位/选项按钮 disabled=missing、data-locked=missing||lockedBadge、aria-pressed=selected）",
+    "game/src/ui/panels/skins.ts:92-104,135,285（lookBlocked；联机提示「联机外观保存在此设备，武器涂装仅自己可见。」；registerPanel skins）",
+    "game/src/core/systems/shop.ts:463-476,514-522,608-614（setLook setWeaponSkin saveAppearance 写 redname.online.appearance.v1）",
+    "game/src/net/client.ts:1930-1934,3177-3183（externalCycle 下不调用 publishWeaponLooks/publishMaskLook；shop.setWeaponSkin 本地 execute+sendWire）与 net/host.ts:343（白名单含 shop.setLook/shop.setWeaponSkin）",
+    "说明：旧 CSV「未拥有提示」实际为按钮禁用+款式区原因文案（无 toast）；「更换枪涂装另一端看到相同外观」在当前源码仅原厂涂装可选项、武器涂装仅自己可见且不发布，单账号无法建第二端；按产品源码记录实际路径与 limitations（covered=false），不伪造双端断言、不 skip 整行",
+    "2026-12-18 复核：default 原厂涂装路径下 applyReason「已应用」且按钮 disabled（customizationView.ts:299-301,340-342；paintMode.ts:185-199），不点击/不空等落库，按 disabled+「已应用」+before/after 未变判定 alreadyApplied（flow b09-dev-b09-01#selectWeaponFinishAndApply）"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

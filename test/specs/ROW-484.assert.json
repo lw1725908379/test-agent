@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-484",
+  "spec": "ROW-484.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0151 存入车辆货物栏后数量一致：v.cargo 数量=1 且 cargo[0]=货物 id、playerCargo=null；后备箱货物页签 activeTab=cargo、货物视图可见、DOM 货物格 data-cargo 与拿取按钮名称匹配产品货物字典",
+    "RN-1127-0152 从车辆取出货物：取货前货物页显示该货物条目；取货后 v.cargo 清空、ch.cargo=该货物（双手举持、weapon.active=-1）",
+    "RN-1127-0153 搬货物到走私货车名称与所有权正确：菜单标题非空且有可用 put「交入队列」选项；队列新增条目 id=手持货物 id、名称匹配产品字典/页签显示、owner=当前玩家 expectedOwner；交付后手部清空、队列 +1",
+    "三行均实际执行（executed）且逐项无差异（mismatches 为空）"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "items.count",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-484.spec.mjs:372",
+      "evidence": "screenshot:151-cargo-tab.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "cargo",
+      "op": "includes",
+      "value": "cargoId",
+      "specLocation": "ROW-484.spec.mjs:373",
+      "evidence": "screenshot:151-cargo-tab.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "cargo",
+      "op": "eq",
+      "value": null,
+      "specLocation": "ROW-484.spec.mjs:374",
+      "evidence": "screenshot:151-cargo-tab.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "bag.window",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-484.spec.mjs:375",
+      "evidence": "screenshot:151-cargo-tab.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": "cargo",
+      "specLocation": "ROW-484.spec.mjs:376",
+      "evidence": "screenshot:151-cargo-tab.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "items.count",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-484.spec.mjs:377",
+      "evidence": "screenshot:151-cargo-tab.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "cargo",
+      "op": "eq",
+      "value": "cargoId（运行时：DOM data-cargo === cargoId）",
+      "specLocation": "ROW-484.spec.mjs:378",
+      "evidence": "screenshot:151-cargo-tab.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "bag.window",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-484.spec.mjs:379",
+      "evidence": "screenshot:152-taken.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "cargo",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-484.spec.mjs:380",
+      "evidence": "screenshot:152-taken.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "cargo",
+      "op": "eq",
+      "value": "cargoId（运行时：ch.cargo === cargoId）",
+      "specLocation": "ROW-484.spec.mjs:381",
+      "evidence": "screenshot:152-taken.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "weapon.active",
+      "op": "eq",
+      "value": -1,
+      "specLocation": "ROW-484.spec.mjs:382",
+      "evidence": "screenshot:152-taken.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-484.spec.mjs:383",
+      "evidence": "screenshot:153-smuggler-menu.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "menu.blocked",
+      "op": "eq",
+      "value": null,
+      "specLocation": "ROW-484.spec.mjs:384",
+      "evidence": "screenshot:153-smuggler-menu.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "cargo",
+      "op": "eq",
+      "value": "cargoId（运行时：队列新增条目 id === cargoId）",
+      "specLocation": "ROW-484.spec.mjs:385",
+      "evidence": "screenshot:153-queued.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-484.spec.mjs:386",
+      "evidence": "screenshot:153-queued.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-484.spec.mjs:387",
+      "evidence": "screenshot:153-queued.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "cargo",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-484.spec.mjs:388",
+      "evidence": "screenshot:153-queued.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "items.count",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-484.spec.mjs:389",
+      "evidence": "screenshot:153-queued.png"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-484.spec.mjs:390",
+      "evidence": "screenshot:00-env.png"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-484.spec.mjs:391",
+      "evidence": "screenshot:99-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "151-cargo-tab.png",
+      "152-taken.png",
+      "153-smuggler-menu.png",
+      "153-queued.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/systems/trunk.ts:52-106,166-182,219-247,379-387（trunkTarget 持货优先 load；load push v.cargo 清 ch.cargo；CARGO_LOAD_REACH=4.2）、457-511（unloadCargo 与 trunk.unload 需 boxView）",
+    "game/src/ui/panels/trunk.ts:52-121,200-250（tabs trunk/cargo、createCargoWindowView、takeCargo→trunk.unload→close）；ui-components/web/vehicle/cargo-window-view/index.ts:119-205,271-320（.rn-pc-cargo-window-view、.rn-pc-cg-tile[data-bay][data-cargo]、.rn-pc-cg-take aria-label=拿取 <name>）",
+    "game/src/core/systems/city/index.ts:1749-1785（SmugglerQueueItem{id,owner}、smugglerOwnerKey）、:1811-1830（takeOneOfferedCargo 优先 ch.cargo）、:1905-1921（putCargoToSmuggler queue.push owner）、:2050-2120（smugglerHandler 菜单 title=it.label、put 交入队列仅在 cargoOffer goods>0 时出现）",
+    "shared/dictionaries/items-weapons.json cargo[]（货物 id/name 真源）；core/locations/miami-gameplay.gen.json city_smuggler 2 处（smuggler 229.5,410.8；miami_exchange_51558 884.2,403.5）",
+    "test/flows/g2-dev-g2-02.mjs（openTrunkPanel/clickTrunkTab/readTrunkPanelState）；test/flows/t1-safe-cargo.mjs（findVehicleCargo/readVehicleCargoState/standAtVehicleTrunk/findSmuggler/readSmugglerQueue）；test/flows/b00-dev-b00-14.mjs（ensureCargoVehicle/loadHeldCargoIntoVehicle/ensureTrunkCargoTab/takeCargoFromTrunkByUi/deliverCargoToSmuggler/cargoNameOf）",
+    "说明：断言复用 check-assertions.mjs 已注册 oracle（items.count/cargo/bag.window/panel.text/weapon.active/body/menu.blocked/steps），真实字段写入 result.json summary",
+    "2026-12-18 环境构造：city_cargo 全部位于建筑 zone（含船上 miami_yacht_party 的 miami_yp_*）；部分候选客户端 computeStand 通过但服务端 TP 碰撞顶出 8~120m（tp-rejected）。b00-dev-b00-13#pickupCargoForCarry 对失败候选按当前玩家位置重排重试（默认 30），仍仅用真实 E + 菜单「拿走货物」落状态；装载未落库时增加产品交互桥 actMenu(veh:<id>:trunk, load) 复核（core/systems/trunk.ts:231-238,379-387 useVehicleOption load）"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

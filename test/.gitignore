@@ -1,0 +1,13 @@
+node_modules/
+.reports/
+test-results/
+.env.local
+runner/runs/
+runner/tasks.db
+runner/tasks.db-shm
+runner/tasks.db-wal
+runner/runner.lock
+runner/interrupt/
+runner/schedules.json
+runner/settings.json
+.session/

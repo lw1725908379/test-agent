@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-189",
+  "spec": "ROW-189.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0191 冷进与同会话重进均正确加载：冷启动进入后 locId=roam，同会话回火烈鸟礁 locId=motel、再次进入 locId=roam",
+    "RN-1127-0191 冷进/回火烈鸟礁/同会话重进时长分别记录且均 >0 毫秒；RN-1127-0191 行 status=executed",
+    "RN-1127-0194 按 M 打开局部地图并显示 8 个片区：布里克尔金融区、珊瑚阁花园区、海湾酒店街、海岬沙滩与运动公园、椰林码头区、海湾堤道、小哈瓦那、迈阿密海滨特区港（无缺失/无多余）",
+    "RN-1127-0194 自身位置标记 player:me 可见，data-wx/wz 与玩家世界坐标一致、按产品当前地图视口投影（非珊瑚视口时 left/top 百分比符合 worldToMap；迈阿密珊瑚 GPU 视口时 data-coral-proj=1 且标记中心相对地图平面居中，误差≤0.01），最近片区属于 8 个片区之一",
+    "RN-1127-0195 城内普通游客身份：权威 identity=civilian，HUD 身份胶囊显示普通游客/特区市民（源码当前文案「特区市民」，双容忍）",
+    "RN-1127-0195 按 Tab 打开面板时身份仍为 civilian 且 HUD 身份胶囊仍显示普通游客/特区市民",
+    "RN-1127-0195 普通游客尝试按 1 + 左键开火被拒：weapon.active=-1、lastShotT 前后不变、弹药不变",
+    "RN-1127-0191/0194/0195 三行均执行（rows.*.status=executed，skippedRows=[]）",
+    "证据截图齐全且 >1KB（与 evidence.screenshots 清单一致）"
+  ],
+  "skip": [
+    {
+      "when": "环境初始化失败（initTestEnv(roam) 场景/travel 无法建立 scene 未就绪）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "冷启动新页导航/进入场景失败（cold-loc 非 roam）或同会话 enterScene(motel|roam) 失败（场景未就绪）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "会话身份 identity/token/realm/epoch 缺失无法冷启动（state 前置）",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "局部地图 menu（state：地图/片区/自身标记）无法打开或片区/自身位置标记缺失",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "身份/HUD 状态读取失败或身份不是 civilian（state：identity 前置）",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "ensureInput 失败（输入被阻塞/遮挡/焦点）或 M/Tab/鼠标输入未生效（input）",
+      "reason": "data-precondition",
+      "kind": "input"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "roam",
+      "specLocation": "ROW-189.spec.mjs:399",
+      "evidence": "screenshot:00-cold-enter.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "motel",
+      "specLocation": "ROW-189.spec.mjs:400",
+      "evidence": "screenshot:01-same-session-reenter.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "roam",
+      "specLocation": "ROW-189.spec.mjs:401",
+      "evidence": "screenshot:01-same-session-reenter.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-189.spec.mjs:402",
+      "evidence": "steps"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-189.spec.mjs:403",
+      "evidence": "steps"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-189.spec.mjs:404",
+      "evidence": "steps"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-189.spec.mjs:405",
+      "evidence": "steps"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-189.spec.mjs:407",
+      "evidence": "screenshot:02-city-map.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-189.spec.mjs:408",
+      "evidence": "screenshot:02-city-map.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 8,
+      "specLocation": "ROW-189.spec.mjs:409",
+      "evidence": "screenshot:02-city-map.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-189.spec.mjs:410",
+      "evidence": "screenshot:02-city-map.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-189.spec.mjs:411",
+      "evidence": "screenshot:02-city-map.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "near",
+      "value": {
+        "max": 0.1
+      },
+      "specLocation": "ROW-189.spec.mjs:412",
+      "evidence": "screenshot:02-city-map.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "near",
+      "value": {
+        "max": 0.1
+      },
+      "specLocation": "ROW-189.spec.mjs:413",
+      "evidence": "screenshot:02-city-map.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "near",
+      "value": {
+        "max": 0.01
+      },
+      "specLocation": "ROW-189.spec.mjs:414",
+      "evidence": "screenshot:02-city-map.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-189.spec.mjs:415",
+      "evidence": "screenshot:02-city-map.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "identity",
+      "op": "eq",
+      "value": "civilian",
+      "specLocation": "ROW-189.spec.mjs:417",
+      "evidence": "screenshot:03-hud-civilian.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "hud.identity",
+      "op": "match",
+      "value": "/普通游客|特区市民/",
+      "specLocation": "ROW-189.spec.mjs:418",
+      "evidence": "screenshot:03-hud-civilian.png"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-189.spec.mjs:419",
+      "evidence": "screenshot:03-hud-civilian.png"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-189.spec.mjs:420",
+      "evidence": "screenshot:04-tab-identity.png"
+    },
+    {
+      "id": "A21",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "identity",
+      "op": "eq",
+      "value": "civilian",
+      "specLocation": "ROW-189.spec.mjs:421",
+      "evidence": "screenshot:04-tab-identity.png"
+    },
+    {
+      "id": "A22",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "hud.identity.tab",
+      "op": "match",
+      "value": "/普通游客|特区市民/",
+      "specLocation": "ROW-189.spec.mjs:422",
+      "evidence": "screenshot:04-tab-identity.png"
+    },
+    {
+      "id": "A23",
+      "expectedIndex": 6,
+      "kind": "hard",
+      "oracle": "weapon.active",
+      "op": "eq",
+      "value": -1,
+      "specLocation": "ROW-189.spec.mjs:423",
+      "evidence": "screenshot:05-fire-rejected.png"
+    },
+    {
+      "id": "A24",
+      "expectedIndex": 6,
+      "kind": "hard",
+      "oracle": "weapon.lastShotT",
+      "op": "unchanged",
+      "value": [],
+      "specLocation": "ROW-189.spec.mjs:424",
+      "evidence": "screenshot:05-fire-rejected.png"
+    },
+    {
+      "id": "A25",
+      "expectedIndex": 6,
+      "kind": "hard",
+      "oracle": "weapon.ammo",
+      "op": "eq",
+      "value": null,
+      "specLocation": "ROW-189.spec.mjs:425",
+      "evidence": "screenshot:05-fire-rejected.png"
+    },
+    {
+      "id": "A26",
+      "expectedIndex": 7,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-189.spec.mjs:426",
+      "evidence": "steps"
+    },
+    {
+      "id": "A27",
+      "expectedIndex": 7,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-189.spec.mjs:427",
+      "evidence": "steps"
+    },
+    {
+      "id": "A28",
+      "expectedIndex": 7,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-189.spec.mjs:428",
+      "evidence": "steps"
+    },
+    {
+      "id": "A29",
+      "expectedIndex": 8,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-189.spec.mjs:429",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-cold-enter.png",
+      "01-same-session-reenter.png",
+      "02-city-map.png",
+      "03-hud-civilian.png",
+      "04-tab-identity.png",
+      "05-fire-rejected.png",
+      "06-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/game/src/core/locations/miami.ts",
+    "D:/codes/redname/game/src/core/locations/miami-city.ts:822",
+    "D:/codes/redname/game/src/core/locations/miami-gameplay.gen.json",
+    "D:/codes/redname/game/src/ui/panels/map.ts:427-430,690-691",
+    "D:/codes/redname/game/src/ui-components/web/navigation/city-map-view/ground.ts:153,180",
+    "D:/codes/redname/game/src/ui-components/web/navigation/city-map-view/markers.ts:344,361-368",
+    "D:/codes/redname/game/src/ui/localMap.ts:94-96",
+    "D:/codes/redname/game/src/ui/hudStatus.ts:43-62",
+    "D:/codes/redname/game/src/ui-shared/pcUiScheme.ts:6,68-93",
+    "D:/codes/redname/game/src/ui-shared/uiScheme.ts",
+    "D:/codes/redname/game/src/main.ts:219-246",
+    "D:/codes/redname/game/src/ui-mobile/hud.ts:343-349",
+    "D:/codes/redname/game/src/ui-mobile/panels/map.ts:1407-1417,1650-1654",
+    "D:/codes/redname/game/src/ui-components/mobile/navigation/city-map-view/localMapMarkers.ts:178-180",
+    "D:/codes/redname/game/src/ui/panels/map.ts:948,1160",
+    "D:/codes/redname/game/src/ui-components/web/navigation/city-map-view/markers.ts:158-164,360-369",
+    "D:/codes/redname/game/src/ui-shared/coralMapOverlay.ts:386-451,553-573",
+    "D:/codes/redname/game/src/ui-components/web/hud/vitals/index.ts:132-156",
+    "D:/codes/redname/game/src/core/world/combat.ts:1311-1319",
+    "test/flows/b02-dev-b02-09.mjs",
+    "test/flows/env-init.mjs",
+    "test/flows/scene.mjs",
+    "test/flows/b01-dev-b01-12.mjs"
+  ]
+}

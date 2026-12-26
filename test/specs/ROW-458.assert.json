@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-458",
+  "spec": "ROW-458.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0205 按当前源码口径（PM 裁决作废旧 CSV 手持预期）：真实按 E 拾取 city_scatter 成功入包（inventoryDelta 背包件数/现金差量），地面 MiamiInteractionView 显示签名有网格、非兜底；PROP_INSTANCES 默认合批时 Site.root 可为空，签名取 Site.rendered.model 模板 + batches.props(id) idle 实例（interactions.ts:1774,3777,5757-5765；propIdleInstancer.ts:58-66）；当前源码无战利品手持模型与放下同外观路径，hand.throwProp/hand.crate 为空只记 legacyCsvDiff 源码差异，不声称产品有手持能力",
+    "RN-1127-0206 按当前源码最小更新旧 CSV「通用深灰小包裹」口径：凭证 cat=key 已从 city_scatter/保底池剥离（miamiLootFallback.ts:115-122,1303-1310、miami-loot-v07.gen.json 125 张 scatter 池零凭证），无 GM/接口可写散件 reward，故地面专用模型检查点改为真实存活散件的 reward/<id> 专用模型（节点名 proc-item:/fna-item:/static-item:/miami-prop:/shop-key；Site.root.name 为 interaction:<id> 不作模型键判据），有网格、颜色、非 scene-loot:generic_item 通用包裹、非兜底；授权 GM setup 的钥匙/解码器仍精确读回落袋，真实按 E 拾取入包",
+    "RN-1127-0207 万能钥匙读条模型：当前 GM 指令全集与产品源码确实无可用接口构造第二在线席位与 raidParticipants/accessUntilH/defense=0（base/index.ts:907-921、base/access.ts:9-37、world.ts:173-175、backend/remote/gm.ts:216-268、economy/gm/estate.go:221-276），按最小 data-precondition 行级 skip 记录 file:line 证据、运行时探针与 GM 权限探测，不进 unmetRows、不落地 test.skip、不记 passed",
+    "可达行真实执行口径落地：0205/0206 行 status=executed 且 problems=[]，仅 0207 允许能力缺口行级 skip 且附源码证据，expect(unmetRows).toEqual([]) 末尾硬守卫不变；截图 >1KB 且操作前后成对；GM 批量发放 key_store/decoder_epic 各 1 件（一次离场重进签收）并按基线回收、精确读回身份/位置/库存/现金/通缉、红名锁血 beginGodGuard/restoreGodGuard 成对、result.json 中文 steps/shots 与独立 source-truth.log"
+  ],
+  "skip": [
+    {
+      "when": "万能钥匙读条需非 owner 建筑与第二在线房主席位/专用门禁钥匙前置，产品 GM 指令全集无第二席位/raidParticipants 写入能力（state：一次性门禁钥匙读条前置不可构造，附 file:line 与运行时探针）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "skipPolicy": "可达行（0205/0206）零 skip：initTestEnv + 授权 GM 批量 setup + 运行时散件候选/站位构造并真实执行；0207 经源码 file:line、运行时 seats/hosted 探针与 GM 权限探测证实无可用 GM/产品接口可构造，仅保留最小行级 data-precondition skip 并附证据，可达部分真实断言与截图齐全；其它前置失败一律 rowFailed + 抛错或末尾硬断言失败，不落地 test.skip、不记 passed、不放宽判定阈值",
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-458.spec.mjs:557",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-458.spec.mjs:558",
+      "evidence": "screenshot:458-0205-picked.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "loot.scatterRewardGained",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-458.spec.mjs:559",
+      "evidence": "screenshot:458-0205-picked.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-458.spec.mjs:560",
+      "evidence": "screenshot:458-0205-site-before.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "cargo",
+      "op": "eq",
+      "value": null,
+      "specLocation": "ROW-458.spec.mjs:561",
+      "evidence": "screenshot:458-0205-picked.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "cargo",
+      "op": "eq",
+      "value": null,
+      "specLocation": "ROW-458.spec.mjs:562",
+      "evidence": "screenshot:458-0205-picked.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-458.spec.mjs:563",
+      "evidence": "screenshot:458-0206-site-before.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-458.spec.mjs:564",
+      "evidence": "screenshot:458-0206-site-before.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-458.spec.mjs:565",
+      "evidence": "screenshot:458-0206-site-before.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-458.spec.mjs:566",
+      "evidence": "screenshot:458-0206-site-before.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "inv.counts",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-458.spec.mjs:567",
+      "evidence": "steps"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "loot.scatterRewardGained",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-458.spec.mjs:568",
+      "evidence": "screenshot:458-0206-picked.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "includes",
+      "value": "RN-1127-0205",
+      "specLocation": "ROW-458.spec.mjs:569",
+      "evidence": "steps"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-458.spec.mjs:570",
+      "evidence": "steps"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-458.spec.mjs:571",
+      "evidence": "steps"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-458.spec.mjs:572",
+      "evidence": "steps"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-458.spec.mjs:573",
+      "evidence": "steps"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "RN-1127-0207"
+      ],
+      "specLocation": "ROW-458.spec.mjs:574",
+      "evidence": "steps"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-458.spec.mjs:575",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "458-0205-site-before.png",
+      "458-0205-picked.png",
+      "458-0206-site-before.png",
+      "458-0206-picked.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log",
+      "source-truth.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0205/0206/0207 excelRow 206/207/208）",
+    "game/src/core/systems/city/index.ts:1058-1063,1140-1149,1165-1185（city_scatter LOOT_UI 无 item、begin kind=collect 无 item、done openLoot 直接入包；0205 旧 CSV 手持/放下预期按当前源码作废，差异写 result.json summary.legacyCsvDiff）",
+    "game/src/render/actors.ts:5650-5651,5930,4710-4735（hiddenProp/usingProp 只取 action.item 或 throwItem；setThrowable cloneProcItem 挂 throwMount/throwLeftMount；无战利品手持/放下同外观路径）",
+    "game/src/render/procItems/ids.ts:1-60（354 件专用模型 ID，含 decoder_common/epic/legendary、key_gas/key_gunshop/key_hotel/key_pharmacy/key_store/key_vip、keycard_*、room_key_*、safekey_01..14）",
+    "game/src/render/miami/interactions.ts:1029-1056,1728,1774,2813-2895,3777,5714,5757-5765,5782（hasProcItem/hasProcItemModel → withWall(reward/<id>) 存入 Site.key；miami-prop:<key> 模板与 PROP_INSTANCES 合批；reward/* 加载优先 FNA → 静态 GLB → loadProcItemModel → REDNAME_BASE_MODELS/shop-key 专用兜底 → loot/generic_item；Site.root.name=interaction:<id>，故不拿 rootName 当模型键判据）；game/src/render/miami/propIdleInstancer.ts:58-66,587,845（batches.props(id) idle 实例签名）",
+    "game/src/core/data/miamiLootFallback.ts:115-122,1303-1310（凭证散件蓝图与保底池统一剥离 cat=key/门禁卡）；game/src/core/data/miami-loot-v07.gen.json（125 张 formClass=scatter 池无 key_*/keycard_*/decoder_* 条目，故 CREDENTIAL_RE 无可用散件候选）；game/src/core/systems/city/index.ts:675-700,880-900（固定表与 v07 加权池决定 city_scatter 的 data.reward，GM 指令全集无写散件 reward 能力）",
+    "game/src/render/sceneProps.ts:268-301（genericLootTemplate 通用深灰小包裹 scene-loot:generic_item 与 loadLootTemplate 回退；仅 generic_item 路径）",
+    "game/src/core/systems/base/index.ts:907-921（base.unlock：owner/safeUnlocked 直接开箱；非 owner 持 masterkey 才 startAction {item:masterkey,dur:1}）；base/access.ts:9-37（raidTarget 需 hosted + g.seats 另一在线房主；canEnterBuilding 需 raidParticipants/accessUntilH/defense=0）；world.ts:173-175（visitingSharedSettlement !realm && !externalCycle）",
+    "服务端 GM 指令全集（proto/redname/gamesvr/gamesvr.proto:30-48、services/economy/internal/service/gm/plan.go:57-165、proto/redname/economy/realm.proto:913-919）与 services/admin/internal/entity/admin.go:216-224（gm.operator 11 项权限不含 player.invite.write/player.account.write）：无第二席位/raidParticipants/accessUntilH/defense 写入能力（0207 不可构造证据）",
+    "test/flows/b11-dev-b11-02.mjs:66-148,150-213,334-339（readDisplayState/readMiamiSiteDisplay 兼容 idle 实例签名/listScatterCandidates）；test/flows/loot-interact.mjs（prepareCityLootStand/pressInteractE/readCityLootTarget/inventorySnapshot/inventoryDelta/LOOSE_CASH）；test/flows/gm.mjs:231-283,302-334（gmEnsureItemCount/gmCleanupItemToBaseline/reenterSceneForClaim）；test/flows/god-guard.mjs；test/flows/mask.mjs",
+    "说明：断言复用已注册 oracle（steps/body/cargo/loot.scatterRewardGained/inv.counts），真实节点名/网格数/材质色/背包差量/源码证据写入 result.json summary 与 source-truth.log"
+  ]
+}

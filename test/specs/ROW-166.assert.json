@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-166",
+  "spec": "ROW-166.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "3 件同 reward 散件预览标题一致为具体物品名且拿取可用",
+    "逐件拾取每次恰好新增 1 份且目标隐藏/已拾取",
+    "3 件全部拾取且最终数量=初始+3（现金组为现金 +600）"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "loot.scatterThreePreview",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-166.spec.mjs:121",
+      "evidence": "3 件同 reward 散件 modelTitle/domTitle 一致为 rewardName，唯一拿取 option"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "loot.scatterThreeReward",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-166.spec.mjs:176",
+      "evidence": "每件真实 E 恰结算 1 份（普通物品 +1 或现金 +200）且目标 hidden/looted"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "loot.scatterThreeFinal",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-166.spec.mjs:193",
+      "evidence": "3 件全部隐藏/已拾取且最终计数=初始+3，预览一致"
+    }
+  ],
+  "skip": [
+    { "kind": "scene", "when": "initTestEnv(roam) 失败或 ensureScene 当前 locId !== roam" },
+    { "kind": "inventory", "when": "普通物品路径背包空格不足（freeSlots<3）或现金接近上限" },
+    { "kind": "state", "when": "没有 >=3 件同 reward 的新鲜 Studio city_scatter container（含现金组且带有效 data.reward）" },
+    { "kind": "input", "when": "组内任一散件目标站位/预览菜单未就绪" },
+    { "kind": "oracle", "when": "inReach/live inter、菜单模型或背包 oracle-invalid" }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/city/studioLootRules.ts",
+    "game/src/core/systems/city/index.ts",
+    "shared/dictionaries/items-weapons.json",
+    "test/flows/loot-interact.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-166-summary + result.json",
+    "screenshots": [
+      "ROW-166-group-preview.png",
+      "ROW-166-pick-1.png",
+      "ROW-166-pick-2.png",
+      "ROW-166-pick-3.png",
+      "ROW-166-final.png",
+      "ROW-166-cleanup.png"
+    ],
+    "logs": ["[chain]"]
+  }
+}

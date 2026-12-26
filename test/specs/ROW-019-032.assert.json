@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-019-032",
+  "spec": "ROW-019-032.spec.mjs",
+  "caseSource": "",
+  "expectedSource": "chain",
+  "expected": [
+    "RESET_LENNY 后 lennyStart=0（任务卡允许延迟渲染）",
+    "出现「莱尼」提示（寻路或 TP 到达）",
+    "莱尼对话完成 lennyStart=1 且 lenny_talk 完成",
+    "黑市面板打开（领枪或重复领取校验）"
+  ],
+  "skip": [
+    {
+      "when": "!hasInter('lenny')",
+      "reason": "data-precondition",
+      "kind": "input"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "guideFlags.lennyStart",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-019-032.spec.mjs:260",
+      "evidence": "screenshot:01-reset.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "prompt.title",
+      "op": "eq",
+      "value": "莱尼",
+      "specLocation": "ROW-019-032.spec.mjs:284",
+      "evidence": "screenshot:02-lenny.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "guideFlags.lennyStart",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-019-032.spec.mjs:316",
+      "evidence": "steps"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "guideDone",
+      "op": "includes",
+      "value": "lenny_talk",
+      "specLocation": "ROW-019-032.spec.mjs:317",
+      "evidence": "steps"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "includes",
+      "value": "shop",
+      "specLocation": "ROW-019-032.spec.mjs:332",
+      "evidence": "screenshot:04-market-claim.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "01-reset.png",
+      "02-lenny.png",
+      "03-dialogue.png",
+      "04-market-claim.png",
+      "05-terminal.png",
+      "06-car.png",
+      "07-bridge.png",
+      "08-near.png",
+      "09-cross.png"
+    ]
+  }
+}

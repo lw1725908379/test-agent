@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "note": "单入口 8787 调度三路无头并发；凭据在运行时从 .secrets/account-pool.json / test/.env.local 解析，不写在本文件。 | 2026-12-22 用户口径：暂时单路单账号，仅保留 lane-c（rn_qa_010，前置已完成）；恢复用 .runs/lanes.json.bak-20261222",
+  "lanes": [
+    {
+      "id": "lane-c",
+      "accountId": "rn_qa_010",
+      "cdpPort": 9383,
+      "profile": ".chrome-profiles/RN-LANE-C",
+      "home": ".runs/lanes/lane-c",
+      "slot": "lane-c",
+      "realm": "5",
+      "enter": true,
+      "role": "test"
+    }
+  ]
+}

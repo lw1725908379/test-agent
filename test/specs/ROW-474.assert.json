@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-474",
+  "spec": "ROW-474.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "读条 1.4 秒时取消（RN-1127-0037）：选择「前往迈阿密海滨特区」按住 E 读条约 1.4 秒时按 Esc，读条在完成前中断、Esc 系统面板打开并可关闭，原完成时刻后仍停在火烈鸟礁（locId=motel、visit_city 不变、无 loading 中）",
+    "读条 1.5 秒完成时状态（RN-1127-0038）：按住 E 等待读条完整走完 1.5 秒，读条完成并切换到迈阿密海滨特区（locId=roam），以普通游客身份登岸（identity=civilian），无半加载画面（loading 不可见）",
+    "证据截图完整：00-env.png、01-exit-menu.png、02-cast-before-esc.png、03-esc-canceled.png、04-after-cancel-still-motel.png、05-cast-completing.png、06-arrived-roam.png 共 7 张存在且 >1KB（顺序与清单一致）"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "action.kind",
+      "op": "eq",
+      "value": "exit_w",
+      "specLocation": "ROW-474.spec.mjs:495",
+      "evidence": "screenshot:02-cast-before-esc.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "near",
+      "value": {
+        "target": 1.4,
+        "tolerance": 0.2
+      },
+      "specLocation": "ROW-474.spec.mjs:496",
+      "evidence": "screenshot:02-cast-before-esc.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-474.spec.mjs:497",
+      "evidence": "screenshot:02-cast-before-esc.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-474.spec.mjs:498",
+      "evidence": "screenshot:03-esc-canceled.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-474.spec.mjs:499",
+      "evidence": "screenshot:03-esc-canceled.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-474.spec.mjs:500",
+      "evidence": "screenshot:04-after-cancel-still-motel.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "motel",
+      "specLocation": "ROW-474.spec.mjs:501",
+      "evidence": "screenshot:04-after-cancel-still-motel.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "unchanged",
+      "value": [
+        "escData.before.stats.visit_city"
+      ],
+      "specLocation": "ROW-474.spec.mjs:502",
+      "evidence": "screenshot:04-after-cancel-still-motel.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "loading",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-474.spec.mjs:503",
+      "evidence": "screenshot:04-after-cancel-still-motel.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "action.kind",
+      "op": "eq",
+      "value": "exit_w",
+      "specLocation": "ROW-474.spec.mjs:506",
+      "evidence": "screenshot:05-cast-completing.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-474.spec.mjs:507",
+      "evidence": "screenshot:05-cast-completing.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "roam",
+      "specLocation": "ROW-474.spec.mjs:508",
+      "evidence": "screenshot:06-arrived-roam.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "identity",
+      "op": "eq",
+      "value": "civilian",
+      "specLocation": "ROW-474.spec.mjs:509",
+      "evidence": "screenshot:06-arrived-roam.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "loading",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-474.spec.mjs:510",
+      "evidence": "screenshot:06-arrived-roam.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": [
+        "00-env.png",
+        "01-exit-menu.png",
+        "02-cast-before-esc.png",
+        "03-esc-canceled.png",
+        "04-after-cancel-still-motel.png",
+        "05-cast-completing.png",
+        "06-arrived-roam.png"
+      ],
+      "specLocation": "ROW-474.spec.mjs:513",
+      "evidence": "screenshot:06-arrived-roam.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "01-exit-menu.png",
+      "02-cast-before-esc.png",
+      "03-esc-canceled.png",
+      "04-after-cancel-still-motel.png",
+      "05-cast-completing.png",
+      "06-arrived-roam.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/systems/drops.ts:609-611（EXIT_CONFIG.castSec=1.5）、840-875（motel exit 菜单 打开全局地图/前往迈阿密海滨特区 id=roam；duration 1.5/hold true/canMove true；done→travel.go roam）",
+    "shared/dictionaries/service-blueprints.json:231-263；game/src/core/data/levelBlueprints.ts:468-476,520-521（svc_city_exit castSec 1.5/hold/vehicleOk/radius 22）",
+    "game/src/core/locations/motelV2.ts:139-142（exit_w 跨海港口大桥）；game/src/core/world/location.ts:3507,5253-5285（hold/保持/完成/越界取消）；game/src/core/world/actionInterrupt.ts:103,144-147（ReleaseKey 仅 hold 动作）",
+    "game/src/render/input.ts:942-949（无面板 Escape→escMenu）、321-325（panels.onToggle→input.release）、565-600（release 记录 heldInteraction 并 ctl.release）、302-312（滚轮 cycleOption）、1058（松键 releaseInteraction）；game/src/core/systems/controls.ts:205-207（ctl.release→interruptAction ReleaseKey）",
+    "game/src/core/locations/miami.ts:24-27（enterCity civilian）；game/src/core/systems/travel.ts:145-190（travel.go/travelTo）；game/src/main.ts:1556-1557,1663-1675（加载屏显示/隐藏）",
+    "test/flows/b00-dev-b00-04.mjs；test/flows/multi-option.mjs；test/flows/start.mjs#tpToPoint；test/flows/pending.mjs#waitPendingClear；test/flows/step-text.mjs"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

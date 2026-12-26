@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-255",
+  "spec": "ROW-255.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "游客驾驶巡逻车警笛保持关闭",
+    "记录租车电台与警笛实际状态",
+    "HUD/定义名对应海湾公社租用掀背（CSV 思域 EK → rental）",
+    "证据截图完整且每张大于 1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "identity",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-255.spec.mjs:118",
+      "evidence": "screenshot:319-after.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "hud.keys",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-255.spec.mjs:122",
+      "evidence": "screenshot:320-after.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "vehicle.name",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-255.spec.mjs:126",
+      "evidence": "screenshot:321-after.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-255.spec.mjs:132",
+      "evidence": "screenshot:z-cleanup.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-255.spec.mjs:129",
+      "evidence": "三行 rows 均须 executed"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "319-before.png",
+      "319-after.png",
+      "320-before.png",
+      "320-after.png",
+      "321-before.png",
+      "321-after.png",
+      "z-cleanup.png"
+    ],
+    "logs": []
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "test/flows/g2-dev-g2-05.mjs",
+    "D:\\codes\\redname\\game\\src\\core\\data\\vehicles.ts",
+    "D:\\codes\\redname\\game\\src\\core\\systems\\police\\index.ts"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

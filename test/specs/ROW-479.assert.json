@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-479",
+  "spec": "ROW-479.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "用钥匙开锁进入商店：菜单显示「开锁」可用，选择后门解锁打开并消耗对应钥匙，角色可进入商店内部",
+    "用开锁器悄悄开锁进入：菜单显示「悄悄开锁 (2)」，出现开锁进度读条，门打开且无声响警报，开锁器数量由 2 减为 1，可进入内部",
+    "破门进入商店：菜单显示「破门」可用，门被撞开（stuckOpen 破坏表现），角色可进入商店内部"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "key",
+      "evidence": "screenshot:479-104-menu.png",
+      "specLocation": "ROW-479.spec.mjs:449"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "includes",
+      "value": "开锁",
+      "evidence": "screenshot:479-104-menu.png",
+      "specLocation": "ROW-479.spec.mjs:450"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": null,
+      "evidence": "screenshot:479-104-menu.png",
+      "specLocation": "ROW-479.spec.mjs:451"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "evidence": "screenshot:479-104-open.png",
+      "specLocation": "ROW-479.spec.mjs:452"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "evidence": "screenshot:479-104-open.png",
+      "specLocation": "ROW-479.spec.mjs:453"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": false,
+      "evidence": "screenshot:479-104-open.png",
+      "specLocation": "ROW-479.spec.mjs:454"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 1,
+      "evidence": "screenshot:479-104-open.png",
+      "specLocation": "ROW-479.spec.mjs:455"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "door.zone",
+      "evidence": "screenshot:479-104-inside.png",
+      "specLocation": "ROW-479.spec.mjs:456"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "lockpick",
+      "evidence": "screenshot:479-105-menu.png",
+      "specLocation": "ROW-479.spec.mjs:459"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "includes",
+      "value": "悄悄开锁",
+      "evidence": "screenshot:479-105-menu.png",
+      "specLocation": "ROW-479.spec.mjs:460"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "includes",
+      "value": "2",
+      "evidence": "screenshot:479-105-menu.png",
+      "specLocation": "ROW-479.spec.mjs:461"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": null,
+      "evidence": "screenshot:479-105-menu.png",
+      "specLocation": "ROW-479.spec.mjs:462"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "evidence": "screenshot:479-105-open.png",
+      "specLocation": "ROW-479.spec.mjs:463"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "evidence": "screenshot:479-105-open.png",
+      "specLocation": "ROW-479.spec.mjs:464"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "evidence": "screenshot:479-105-open.png",
+      "specLocation": "ROW-479.spec.mjs:465"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": false,
+      "evidence": "screenshot:479-105-open.png",
+      "specLocation": "ROW-479.spec.mjs:466"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 2,
+      "evidence": "screenshot:479-105-menu.png",
+      "specLocation": "ROW-479.spec.mjs:467"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 1,
+      "evidence": "screenshot:479-105-open.png",
+      "specLocation": "ROW-479.spec.mjs:468"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "evidence": "screenshot:479-105-open.png",
+      "specLocation": "ROW-479.spec.mjs:469"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "door.zone",
+      "evidence": "screenshot:479-105-inside.png",
+      "specLocation": "ROW-479.spec.mjs:470"
+    },
+    {
+      "id": "A21",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "force",
+      "evidence": "screenshot:479-106-menu.png",
+      "specLocation": "ROW-479.spec.mjs:473"
+    },
+    {
+      "id": "A22",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "includes",
+      "value": "破门",
+      "evidence": "screenshot:479-106-menu.png",
+      "specLocation": "ROW-479.spec.mjs:474"
+    },
+    {
+      "id": "A23",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": null,
+      "evidence": "screenshot:479-106-menu.png",
+      "specLocation": "ROW-479.spec.mjs:475"
+    },
+    {
+      "id": "A24",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "evidence": "screenshot:479-106-open.png",
+      "specLocation": "ROW-479.spec.mjs:476"
+    },
+    {
+      "id": "A25",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "evidence": "screenshot:479-106-open.png",
+      "specLocation": "ROW-479.spec.mjs:477"
+    },
+    {
+      "id": "A26",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "evidence": "screenshot:479-106-open.png",
+      "specLocation": "ROW-479.spec.mjs:478"
+    },
+    {
+      "id": "A27",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "door.zone",
+      "evidence": "screenshot:479-106-inside.png",
+      "specLocation": "ROW-479.spec.mjs:479"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "479-104-menu.png",
+      "479-104-open.png",
+      "479-104-inside.png",
+      "479-105-menu.png",
+      "479-105-open.png",
+      "479-105-inside.png",
+      "479-106-menu.png",
+      "479-106-open.png",
+      "479-106-inside.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/systems/drops.ts:627-712（门菜单：hasKey→key；ordinary免警→force(破门无警报)+lockpick(悄悄开锁 n)）",
+    "game/src/core/systems/drops.ts:713-803（done：key 扣物品、lockpick 扣 1 开锁器无 noise、force noise crash + openDoor hold）",
+    "game/src/core/world/location.ts:1917-1932,5558-5562（openDoor unlocked/open/stuckOpen；useLockpick 消耗 1）",
+    "game/src/core/data/security.ts:303-325（doorBlueprintKeyFor/DOOR_BLUEPRINT_RULES：ordinary/room_key 3s；room_key allowedFactions=[criminal]）",
+    "game/src/core/systems/city/index.ts:4132-4160（doorOpened city 监听：unlock/force 犯罪值，alarmId=null 不拉警）",
+    "game/src/core/locations/miami-gameplay.gen.json（商店 zone 与 VipKey/ordinary 门坐标锁类型；运行时由 loc.doors/zones 查询）",
+    "test/flows/door.mjs（resolveKeyIdForLock 读 shared/dictionaries/items-weapons.json key.opens；standAtDoor/enterThroughDoor/readDoor）"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

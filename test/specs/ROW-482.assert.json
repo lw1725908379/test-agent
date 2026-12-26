@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-482",
+  "spec": "ROW-482.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0144 有minidrill时出现钻开选项：菜单出现「架设钻机」且可用（blocked 为空、missingTool 非 true）",
+    "RN-1127-0145 钻开进度完成后可搜刮：按 E 出现架设读条、进入 drilling、消耗 1 台 minidrill、到期保险箱 unlocked/opened、出现可用搜索/打开选项",
+    "RN-1127-0146 无minidrill时钻开不可用：菜单出现「架设钻机」但 blocked 非空且 missingTool=true",
+    "三行均实际执行（executed）且逐项无差异（mismatches 为空）"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-482.spec.mjs:349",
+      "evidence": "screenshot:144-menu.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.blocked",
+      "op": "eq",
+      "value": null,
+      "specLocation": "ROW-482.spec.mjs:350",
+      "evidence": "screenshot:144-menu.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.missingTool",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-482.spec.mjs:351",
+      "evidence": "screenshot:144-menu.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "action.kind",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-482.spec.mjs:352",
+      "evidence": "screenshot:145-drilling.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "loot.menuReady",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-482.spec.mjs:353",
+      "evidence": "screenshot:145-drilling.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "inv.counts",
+      "op": "eq",
+      "value": -1,
+      "specLocation": "ROW-482.spec.mjs:354",
+      "evidence": "screenshot:145-drilling.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "loot.menuReady",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-482.spec.mjs:355",
+      "evidence": "screenshot:145-open.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "loot.menuReady",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-482.spec.mjs:356",
+      "evidence": "screenshot:145-open.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-482.spec.mjs:357",
+      "evidence": "screenshot:145-open.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-482.spec.mjs:358",
+      "evidence": "screenshot:146-menu.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "menu.blocked",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-482.spec.mjs:359",
+      "evidence": "screenshot:146-menu.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "menu.missingTool",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-482.spec.mjs:360",
+      "evidence": "screenshot:146-menu.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-482.spec.mjs:361",
+      "evidence": "screenshot:00-env.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-482.spec.mjs:362",
+      "evidence": "screenshot:145-open.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "144-menu.png",
+      "145-drilling.png",
+      "145-open.png",
+      "146-menu.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/systems/city/studioLootRules.ts:1689-1729（菜单 minidrill 分支：drill blocked/missingTool）、:1900-1950（begin drill）、:2087-2120（架设读条/消耗 minidrill/drilling+drillEnd）、:791-803（tickStudioLootDrills 到期 unlocked/opened）",
+    "shared/dictionaries/loot-blueprints.json bp_safe_minidrill（interact.durationSec=60、requiredItem=minidrill、lock.mode=minidrill）",
+    "test/flows/t1-safe-cargo.mjs（findMinidrillSafe/readStudioInterState/waitStudioActionEnd）；test/flows/loot-interact.mjs（prepareCityLootStand/pressInteractE/waitForAction/readLootMenu）",
+    "说明：断言复用 check-assertions.mjs 已注册 oracle（menu.options/menu.blocked/menu.missingTool/action.kind/loot.menuReady/inv.counts/steps），真实字段写入 result.json summary"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

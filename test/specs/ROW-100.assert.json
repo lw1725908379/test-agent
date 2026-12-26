@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-100",
+  "spec": "ROW-100.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-100/case.json",
+  "expected": [
+    "出现不能摘下面具的提示",
+    "身份仍为 criminal",
+    "按 X 同样不切回 civilian"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "info",
+      "oracle": "toasts",
+      "op": "includes",
+      "value": "面具",
+      "specLocation": "ROW-100.spec.mjs:238",
+      "evidence": "按 T 后的提示（产品实际为「已经戴着面具了」，与用例「不能摘下」措辞不同；文案只记录不判失败，见 skill S15）"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "identity",
+      "op": "eq",
+      "value": "criminal",
+      "specLocation": "ROW-100.spec.mjs:239",
+      "evidence": "按 T 后 identity 仍 criminal（player.ts:703-717 maskBlock）"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "action.gone",
+      "op": "eq",
+      "value": null,
+      "specLocation": "ROW-100.spec.mjs:240",
+      "evidence": "按 T 不进入 maskUp 动作（maskBlock 直接返回提示）"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "identity",
+      "op": "eq",
+      "value": "criminal",
+      "specLocation": "ROW-100.spec.mjs:270",
+      "evidence": "按 X 后 identity 仍 criminal；2026-12-13 实时核对：X 默认绑定已从「喷漆轮盘」改为「切换越肩」（controls.ts:68，sprayWheel 默认键为空 controls.ts:79），X 只切相机 shoulder（input.ts:1194-1195），不碰身份"
+    }
+  ],
+  "skip": [
+    {
+      "kind": "scene",
+      "when": "环境初始化失败（剧情/场景/travel 无法建立）"
+    },
+    {
+      "kind": "scene",
+      "when": "当前不在目标场景（locId=roam，迈阿密）"
+    },
+    {
+      "kind": "state",
+      "when": "identity 无法建立红名 / 起始 identity 非 criminal"
+    },
+    {
+      "kind": "input",
+      "when": "开阔点/站位未命中（open-spot/tpToPoint）"
+    },
+    {
+      "kind": "input",
+      "when": "按 T/X 后读取状态为空（场景 loading/overlay 中）"
+    },
+    {
+      "kind": "input",
+      "when": "输入未激活（焦点/改键：T 无「面具」提示且 X 未切越肩）"
+    }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/player.ts:703-717",
+    "game/src/core/systems/player.ts:719-724",
+    "game/src/core/data/controls.ts:68,77-79,83",
+    "game/src/render/input.ts:1194-1195",
+    "test/flows/mask.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-100-summary + result.json",
+    "screenshots": [
+      "00-env.png",
+      "100-t.png",
+      "100-x.png"
+    ],
+    "logs": []
+  }
+}

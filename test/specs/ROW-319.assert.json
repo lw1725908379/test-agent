@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-319",
+  "spec": "ROW-319.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0513 浏览器禁存储时的表现（记录型，不判通过或失败）：独立 context 经 addInitScript 让 localStorage/sessionStorage getter 与 Storage 方法抛 SecurityError；记录首开与刷新后页面表现、建角尝试/结果、提示原文与存档是否保留",
+    "RN-1127-0514 刷新后现金存款背包逐项对账：隔离单机 slot b09_319 完成一轮洗钱（setupSoloLaunder→base.takeClean→base.launderActive false）+ 购买（economy.buy 黑市手枪弹药 3 发）；刷新前记录现金/存款/背包/枪弹/车辆/教程/待完成批次；g.save 后刷新先停在主菜单并可出发；点「出发」续档回原场景逐项对账一致（避免重复交易记账/旧余额误完成，noDoubleBookkeeping=true）",
+    "RN-1127-0515 进行中洗钱刷新后批次保留（记录型，不预设恢复规则/不判通过或失败）：economy.loadLaunderer 30000 构造进行中批次，记录投入金额与推算剩余时间；g.save 后刷新主菜单→出发续档；读刷新后批次实际字段与打开洗钱界面（产品事件 openPanel launderer）结果及提示原文",
+    "三行均 executed 且 problems=[]；关键字段（0513 recorded/storageDeniedVerified/reloadObserved；0514 launderRoundDone/buyDone/menuHome/resumeOk/recorded/noDoubleBookkeeping；0515 batchRecorded/resumeOk/recorded）为真；截图 >1KB；skippedRows=[]"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-319.spec.mjs:422",
+      "evidence": "screenshot:00-storage-disabled-open.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-319.spec.mjs:423",
+      "evidence": "screenshot:01-storage-disabled-reload.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-319.spec.mjs:424",
+      "evidence": "screenshot:00-storage-disabled-open.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-319.spec.mjs:425",
+      "evidence": "screenshot:01-storage-disabled-reload.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-319.spec.mjs:428",
+      "evidence": "screenshot:04-after-resume-reconcile.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-319.spec.mjs:429",
+      "evidence": "screenshot:02-before-refresh.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-319.spec.mjs:430",
+      "evidence": "screenshot:02-before-refresh.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-319.spec.mjs:431",
+      "evidence": "screenshot:03-mainmenu-after-reload.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-319.spec.mjs:432",
+      "evidence": "screenshot:04-after-resume-reconcile.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-319.spec.mjs:433",
+      "evidence": "screenshot:02-before-refresh.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-319.spec.mjs:434",
+      "evidence": "screenshot:04-after-resume-reconcile.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-319.spec.mjs:437",
+      "evidence": "screenshot:07-launder-panel-after-reload.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-319.spec.mjs:438",
+      "evidence": "screenshot:05-batch-before-refresh.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-319.spec.mjs:439",
+      "evidence": "screenshot:06-mainmenu-batch.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-319.spec.mjs:440",
+      "evidence": "screenshot:07-launder-panel-after-reload.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-319.spec.mjs:449",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-319.spec.mjs:450",
+      "evidence": "screenshot:00-storage-disabled-open.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-319.spec.mjs:451",
+      "evidence": "screenshot:02-before-refresh.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-319.spec.mjs:452",
+      "evidence": "screenshot:05-batch-before-refresh.png"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-319.spec.mjs:453",
+      "evidence": "screenshot:99-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-storage-disabled-open.png",
+      "01-storage-disabled-reload.png",
+      "00-env-solo.png",
+      "02-before-refresh.png",
+      "03-mainmenu-after-reload.png",
+      "04-after-resume-reconcile.png",
+      "05-batch-before-refresh.png",
+      "06-mainmenu-batch.png",
+      "07-launder-panel-after-reload.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0513/0514/0515，excelRow 514/515/516；0513 CSV 11.30 失败备注「禁止后无法进入游戏页面」）",
+    "game/src/main.ts:333-336（启动阶段 window.localStorage 读取）；ui/soloSaveSession.ts:21+ bindSoloSaveSession；ui/panels/servers.ts:574-605 mainMenu 面板",
+    "game/src/core/systems/base/laundering.ts:114-155,185-205（loadLaunder/setLaunderActive/tickDesk/settle/takeClean→creditDeskBalance→deposit）；core/systems/base/index.ts:262-291,692-698,1084-1098（base.launder/base.launderActive/base.takeClean；commandBench ownBuilding+enterableBuilding ≤6m）；core/data/laundering.ts:20-44",
+    "game/src/core/systems/economy/index.ts:101-118 economy.buy/economy.loadLaunderer；core/systems/economy/shops.ts:106-150,281-329（blackmarket 恒含 ammo；单机非 hosted lennyCounterBlock=null）；shared/dictionaries/items-weapons.json pistol_ammo_1(price=2)",
+    "game/src/core/systems/economy/portableLaundering.ts:54-215（lennyLaunderStatus/loadLaunderer/tickPortableLaunder；本地批次 {id,total,credited:0,remaining,progress:0,damaged:false}）；shared/dictionaries/realm-economy-rules.json laundering.lennySlot{cap:100000,ratePerSec:60,slice:10000,cleanRatio:0.5}；ui/panels/econ.ts:54-58 registerPanel(launderer)；ui/panels/bank.ts:228-266 莱尼菜单",
+    "game/src/core/soloSave.ts:4-89；core/game.ts:492-520,802,842；main.ts:1138-1149,1462；ui/boot.ts:18-27；ui/panels/servers.ts:104-116,1152-1172；flows/g5-dev-g5-09.mjs；flows/g5-dev-g5-06.mjs setupSoloLaunder；flows/g5-dev-g5-08.mjs reloadSoloWaitMainMenu/clickRunResumeSolo"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

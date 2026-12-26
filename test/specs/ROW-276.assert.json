@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-276",
+  "spec": "ROW-276.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0447 刻蚀机（旧冷冻柜）投料：车辆货物栏成熟显影片（soft_crystal_1）消耗 1 件，生成批次 input=soft_crystal_1、output=hard_crystal_1、初始 remaining>0；服务器时钟推进后批次完成；领取后 job 消失、建筑货仓成熟刻蚀片 hard_crystal_1 净增 1，无问题",
+    "RN-1127-0448 薄膜沉积机（旧实验台）投料：车辆货物栏刻蚀片 hard_crystal_1 消耗 1 件，生成批次 input=hard_crystal_1、output=drugs_bag_1（客户端/产品测试口径，旧「研磨/分装粉末袋」合并记 legacyCsvDiff）；时钟推进后完成；领取后建筑货仓成品 drugs_bag_1 净增 1，无问题",
+    "RN-1127-0449 第二轮完整生产链：光刻机（试剂→显影片）、刻蚀机（显影片→刻蚀片）、薄膜沉积机（刻蚀片→成品）各批次完成并领取，最终成品 drugs_bag_* 总数净增 1、显影片/刻蚀片中间产物净变化 0、三台 job 清空，无问题",
+    "证据截图齐全且 >1KB；三行均真实执行（skippedRows=[]）"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(motel) 失败或进入自有聚落场景失败（scene：场景/站位）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败或工作台面板/按钮/菜单/搬出/装车/车尾菜单未命中（input：菜单/按钮/option）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "自有地块/住宅无法准备（GM rent1 租地未同步）、芯片车间/刻蚀机/薄膜沉积机/升级件无法准备、无法获得自有车辆、红名切换失败、GM camp1 货物未入库、realm 时钟不可用或推进未反映、缺首料（state：一次性前置/租地）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-276.spec.mjs:630",
+      "evidence": "screenshot:01-freezer-batch-started.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "soft_crystal_1",
+      "specLocation": "ROW-276.spec.mjs:631",
+      "evidence": "screenshot:01-freezer-batch-started.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "hard_crystal_1",
+      "specLocation": "ROW-276.spec.mjs:632",
+      "evidence": "screenshot:01-freezer-batch-started.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-276.spec.mjs:633",
+      "evidence": "screenshot:01-freezer-batch-started.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-276.spec.mjs:634",
+      "evidence": "screenshot:01-freezer-batch-started.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-276.spec.mjs:635",
+      "evidence": "screenshot:02-freezer-batch-done.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-276.spec.mjs:636",
+      "evidence": "screenshot:03-freezer-collected.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-276.spec.mjs:637",
+      "evidence": "screenshot:03-freezer-collected.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-276.spec.mjs:638",
+      "evidence": "screenshot:00-freezer-panel.png,01-freezer-batch-started.png,02-freezer-batch-done.png,03-freezer-collected.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-276.spec.mjs:639",
+      "evidence": "screenshot:05-labtable-batch-started.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "hard_crystal_1",
+      "specLocation": "ROW-276.spec.mjs:640",
+      "evidence": "screenshot:05-labtable-batch-started.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "drugs_bag_1",
+      "specLocation": "ROW-276.spec.mjs:641",
+      "evidence": "screenshot:05-labtable-batch-started.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-276.spec.mjs:642",
+      "evidence": "screenshot:05-labtable-batch-started.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-276.spec.mjs:643",
+      "evidence": "screenshot:06-labtable-batch-done.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-276.spec.mjs:644",
+      "evidence": "screenshot:07-labtable-collected.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-276.spec.mjs:645",
+      "evidence": "screenshot:07-labtable-collected.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-276.spec.mjs:646",
+      "evidence": "screenshot:04-labtable-panel.png,05-labtable-batch-started.png,06-labtable-batch-done.png,07-labtable-collected.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-276.spec.mjs:647",
+      "evidence": "screenshot:08-round2-reactor-start.png"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-276.spec.mjs:648",
+      "evidence": "screenshot:08-round2-reactor-start.png"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-276.spec.mjs:649",
+      "evidence": "screenshot:11-round2-collected.png"
+    },
+    {
+      "id": "A21",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-276.spec.mjs:650",
+      "evidence": "screenshot:11-round2-collected.png"
+    },
+    {
+      "id": "A22",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-276.spec.mjs:651",
+      "evidence": "screenshot:11-round2-collected.png"
+    },
+    {
+      "id": "A23",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-276.spec.mjs:652",
+      "evidence": "screenshot:11-round2-collected.png"
+    },
+    {
+      "id": "A24",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-276.spec.mjs:653",
+      "evidence": "screenshot:08-round2-reactor-start.png,09-round2-labtable-start.png,10-round2-labtable-done.png,11-round2-collected.png"
+    },
+    {
+      "id": "A25",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-276.spec.mjs:654",
+      "evidence": "screenshots:00-freezer-panel.png,01-freezer-batch-started.png,02-freezer-batch-done.png,03-freezer-collected.png,04-labtable-panel.png,05-labtable-batch-started.png,06-labtable-batch-done.png,07-labtable-collected.png,08-round2-reactor-start.png,09-round2-labtable-start.png,10-round2-labtable-done.png,11-round2-collected.png,99-restored.png"
+    },
+    {
+      "id": "A26",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-276.spec.mjs:655",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-freezer-panel.png",
+      "01-freezer-batch-started.png",
+      "02-freezer-batch-done.png",
+      "03-freezer-collected.png",
+      "04-labtable-panel.png",
+      "05-labtable-batch-started.png",
+      "06-labtable-batch-done.png",
+      "07-labtable-collected.png",
+      "08-round2-reactor-start.png",
+      "09-round2-labtable-start.png",
+      "10-round2-labtable-done.png",
+      "11-round2-collected.png",
+      "99-restored.png"
+    ],
+    "logs": ["run.log"]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/data/base/cargoBenches.ts:89-101,173-214（bench_freezer_1 labFreezeSec=300；bench_labtable 客户端封装 hard_crystal_*→drugs_bag_*；bench_reactor_1 batch.sec=750）",
+    "game/tests/base/base-production.test.ts:111-135（产品测试：薄膜沉积机 180s 直接产出 drugs_bag_* 入建筑货仓，旧两段 powder_* 已合并）",
+    "game/src/ui/panels/baseBench.ts:288-460 & ui-components/web/base/workbench-view/index.ts:96-170（sharedEstates workbench-view input:*/job:* 与生产/领取命令）",
+    "game/server/gamesvr/estateCommands.ts:78-115 & room.ts:4335-4507 & custody.ts:475-516,897-921（base.produce/base.collect → economy scene.estate）",
+    "redname-server/services/economy/internal/service/estate/workshop.go:247-446（estateStartJob/estateCollectJob；风险：本地 checkout labtable 仍为旧两段 powder_*）",
+    "redname-server/services/economy/internal/service/scene/scene.go:120-240（scene.save：当前车辆 Cargo→p.Freight）",
+    "redname-server/services/economy/internal/repo/clock/store.go:31-44 & test/flows/admin-api.mjs:263-272（realm 时钟偏移 world.clock.advance）",
+    "shared/dictionaries/items-weapons.json（bench_freezer_1/bench_labtable/batch.sec 与 soft_crystal/hard_crystal/drugs_bag 名称与价格）",
+    "game/src/backend/remote/gm.ts:199-214 & game/server/gamesvr/room.ts:5961-5977 & game/src/core/inventory.ts:533-535（GM maxGear(equip) 装备 bag_legendary 扩容：5 件 2×2 setup 物品需 20 格 > 默认 16 格；签收 placeSceneGMItems 放不下转邮件，room.ts:2382-2420）"
+  ]
+}

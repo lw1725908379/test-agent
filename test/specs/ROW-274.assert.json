@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-274",
+  "spec": "ROW-274.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0440 站在自有地块按 B 打开土地规划面板，选附属空槽/候选 bld_chemlab 后主按钮「安装 芯片车间」安装成功：estate.buildings[slot]=bld_chemlab 且背包 bld_chemlab -1",
+    "RN-1127-0440 芯片车间安装后在场景呈现且可作为建筑入口：投影 building 存在、zone(id=uid)、basepanel 交互 panel_<uid>、base:<uid> 碰撞体，basepanel 菜单含 modules（可进入建筑管理/修改方案）",
+    "RN-1127-0441 预览摆放→Escape 取消中断成立：loc.ghost 出现后消失、预览/取消期间背包建筑件不减少",
+    "RN-1127-0441 取消后在第二附属槽重新安装 bld_chemlab 成功：账本槽位=bld_chemlab、背包再 -1、场景建筑 zone/panel 呈现",
+    "RN-1127-0442 芯片车间建筑面板「修改方案」（data-building-page=modules）页可打开且有内容（芯片专用设备槽位），安装后仍为 modules 页且无报错/页面异常",
+    "RN-1127-0442 四个模块（光刻机 bench_reactor_1 / 刻蚀机 bench_freezer_1 / 薄膜沉积机 bench_labtable / 激光划片模组 lab_scale）均安装成功并落库到芯片车间账本（parents=芯片车间）、背包各扣 1 件、芯片车间投影 benches 含四模块",
+    "证据截图齐全 >1KB；三行均真实执行（skippedRows=[]）"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(motel) 失败、进入自有聚落 settlement:<st> 场景失败，或无法站到自有地块/建筑附近（scene：场景/站位）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败、按 B 土地规划面板未打开、建造/预览按钮或背包双击未命中、建筑修改方案页打不开（input：菜单/按钮/option）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "自有地块/住宅无法准备（GM rent1 租地未同步）、无空附属槽位、GM 建筑件/模块未落袋、账本不可读、无已安装芯片车间（state：一次性前置/租地）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-274.spec.mjs:508",
+      "evidence": "screenshot:00-build-panel.png,01-installed-chemlab.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "bld_chemlab",
+      "specLocation": "ROW-274.spec.mjs:509",
+      "evidence": "screenshot:01-installed-chemlab.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": -1,
+      "specLocation": "ROW-274.spec.mjs:510",
+      "evidence": "screenshot:01-installed-chemlab.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-274.spec.mjs:511",
+      "evidence": "screenshot:02-building-entry.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-274.spec.mjs:512",
+      "evidence": "screenshot:02-building-entry.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-274.spec.mjs:513",
+      "evidence": "screenshot:02-building-entry.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "includes",
+      "value": "modules",
+      "specLocation": "ROW-274.spec.mjs:514",
+      "evidence": "screenshot:02-building-entry.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-274.spec.mjs:515",
+      "evidence": "screenshot:03-preview-ghost.png,04-preview-cancelled.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-274.spec.mjs:516",
+      "evidence": "screenshot:03-preview-ghost.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-274.spec.mjs:517",
+      "evidence": "screenshot:04-preview-cancelled.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-274.spec.mjs:518",
+      "evidence": "screenshot:03-preview-ghost.png,04-preview-cancelled.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-274.spec.mjs:519",
+      "evidence": "screenshot:05-reinstalled.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "bld_chemlab",
+      "specLocation": "ROW-274.spec.mjs:520",
+      "evidence": "screenshot:05-reinstalled.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": -1,
+      "specLocation": "ROW-274.spec.mjs:521",
+      "evidence": "screenshot:05-reinstalled.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-274.spec.mjs:522",
+      "evidence": "screenshot:05-reinstalled.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-274.spec.mjs:523",
+      "evidence": "screenshot:05-reinstalled.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "modules",
+      "specLocation": "ROW-274.spec.mjs:524",
+      "evidence": "screenshot:06-modules-panel-before.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-274.spec.mjs:525",
+      "evidence": "screenshot:06-modules-panel-before.png"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "modules",
+      "specLocation": "ROW-274.spec.mjs:526",
+      "evidence": "screenshot:08-modules-panel-after.png"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-274.spec.mjs:527",
+      "evidence": "screenshot:08-modules-panel-after.png"
+    },
+    {
+      "id": "A21",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": ["bench_freezer_1", "bench_labtable", "bench_reactor_1", "lab_scale"],
+      "specLocation": "ROW-274.spec.mjs:528",
+      "evidence": "screenshots:07-module-bench_reactor_1.png,07-module-bench_freezer_1.png,07-module-bench_labtable.png,07-module-lab_scale.png"
+    },
+    {
+      "id": "A22",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": ["bench_freezer_1", "bench_labtable", "bench_reactor_1", "lab_scale"],
+      "specLocation": "ROW-274.spec.mjs:529",
+      "evidence": "screenshots:07-module-bench_reactor_1.png,07-module-bench_freezer_1.png,07-module-bench_labtable.png,07-module-lab_scale.png,08-modules-panel-after.png"
+    },
+    {
+      "id": "A23",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-274.spec.mjs:530",
+      "evidence": "steps"
+    },
+    {
+      "id": "A24",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-274.spec.mjs:531",
+      "evidence": "screenshot:08-modules-panel-after.png"
+    },
+    {
+      "id": "A25",
+      "expectedIndex": 6,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-274.spec.mjs:532",
+      "evidence": "screenshots:00-build-panel.png,01-installed-chemlab.png,02-building-entry.png,03-preview-ghost.png,04-preview-cancelled.png,05-reinstalled.png,06-modules-panel-before.png,07-module-bench_reactor_1.png,07-module-bench_freezer_1.png,07-module-bench_labtable.png,07-module-lab_scale.png,08-modules-panel-after.png"
+    },
+    {
+      "id": "A26",
+      "expectedIndex": 6,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-274.spec.mjs:533",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-build-panel.png",
+      "01-installed-chemlab.png",
+      "02-building-entry.png",
+      "03-preview-ghost.png",
+      "04-preview-cancelled.png",
+      "05-reinstalled.png",
+      "06-modules-panel-before.png",
+      "07-module-bench_reactor_1.png",
+      "07-module-bench_freezer_1.png",
+      "07-module-bench_labtable.png",
+      "07-module-lab_scale.png",
+      "08-modules-panel-after.png"
+    ],
+    "logs": ["run.log"]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/data/basePlan.ts:4-21（PLOT_SLOTS main/wall/left/right 与 ANNEXES 含 bld_chemlab）",
+    "game/src/ui/panels/base.ts:34,43-52（build 键 KeyB 仅 withinPlotControls；build/building 面板注册）",
+    "game/src/core/data/controls.ts:82（build=KeyB place=plot）",
+    "game/src/ui/panels/plotScheme.ts:41-43,100-185,206-258（槽位/候选/安装主按钮/preview 动作与 owner open-*）",
+    "game/src/core/systems/base/index.ts:86-92,712-743（withinPlotControls、base.construct → realmLedger estate.build）",
+    "game/src/core/systems/base/placement.ts:184-305（validPlacement/placeBuilding/placement.begin/key）",
+    "game/src/ui/panels/baseBuilding.ts:436-479,846-866（sharedEstates modules 页 torch/chem 设备槽与双击背包 installFromBag→base.install）",
+    "game/src/ui/panels/buildingBoard.ts:305-322（bld_chemlab chem 专用设备槽 chem:chemstation/freezer/labtable）",
+    "game/src/core/systems/base/benchInstallation.ts:19-48（芯片设备仅 bld_chemlab、同类唯一、升级件需父台）",
+    "game/server/gamesvr/estateCommands.ts:51-65（base.install → ledgerInstallTarget/estate.install）；estate/workshop.go:115-166",
+    "game/src/core/systems/base/structureParts.ts （门/结构件/basepanel 挂载）；shared/dictionaries/items-weapons.json（bld_chemlab/bench_reactor_1/bench_freezer_1/bench_labtable/lab_scale 名称）"
+  ]
+}

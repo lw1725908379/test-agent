@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-110",
+  "spec": "ROW-110.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-110/case.json",
+  "expected": [
+    "出现门的交互提示",
+    "菜单打开",
+    "显示「破门」与「开锁」选项，开锁不可用或提示缺少工具"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.actions",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-110.spec.mjs:209",
+      "evidence": "menuOf 返回选项（交互提示出现）"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-110.spec.mjs:210",
+      "evidence": "DOM .hud-prompt.on 打开"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "menu.actions",
+      "op": "includes",
+      "value": "force",
+      "specLocation": "ROW-110.spec.mjs:211",
+      "evidence": "含 force（破门）选项（drops.ts:513）"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "menu.actions",
+      "op": "includes",
+      "value": "lockpick",
+      "specLocation": "ROW-110.spec.mjs:212",
+      "evidence": "含 lockpick（开锁）选项（drops.ts:511-518）"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "menu.blocked",
+      "op": "eq",
+      "value": null,
+      "specLocation": "ROW-110.spec.mjs:213",
+      "evidence": "force 未被 blocked（可用）"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "menu.blocked",
+      "op": "match",
+      "value": "开锁器",
+      "specLocation": "ROW-110.spec.mjs:214",
+      "evidence": "lockpick blocked 提示缺工具"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "menu.missingTool",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-110.spec.mjs:215",
+      "evidence": "lockpick missingTool=true"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-110.spec.mjs:216",
+      "evidence": "DOM lockpick disabled（hud.ts:2304）"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "door.opened",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-110.spec.mjs:217",
+      "evidence": "只观察不按 E → 无 doorOpened 事件"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-110.spec.mjs:218",
+      "evidence": "door.unlocked 仍 false"
+    }
+  ],
+  "skip": [
+    {
+      "kind": "scene",
+      "when": "当前不在目标场景（locId=roam，迈阿密）"
+    },
+    {
+      "kind": "state",
+      "when": "identity 无法建立红名（门交互为红名专属）"
+    },
+    {
+      "kind": "state",
+      "when": "无「上锁 + ordinary + 可破坏」的 door"
+    },
+    {
+      "kind": "inventory",
+      "when": "携带了开锁器（lockpick 未 blocked），不满足「无工具」前置"
+    },
+    {
+      "kind": "input",
+      "when": "找不到可交互站位（resolveStand）"
+    },
+    {
+      "kind": "state",
+      "when": "无「可站位且菜单含 force+lockpick」的 door"
+    }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/drops.ts:505-518",
+    "game/src/ui/hud.ts:2304",
+    "game/src/core/world/location.ts:1801"
+  ],
+  "evidence": {
+    "attach": "ROW-110-summary + result.json",
+    "screenshots": [
+      "00-env.png",
+      "110-menu.png"
+    ],
+    "logs": []
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-149",
+  "spec": "ROW-149.spec.mjs",
+  "caseSource": "case-packs/red_name_RN-1127-0130-0136/plan.md",
+  "expected": [
+    "同一启用电箱只读菜单可见且标题绑定设备（DOM 与 loc.menuOf 标题均为产品菜单标题「报警电箱」，模型 panelId 为同一电箱）",
+    "启用电箱菜单显示唯一、选中、可用的「停用电箱」选项（DOM 与菜单模型一致；产品无显式启用文案）"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "security.menuVisible",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-149.spec.mjs:83",
+      "evidence": "readSecurityMenuDetail visible=true，DOM title 与 loc.menuOf 模型 title 均为产品 city_alarm 菜单标题「报警电箱」（security.ts:277），readSecurityPanelMenu.panelId 绑定同一电箱 ID"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "security.panelOptionReady",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-149.spec.mjs:100",
+      "evidence": "产品 security.ts:302 对 alarm=false 返回唯一 use/停用电箱 选项；DOM 选项 text=「停用电箱」selected 且 disabled=false，loc.menuOf 模型 text=「停用电箱」、blocked=null、missingTool=null；不要求产品源码中不存在的显式启用文案"
+    }
+  ],
+  "skip": [
+    {
+      "kind": "scene",
+      "when": "initTestEnv(roam) 失败或 ensureScene 当前 locId !== roam"
+    },
+    {
+      "kind": "state",
+      "when": "没有 menu 启用电箱，或目标电箱不是启用态"
+    },
+    {
+      "kind": "oracle",
+      "when": "启用电箱只读菜单未就绪或 live panel/世界菜单 oracle-invalid"
+    }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/city/security.ts",
+    "game/src/core/systems/city/alarmPanels.ts",
+    "game/src/core/locations/miami-buildings.gen.json",
+    "game/src/ui/hud.ts",
+    "game/src/ui/hudEquipment.ts",
+    "game/src/ui-shared/worldMenuTitle.ts",
+    "game/src/ui-components/web/hud/interaction-menu/index.ts",
+    "game/src/core/world/interact.ts",
+    "test/flows/security-panel.mjs",
+    "test/flows/security-case.mjs",
+    "test/flows/security-observe.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-149-summary + result.json",
+    "screenshots": [
+      "ROW-149-enabled-status-entry.png",
+      "ROW-149-enabled-status-detail.png",
+      "ROW-149-cleanup.png"
+    ],
+    "logs": [
+      "[chain]"
+    ]
+  }
+}

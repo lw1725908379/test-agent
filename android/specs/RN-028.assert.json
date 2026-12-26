@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-028",
+  "spec": "RN-028.spec.mjs",
+  "sourceSpec": "test/specs/ROW-484.spec.mjs",
+  "expected": [
+    "红名手持大件货物在走私车交易面板确认成交，大件货物从搬运状态移除、货款进入关联现金区并可长按领取"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "走私车交易面板纳入当前手持大件货物且成交按钮可用，真实触控确认成交",
+      "kind": "hard",
+      "oracle": "QA city_smuggler 交互面板 + Android mobile smuggler-trade-view hand/primary + 真实触控",
+      "op": "verified",
+      "evidence": "city/index.ts:1975-2025 报价含手持货物；:2125+ sellCargo 结算；ui-mobile/panels/tradeMobile.ts 移动端真实交易主按钮"
+    },
+    {
+      "id": "A2",
+      "expected": "成交后手持状态解除，关联走私车现金区待领金额增加",
+      "kind": "hard",
+      "oracle": "scene-dom fire.mode 退出 drop + 同一 city_smuggler 面板 data-cash-zone-state/amount 前后差值",
+      "op": "verified",
+      "evidence": "city/index.ts settleSmugglerCargo→putCash；cashSettlement.ts:208-236 写 lot；移动 DOM 现金卡是当前 Unity 客户端副本，不声称 QA 原始 cashLot"
+    },
+    {
+      "id": "A3",
+      "expected": "同一走私车关联现金区显示未阻挡的 hold 领取选项",
+      "kind": "hard",
+      "oracle": "QA /__qa/entities(kind=city_cash) + hudMenu.options.hold，同一走私车附近优先",
+      "op": "verified",
+      "evidence": "cashSettlement.ts:424-449 现金区余额大于零时生成 hold 交互菜单；具体关联现金实体按当前走私车位置实时选择"
+    },
+    {
+      "id": "A4",
+      "expected": "真实触控长按领取后动作回到 idle，随身 cash 增加量与同一走私车面板待领额减少量相等",
+      "kind": "hard",
+      "oracle": "holdSceneInteract + QA /__qa/ui action + currencyBalances[kind=cash] + 同一 city_smuggler mobile cash card 前后差值",
+      "op": "verified",
+      "evidence": "cashSettlement.ts:31-42 每步默认 15,000/0.75s、:321-355 settle 扣 pending 并 addCash；同一买家面板 cash card 是客户端副本，要求 decrease == currency increase，不比对固定 toast"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "原始 RN-028：走私大件货物成交并取现；PC ROW-484 覆盖手持大件货物和走私交互，PC ROW-190 RN-1127-0198 覆盖现金区取现，本组合没有单一 PC spec 完整覆盖走私成交闭环。成交前确认本轮手持货物可归因、报价无既有队列/车辆货物，且买家无既有待领余额；移动端交易面板和现金卡来自实际 mobile DOM，不调用产品游戏动作 API。",
+    "steps": [
+      {"name": "进入迈阿密并确认红名身份", "evidenceRefs": ["S1", "gates.entry", "gates.identity"]},
+      {"name": "取得并确认手持大件货物", "evidenceRefs": ["S2", "gates.cargoHeld"]},
+      {"name": "走私车交易成交并核对货款进入现金区", "evidenceRefs": ["S3", "gates.smuggler", "gates.sold", "gates.handCleared", "gates.payout"]},
+      {"name": "现金区长按领取并核对随身现金与走私车待领额", "evidenceRefs": ["S4", "gates.cashZone", "gates.claimed"]}
+    ],
+    "shots": [
+      {"name": "01-city-ready.png", "label": "红名城内场景就绪", "requires": {"entry": "verified", "identity": "verified"}},
+      {"name": "02-cargo-carried.png", "label": "大件货物已处于搬运状态", "requires": {"cargoHeld": "verified"}},
+      {"name": "03-payout-pending.png", "label": "走私成交后货款已进入现金区", "requires": {"sold": "verified", "payout": "verified"}},
+      {"name": "04-cash-zone-ready.png", "label": "现金区出现可领取选项", "requires": {"cashZone": "verified"}},
+      {"name": "05-cash-claimed.png", "label": "领取后随身现金已增加", "requires": {"claimed": "verified"}}
+    ]
+  }
+}

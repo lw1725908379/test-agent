@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-055",
+  "spec": "RN-055.spec.mjs",
+  "sourceSpec": "test/specs/ROW-224.spec.mjs",
+  "expected": [
+    "与普通游客在银行柜员交互开户，扣除 5000 热钱并开通账户"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "每条用例独立构造场景、GM 前置与产品钱包 oracle，前置动作全部记录证据",
+      "kind": "hard",
+      "oracle": "android/flows/economy-case.mjs prepareEconomySetup/readEconomySnapshot + QA /__qa/status",
+      "op": "verified",
+      "evidence": "game/src/core/state.ts:132-160 PlayerState；GM 命令映射 game/server/gamesvr/room.ts:7460-7483；无 GM 时不整条 skip"
+    },
+    {
+      "id": "A2",
+      "expected": "与普通游客在银行柜员交互开户，扣除 5000 热钱并开通账户",
+      "kind": "hard",
+      "oracle": "device/product-state.mjs PlayerState cash/deposit/bankOpen + QA /__qa/entities 运行时枚举 bank 交互点",
+      "op": "verified",
+      "evidence": "game/src/core/systems/economy/bank.ts:95-123 bankOpeningBlock/openBank；game/src/core/data/levelBlueprints.ts:489-497 开户费热读 5000；game/src/core/systems/playerWallet.ts:55-116"
+    },
+    {
+      "id": "A3",
+      "expected": "收尾恢复运行前身份基线并回读确认",
+      "kind": "hard",
+      "oracle": "QA /__qa/status player.identity + Admin identity restore",
+      "op": "verified",
+      "evidence": "android/flows/city-case-runtime.mjs restoreIdentityBaseline() 与 cleanup hook；GM 物品/身份前后记录 gmActions"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "PC 参考 ROW-224 的 GM deposit 前置与源码证据；移动端以产品命令 economy.openBank 走柜员校验，逐个运行时候选交互点，不写死目标 id 或坐标",
+    "steps": [
+      {
+        "name": "进入场景并构造经济前置",
+        "evidenceRefs": [
+          "S1",
+          "S2",
+          "gates.entry",
+          "gates.onFoot",
+          "gates.setup"
+        ]
+      },
+      {
+        "name": "主城银行柜员开户",
+        "evidenceRefs": [
+          "S3",
+          "gates.opening"
+        ]
+      },
+      {
+        "name": "恢复测试前身份与状态",
+        "evidenceRefs": [
+          "S4",
+          "gates.restore"
+        ]
+      }
+    ],
+    "shots": [
+      {
+        "name": "01-economy-ready.png",
+        "label": "经济用例场景就绪",
+        "requires": {
+          "entry": "verified",
+          "onFoot": "verified"
+        }
+      },
+      {
+        "name": "02-economy-result.png",
+        "label": "银行开户扣费并开通账户",
+        "requires": {
+          "opening": "verified"
+        }
+      },
+      {
+        "name": "03-state-restored.png",
+        "label": "测试状态恢复完成",
+        "requires": {
+          "restore": "verified"
+        }
+      }
+    ]
+  }
+}

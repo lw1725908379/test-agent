@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-039",
+  "spec": "RN-039.spec.mjs",
+  "sourceSpec": "test/specs/ROW-217.spec.mjs",
+  "expected": [
+    "执勤中前台菜单显示可用的选择装备与结束执勤；可更换配发装备；结束执勤弹出确认，取消仍执勤，确认后恢复平民"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "执勤中前台菜单 duty 未 blocked、equip 行存在、salary 被 blocked",
+      "kind": "hard",
+      "oracle": "QA /__qa/ui hudMenu.options[{id,blocked}]",
+      "op": "verified",
+      "evidence": "police/index.ts:2544-2594 deskOptions：onDuty 时 equip 可见、salary blocked=CIVILIAN_ONLY_TEXT（仅记录 id 与 blocked 是否存在，不比对文案）"
+    },
+    {
+      "id": "A2",
+      "expected": "真实触控 equip 打开 policeEquip，可选另一档并确认后目标档位变为使用中（active=true），随后关闭面板回前台",
+      "kind": "hard",
+      "oracle": "scene-dom policeEquip.cards[].active + actions + 真实触控",
+      "op": "verified",
+      "evidence": "police/index.ts:715-740 selectPreset；police/index.ts:522 badgesOwned 读警徽库+shift.ownInv（故入职前平民态补 1 枚 badge_sergeant 暂存进 ownInv）；ui-mobile/panels/policeEquip.ts:244-245 执勤中换装成功后原位 sync() 不自动关面板，收尾 REMOVE_ITEM 清理残留警徽"
+    },
+    {
+      "id": "A3",
+      "expected": "前台 duty 打开 policeDuty 确认框，含 confirm 与 cancel 触控目标",
+      "kind": "hard",
+      "oracle": "scene-dom policeDuty.confirm/cancel rect + earningsText",
+      "op": "verified",
+      "evidence": "ui/panels/policeDesk.ts:55-125 policeDuty；dutyDialog.ts:62 data-rn-component=police-duty-dialog；confirm-dialog/index.ts:199,248 data-confirm-action=ok|cancel"
+    },
+    {
+      "id": "A4",
+      "expected": "点取消后面板关闭且身份仍为 police",
+      "kind": "hard",
+      "oracle": "scene-dom panelIds + QA player.identity",
+      "op": "verified",
+      "evidence": "policeDesk.ts:78-80 onCancel=close（不发 police.endShift）"
+    },
+    {
+      "id": "A5",
+      "expected": "再次打开并点确认后身份恢复 civilian",
+      "kind": "hard",
+      "oracle": "QA player.identity",
+      "op": "verified",
+      "evidence": "policeDesk.ts:81-87 onConfirm=g.act(\"police.endShift\")；police/index.ts:331-350 endShift/finishShift/restore"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "用户 RN-039 原表 + PC ROW-217（结束执勤先取消再确认）。移动端无 Tab/E，菜单与面板均真实触控；结束执勤收入只从产品确认页自带的 earnings 读数记录，QA 不投影 shift.earnings。",
+    "steps": [
+      {"name": "进入迈阿密并确保处于执勤状态", "evidenceRefs": ["S1", "S2", "gates.entry", "gates.onDuty"]},
+      {"name": "前台菜单显示选择装备与结束执勤", "evidenceRefs": ["S3", "gates.dutyMenu"]},
+      {"name": "更换配发装备并确认", "evidenceRefs": ["S3", "gates.equipPanel", "gates.equipSwitched"]},
+      {"name": "结束执勤确认框取消后仍执勤", "evidenceRefs": ["S4", "gates.endDialog", "gates.endCancelled"]},
+      {"name": "确认结束执勤后恢复平民", "evidenceRefs": ["S5", "gates.civilian"]}
+    ],
+    "shots": [
+      {"name": "01-duty-menu.png", "label": "执勤中的警局前台菜单", "requires": {"dutyMenu": "verified"}},
+      {"name": "02-equip-switch.png", "label": "警用装备更换面板", "requires": {"equipPanel": "verified"}},
+      {"name": "03-end-duty-dialog.png", "label": "结束执勤确认框", "requires": {"endDialog": "verified"}},
+      {"name": "04-back-civilian.png", "label": "结束执勤后恢复平民", "requires": {"civilian": "verified"}}
+    ]
+  }
+}

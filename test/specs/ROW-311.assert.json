@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-311",
+  "spec": "ROW-311.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0072 通过online路径进入联机建角：隔离 incognito 探测站点 /online/（rn-test 太湖网关未部署该路由实测 404；正式站 redname-site/site/edge.mjs:70-71,270-274 302→/game/）并打开测试环境等价联机入口 /game/?online&desktop=1&pcUi=pc（desktop=1 关 iframe、pcUi=pc 渲染 PC DOM）；发布构建 backend=realm 先落登录框（net/realmClient.ts:1638-1660），记 limitation 后走产品 legacy online 入口 ?online&backend=local&desktop=1&pcUi=pc 真实点击「出发」进入联机建角页；最终断言 profile-onboard-view/角色代号输入（aria-label 角色名）/字段标签「角色代号」/出发按钮可见",
+    "RN-1127-0073 联机建角页显示恢复码入口：在 legacy online 建角页记录角色代号与字段标签、服务器大区分组与选项、「已有联机角色？使用存档恢复码登录」入口与恢复码输入框实际可见性；角色代号可见为硬断言；恢复码入口文案/大区实际缺失按源码（servers.ts:689-742；regionOptions=[] 恒不渲染大区）写 limitation 与 legacyCsvDiff，不伪造",
+    "RN-1127-0074 query online参数与路径等价：两隔离页分别打开 /game/?online&desktop=1&pcUi=pc 与 /game/?desktop=1&pcUi=pc（rn-test 等价 /online/ 路径入口，发布构建均落 realm 登录框），并探测 /online/ 路由状态（404 记 limitation）；比对 screenKind/panels/表单签名一致（same=true）；补充记录站点根 /?online 实测",
+    "三行均 executed 且 skippedRows=[]；各行 problems=[]；0072 onboardOk=true；0073 callsignVisible=true；0074 same=true；截图成对且 >1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-311.spec.mjs:403",
+      "evidence": "screenshot:01-online-onboard.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-311.spec.mjs:404",
+      "evidence": "screenshot:01-online-onboard.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-311.spec.mjs:407",
+      "evidence": "screenshot:01-online-onboard.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-311.spec.mjs:408",
+      "evidence": "screenshot:01-online-onboard.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-311.spec.mjs:411",
+      "evidence": "screenshot:02-query-online.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-311.spec.mjs:412",
+      "evidence": "screenshot:03-path-online.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-311.spec.mjs:423",
+      "evidence": "screenshot:00-online-landing.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-311.spec.mjs:424",
+      "evidence": "screenshot:01-online-onboard.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-311.spec.mjs:425",
+      "evidence": "screenshot:01-online-onboard.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-311.spec.mjs:426",
+      "evidence": "screenshot:03-path-online.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-311.spec.mjs:427",
+      "evidence": "screenshot:04-site-root-online.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-online-landing.png",
+      "01-online-onboard.png",
+      "02-query-online.png",
+      "03-path-online.png",
+      "04-site-root-online.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0072/0073/0074，excelRow 73/74/75）",
+    "redname-site/site/edge.mjs:70-71,270-274（正式站 K3D 启用时 /online/ → 302 /game/；2026-12-18 实测 rn-test.zaohua.top /online/ HTTP 404 未部署）；redname-site/site/server.mjs:1388-1392,1410-1415（/game/ → 302 /online/；/ 恒返回门户 homePage）；game/src/player.ts:13,19-21（非 solo online 无 desktop=1 包 online-viewport iframe）；game/src/ui-shared/pcUiScheme.ts:6,81-83（桌面默认 mobile，pcUi=pc 渲染 PC DOM）",
+    "game/src/main.ts:264,300-305,1148-1149,1206-1220；game/src/backend/factory.ts:14-23（?online 与 /online 路径 → onlineLobby；VITE_REDNAME_BACKEND=realm → remote）",
+    "game/src/net/realmClient.ts:350-358,1615-1626,1638-1660,1685-1710,1972-1986（needsRealmCreation → runRealmAliasCreation → onlineOnboard{realmIdentity:true}；未登录 → onlineOnboard{realmSignIn}）；net/realmSession.ts:12（sessionStorage redname.realm.session）",
+    "game/src/ui/panels/servers.ts:90-99,665-745,771-800（realmIdentity 时 recoveryLinkText=null、regionOptions=[]、recoveryVisible=false；legacy non-realm :212-219,689 才有大区与恢复码链接）；ui-components/web/launch/realm-sign-in-form/index.ts:143-190,287-289；ui-components/web/launch/profile-onboard-view/index.ts:169-274,299-312；main-menu-view/index.ts:109-118,238-250,314-320",
+    "2026-12-18 实测与源码复核：rn-test.zaohua.top/online/ 返回 HTTP 404（太湖网关只承载 /game/）；/game/?online 与 /game/ 未带 desktop=1 时 player.ts:19-21 包进 online-viewport iframe 导致顶层无 #ui/__game；发布构建默认 backend=realm，未登录落 realm 登录框（net/realmClient.ts:1638-1660）；legacy online 入口 ?online&backend=local&desktop=1&pcUi=pc 走 main.ts:264,1148-1149,1206-1220 主菜单→建角页"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-167",
+  "spec": "ROW-167.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "加载页显示与当前场景（火烈鸟礁 motel）对应的加载图（reef.webp）与红名标识（red-name logo + alt），加载结束后进入目标场景（loading 隐藏、locId=motel）",
+    "进游戏后背景音乐从主菜单配乐（BGM/Mus_Loby）切换为场景背景音乐（BGM/Mus_HuoLie），淡入从 0 增益开始且时长约 1.5 秒（无响度突变）",
+    "音量滑杆拖到 0 时静音：滑杆值=0、本机偏好 master=0、主输出增益≈0；收尾恢复改前偏好原值并回读",
+    "证据截图完整：00-mainmenu.png、01-loading.png、02-scene.png、03-settings-audio.png、04-master-zero.png、05-master-restored.png 均存在且 >1KB（顺序与清单一致）"
+  ],
+  "skip": [
+    {
+      "when": "页面无 __game / 加载页样本或截图未命中 / leaveScene 回主菜单失败 / initTestEnv(motel) 失败（locId/场景/loading 未就绪）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput !ok / 设置面板或音频页签 menu/滑杆无法打开（input：overlay/loading 焦点未就绪）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "AudioContext 未运行或场景配乐基线非默认（state：身份 identity/通缉/倒地/战争导致曲目变化；音频资源未就绪）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "match",
+      "value": "reef[^/\"')]*\\.webp",
+      "specLocation": "ROW-167.spec.mjs:476",
+      "evidence": "screenshot:01-loading.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "motel",
+      "specLocation": "ROW-167.spec.mjs:477",
+      "evidence": "screenshot:01-loading.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "match",
+      "value": "red-name",
+      "specLocation": "ROW-167.spec.mjs:478",
+      "evidence": "screenshot:01-loading.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-167.spec.mjs:479",
+      "evidence": "screenshot:01-loading.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "motel",
+      "specLocation": "ROW-167.spec.mjs:480",
+      "evidence": "screenshot:02-scene.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "loading",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-167.spec.mjs:481",
+      "evidence": "screenshot:02-scene.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "BGM/Mus_Loby",
+      "specLocation": "ROW-167.spec.mjs:484",
+      "evidence": "screenshot:00-mainmenu.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "BGM/Mus_HuoLie",
+      "specLocation": "ROW-167.spec.mjs:485",
+      "evidence": "screenshot:02-scene.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-167.spec.mjs:486",
+      "evidence": "screenshot:02-scene.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "near",
+      "value": {
+        "target": 1.5,
+        "tolerance": 0.25
+      },
+      "specLocation": "ROW-167.spec.mjs:487",
+      "evidence": "steps"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-167.spec.mjs:488",
+      "evidence": "steps"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 1,
+      "kind": "info",
+      "oracle": "body",
+      "op": "eq",
+      "value": "recorded-only",
+      "specLocation": "ROW-167.spec.mjs:489",
+      "evidence": "steps"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-167.spec.mjs:492",
+      "evidence": "screenshot:04-master-zero.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-167.spec.mjs:493",
+      "evidence": "screenshot:04-master-zero.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-167.spec.mjs:494",
+      "evidence": "screenshot:04-master-zero.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "near",
+      "value": {
+        "target": 0,
+        "tolerance": 0.002
+      },
+      "specLocation": "ROW-167.spec.mjs:495",
+      "evidence": "screenshot:04-master-zero.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "gt",
+      "value": 0.3,
+      "specLocation": "ROW-167.spec.mjs:496",
+      "evidence": "screenshot:03-settings-audio.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "unchanged",
+      "value": [
+        "prefsBefore.master"
+      ],
+      "specLocation": "ROW-167.spec.mjs:497",
+      "evidence": "screenshot:05-master-restored.png"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": [
+        "00-mainmenu.png",
+        "01-loading.png",
+        "02-scene.png",
+        "03-settings-audio.png",
+        "04-master-zero.png",
+        "05-master-restored.png"
+      ],
+      "specLocation": "ROW-167.spec.mjs:500",
+      "evidence": "screenshot:05-master-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-mainmenu.png",
+      "01-loading.png",
+      "02-scene.png",
+      "03-settings-audio.png",
+      "04-master-zero.png",
+      "05-master-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/ui/loadingView.ts:108-121（createLoadingScreen / brandLogoUrl / logoAlt）",
+    "game/src/ui-components/web/feedback/loading-screen/index.ts:149-242（loading-screen 根/logo/brand/status）、style.css:29-45（data-location=motel → reef.webp）",
+    "game/src/main.ts:404-421,1556-1557,1663-1675（showLoading/hideLoading/data-location）",
+    "game/src/render/backgroundMusic.ts:36-65,128-205（MENU_MUSIC/MUSIC_FADE_IN_SEC=1.5/ARRIVAL_MUSIC.motel/current{id,fromVal,toVal,fromT,toT}）",
+    "game/src/render/audio.ts:380-381,524,558,699-754,794-800（menuOpen/__rednameAudioBridge.inst/updateMix/updateMenu）",
+    "game/src/render/sfx.ts:367-419,758-775（__rednameSfxNodes.preLimiter=master 0.55*mix.master）",
+    "game/src/ui-shared/prefs.ts:243-256,451-470,534-544（master 默认 1/step 0.05；localStorage robrun.prefs.v1）",
+    "game/src/ui/panels/voicePanel.ts:22-58；game/src/ui-components/web/forms/range-slider/index.ts:113-135；tab-bar/index.ts:50-78（audio-core 滑杆与 audio 页签）",
+    "test/flows/b01-dev-b01-01.mjs（加载页/音频/设置音频页读取与按键 helper）"
+  ]
+}

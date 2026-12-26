@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-343",
+  "spec": "ROW-343.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0169 步行到城市撤离点可离开：城市撤离区菜单打开（标题「撤离区」、可用「离开」）→按 E 启动读条→观测加载开始→加载落全局地图后点选「火烈鸟礁」进入→加载结束成功回到火烈鸟礁（locId=motel、loading 隐藏）",
+    "RN-1127-0170 撤离后资产逐项对账：离开前记录现金/存款具体数额、背包、车辆数量与手持货物；撤离成功后现金、存款、背包逐 id 件数、车辆数量与 uid 集合均与离开前一致",
+    "RN-1127-0171 撤离后现金不自动变存款：现金与存款前后均不变（cashDelta=0、depositDelta=0，未发生自动转换；旧 CSV 固定 800/500 记 legacyCsvDiff，不伪造金额）",
+    "三行均执行（rows.*.status=executed、skippedRows=[]）且证据截图齐全 >1KB"
+  ],
+  "skip": [
+    {
+      "when": "环境初始化失败（initTestEnv(roam) 场景未就绪 scene）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "无城市 exit 交互或无合法站位或 0170 资产构造失败（红名/销赃人/现金区，state：identity 身份/container 容器/门/站位）",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "容器候选耗尽或无新鲜可售物品/keepItem 无第二容器（inventory：背包 一次性容器 格 资源耗尽）",
+      "reason": "data-precondition",
+      "kind": "inventory"
+    },
+    {
+      "when": "ensureInput 失败（输入被阻塞/遮挡/焦点）或菜单未出现/滚轮选不中「离开」/读条未启动（input）",
+      "reason": "data-precondition",
+      "kind": "input"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-343.spec.mjs:341",
+      "evidence": "screenshot:02-city-exit-menu.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-343.spec.mjs:342",
+      "evidence": "screenshot:02-city-exit-menu.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-343.spec.mjs:343",
+      "evidence": "screenshot:03-cast.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-343.spec.mjs:344",
+      "evidence": "steps"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "motel",
+      "specLocation": "ROW-343.spec.mjs:345",
+      "evidence": "screenshot:04-arrived-motel.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "loading",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-343.spec.mjs:346",
+      "evidence": "screenshot:04-arrived-motel.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-343.spec.mjs:347",
+      "evidence": "steps"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-343.spec.mjs:351",
+      "evidence": "screenshot:01-assets-before.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-343.spec.mjs:352",
+      "evidence": "screenshot:01-assets-before.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "motel",
+      "specLocation": "ROW-343.spec.mjs:353",
+      "evidence": "screenshot:04-arrived-motel.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-343.spec.mjs:354",
+      "evidence": "screenshot:05-assets-after.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-343.spec.mjs:355",
+      "evidence": "screenshot:05-assets-after.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-343.spec.mjs:356",
+      "evidence": "screenshot:05-assets-after.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-343.spec.mjs:357",
+      "evidence": "steps"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-343.spec.mjs:358",
+      "evidence": "steps"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-343.spec.mjs:359",
+      "evidence": "steps"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-343.spec.mjs:361",
+      "evidence": "screenshot:05-assets-after.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-343.spec.mjs:362",
+      "evidence": "steps"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-343.spec.mjs:363",
+      "evidence": "steps"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-343.spec.mjs:364",
+      "evidence": "steps"
+    },
+    {
+      "id": "A21",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-343.spec.mjs:365",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "01-assets-before.png",
+      "02-city-exit-menu.png",
+      "03-cast.png",
+      "04-arrived-motel.png",
+      "05-assets-after.png",
+      "06-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/game/src/core/data/cityMaps.ts:58-73",
+    "D:/codes/redname/game/src/core/systems/drops.ts:852-889",
+    "D:/codes/redname/game/src/core/world/location.ts:5206-5253",
+    "D:/codes/redname/game/server/gamesvr/room.ts:3033-3113",
+    "D:/codes/redname/game/src/net/realmScene.ts:1295-1310",
+    "D:/codes/redname/game/src/ui/panels/map.ts:1412-1426,1859-1886",
+    "D:/codes/redname/game/src/ui-components/web/navigation/realm-map-view/cards.ts:297-301,354-359",
+    "D:/codes/redname/game/src/core/systems/guide.ts:524-536",
+    "D:/codes/redname/game/src/core/systems/city/index.ts:4369-4385",
+    "D:/codes/redname/game/src/core/systems/garage.ts:1444-1520",
+    "D:/codes/redname/game/src/core/systems/guide.ts:748-777",
+    "D:/codes/redname/game/src/core/systems/city/cashSettlement.ts:174-180,206-227,239-338,393-418",
+    "D:/codes/redname/game/src/backend/remote/gm.ts:22-25",
+    "D:/codes/redname/game/server/gamesvr/room.ts:6089-6147",
+    "test/flows/g6-dev-g6-03.mjs",
+    "test/flows/b02-dev-b02-10.mjs"
+  ]
+}

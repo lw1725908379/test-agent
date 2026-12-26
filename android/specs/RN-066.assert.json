@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-066",
+  "spec": "RN-066.spec.mjs",
+  "sourceSpec": "test/specs/ROW-293.spec.mjs",
+  "expected": [
+    "花费 $5,500 创建帮派后创建者为领袖且成员上限 100"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "未入帮时扣除创建费用 $5,500 并创建帮派；已入帮则核验现有帮派而不二次创建",
+      "kind": "hard",
+      "oracle": "product-state deposit 差分 + scene-dom gang-hub-view data-rn-mode",
+      "op": "verified",
+      "evidence": "game/src/core/systems/gangs/management.ts:246-256 foundGang spendDeposit(GANG_FOUND_COST)；realm-economy-rules.json foundCost=5500；创建不可逆"
+    },
+    {
+      "id": "A2",
+      "expected": "创建者为领袖，成员上限 100",
+      "kind": "hard",
+      "oracle": "scene-dom gang-hub-view 成员分数 tile + footer edit",
+      "op": "verified",
+      "evidence": "management.ts:254-255 members:[{id:player,rank:leader}]；gang.ts GANG_CAPACITY=100"
+    },
+    {
+      "id": "A3",
+      "expected": "收尾恢复运行前身份基线",
+      "kind": "hard",
+      "oracle": "QA /__qa/status player.identity",
+      "op": "verified",
+      "evidence": "android/flows/city-case-runtime.mjs restoreIdentityBaseline"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "冒烟 RN-066；PC ROW-293 foundGang。Android 用 OPEN_PANEL gang + gangs.foundGang。已入帮账号不二次扣费，核验 n/100。",
+    "steps": [
+      {"name": "进入迈阿密并准备银行存款", "evidenceRefs": ["S1", "S2", "gates.entry", "gates.onFoot", "gates.setup"]},
+      {"name": "打开帮派面板并创建或核验帮派", "evidenceRefs": ["S3", "S4", "gates.panel", "gates.create"]},
+      {"name": "创建者为领袖且成员上限为 100", "evidenceRefs": ["S4", "gates.capacity"]},
+      {"name": "恢复测试前身份", "evidenceRefs": ["S5", "gates.restore"]}
+    ],
+    "shots": [
+      {"name": "01-gang-created.png", "label": "帮派已创建或核验上限 100", "requires": {"create": "verified", "capacity": "verified"}}
+    ]
+  }
+}

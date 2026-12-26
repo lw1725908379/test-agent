@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-356",
+  "spec": "ROW-356.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0560 组队前往迈阿密海滨特区双端确认：在线真实入口 motel、单账号 partySize=1/otherPlayers=0 不可构造「小队已组成+双端确认」；出口真实菜单「前往迈阿密海滨特区」→travel.go{id:\"roam\"}（无 solo）→ host interceptCityTravel party≥2→proposeEnterCity readyCheck 15s/另一端 enterCity 确认/dispatchEnterCity 两端进入 roam 源码链路已记录 → 行 executed（按源码/实测口径记录不可构造事实，不伪造队友确认）",
+    "RN-1127-0563 独自前往迈阿密海滨特区不拉队友：当前源码出口菜单无「独自前往」选项（仅打开全局地图/前往迈阿密海滨特区）、旧标签未出现；travel.go solo=true 在 party≥2 时被 PARTY_SOLO_CITY_BLOCKED「单独进城前请先退出小队」拦截（host/realmClient）；小队≥2 单账号不可构造 → 行 executed + legacyCsvDiff 记录源码冲突（不伪造读条/单独进入、不判产品 bug）",
+    "行状态：RN-1127-0560/0563 executed，skippedRows=[]",
+    "证据截图齐全 >1KB 且清单一致（固定 4 张）"
+  ],
+  "skip": [],
+  "skipPolicy": "零 skip：两行均按源码/实测口径真实执行并落盘 executed；前置失败按硬失败抛错并保留截图/步骤证据，不得跳过用例",
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "motel",
+      "specLocation": "ROW-356.spec.mjs:268",
+      "evidence": "screenshot:00-env.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-356.spec.mjs:269",
+      "evidence": "steps"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-356.spec.mjs:270",
+      "evidence": "steps"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-356.spec.mjs:271",
+      "evidence": "screenshot:01-motel-exit-menu.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-356.spec.mjs:272",
+      "evidence": "screenshot:01-motel-exit-menu.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-356.spec.mjs:273",
+      "evidence": "screenshot:01-motel-exit-menu.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-356.spec.mjs:274",
+      "evidence": "screenshot:01-motel-exit-menu.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-356.spec.mjs:275",
+      "evidence": "screenshot:01-motel-exit-menu.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-356.spec.mjs:276",
+      "evidence": "steps"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-356.spec.mjs:277",
+      "evidence": "steps"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-356.spec.mjs:278",
+      "evidence": "steps"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-356.spec.mjs:279",
+      "evidence": "steps"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-356.spec.mjs:280",
+      "evidence": "steps"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-356.spec.mjs:281",
+      "evidence": "steps"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-356.spec.mjs:282",
+      "evidence": "screenshot:03-restored.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-env.png",
+        "01-motel-exit-menu.png",
+        "02-party-capability.png",
+        "03-restored.png"
+      ],
+      "specLocation": "ROW-356.spec.mjs:283",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "01-motel-exit-menu.png",
+      "02-party-capability.png",
+      "03-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/game/src/core/systems/drops.ts:852-889",
+    "D:/codes/redname/game/src/core/systems/party.ts:31-38,48-77,317-319,425-445",
+    "D:/codes/redname/game/src/net/host.ts:1409,1437-1473",
+    "D:/codes/redname/game/src/net/party.ts:30,749-790,938-953",
+    "D:/codes/redname/game/src/net/realmClient.ts:1484-1495",
+    "D:/codes/redname/game/src/core/systems/travel.ts:145-190",
+    "D:/codes/redname/game/src/ui/panels/map.ts:1456-1560",
+    "test/specs/ROW-354.spec.mjs",
+    "test/flows/g6-dev-g6-16.mjs",
+    "test/flows/g6-dev-g6-01.mjs",
+    "test/flows/g6-dev-g6-13.mjs"
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-456",
+  "spec": "ROW-456.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "已进入外观定制页角色视图（motel ESC 菜单「外观定制」：面板标题含外观定制/试衣间，视图 mode=character，home=false）",
+    "点击一个已拥有外观选项后选项进入选中态（aria-pressed=true）",
+    "先出现「正在加载预览」，随后角色模型预览加载完成（status 移除、渲染 backend 文本、canvas 存在、复位按钮可用）且加载提示早于加载完成",
+    "仅试穿预览不应用：不点击应用、不调用 shop.setLook、不改账号外观存档；外观表现以 02-option-preview.png 关键画面人读为准"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(motel) 失败 / 不在 motel 场景（scene：场景未就绪）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput !ok、ESC 菜单/外观面板打不开、character 视图/选项未渲染、点击选项失败或 stage 超时未完成（input：菜单/面板/option 交互未就绪）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "无启用槽位或无可选未选中外观（state：option/可选外观前置未满足）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "match",
+      "value": "外观定制|试衣间",
+      "specLocation": "ROW-456.spec.mjs:246",
+      "evidence": "screenshot:00-appearance-panel.png"
+    },
+    {
+      "id": "A0b",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "character",
+      "specLocation": "ROW-456.spec.mjs:247",
+      "evidence": "screenshot:00-appearance-panel.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-456.spec.mjs:248",
+      "evidence": "screenshot:02-option-preview.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-456.spec.mjs:249",
+      "evidence": "screenshot:02-option-preview.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-456.spec.mjs:250",
+      "evidence": "screenshot:02-option-preview.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-456.spec.mjs:251",
+      "evidence": "screenshot:02-option-preview.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 3,
+      "kind": "info",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "visual-recorded",
+      "specLocation": "ROW-456.spec.mjs:244",
+      "evidence": "screenshot:02-option-preview.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-appearance-panel.png",
+      "01-slot-selected.png",
+      "02-option-preview.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0056 excelRow 57）",
+    "game/src/ui/panels/skins.ts:92-104,281-282,285（外观定制面板 registerPanel、lookBlocked motel/tavern 放行、character 视图 buildCharacterModel + createCustomizationView）",
+    "game/src/ui/panels/escMenu.ts:49（ESC 菜单项 skins 外观定制，online/offline 可用）",
+    "game/src/ui/panels/customizationView.ts:35-36,68-130,206-211（availableLook；previewSlot = !home && ... appearancePreview(modelKey ?? \"player\", ...)；onSelectLookOption 只写 previews 不调用 shop.setLook）",
+    "game/src/ui/panels/appearancePreview.ts:75-104（非 smoothSwap 显示「正在加载预览」；成功后写 .cz-backend、移除 status、reset.disabled=false；失败显示「预览加载失败」）",
+    "game/src/ui-components/web/appearance/customization-view/characterMode.ts:92-107,129-152,279,300-330（槽位/选项按钮 aria-pressed/data-selected、stage 挂载）",
+    "game/src/core/data/appearance.ts（LOOK_OPTIONS mask 选项）/ commercialWearables.ts / workshop.ts:33-35（wearableModel）",
+    "说明：CSV 模块名含主菜单外观试穿；motel 局内外观定制面板为当前源码稳定入口且 character 视图会触发加载提示；主菜单 fromHome 首页 char: key smoothSwap 不显示加载提示，差异记录 summary"
+  ]
+}

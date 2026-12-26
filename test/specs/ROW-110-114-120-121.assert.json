@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-110-114-120-121",
+  "spec": "ROW-110-114-120-121.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-110/case.json",
+  "expected": [
+    "无工具时普通门：force 可用、lockpick 缺工具置灰、不产生开门",
+    "RoomKey 专用门：无普通开锁器项、key 需专用钥匙、按 E 不生效、开锁器不减",
+    "对应钥匙开锁：门 unlocked/open、钥匙消耗、开锁器不减、可进屋、再次靠近无需开锁",
+    "容器搜索：出现读条、逐件揭示（存在中间态）、揭示条目等于容器实际数量"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.actions",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-110-114-120-121.spec.mjs:267",
+      "evidence": "ROW-110：普通门菜单出现（drops.ts:505-518）"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-110-114-120-121.spec.mjs:268",
+      "evidence": "ROW-110：世界菜单打开（DOM）"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.actions",
+      "op": "includes",
+      "value": "force",
+      "specLocation": "ROW-110-114-120-121.spec.mjs:269",
+      "evidence": "ROW-110：含「破门」选项"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.actions",
+      "op": "includes",
+      "value": "lockpick",
+      "specLocation": "ROW-110-114-120-121.spec.mjs:270",
+      "evidence": "ROW-110：含「开锁」选项"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.blocked",
+      "op": "eq",
+      "value": null,
+      "specLocation": "ROW-110-114-120-121.spec.mjs:271",
+      "evidence": "ROW-110：force 未被 blocked"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.blocked",
+      "op": "match",
+      "value": "开锁器",
+      "specLocation": "ROW-110-114-120-121.spec.mjs:272",
+      "evidence": "ROW-110：lockpick.blocked 提示缺开锁器"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.missingTool",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-110-114-120-121.spec.mjs:273",
+      "evidence": "ROW-110：missingTool=true"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-110-114-120-121.spec.mjs:274",
+      "evidence": "ROW-110：DOM lockpick disabled=true"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "door.opened",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-110-114-120-121.spec.mjs:275",
+      "evidence": "ROW-110：只观察不按 E，doorOpened=0"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-110-114-120-121.spec.mjs:276",
+      "evidence": "ROW-110：门仍未解锁（unlocked=false）"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "menu.actions",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-110-114-120-121.spec.mjs:340",
+      "evidence": "ROW-120：RoomKey 门菜单出现"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "menu.actions",
+      "op": "notIncludes",
+      "value": "lockpick",
+      "specLocation": "ROW-110-114-120-121.spec.mjs:341",
+      "evidence": "ROW-120：专用门不提供普通开锁器项（drops.ts:521-529）"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "menu.blocked",
+      "op": "match",
+      "value": "需要",
+      "specLocation": "ROW-110-114-120-121.spec.mjs:342",
+      "evidence": "ROW-120：key 项需专用钥匙"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "door.opened",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-110-114-120-121.spec.mjs:343",
+      "evidence": "ROW-120：按 E 后门未打开"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-110-114-120-121.spec.mjs:344",
+      "evidence": "ROW-120：门仍未解锁"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "inv.counts",
+      "op": "eq",
+      "value": "= lockBefore（运行时：开锁器数量守恒）",
+      "specLocation": "ROW-110-114-120-121.spec.mjs:345",
+      "evidence": "ROW-120：开锁器未被消耗"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-110-114-120-121.spec.mjs:428",
+      "evidence": "ROW-114：门已解锁（unlocked=true）"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-110-114-120-121.spec.mjs:429",
+      "evidence": "ROW-114：门已打开（open=true）"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "inv.counts",
+      "op": "eq",
+      "value": "= keyBefore - 1（运行时：钥匙被消耗）",
+      "specLocation": "ROW-110-114-120-121.spec.mjs:430",
+      "evidence": "ROW-114：钥匙一次性消耗（drops.ts:564-570）"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "inv.counts",
+      "op": "eq",
+      "value": "= lockBefore（运行时：开锁器未消耗）",
+      "specLocation": "ROW-110-114-120-121.spec.mjs:431",
+      "evidence": "ROW-114：key 路径不消耗开锁器"
+    },
+    {
+      "id": "A21",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "zone.entered",
+      "op": "eq",
+      "value": "= door.zone（运行时：zoneAt === door.zone）",
+      "specLocation": "ROW-110-114-120-121.spec.mjs:441",
+      "evidence": "ROW-114：进入室内（location.ts:2188）"
+    },
+    {
+      "id": "A22",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "menu.actions",
+      "op": "notIncludes",
+      "value": "key",
+      "specLocation": "ROW-110-114-120-121.spec.mjs:452",
+      "evidence": "ROW-114：再次靠近无需开锁（drops.ts:479-482）"
+    },
+    {
+      "id": "A23",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-110-114-120-121.spec.mjs:453",
+      "evidence": "ROW-114：门保持开启"
+    },
+    {
+      "id": "A24",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "loot.scan",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-110-114-120-121.spec.mjs:545",
+      "evidence": "ROW-121：搜索读条出现（PC .rn-pc-cw-scan-bar / Mobile .bm-scan-bar）"
+    },
+    {
+      "id": "A25",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "loot.pending",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-110-114-120-121.spec.mjs:546",
+      "evidence": "ROW-121：逐件揭示存在 0<pending<max 中间态"
+    },
+    {
+      "id": "A26",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "loot.visible",
+      "op": "eq",
+      "value": "= initialTotal（运行时：可见条目==容器实际数量）",
+      "specLocation": "ROW-110-114-120-121.spec.mjs:547",
+      "evidence": "ROW-121：揭示条目等于容器实际数量"
+    }
+  ],
+  "skip": [
+    {
+      "kind": "scene",
+      "when": "环境初始化失败（剧情/场景/travel 无法建立）"
+    },
+    {
+      "kind": "scene",
+      "when": "当前不在目标场景（locId=roam，迈阿密）"
+    },
+    {
+      "kind": "state",
+      "when": "identity 无法建立红名 / 背包已有开锁器，不满足「无工具」前置"
+    },
+    {
+      "kind": "state",
+      "when": "RoomKey 门已被前次跑测解锁且无 GM 复位（registry；预算）"
+    },
+    {
+      "kind": "state",
+      "when": "未揭示容器已被前次跑测消耗且无 GM 复位（registry；预算）"
+    },
+    {
+      "kind": "input",
+      "when": "开阔点/站位未命中（open-spot/tpToPoint/standAtDoor）"
+    },
+    {
+      "kind": "input",
+      "when": "按 E 后读取状态为空或门菜单未出现（overlay/输入门禁）"
+    }
+  ],
+  "oracleSources": [
+    "game/src/core/world/location.ts:1788-1802",
+    "game/src/core/systems/drops.ts:479-529,564-575",
+    "game/src/core/systems/city/lootSession.ts:1-12,44-56",
+    "game/src/ui-components/web/inventory/container-window-view/containerGrid.ts:123,218",
+    "test/flows/resource-budget.mjs",
+    "test/flows/door.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-110-114-120-121-summary + result.json",
+    "screenshots": [
+      "00-env.png",
+      "110-menu.png",
+      "120-menu.png",
+      "114-menu.png",
+      "114-open.png",
+      "114-inside.png",
+      "121-scan.png",
+      "121-open.png"
+    ],
+    "logs": []
+  }
+}

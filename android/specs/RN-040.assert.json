@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-040",
+  "spec": "RN-040.spec.mjs",
+  "sourceSpec": "test/specs/ROW-224.spec.mjs",
+  "expected": [
+    "执勤警察靠近已投降的红名目标，真实触控逮捕完成上铐读条，目标进入被铐并出现收监入口"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "运行时枚举到 kind=police_prisoner 且菜单出现未 blocked 的 use（逮捕）选项",
+      "kind": "hard",
+      "oracle": "QA /__qa/entities(kind=police_prisoner) + /__qa/ui hudMenu.options",
+      "op": "verified",
+      "evidence": "police/index.ts:2644-2656 police_prisoner 仅在目标未铐、criminal、surrendered/倒地且在 custody 距离内给 use；不写死目标 id"
+    },
+    {
+      "id": "A2",
+      "expected": "红名目标由产品喊话进入 surrendered（或倒地）",
+      "kind": "hard",
+      "oracle": "QA /__qa/entities npcs[].surrendered",
+      "op": "verified",
+      "evidence": "GM 只负责 SPAWN_ENEMY+freeze 构造；投降走产品 police.surrenderOrShout（ui-mobile/hud.ts:2617 同一命令）"
+    },
+    {
+      "id": "A3",
+      "expected": "真实触控 use 后 QA action 进入 arrest/active 读条",
+      "kind": "hard",
+      "oracle": "QA /__qa/ui action.active/kind + 真实触控",
+      "op": "verified",
+      "evidence": "police/human.ts:172-187 startCuffing dur=CUFF_SEC kind=arrest method=cuff"
+    },
+    {
+      "id": "A4",
+      "expected": "读条结束后目标 cuffed=true",
+      "kind": "hard",
+      "oracle": "QA /__qa/entities npcs[].cuffed",
+      "op": "verified",
+      "evidence": "police/human.ts:190-205 completeCuff 设 target.cuffed=true"
+    },
+    {
+      "id": "A5",
+      "expected": "被铐目标出现 police_cuffed 交互且菜单含 jail 选项",
+      "kind": "hard",
+      "oracle": "QA /__qa/entities(kind=police_cuffed) + hudMenu.options.id=jail",
+      "op": "verified",
+      "evidence": "police/index.ts:2657-2688 police_cuffed 菜单含 jail/送监；拘捕奖励 rewardArrest→pay 计入 shift.earnings，QA 不投影该字段，故不在此断言金额"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "用户 RN-040 原表 + PC ROW-224（投降后上铐）。GM 仅构造红名 AI 与冻结，投降与上铐都是产品链路；移动端用真实触控替代 E。拘捕奖励金额在 Android 无权威读数，只断言收监入口出现。",
+    "steps": [
+      {"name": "进入迈阿密并处于执勤警察状态", "evidenceRefs": ["S1", "gates.entry", "gates.onDuty"]},
+      {"name": "构造红名目标并使其投降", "evidenceRefs": ["S2", "gates.target", "gates.surrendered"]},
+      {"name": "真实触控逮捕完成上铐读条", "evidenceRefs": ["S3", "gates.cuffAction"]},
+      {"name": "目标被铐并出现收监入口", "evidenceRefs": ["S4", "gates.cuffed", "gates.jailEntry"]}
+    ],
+    "shots": [
+      {"name": "01-on-duty.png", "label": "执勤警察状态就绪", "requires": {"entry": "verified", "onDuty": "verified"}},
+      {"name": "02-surrender-target.png", "label": "红名目标已投降", "requires": {"target": "verified", "surrendered": "verified"}},
+      {"name": "03-cuffed.png", "label": "目标已被铐", "requires": {"cuffed": "verified", "jailEntry": "verified"}}
+    ]
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-225",
+  "spec": "ROW-225.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0285：普通游客站在 fresh 商店类开放搜索容器前（首次开启 option「搜索」，且场上无其它世界菜单吞掉 E）：菜单模型 option「搜索」blocked=NOTICE.becomeCriminal「你必须先戴面具成为红名劫匪」，但产品 menusFor（location.ts:3506-3509）对 blocked 且无 showWhenBlocked 的 city_container 抑制世界菜单/DOM prompt（DOM 选项为空且不弹出）；真实按 E 后容器不打开（container-window-view/box key 未见）、无动作、身份仍为 civilian",
+    "RN-1127-0286：GM 切红名劫匪后同一容器（仍为首次开启「搜索」且世界菜单 inter:<id> 指向该容器）：菜单 option blocked 为空；真实按 E 进入搜索动作（action.kind/label 记录）；容器窗口打开（box key=city:<id> / container-window-view）并揭示物品（mirrorBox.inv.slots 非空或 pending===0；空箱记 limitation）；关闭容器并登记消耗",
+    "RN-1127-0287：第二个 fresh 容器三身份逐一对照——普通游客 blocked=NOW 且 DOM prompt 被抑制、按 E 不打开、身份不变；巡警（GM 切 police）下普通货柜交互入口隐藏（studioLootRules.ts:1736 menuOf 返回 null、无 prompt），真实按 E 无动作、容器不打开，ctl.interact 的拒绝反馈（联机经 host.ts:3958 以 toast 下发，command ack 仅本地预测）含「不可用」/「海湾巡警无法使用」（旧 CSV「巡警提示无法使用」记 legacyCsvDiff）；切回红名后按 E 进入搜索动作、容器打开并揭示物品",
+    "证据截图完整且 >1KB：00-civilian-menu.png、01-civilian-after-e.png、02-criminal-menu.png、03-criminal-searched.png、04-police-attempt.png、05-criminal-open.png"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(roam) 失败/无法进入 roam 城市场景（scene：场景/剧情初始化失败）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败；容器站位/菜单未就绪；真实 E 输入门禁失败；容器窗口未在超时内打开（input：焦点/菜单/站位）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "初始身份非普通游客/被铐/已投降/拘留中；锁血守卫未就绪；GM 身份切换失败；当前地图无 fresh 开放搜索容器（冷却中/已打开/已消耗/无候选）；红名后容器菜单仍被 blocked；无第二个容器可对照（state：identity/容器/冷却前置不足）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-225.spec.mjs:459",
+      "evidence": "screenshot:01-civilian-after-e.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-225.spec.mjs:468",
+      "evidence": "screenshot:03-criminal-searched.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-225.spec.mjs:475",
+      "evidence": "screenshot:04-police-attempt.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-225.spec.mjs:482",
+      "evidence": "screenshot:04-police-attempt.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-225.spec.mjs:488",
+      "evidence": "screenshot:05-criminal-open.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-225.spec.mjs:499",
+      "evidence": "steps"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-civilian-menu.png",
+        "01-civilian-after-e.png",
+        "02-criminal-menu.png",
+        "03-criminal-searched.png",
+        "04-police-attempt.png",
+        "05-criminal-open.png"
+      ],
+      "specLocation": "ROW-225.spec.mjs:500",
+      "evidence": "screenshot:05-criminal-open.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-225.spec.mjs:501",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-civilian-menu.png",
+      "01-civilian-after-e.png",
+      "02-criminal-menu.png",
+      "03-criminal-searched.png",
+      "04-police-attempt.png",
+      "05-criminal-open.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/game/src/core/systems/menu.ts:88-110,168-172（worldMenu 取 loc.menusFor 首选、id=inter:<id>、可补附近遗落物选项）；render/input.ts:1094-1153（真实 E 按 __loop.input.interaction 的选中 option 发 ctl.interact，而非目标专属 menuOf）",
+    "D:/codes/redname/game/src/core/systems/city/studioLootRules.ts:1814-1820（grid_search 首次开启「搜索」、isReopen=opened||unlocked||looted 转「打开」）、:1886（重开 dur=0 无读条）、:2062-2068（首次开启 dur>0 搜索动作）",
+    "D:/codes/redname/game/src/core/systems/city/index.ts:708-732（theftBlocked/lootBlocked：police→notForPolice、非 criminal→becomeCriminal）；core/data/notices.ts:8,50,57（becomeCriminal「你必须先戴面具成为红名劫匪」、notForPolice「海湾巡警无法使用」、unavailable「不可用」）",
+    "D:/codes/redname/game/src/core/systems/city/studioLootRules.ts:882-891（roleBlockFor）,1655-1760（studioStandardMenu：:1736 city_container+police 且蓝图不允许 police→null 入口隐藏；open_search 商店容器 civilian→becomeCriminal）,1893-1990（studioStandardBegin 动作 kind/label、roleBlock 拒绝）,2072+（studioStandardDone→openLoot）",
+    "D:/codes/redname/game/src/core/world/location.ts:3544-3599（interact/interactAs：menu=null→「不可用」、option.blocked 返回文案、dur>0 startAction）；location.ts:3506-3509（menusFor 跳过 blocked 且未声明 showWhenBlocked 的容器菜单，DOM prompt 不弹出，但 menuOf 仍返回 blocked 菜单模型）",
+    "D:/codes/redname/game/src/core/systems/city/studioLootRules.ts:1814-1820（grid_search 返回 option「搜索」blocked=role）；D:/codes/redname/game/src/core/systems/controls.ts:184-197（ctl.interact）；core/game.ts:473-483（g.act 同步返回/ack 回调）；core/commands.ts:80-90（联机 Link.send 返回值仅本端预测）；core/net/host.ts:3958（命令拒绝 err 以 ev toast warn 下发）",
+    "D:/codes/redname/game/src/core/systems/boxes.ts:120-200（openBox/boxView：key/inv.slots/pending）；ui-components container-window-view DOM",
+    "D:/codes/redname/game/src/core/systems/city/buildingReset.ts + city/index.ts searchLoot/resetPoint（容器 cooldowns 揭示冷却与楼栋重置，见 container.mjs）",
+    "test/flows/b04-dev-b04-10.mjs（readPermState/findPreparedContainer/pressEAndObserve/waitPermMenu/searchAndOpenContainer/observePoliceHiddenMenu/switchPermIdentity/cleanupPerm）",
+    "test/flows/b00-dev-b00-06.mjs（listSimpleShopContainers/readContainerMenuState/readContainerGameState/containerIsOpen/waitContainerOpened/closeContainerPanel）",
+    "test/flows/loot-interact.mjs（listCityLootTargets/prepareCityLootStand）、multi-option.mjs（readMenuPrompt/readWorldMenuState/readMenuModel/closeLootIfOpen）、container.mjs（readCityCooldownState/pressE）、resource-budget.mjs（registryKey/isConsumed/markConsumed）"
+  ]
+}

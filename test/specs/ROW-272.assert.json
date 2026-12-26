@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-272",
+  "spec": "ROW-272.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0397 自有建筑交互菜单含五页签（安保/修改方案/储物/热钱/货物，option id=use/modules/storage/cash/cargo），依次打开 building 面板 data-building-page=security/modules/storage/cash/cargo 且每页有内容、无空白页/无报错",
+    "RN-1127-0398 储物页存入 1 件普通物品（watch）再取出：存入后 storage+1/bag-1、取出后 storage-1/bag+1 并回基线、背包+储物总量守恒、put/take 按钮随状态切换、无错误提示",
+    "RN-1127-0401 储物存入 1 件后数量=基线+1、已用格=基线+1、剩余容量=N-已用（空储物基线时=1 件/已用格 1/剩余 N-1），总量守恒且清理回取回基线",
+    "证据截图齐全 >1KB；三行均真实执行（skippedRows=[]）"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(motel) 失败或进入自有聚落 settlement:<st> 场景失败（scene：场景/travel）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败、自有建筑 basepanel 交互站位/菜单未就绪或建筑面板储物页未打开（input：菜单/站位/option）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "自有地块/住宅无法准备（GM rent1 租地未同步）或无自有建筑、GM 手表未落袋、建筑储物单元不可用/已满/未知容量（state：一次性前置/租地）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": ["cargo", "cash", "modules", "storage", "use"],
+      "specLocation": "ROW-272.spec.mjs:391",
+      "evidence": "screenshot:00-building-menu.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": ["安保", "修改方案", "储物", "热钱", "货物"],
+      "specLocation": "ROW-272.spec.mjs:392",
+      "evidence": "screenshot:00-building-menu.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": ["security", "modules", "storage", "cash", "cargo"],
+      "specLocation": "ROW-272.spec.mjs:393",
+      "evidence": "screenshots:01-security.png,02-modules.png,03-storage.png,04-cash.png,05-cargo.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": ["security", "modules", "storage", "cash", "cargo"],
+      "specLocation": "ROW-272.spec.mjs:394",
+      "evidence": "screenshots:01-security.png,02-modules.png,03-storage.png,04-cash.png,05-cargo.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-272.spec.mjs:395",
+      "evidence": "screenshots:01-security.png,02-modules.png,03-storage.png,04-cash.png,05-cargo.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-272.spec.mjs:396",
+      "evidence": "screenshot:06-storage-before.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-272.spec.mjs:397",
+      "evidence": "screenshot:07-storage-after-put.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-272.spec.mjs:398",
+      "evidence": "screenshot:08-storage-after-take.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-272.spec.mjs:399",
+      "evidence": "screenshot:07-storage-after-put.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-272.spec.mjs:400",
+      "evidence": "screenshot:07-storage-after-put.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": -1,
+      "specLocation": "ROW-272.spec.mjs:401",
+      "evidence": "screenshot:07-storage-after-put.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-272.spec.mjs:402",
+      "evidence": "screenshot:07-storage-after-put.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-272.spec.mjs:403",
+      "evidence": "screenshot:08-storage-after-take.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": -1,
+      "specLocation": "ROW-272.spec.mjs:404",
+      "evidence": "screenshot:08-storage-after-take.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-272.spec.mjs:405",
+      "evidence": "screenshot:08-storage-after-take.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-272.spec.mjs:406",
+      "evidence": "screenshot:08-storage-after-take.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-272.spec.mjs:407",
+      "evidence": "screenshot:08-storage-after-take.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-272.spec.mjs:408",
+      "evidence": "steps"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-272.spec.mjs:409",
+      "evidence": "screenshot:10-storage-one.png"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-272.spec.mjs:410",
+      "evidence": "screenshot:10-storage-one.png"
+    },
+    {
+      "id": "A21",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-272.spec.mjs:411",
+      "evidence": "screenshot:10-storage-one.png"
+    },
+    {
+      "id": "A22",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-272.spec.mjs:412",
+      "evidence": "screenshot:09-storage-0401-before.png,10-storage-one.png"
+    },
+    {
+      "id": "A23",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-272.spec.mjs:413",
+      "evidence": "screenshot:09-storage-0401-before.png,10-storage-one.png"
+    },
+    {
+      "id": "A24",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-272.spec.mjs:414",
+      "evidence": "screenshot:10-storage-one.png"
+    },
+    {
+      "id": "A25",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-272.spec.mjs:415",
+      "evidence": "steps"
+    },
+    {
+      "id": "A26",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-272.spec.mjs:416",
+      "evidence": "screenshots:00-building-menu.png,01-security.png,02-modules.png,03-storage.png,04-cash.png,05-cargo.png,06-storage-before.png,07-storage-after-put.png,08-storage-after-take.png,09-storage-0401-before.png,10-storage-one.png"
+    },
+    {
+      "id": "A27",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-272.spec.mjs:417",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-building-menu.png",
+      "01-security.png",
+      "02-modules.png",
+      "03-storage.png",
+      "04-cash.png",
+      "05-cargo.png",
+      "06-storage-before.png",
+      "07-storage-after-put.png",
+      "08-storage-after-take.png",
+      "09-storage-0401-before.png",
+      "10-storage-one.png"
+    ],
+    "logs": ["run.log"]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/systems/base/buildingPages.ts:2-16（五页签 security/modules/storage/cash/cargo 与文案）",
+    "game/src/core/systems/base/index.ts:409-421（basepanel menu=buildingPages、done openPanel building tab）",
+    "game/src/ui/panels/baseBuilding.ts:400-620（sharedEstates 模型：storage units/actionGroups put/take、cash/cargo 页）",
+    "game/src/ui-components/web/base/building-board-view/index.ts:160-270（actionGroups/units/stats/data-building-page）",
+    "game/src/ui-components/web/base/building-board-view/storagePane.ts:40-112（data-unit 单元、ara-pressed、onPickUnit）",
+    "game/src/ui-components/web/base/building-board-view/cashPane.ts / cargoPane.ts（热钱/货物页 DOM）",
+    "game/src/realm-ui/realmInteraction.ts:118（put:/take: 动作）",
+    "shared/dictionaries/items-weapons.json（bld_trailer storageRows=4、watch stack=1）；game/src/core/config.ts:12（slotsPerRow=6）"
+  ]
+}

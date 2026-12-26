@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-330",
+  "spec": "ROW-330.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0543：单账号真实执行——成交生成待领货款 lot（源码 cashSettlement.ts:31-42,320-356 CASH.step=15_000；旧 CSV 300/100×3 为旧数值口径记 legacyCsvDiff）→ 真实长按 E 分次领取：每步 deltaCash>0 且 == -deltaZone 且 ≤CASH_STEP（首步单记录合并除外），多步时步数=ceil(货款/15000) 且各步==15000、末步=余数；合计领取==货款、现金区待领归零、现金增量==货款（守恒无重复）；未执行时按 state/scene skip 且原因写明容器/销赃/现金/身份/场景/输入/菜单/初始化",
+    "RN-1127-0544：单账号真实执行——第二笔待领货款 T2 → 用产品真实容器搜刮物填满主背包，并按部署版现金实体化口径用 player.dropItem 丢弃未满 cash_1 堆再补搜刮物（成交后 economy.gm.apply 被 20011「当前不能执行这项经济操作」拒绝，故不用 GM filler；实测 run-2026-12-19T08-28-55-583Z-330），直到产品 managedCashRoom（空普通格*25000 + 非满现金堆补足到 25000 的余额，inventory.ts:562-572，deployed>local）为 0 → 现金区菜单 blocked（「背包已满，请先腾出空格或存入载具后备箱」/「背包放不下了」）或不可选 + 真实按 E 后 750ms 采样无动作、现金/待领均不变 → 按本次搜刮增量用 player.dropItem 真实丢弃解除满包 → 再领取合计==T2、现金区归零、领取段现金增量==T2（资产守恒无复制；setup 期现金堆丢弃/散件现金增量在 cashFlow/cashDrops 单独记录，不混入领取段）；未执行时按 state/scene skip 并写明原因",
+    "RN-1127-0545：真实双号执行——provisionSecondPartyAccount 拉起同 realm/epoch、同联机 roam 的第二真人账号 B（账号池 token + 隔离 context + 产品 travel.go），B 端先 beginGodGuard + ensureCriminal（真实 T 优先、GM switchIdentity 兜底；现金区服务 svc_cash_zone 仅红名可用，levelBlueprints.ts:865-874/location.ts:3392-3409，平民被「当前身份不可使用该设施」提前挡住无法到达 protectionBlock）→ A 成交后 B 走到 A 的现金区 → 60 秒保护期内 B 端菜单提示「货款保护中（剩余 N 秒）」，B 端 data.protected/byOwner 显示 A 的货款且 B 与 A 账号不同 → 真实按 E 后 B 现金与 A 待领货款均不变（源码 cashSettlement.ts:129-145,185-210,497-521 protectionBlock/canTakeLot/tickLocation）；成交后记录 protected/byOwner 观测，finally 恢复 B 身份/锁血基线",
+    "记录与证据完整性：已执行路径截图 00-env-roam.png、01-lot-created.png、02-claim-1.png、03-b-protected.png、04-b-after-e.png、05-claim-done.png、06-bagged-blocked.png、07-bagged-after-e.png、08-unblocked-claim.png、99-restored.png 全部 >1KB；仅无任何已执行行时 test.skip 写明 data-precondition；收尾关闭面板、按增量真实丢弃搜刮物、关闭 B context、恢复身份与锁血守卫（beginGodGuard/restoreGodGuard）"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(roam) 失败；非联机 roam（remote=false/locId≠roam）（scene：场景/剧情初始化失败）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败；现金区/销赃人站位或菜单未就绪（input：焦点/站位/菜单）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "红名锁血守卫未能建立；红名身份切换失败；无新鲜可售容器/无空现金区 fence/成交失败/领取未完成（0543）；第二笔货款创建失败/真实搜刮物填满或现金堆丢弃后 cashRoom 未收敛/回收失败/满包后菜单未就绪/解除后菜单未就绪（0544）；0545 账号池无同州服第二真人账号或 B 端红名前置/保护期菜单/两端采样失败（state：容器/销赃/现金/身份/满包/第二账号）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-330.spec.mjs:646",
+      "evidence": "screenshot:05-claim-done.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "lotAmount",
+      "specLocation": "ROW-330.spec.mjs:647",
+      "evidence": "steps"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-330.spec.mjs:648",
+      "evidence": "steps"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "lotAmount",
+      "specLocation": "ROW-330.spec.mjs:649",
+      "evidence": "steps"
+    },
+    {
+      "id": "A1b",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "match",
+      "value": "^skipped:(state|scene):.+(第二|容器|销赃|现金|身份|场景|输入|菜单|初始化)",
+      "specLocation": "ROW-330.spec.mjs:651",
+      "evidence": "steps"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-330.spec.mjs:654",
+      "evidence": "screenshot:08-unblocked-claim.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-330.spec.mjs:655",
+      "evidence": "screenshot:07-bagged-after-e.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "lotAmount",
+      "specLocation": "ROW-330.spec.mjs:656",
+      "evidence": "steps"
+    },
+    {
+      "id": "A5b",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "match",
+      "value": "^skipped:(state|scene):.+(第二|容器|销赃|现金|身份|满包|场景|输入|菜单|初始化)",
+      "specLocation": "ROW-330.spec.mjs:658",
+      "evidence": "steps"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-330.spec.mjs:661",
+      "evidence": "screenshot:03-b-protected.png"
+    },
+    {
+      "id": "A8b",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-330.spec.mjs:662",
+      "evidence": "screenshot:04-b-after-e.png"
+    },
+    {
+      "id": "A8c",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "match",
+      "value": "货款保护中（剩余\\s*\\d+\\s*秒）",
+      "specLocation": "ROW-330.spec.mjs:663",
+      "evidence": "steps"
+    },
+    {
+      "id": "A8d",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "match",
+      "value": "^skipped:(state|scene):.+(第二|账号|现金|场景|输入|菜单|初始化)",
+      "specLocation": "ROW-330.spec.mjs:665",
+      "evidence": "steps"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-330.spec.mjs:669",
+      "evidence": "screenshot:01-lot-created.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-330.spec.mjs:672",
+      "evidence": "screenshot:06-bagged-blocked.png"
+    },
+    {
+      "id": "A9b",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-330.spec.mjs:676",
+      "evidence": "screenshot:03-b-protected.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-330.spec.mjs:690",
+      "evidence": "steps"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-env-roam.png",
+        "01-lot-created.png",
+        "02-claim-1.png",
+        "03-b-protected.png",
+        "04-b-after-e.png",
+        "05-claim-done.png",
+        "06-bagged-blocked.png",
+        "07-bagged-after-e.png",
+        "08-unblocked-claim.png",
+        "99-restored.png"
+      ],
+      "specLocation": "ROW-330.spec.mjs:691",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-330.spec.mjs:692",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env-roam.png",
+      "01-lot-created.png",
+      "02-claim-1.png",
+      "03-b-protected.png",
+      "04-b-after-e.png",
+      "05-claim-done.png",
+      "06-bagged-blocked.png",
+      "07-bagged-after-e.png",
+      "08-unblocked-claim.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0543/0544/0545）",
+    "D:/codes/redname/game/src/core/systems/city/cashSettlement.ts:31-42（CASH.step=15_000/reach=3/seconds=0.75/protectSec=60）,129-145,185-210（protectionBlock/canTakeLot「货款保护中（剩余 N 秒）」）,147-179（projectCashZoneData data.cash/byOwner/protected）,212-236（putCash）,250-292（block：现金区已空/货款保护中/背包放不下了; displayBlocked「背包已满，请先腾出空格或存入载具后备箱」）,293-356（nextLot/begin/settle amount=min(stepCap,remaining,room)/addCash/toast「取回货款 $X」）,415-449（start city_cash hold:true canMove:false breakOnInput:true）,497-521（tickLocation）",
+    "D:/codes/redname/game/src/core/systems/city/index.ts:1701-1729（completeFenceDeal→putCash + toast「成交 $X，货款已放至买家旁待领」）",
+    "D:/codes/redname/game/src/core/inventory.ts:534-572（mainSlotCount/managedCashRoom：空普通格*25000 + 非满 cash_1 堆补足到 25000 的余额；:640-662 旧虚拟现金格 cashRoom 口径 deployed>local）; game/src/core/data/levelBlueprints.ts:865-874（svc_cash_zone 服务身份门禁）; game/src/core/world/location.ts:3392-3409（guardMenu 服务身份 blocked 文案）; 部署 v10053 bundle bollards-evfk9Mul.js#ll/He 与 bushStealth-Bfqvyazj.js#bn/En（实测口径）; core/data/itemCells.ts:9-20,76-100（items-weapons.json cells/retired）",
+    "D:/codes/redname/game/src/core/data/service-blueprints.json#svc_cash_zone.service.stepAmount=15000/protectSec=60",
+    "test/flows/g5-dev-g5-20.mjs（readBagRaw/computeBagOccupancy/countBag/lootSellableBatch/dealLootedAtEmptyFence/standCashMenu/claimCashOnce/claimUntilZero/cashSettlementSourceFacts）; test/flows/g5-dev-g5-12.mjs:339-452（provisionSecondPartyAccount 第二真人账号 B）; test/flows/temp-items.mjs:185-209（discardItemByCommand 按增量真实丢弃）; test/flows/g5-dev-g5-15.mjs（readOnlineProbeContext/readSecondAccountCapability）; test/flows/god-guard.mjs（beginGodGuard/restoreGodGuard）; test/flows/mask.mjs（ensureCriminal/restoreIdentity）; test/flows/b02-dev-b02-10.mjs（readEconomySnapshot/readCashZoneState）"
+  ]
+}

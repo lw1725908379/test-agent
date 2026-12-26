@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-228",
+  "spec": "ROW-228.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0294 巡警普通容器入口隐藏：游客菜单 blocked=「你必须先戴面具成为红名劫匪」；GM 切巡警后 identity=police&shift.preset=patrol；巡警 loc.menuOf=null/无 option；真实按 E 无动作、无搜刮界面/box、容器未打开；产品命令 ctl.interact 回执含「不可用」/「海湾巡警无法使用」；容器快照不变（旧 CSV「提示无法使用」按源码入口隐藏记 legacyCsvDiff）",
+    "RN-1127-0295 巡警对三目标被限：city_scatter 菜单 blocked=「个人物品取用受限」（NOTICE.bagRestricted）；city_cargo 与 city_display 菜单 blocked=「海湾巡警无法使用」（NOTICE.notForPolice）；三段真实按 E 均无动作、未移动/未破损（broken 前后 false）、背包计数与 cargo 不变",
+    "RN-1127-0296 警站补给点提示「补充补给」；GM 仅移除 1 发 pistol_ammo_1 制造缺口（净零）→ 真实触发 7s 补给动作进入并完成；缺口移除成功且备弹恢复到缺口前并等于当前套装配发上限（expectedLoadout(patrol,stage).kit）；toast 含「弹药与补给」",
+    "证据完整：13 张约定截图全部存在且 >1KB；报告/result.json 增量 steps/shots 落盘；三行状态均 executed 且 skippedRows=[]"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(roam) 失败或场景初始化异常（scene：locId/locKind/场景）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败；容器/散件/货物/展柜/补给点站位或菜单未就绪；按 E 输入门禁失败；补给动作未启动（input：ensureInput/站定/菜单）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "初始身份非普通游客/被铐/已投降/拘留中；锁血守卫未就绪；GM 切巡警失败或无执勤 shift；无 fresh 可达容器/散件/货物/展柜候选（冷却/已消耗/锁闭房间）；补给点不可用（state：identity/容器/工具门禁前置不足）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-228.spec.mjs:359",
+      "evidence": "screenshot:02-container-police-before-e.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "match",
+      "value": "成为红名劫匪",
+      "specLocation": "ROW-228.spec.mjs:360",
+      "evidence": "screenshot:01-container-civilian-menu.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-228.spec.mjs:361",
+      "evidence": "screenshot:02-container-police-before-e.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-228.spec.mjs:362",
+      "evidence": "screenshot:03-container-police-after-e.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "match",
+      "value": "不可用|海湾巡警无法使用",
+      "specLocation": "ROW-228.spec.mjs:363",
+      "evidence": "screenshot:03-container-police-after-e.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-228.spec.mjs:364",
+      "evidence": "screenshot:03-container-police-after-e.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "match",
+      "value": "个人物品取用受限",
+      "specLocation": "ROW-228.spec.mjs:371",
+      "evidence": "screenshot:04-scatter-police-menu.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-228.spec.mjs:372",
+      "evidence": "screenshot:05-scatter-after.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "match",
+      "value": "海湾巡警无法使用",
+      "specLocation": "ROW-228.spec.mjs:373",
+      "evidence": "screenshot:06-cargo-police-menu.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-228.spec.mjs:374",
+      "evidence": "screenshot:07-cargo-after.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "match",
+      "value": "海湾巡警无法使用",
+      "specLocation": "ROW-228.spec.mjs:375",
+      "evidence": "screenshot:08-display-police-menu.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-228.spec.mjs:376",
+      "evidence": "screenshot:09-display-after.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-228.spec.mjs:377",
+      "evidence": "screenshot:09-display-after.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "match",
+      "value": "补充补给",
+      "specLocation": "ROW-228.spec.mjs:380",
+      "evidence": "screenshot:10-refill-spot-before.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-228.spec.mjs:381",
+      "evidence": "screenshot:11-refill-after.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-228.spec.mjs:382",
+      "evidence": "screenshot:11-refill-after.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-228.spec.mjs:383",
+      "evidence": "screenshot:11-refill-after.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "match",
+      "value": "弹药与补给",
+      "specLocation": "ROW-228.spec.mjs:384",
+      "evidence": "screenshot:11-refill-after.png"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-228.spec.mjs:391",
+      "evidence": "steps"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-228.spec.mjs:396",
+      "evidence": "steps"
+    },
+    {
+      "id": "A21",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-env.png",
+        "01-container-civilian-menu.png",
+        "02-container-police-before-e.png",
+        "03-container-police-after-e.png",
+        "04-scatter-police-menu.png",
+        "05-scatter-after.png",
+        "06-cargo-police-menu.png",
+        "07-cargo-after.png",
+        "08-display-police-menu.png",
+        "09-display-after.png",
+        "10-refill-spot-before.png",
+        "11-refill-after.png",
+        "12-restored.png"
+      ],
+      "specLocation": "ROW-228.spec.mjs:397",
+      "evidence": "screenshot:12-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "01-container-civilian-menu.png",
+      "02-container-police-before-e.png",
+      "03-container-police-after-e.png",
+      "04-scatter-police-menu.png",
+      "05-scatter-after.png",
+      "06-cargo-police-menu.png",
+      "07-cargo-after.png",
+      "08-display-police-menu.png",
+      "09-display-after.png",
+      "10-refill-spot-before.png",
+      "11-refill-after.png",
+      "12-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname @ e33eb722bb（只读源码）",
+    "shared/dictionaries/*.json"
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-012",
+  "spec": "ROW-012.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-012/case.json",
+  "expected": [
+    "入场说明关闭并露出场景",
+    "出现指向烙印经纪人的交互提示",
+    "对话框打开并显示对话内容",
+    "教程目标变为挑衅转播镜头"
+  ],
+  "skip": [
+    {
+      "when": "guideFlags.kol >= 1 || guideDone.includes('prison_talk')",
+      "reason": "already-complete",
+      "kind": "state"
+    },
+    {
+      "when": "!hasInter('tattooist')",
+      "reason": "data-precondition",
+      "kind": "input"
+    }
+  ],
+  "debug": {
+    "skipAlreadyComplete": false,
+    "assertions": [
+      {
+        "id": "D1",
+        "oracle": "walk.done",
+        "kind": "soft"
+      },
+      {
+        "id": "D2",
+        "oracle": "inReach",
+        "kind": "soft"
+      },
+      {
+        "id": "D3",
+        "oracle": "prompt.title",
+        "kind": "soft"
+      },
+      {
+        "id": "D4",
+        "oracle": "opened",
+        "kind": "soft"
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "soft",
+      "oracle": "introOpen",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-012.spec.mjs:122",
+      "evidence": "steps"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "soft",
+      "oracle": "prompt.title",
+      "op": "match",
+      "value": "/烙印经纪人/",
+      "specLocation": "ROW-012.spec.mjs:179",
+      "evidence": "steps"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "inReach",
+      "op": "eq",
+      "value": null,
+      "specLocation": "ROW-012.spec.mjs:178",
+      "evidence": "steps"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "soft",
+      "oracle": "opened",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-012.spec.mjs:180",
+      "evidence": "steps"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "guideFlags.kol",
+      "op": "gte",
+      "value": 1,
+      "timeoutMs": 3000,
+      "specLocation": "ROW-012.spec.mjs:171",
+      "evidence": "steps"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 3,
+      "kind": "soft",
+      "oracle": "quest",
+      "op": "match",
+      "value": "/挑衅转播镜头|快艇|乘艇/",
+      "specLocation": "ROW-012.spec.mjs:181",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "logs": [
+      "recording/drive-lab/interact-tattooist.log"
+    ]
+  },
+  "oracleSources": [
+    "game/src/core/systems/guide.ts:197-208",
+    "game/src/core/systems/talks.ts:70-71"
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-478",
+  "spec": "ROW-478.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "进城内戴面具后身份为红名劫匪（identity=criminal）",
+    "从城市撤离回火烈鸟礁成功（locId=motel）",
+    "再次前往卢蒂湾进城成功（locId=roam）",
+    "再次进城后身份按规则结算并记录实际结果（criminal 或 civilian）"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(roam) 或 enterScene(motel|roam) 失败（场景/导航不可用）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput !ok（overlay/loading/焦点）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "ensureCriminal 失败（红名身份无法建立）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "identity",
+      "op": "eq",
+      "value": "criminal",
+      "specLocation": "ROW-478.spec.mjs:154",
+      "evidence": "screenshot:00-city-criminal.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "motel",
+      "specLocation": "ROW-478.spec.mjs:164",
+      "evidence": "screenshot:01-after-leave.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "roam",
+      "specLocation": "ROW-478.spec.mjs:174",
+      "evidence": "screenshot:02-reentered.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "identity",
+      "op": "match",
+      "value": "/^(criminal|civilian)$/",
+      "specLocation": "ROW-478.spec.mjs:192",
+      "evidence": "screenshot:03-tab-identity.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-city-criminal.png",
+      "01-after-leave.png",
+      "02-reentered.png",
+      "03-tab-identity.png",
+      "04-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/systems/city/index.ts:435-461（进城角色：civilian/criminal 均先置 civilian，criminal 再 putOnMask）",
+    "game/src/core/systems/player.ts:822-875（setIdentity/putOnMask 身份与 masked 规则）",
+    "test/flows/mask.mjs（readMaskState/ensureCriminal/restoreIdentity）",
+    "test/flows/scene.mjs（enterScene：leaveScene + travel.go 离城/进城）"
+  ]
+}

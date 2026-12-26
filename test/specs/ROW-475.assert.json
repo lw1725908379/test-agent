@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-475",
+  "spec": "ROW-475.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "面向空地按 E 不产生角色动作，不出现空白交互菜单选项，也不打开面板",
+    "X 切换越肩生效（产品当前键位 shoulder=KeyX，__view.shoulder 翻转；CSV 旧逗号人称口径已失效）",
+    "按 O 打开邮件（mail）、按 K 打开玩法指南（codex），按 Esc 关闭后面板栈清空",
+    "按 I 外观按键按产品键位域生效（联机 offline 专用键不打开 skins；单机打开 skins），关闭面板后按 W 恢复移动（位移>0.05m）"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(roam) 场景初始化失败或 prepareOpenSpot 找不到开阔地点/TP 失败",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput !ok、12 方向均有交互菜单、面板按键未出现预期界面或站位输入被阻塞",
+      "reason": "data-precondition",
+      "kind": "input"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "prompt.options",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-475.spec.mjs:159",
+      "evidence": "screenshot:048-empty-e.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panel.ids",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-475.spec.mjs:161",
+      "evidence": "screenshot:048-empty-e.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "action.kind",
+      "op": "eq",
+      "value": null,
+      "specLocation": "ROW-475.spec.mjs:163",
+      "evidence": "screenshot:048-empty-e.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "view.shoulder",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-475.spec.mjs:183",
+      "evidence": "screenshot:475-comma.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "panel.ids",
+      "op": "includes",
+      "value": "mail",
+      "specLocation": "ROW-475.spec.mjs:201",
+      "evidence": "screenshot:475-mail.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "panel.ids",
+      "op": "includes",
+      "value": "codex",
+      "specLocation": "ROW-475.spec.mjs:209",
+      "evidence": "screenshot:475-codex.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "panel.ids",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-475.spec.mjs:213",
+      "evidence": "screenshot:475-after-esc.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-475.spec.mjs:226",
+      "evidence": "screenshot:475-skins.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "pos",
+      "op": "gt",
+      "value": 0.05,
+      "specLocation": "ROW-475.spec.mjs:237",
+      "evidence": "screenshot:475-after-esc.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "048-empty-e.png",
+      "475-comma.png",
+      "475-mail.png",
+      "475-codex.png",
+      "475-skins.png",
+      "475-after-esc.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/data/controls.ts",
+    "game/src/render/input.ts",
+    "game/src/ui/panels/mail.ts",
+    "game/src/ui/panels/codex.ts",
+    "game/src/ui/panels/skins.ts"
+  ]
+}

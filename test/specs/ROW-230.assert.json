@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-230",
+  "spec": "ROW-230.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0300 巡警持钥匙面对 Key 门：菜单完整列出「开锁」(id=key) 但 blocked=「海湾巡警无法使用」，真实按 E 无动作、ctl.interact(key) 同步回执或联机拒绝提示（toast）含该文案/不可用、门保持上锁未损坏、钥匙未扣；红名(identity=criminal&masked=true)同门「开锁」可用，真实按 E 进入 kind=unlock/method=key（VipKey 为 card，非 breach/force/silent）、门 unlocked&open、钥匙 -1、无 crash 破门噪声（旧 CSV「巡警开锁可用」冲突记 legacyCsvDiff）",
+    "RN-1127-0301 普通游客按 M 本地地图打开（panelMap/rootVis/player:me）、标记总数 >0、无警务专属越权标记（alarm/backup/police-car/radar；携警用电台时按源码排除 radar）；真实 M/Esc 关闭成功",
+    "RN-1127-0302 执勤巡警按 M 本地地图打开、出现至少 1 个警务专属标记（配发巡逻车 act:police-car:* 等）并记录 radar/alarm/backup/timedEvents/focus 明细；关闭成功",
+    "收尾恢复普通游客身份与锁血基线、GM 钥匙回收回基线；三行状态均 executed 且 skippedRows=[]",
+    "证据完整：9 张约定截图全部存在且 >1KB"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(roam) 失败或场景初始化异常（scene：locId/locKind/场景）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败；Key 门站位/菜单未就绪；按 E 输入门禁失败；真实按 M/Esc 开关地图与 panel API 兜底均失败；门开锁读条未完成（input：ensureInput/站定/菜单/焦点）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "初始身份非普通游客/被铐/已投降/拘留中；锁血守卫未就绪；GM 切巡警/红名戴面具失败；无锁定可达 Key 门或对应钥匙无法 setup；本地地图为空图（state：identity/面具/门/钥匙/容器前置不足）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-230.spec.mjs:355",
+      "evidence": "screenshot:02-keydoor-police-menu.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-230.spec.mjs:356",
+      "evidence": "screenshot:02-keydoor-police-menu.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-230.spec.mjs:357",
+      "evidence": "screenshot:02-keydoor-police-menu.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-230.spec.mjs:358",
+      "evidence": "screenshot:03-keydoor-police-after-e.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "match",
+      "value": "不可用|海湾巡警无法使用",
+      "specLocation": "ROW-230.spec.mjs:359",
+      "evidence": "screenshot:03-keydoor-police-after-e.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-230.spec.mjs:360",
+      "evidence": "screenshot:03-keydoor-police-after-e.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-230.spec.mjs:361",
+      "evidence": "screenshot:04-keydoor-criminal-menu.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-230.spec.mjs:362",
+      "evidence": "screenshot:04-keydoor-criminal-menu.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-230.spec.mjs:363",
+      "evidence": "screenshot:05-keydoor-opened.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-230.spec.mjs:364",
+      "evidence": "screenshot:05-keydoor-opened.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-230.spec.mjs:365",
+      "evidence": "screenshot:05-keydoor-opened.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-230.spec.mjs:369",
+      "evidence": "screenshot:06-civilian-map.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-230.spec.mjs:370",
+      "evidence": "screenshot:06-civilian-map.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-230.spec.mjs:371",
+      "evidence": "screenshot:06-civilian-map.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-230.spec.mjs:372",
+      "evidence": "screenshot:06-civilian-map.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-230.spec.mjs:377",
+      "evidence": "screenshot:07-police-map.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gte",
+      "value": 1,
+      "specLocation": "ROW-230.spec.mjs:378",
+      "evidence": "screenshot:07-police-map.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-230.spec.mjs:379",
+      "evidence": "screenshot:07-police-map.png"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-230.spec.mjs:386",
+      "evidence": "steps"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-230.spec.mjs:387",
+      "evidence": "steps"
+    },
+    {
+      "id": "A21",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-230.spec.mjs:388",
+      "evidence": "screenshot:08-restored.png"
+    },
+    {
+      "id": "A22",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-230.spec.mjs:393",
+      "evidence": "steps"
+    },
+    {
+      "id": "A23",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-env.png",
+        "01-keydoor-civilian-menu.png",
+        "02-keydoor-police-menu.png",
+        "03-keydoor-police-after-e.png",
+        "04-keydoor-criminal-menu.png",
+        "05-keydoor-opened.png",
+        "06-civilian-map.png",
+        "07-police-map.png",
+        "08-restored.png"
+      ],
+      "specLocation": "ROW-230.spec.mjs:394",
+      "evidence": "screenshot:08-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "01-keydoor-civilian-menu.png",
+      "02-keydoor-police-menu.png",
+      "03-keydoor-police-after-e.png",
+      "04-keydoor-criminal-menu.png",
+      "05-keydoor-opened.png",
+      "06-civilian-map.png",
+      "07-police-map.png",
+      "08-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname @ e33eb722bb（只读源码）",
+    "shared/dictionaries/*.json"
+  ]
+}

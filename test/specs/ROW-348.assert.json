@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-348",
+  "spec": "ROW-348.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0415 外库已开启且持 idcard_bank 时在黄金库交互点使用身份卡成功：黄金库阶段推进 open、gold_vault_door 解锁打开、idcard_bank 消耗 1；成功拿取黄金内库奖励 1 根 gold_bar（入包增量=托盘揭示数）",
+    "RN-1127-0416 进入黄金库内部（bank_gold_room）后对金条托盘真实按 E 搜刮 2 步：背包 gold_bar 总增量 2、托盘 left 总减量（揭示数）与入包一致，无丢失/多给",
+    "RN-1127-0417 外库尚未开启时尝试黄金库：黄金库终端权威菜单 place blocked 非空；玩家无法进入 bank_vault_room；bank/gold phase 仍 idle、bank_vault_door 仍上锁（外库阶段未被跳过）",
+    "三行 RN-1127-0415/0416/0417 均 executed、skippedRows=[]、证据截图齐全 >1KB 且清单一致"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(roam) 失败/场景未就绪（scene：locId/场景）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "红名身份无法建立/初始银行或黄金库非可识别态（前次消耗/冷却/门开不可复位）/外库已开致 0417 前置不满足/黄金库已开致 0415 阶段动作不适用/外库未开启致 0416 金库门不可进入/外库作业被中止或超时（state：身份/门/menu/option/阶段/前置）",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "GM 补齐 drill/idcard_bank 失败或未落袋；黄金库内无可用金条托盘（left=0/empty/冷却）（inventory：背包 工具 库存）",
+      "reason": "data-precondition",
+      "kind": "inventory"
+    },
+    {
+      "when": "ensureInput 失败；银行/黄金库/金条托盘无可达站位或菜单未就绪；按 E 未启动读条或搜刮动作（input：overlay/焦点/站位/menu/exit/option）",
+      "reason": "data-precondition",
+      "kind": "input"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "identity",
+      "op": "eq",
+      "value": "criminal",
+      "specLocation": "ROW-348.spec.mjs:521",
+      "evidence": "screenshot:00b-masked.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "masked",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-348.spec.mjs:522",
+      "evidence": "screenshot:00b-masked.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "menu.blocked",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-348.spec.mjs:523",
+      "evidence": "screenshot:01-gold-attempt-before.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "idle",
+      "specLocation": "ROW-348.spec.mjs:524",
+      "evidence": "screenshot:02-gold-blocked-after.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "idle",
+      "specLocation": "ROW-348.spec.mjs:525",
+      "evidence": "screenshot:02-gold-blocked-after.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-348.spec.mjs:526",
+      "evidence": "screenshot:02-gold-blocked-after.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-348.spec.mjs:527",
+      "evidence": "screenshot:02-gold-blocked-after.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-348.spec.mjs:528",
+      "evidence": "screenshot:04-outer-open.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "open",
+      "specLocation": "ROW-348.spec.mjs:529",
+      "evidence": "screenshot:04-outer-open.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-348.spec.mjs:530",
+      "evidence": "screenshot:04-outer-open.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "open",
+      "specLocation": "ROW-348.spec.mjs:531",
+      "evidence": "screenshot:06-gold-open.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "door.state",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-348.spec.mjs:532",
+      "evidence": "screenshot:06-gold-open.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-348.spec.mjs:533",
+      "evidence": "steps"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-348.spec.mjs:534",
+      "evidence": "screenshot:07-reward-taken.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-348.spec.mjs:535",
+      "evidence": "screenshot:07-reward-taken.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "bank_gold_room",
+      "specLocation": "ROW-348.spec.mjs:536",
+      "evidence": "screenshot:08-gold-room-before.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 2,
+      "specLocation": "ROW-348.spec.mjs:537",
+      "evidence": "screenshot:09-gold-room-looted.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 2,
+      "specLocation": "ROW-348.spec.mjs:538",
+      "evidence": "screenshot:09-gold-room-looted.png"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 2,
+      "specLocation": "ROW-348.spec.mjs:539",
+      "evidence": "screenshot:09-gold-room-looted.png"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-348.spec.mjs:540",
+      "evidence": "steps"
+    },
+    {
+      "id": "A21",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-348.spec.mjs:541",
+      "evidence": "steps"
+    },
+    {
+      "id": "A22",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-348.spec.mjs:542",
+      "evidence": "steps"
+    },
+    {
+      "id": "A23",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-348.spec.mjs:543",
+      "evidence": "steps"
+    },
+    {
+      "id": "A24",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-348.spec.mjs:544",
+      "evidence": "screenshot:10-restored.png"
+    },
+    {
+      "id": "A25",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-env.png",
+        "00b-masked.png",
+        "01-gold-attempt-before.png",
+        "02-gold-blocked-after.png",
+        "03-bank-attempt.png",
+        "04-outer-open.png",
+        "05-gold-menu.png",
+        "06-gold-open.png",
+        "07-reward-taken.png",
+        "08-gold-room-before.png",
+        "09-gold-room-looted.png",
+        "10-restored.png"
+      ],
+      "specLocation": "ROW-348.spec.mjs:545",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "00b-masked.png",
+      "01-gold-attempt-before.png",
+      "02-gold-blocked-after.png",
+      "03-bank-attempt.png",
+      "04-outer-open.png",
+      "05-gold-menu.png",
+      "06-gold-open.png",
+      "07-reward-taken.png",
+      "08-gold-room-before.png",
+      "09-gold-room-looted.png",
+      "10-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/game/src/core/systems/city/heists.ts:242-262,268-315,320-360,431-453,740-830,940-1045",
+    "D:/codes/redname/shared/dictionaries/heist-event-rules.json",
+    "D:/codes/redname/game/src/core/data/heists.ts:114-170,283-305,351",
+    "D:/codes/redname/game/src/core/locations/miami-gameplay.gen.json",
+    "D:/codes/redname/shared/dictionaries/loot-blueprints.json",
+    "D:/codes/redname/game/src/core/systems/drops.ts:618,656-657",
+    "D:/codes/redname/game/src/core/systems/city/buildingReset.ts:200-245,600-665,735-770",
+    "test/flows/g6-dev-g6-08.mjs",
+    "test/flows/g6-dev-g6-07.mjs",
+    "test/flows/loot-interact.mjs",
+    "test/flows/multi-option.mjs"
+  ]
+}

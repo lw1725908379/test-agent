@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-313",
+  "spec": "ROW-313.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0245 倒地时刷新后的状态：联机 roam 用 GM 非 kill 致命伤触发倒地后整页刷新（page.reload 等价 F5），续档进入 roam 场景（waitSceneReady+waitPendingClear），如实记录刷新后实际状态（downed/dead/alive）与位置（x/z/hp/剩余倒地秒/面板），不预设恢复方式",
+    "RN-1127-0246 / RN-1127-0249 队友E救援后起身且HP恢复 / 重复救援第二次无效：用 provisionSecondPartyAccount 构造第二真人同阵营账号+独立浏览器上下文，运行时站位查询+TP 对齐（3m/2.6m）后 GM player_state(downed) 构造倒地，队友端读 menuOf「救起」并真实按 E；B 端出现 7s kind=heal「正在救人」→ A 端起身且 HP>0（REVIVE_HP=50），起身后 clearDown 移除 downed_<id> 交互，再次按 E 无目标/提示、无救人读条、HP 不再增；两行真实执行，不 skip、不伪造",
+    "0245/0246/0249 三行 executed 且 0245 problems=[]、reload.ok=true、after.stateKind∈{downed,dead,alive}、位置坐标为数值、recorded=true；0246/0249 problems=[]、救起提示/救人读条/起身/HP>0/无目标/HP 不变/无读条硬断言；收尾恢复双号身份+关闭隔离上下文+gmPlayerState(normal)+gmHeal 归一；unmetRows=[]、截图齐全且每张 >1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-313.spec.mjs:362",
+      "evidence": "screenshot:02-after-reload.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-313.spec.mjs:363",
+      "evidence": "screenshot:01-downed-before-reload.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-313.spec.mjs:364",
+      "evidence": "screenshot:02-after-reload.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-313.spec.mjs:365",
+      "evidence": "screenshot:02-after-reload.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-313.spec.mjs:366",
+      "evidence": "screenshot:02-after-reload.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-313.spec.mjs:368",
+      "evidence": "screenshot:03-b-ready.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-313.spec.mjs:369",
+      "evidence": "screenshot:06-second-e.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-313.spec.mjs:370",
+      "evidence": "screenshot:04-b-rescue-prompt.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-313.spec.mjs:371",
+      "evidence": "screenshot:06-second-e.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "救起",
+      "specLocation": "ROW-313.spec.mjs:372",
+      "evidence": "screenshot:04-b-rescue-prompt.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-313.spec.mjs:373",
+      "evidence": "screenshot:05-after-rescue.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-313.spec.mjs:374",
+      "evidence": "screenshot:05-after-rescue.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-313.spec.mjs:375",
+      "evidence": "screenshot:05-after-rescue.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-313.spec.mjs:376",
+      "evidence": "screenshot:06-second-e.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-313.spec.mjs:377",
+      "evidence": "screenshot:06-second-e.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-313.spec.mjs:378",
+      "evidence": "screenshot:06-second-e.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-313.spec.mjs:388",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-313.spec.mjs:389",
+      "evidence": "screenshot:02-after-reload.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-313.spec.mjs:390",
+      "evidence": "screenshot:99-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env-roam.png",
+      "01-downed-before-reload.png",
+      "02-after-reload.png",
+      "03-b-ready.png",
+      "04-b-rescue-prompt.png",
+      "05-after-rescue.png",
+      "06-second-e.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0245/0246/0249，excelRow 246/247/250）",
+    "game/src/core/systems/downed.ts:163-213（eligible/goDown/bleed；hp=DOWN_HP、downPool=DOWN_POOL、action kind=downed「倒地流血中」）、:264-309（startRevive：canHelp 同阵营+距内、7s kind=heal「正在救人」、done→standUp REVIVE_HP=50 + toast「你被救起来了」）、:295-315（registerInteraction downed prompt「救起」/police.revive）",
+    "game/src/net/downed.ts（saveDowned/restoreSavedDowned：bleedUntilMs/crawlAtMs/pool/坐标）；game/server/gamesvr/restore.ts:16-78 restoreCharacter（managedDowned 恢复/阵亡按身份调度重生）",
+    "game/src/core/systems/tools.ts:1103-1118（tools.playerState→forceDowned）、game/src/core/systems/downed.ts:231-250（downed_<id> 交互）、game/server/gamesvr/room.ts:6262-6270（SIM_COMMAND_KIND_PLAYER_STATE）；flows/gm-extra.mjs:110-113、flows/g5-dev-g5-03.mjs#forceDownedForRescue",
+    "game/src/core/systems/downed.ts:252-262,264-293,295-309,397-401（canAllyAssist/startRevive/prompt/clearDown/inRescueReach）、shared/dictionaries/police-identity-rules.json:162-175（reachM=3/floorReachM=2.6/reviveSec=7/reviveHp=50）；flows/g5-dev-g5-12.mjs:339-452 provisionSecondPartyAccount",
+    "flows/g1-dev-g1-10.mjs#forceDowned（非 kill 致命伤走 damage→goDown；kill:true 绕倒地）、waitRespawnImmuneExpired；flows/g1-dev-g1-09.mjs#cleanupG1DownCase（gmPlayerState normal+gmHeal+restoreIdentity）",
+    "flows/start.mjs:122+ waitSceneReady；flows/pending.mjs#waitPendingClear；flows/combat.mjs#readCombatState；ROW-244/ROW-429 参考口径（AI 同僚救援非队友 E；page.reload 等价 F5）",
+    "说明（2026-12-19 全 skip 零容忍）：0246/0249 的双号前置由账号池 provisionSecondPartyAccount + GM/TP/身份基线恢复自主构造，队友 E 走 guard.act 真实输入、menuOf 与权威动作读数；不再用 readSecondAccountCapability 的不可用结论跳过，不用 AI 巡警或 GM 伪造救援"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-148",
+  "spec": "ROW-148.spec.mjs",
+  "caseSource": "case-packs/red_name_RN-1127-0130-0136/plan.md",
+  "expected": [
+    "隐藏站位（>4.5m）不显示世界菜单",
+    "合法 1.5m 站位显示同一电箱的世界菜单",
+    "可见菜单标题绑定同一电箱"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "security.menuVisible",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-148.spec.mjs:68",
+      "evidence": "preparePanelHiddenStand 站到 >4.5m 隐藏位后 readSecurityMenuDetail visible=false"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "security.menuVisible",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-148.spec.mjs:69",
+      "evidence": "同一电箱 1.5m 合法站位/朝向后 readSecurityMenuDetail visible=true"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "security.menuTitleMatches",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-148.spec.mjs:70",
+      "evidence": "产品 city_alarm 世界菜单标题固定为「报警电箱」(security.ts:277)，可见菜单 DOM 标题须包含它；同一设备由 prepareSecurityPanelMenu 的 panel ID + reach + DOM/model 标题绑定校验，而非过期的 def.label「安保电箱」"
+    }
+  ],
+  "skip": [
+    {
+      "kind": "scene",
+      "when": "initTestEnv(roam) 失败或 ensureScene 当前 locId !== roam"
+    },
+    {
+      "kind": "state",
+      "when": "没有 menu 启用电箱，或目标电箱不是启用态"
+    },
+    {
+      "kind": "input",
+      "when": "无可走侧电箱站位、隐藏站位不可达或合法站位未露出世界菜单"
+    },
+    {
+      "kind": "oracle",
+      "when": "live panel 或世界菜单 DOM/model oracle-invalid"
+    }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/city/security.ts",
+    "game/src/core/systems/city/alarmPanels.ts",
+    "game/src/ui-shared/worldMenuTitle.ts:4",
+    "game/src/ui/hudEquipment.ts:241",
+    "game/src/ui-components/web/hud/interaction-menu/index.ts:199",
+    "game/src/core/locations/miami-buildings.gen.json:20064",
+    "game/src/ui/hud.ts",
+    "test/flows/security-panel.mjs",
+    "test/flows/security-case.mjs",
+    "test/flows/security-observe.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-148-summary + result.json",
+    "screenshots": [
+      "ROW-148-interaction-hidden.png",
+      "ROW-148-interaction-visible.png",
+      "ROW-148-cleanup.png"
+    ],
+    "logs": [
+      "[chain]"
+    ]
+  }
+}

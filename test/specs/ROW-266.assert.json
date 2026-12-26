@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-266",
+  "spec": "ROW-266.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "已购私家车可检查：名下非租车数量 > 0 且 solano 定义名为星澜 S4 轿车",
+    "spark/rental/kestrel 不在可购货源研究树中（valkyra 节点实际存在只记录）",
+    "余额不足与重复购买被拒绝且未扣款/未加车，记录车库 hp/shotDamage 现状",
+    "三行业务均执行（无行跳过）",
+    "证据截图完整且每张大于 1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "garage.count",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-266.spec.mjs:164",
+      "evidence": "readTreeVehicle 名下非租车列表（solano）"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "vehicle.name",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-266.spec.mjs:165",
+      "evidence": "已购 solano def=星澜 S4 轿车；screenshot:506-after.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "stats",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-266.spec.mjs:166",
+      "evidence": "p.tree 不含 rental/spark/kestrel；screenshot:507-after.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "toasts",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-266.spec.mjs:167",
+      "evidence": "两次 economy.buy 均失败（热钱不足）且 cash/owned 未变；screenshot:508-after.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-266.spec.mjs:169",
+      "evidence": "summary.rows 三行均须 executed"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-266.spec.mjs:172",
+      "evidence": "screenshot:z-cleanup.png；所有截图 >1KB"
+    }
+  ],
+  "evidence": {
+    "attach": "ROW-266-summary + result.json",
+    "screenshots": [
+      "00-env.png",
+      "506-after.png",
+      "507-after.png",
+      "508-after.png",
+      "z-cleanup.png"
+    ],
+    "logs": [
+      "[chain]",
+      "[poll]"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "test/flows/g2-dev-g2-15.mjs",
+    "game/src/core/data/tree.ts",
+    "game/src/core/systems/economy/shops.ts"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

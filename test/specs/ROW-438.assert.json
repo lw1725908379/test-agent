@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-438",
+  "spec": "ROW-438.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0589 F6打开语音快捷HUD：联机火烈鸟礁(motel) 真实按 F6，记录语音 HUD 是否打开及「语音/发言/收听」与「关闭频道/队伍/队伍与附近」三模式、再按 F6 的关闭表现；HUD 可见时断言 展开→内容→收起，HUD 隐藏时记录 snapshot/assign 与 GVoice 未测 limitation，不写语音通过",
+    "RN-1127-0590 单机[打开帮派窗口且O打开邮件：隔离单机档火烈鸟礁 真实按 [ 记录实际（未绑定），按运行期键位（默认 KeyL）打开帮派窗口并读 gang-view（main 模式断言「帮派/冲突/生意控制/成员」四页签且可切冲突并关闭；gate/syncing 记录模式与 limitation）；按运行期键位（默认 KeyO）打开邮件窗口并记录 mail-view 后关闭",
+    "RN-1127-0591 表情轮盘与V键分别在单机联机生效：单机/联机真实按 . 记录实际、按运行期轮盘键（默认 KeyG）打开 emoteWheel 轮盘（radial-wheel 扇区可读）并 Esc 关闭；单机与联机按 V 记录实际触发 ctl.melee（近战，无小队指令）；联机按鼠标中键触发 party.ping（战术标记）并记录瞄准/标签",
+    "三行均 executed 且 skippedRows=[]；各行 problems=[]；语音 GVoice 未测/键位口径差异（[ / . / V / 战术标记）与帮派 gate 模式写 limitations；截图成对且 >1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-438.spec.mjs:584",
+      "evidence": "screenshot:02-voice-f6.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-438.spec.mjs:585",
+      "evidence": "screenshot:01-voice-before.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-438.spec.mjs:588",
+      "evidence": "screenshot:04-gang-open.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-438.spec.mjs:589",
+      "evidence": "screenshot:04-gang-open.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-438.spec.mjs:590",
+      "evidence": "screenshot:07-mail-open.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-438.spec.mjs:593",
+      "evidence": "screenshot:10-emote-online.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-438.spec.mjs:594",
+      "evidence": "screenshot:08-emote-solo.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-438.spec.mjs:595",
+      "evidence": "screenshot:10-emote-online.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-438.spec.mjs:596",
+      "evidence": "screenshot:09-v-solo.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-438.spec.mjs:597",
+      "evidence": "screenshot:11-ping-online.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-438.spec.mjs:598",
+      "evidence": "screenshot:11-ping-online.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-438.spec.mjs:609",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-438.spec.mjs:610",
+      "evidence": "screenshot:02-voice-f6.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-438.spec.mjs:611",
+      "evidence": "screenshot:07-mail-open.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-438.spec.mjs:612",
+      "evidence": "screenshot:11-ping-online.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-438.spec.mjs:613",
+      "evidence": "screenshot:99-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env-online.png",
+      "00-env-solo.png",
+      "01-voice-before.png",
+      "02-voice-f6.png",
+      "03-voice-f6-again.png",
+      "04-gang-open.png",
+      "05-gang-detail.png",
+      "06-gang-closed.png",
+      "07-mail-open.png",
+      "08-emote-solo.png",
+      "09-v-solo.png",
+      "10-emote-online.png",
+      "11-ping-online.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0589/0590/0591，excelRow 590/591/592）",
+    "game/src/core/data/controls.ts:61,85,86,109,110,113,118,132（melee=KeyV、emoteWheel=KeyG、pingMark=MouseMiddle(online)、menu.gang=KeyL、menu.mail=KeyO、menu.settings=KeyU、voiceTalk=CapsLock、VOICE_HUD_KEY=F6 保留）与 ui-shared/keymap.ts:11,170-220,245-252（localStorage robrun.keymap.v1 覆盖 + 默认）",
+    "game/src/ui/voiceHud.ts:31,233-320（visible=assign.enabled||voiceBanReason；F6 仅在 visible 且无面板时展开；OPTION_LABEL=关闭频道/队伍/队伍与附近）；ui-components/web/hud/voice-hud/index.ts:119-275；render/voice/client.ts:1027+；main.ts:783 window.__voice；services/lobby/internal/service/social.go:793-833（GVoice 未配置 → internal.dependency_unavailable）",
+    "game/src/ui/panels/gang.ts:248-268,285,379-388（mode=syncing|gate|main，四页签仅 main）；ui-components/web/gang-land/gang-view/index.ts:88-199；core/systems/gangs/businesses.ts:17-19 newGangState()（单机新档无玩家帮派）",
+    "game/src/ui/panels/mail.ts:350-374；ui-components/web/social/mail-view/index.ts:100-198（mail-view/list/empty/count）",
+    "game/src/ui/panels/wheels.ts:581,778；ui-components/web/navigation/radial-wheel/index.ts:204-274（radial-wheel 扇区/标签/数字/页签）",
+    "game/src/render/input.ts:1174-1175,1235-1271；core/systems/controls.ts:267；core/world/combat.ts:784-842,897-905；game/server/squadSocial.ts:44-70；game/server/gamesvr/room.ts:5280-5295（V=近战 ctl.melee；战术标记=中键 party.ping）"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

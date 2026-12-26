@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-068",
+  "spec": "RN-068.spec.mjs",
+  "sourceSpec": "test/specs/ROW-293.spec.mjs",
+  "expected": [
+    "帮库余额与个人资产同步增减，帮派频道消息成功发送并显示"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "向帮库存入资金后个人存款等额减少",
+      "kind": "hard",
+      "oracle": "product-state deposit 差分 + overlay gangs.depositGang",
+      "op": "verified",
+      "evidence": "game/src/core/systems/gangs/treasury.ts:13-25 depositGang；联机 clan.donate。QA 不投影 gang.bank"
+    },
+    {
+      "id": "A2",
+      "expected": "领取帮派待领收益为税车现金堆，不是把捐款退回个人",
+      "kind": "hard",
+      "oracle": "hub payout tile + gangs.claimGangCash",
+      "op": "verified",
+      "evidence": "treasury.ts:32-69 claimGangCash；转入不可退回（gang.ts deposit 文案）。无 pending 时 data-precondition"
+    },
+    {
+      "id": "A3",
+      "expected": "聊天切换帮派频道发言并出现新消息行",
+      "kind": "hard",
+      "oracle": "scene-dom chat data-tab=clan|gang + party.chat",
+      "op": "verified",
+      "evidence": "ui-mobile/panels/social.ts:701 party.chat；chatChannels.ts clan=帮派"
+    },
+    {
+      "id": "A4",
+      "expected": "收尾恢复运行前身份基线",
+      "kind": "hard",
+      "oracle": "QA /__qa/status player.identity",
+      "op": "verified",
+      "evidence": "android/flows/city-case-runtime.mjs restoreIdentityBaseline"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "冒烟 RN-068；PC 主映射 ROW-293 帮库，聊天旁证 ROW-434。产品领取=claimGangCash 待领税款，不是反向 donate。",
+    "steps": [
+      {"name": "进入迈阿密并打开帮派", "evidenceRefs": ["S1", "S2", "gates.entry", "gates.setup"]},
+      {"name": "向帮库存入资金", "evidenceRefs": ["S3", "gates.deposit"]},
+      {"name": "帮派频道发言并显示", "evidenceRefs": ["S4", "gates.chat"]},
+      {"name": "领取帮派待领收益", "evidenceRefs": ["S5", "gates.claim"]},
+      {"name": "恢复测试前身份", "evidenceRefs": ["S5", "gates.restore"]}
+    ],
+    "shots": [
+      {"name": "01-gang-bank-chat.png", "label": "帮库存入与帮派频道发言", "requires": {"deposit": "verified"}}
+    ]
+  }
+}

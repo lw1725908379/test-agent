@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-026",
+  "spec": "ROW-026.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-026/case.json",
+  "expectedSource": "expected+successCriteria",
+  "expected": [
+    "黑市界面打开（data-panel=shop）",
+    "免费领取入口消失（.bm-starter 数量 0）",
+    "dp9_mk1 卡片恢复 $280 且 class 不含 is-free",
+    "面板文本不含「免费解锁 / 免费领取（首把）」",
+    "手枪与弹药数量未增加（与操作前守恒）",
+    "测试结束后面板栈为空、无暂停层（UI 回退）"
+  ],
+  "skip": [
+    {
+      "when": "locId !== 'motel'",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "!hasInter('lenny')",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "guideFlags.pistol !== 1",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "ensureInput !ok（overlay/loading/焦点）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "ensureStart !ok（scene-not-ready/no-scene/teleport-fail/tp-rejected）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "!hasLiveInter 或 inReach ∈ {no-live-inter,eval-error,block-err,eval-err}",
+      "reason": "oracle-invalid",
+      "kind": "oracle"
+    }
+  ],
+  "debug": {
+    "skipAlreadyComplete": false,
+    "assertions": [
+      {
+        "id": "D1",
+        "oracle": "panel.ids",
+        "kind": "soft"
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "hasLiveInter",
+      "op": "eq",
+      "value": true,
+      "timeoutMs": 5000,
+      "specLocation": "ROW-026.spec.mjs:154",
+      "evidence": "steps"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panel.ids",
+      "op": "includes",
+      "value": "shop",
+      "specLocation": "ROW-026.spec.mjs:200",
+      "evidence": "screenshot:market-second.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "banners",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-026.spec.mjs:201",
+      "evidence": "screenshot:market-second.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "card.foot",
+      "op": "eq",
+      "value": "$280",
+      "specLocation": "ROW-026.spec.mjs:202",
+      "evidence": "screenshot:market-second.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "card.cls",
+      "op": "notIncludes",
+      "value": "is-free",
+      "specLocation": "ROW-026.spec.mjs:203",
+      "evidence": "screenshot:market-second.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "flags.pistol",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-026.spec.mjs:204",
+      "evidence": "steps"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "pistol.total",
+      "op": "unchanged",
+      "value": [
+        "pistol.total"
+      ],
+      "specLocation": "ROW-026.spec.mjs:205",
+      "evidence": "steps"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "inv.pistol_ammo_1",
+      "op": "unchanged",
+      "value": [
+        "pistol_ammo_1"
+      ],
+      "specLocation": "ROW-026.spec.mjs:206",
+      "evidence": "steps"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 3,
+      "kind": "info",
+      "oracle": "panel.text",
+      "op": "notIncludes",
+      "value": "免费解锁",
+      "specLocation": "ROW-026.spec.mjs:212",
+      "evidence": "steps"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 3,
+      "kind": "info",
+      "oracle": "panel.text",
+      "op": "notIncludes",
+      "value": "免费领取（首把）",
+      "specLocation": "ROW-026.spec.mjs:212",
+      "evidence": "steps"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "panel.ids",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-026.spec.mjs:244",
+      "evidence": "screenshot:restored.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "pausePanels",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-026.spec.mjs:245",
+      "evidence": "steps"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "notIncludes",
+      "value": "tone-system",
+      "specLocation": "ROW-026.spec.mjs:246",
+      "evidence": "steps"
+    }
+  ],
+  "stateFields": [
+    "locId",
+    "pos",
+    "hasLiveInter",
+    "inReach",
+    "promptTitle",
+    "promptOptions",
+    "menuActions",
+    "panels",
+    "panelIds",
+    "pausePanels",
+    "banners",
+    "cards",
+    "panelText",
+    "inv",
+    "invCounts",
+    "invSource",
+    "pistol",
+    "quest",
+    "lennyStart",
+    "guideDone",
+    "equipPrimary"
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "start.png",
+      "lenny-menu.png",
+      "market-second.png",
+      "restored.png"
+    ],
+    "logs": [
+      "restore"
+    ]
+  },
+  "oracleSources": [
+    "case-packs/red_name_rows-026/impl/ROW-026.mjs:45-78",
+    "case-packs/red_name_rows-026/points/ROW-026/verifier.md",
+    "case-packs/red_name_rows-026/points/ROW-026/success.md",
+    "game/src/core/systems/guide.ts:116,175,672-678",
+    "game/src/core/systems/economy/shops.ts:45-52,251",
+    "game/src/ui/panels/market.ts:728,774-787",
+    "game/src/ui/panels.ts:232",
+    "game/src/ui/hud.ts:2304",
+    "tools/recorder/lumine2/bag-ui.mjs:55-70,118-122",
+    "packages/precise-interact/index.mjs:41-49"
+  ]
+}

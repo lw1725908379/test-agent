@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-429",
+  "spec": "ROW-429.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0387 刷新后外观保留：火烈鸟礁外观定制选择并应用目标面具后，目标选项选中（aria-pressed=true）、look/maskLook/storageMask=目标 id，记录到具体外观项 label/id",
+    "整页刷新（page.reload 等价 F5）并经产品就绪门续档成功回 motel，刷新后 lookMask/storageMask 与刷新前一致；重开外观面板目标面具仍为选中态且 studioTitle=目标名称",
+    "单行 executed 且 skippedRows=[]；截图成对且 >1KB（00-before-reload/02-after-reload-scene/01-after-reload-panel/99-restored）；收尾恢复原面具外观；联机外观按设备存储 redname.online.appearance.v1 记录 limitations"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-429.spec.mjs:360",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-429.spec.mjs:361",
+      "evidence": "screenshot:01-after-reload-panel.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-429.spec.mjs:362",
+      "evidence": "screenshot:00-before-reload.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-429.spec.mjs:363",
+      "evidence": "screenshot:00-before-reload.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-429.spec.mjs:364",
+      "evidence": "screenshot:00-before-reload.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-429.spec.mjs:365",
+      "evidence": "screenshot:00-before-reload.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-429.spec.mjs:366",
+      "evidence": "screenshot:02-after-reload-scene.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "motel",
+      "specLocation": "ROW-429.spec.mjs:367",
+      "evidence": "screenshot:02-after-reload-scene.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-429.spec.mjs:368",
+      "evidence": "screenshot:02-after-reload-scene.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-429.spec.mjs:369",
+      "evidence": "screenshot:02-after-reload-scene.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-429.spec.mjs:370",
+      "evidence": "screenshot:01-after-reload-panel.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-429.spec.mjs:371",
+      "evidence": "screenshot:01-after-reload-panel.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-429.spec.mjs:372",
+      "evidence": "screenshot:01-after-reload-panel.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-429.spec.mjs:373",
+      "evidence": "screenshot:99-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-before-reload.png",
+      "02-after-reload-scene.png",
+      "01-after-reload-panel.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0387 excelRow 388）",
+    "game/src/core/systems/shop.ts:578,598-614,618-638,820-832（ONLINE_APPEARANCE_KEY='redname.online.appearance.v1'；saveAppearance remote 写 g.storage；loadOnlineAppearance 启动读取回填 look/paints/weaponSkins）",
+    "game/src/kernel/sessionOrchestrator.ts:65 / core/game.ts:279 / kernel/platformBrowser.ts（storage=localStorage 浏览器持久化）",
+    "game/src/ui/panels/skins.ts:92-104,285 与 ui/panels/customizationView.ts:68-130,206-216（面板/角色视图/选项选中/应用 shop.setLook）",
+    "game/src/ui-components/web/appearance/customization-view/characterMode.ts:92-107,129-152（槽位/选项按钮 aria-pressed/data-selected）",
+    "game/src/core/systems/shop.ts:463-476（setLook 写 look[sex].mask 与 pl.maskLook）",
+    "game/src/net/realmClient.ts:2000-2130（URL 带 realm-scene 进入 enterRealmScene 续档）与 test/flows/start.mjs:122+ waitSceneReady（就绪门/main-menu-recover/map-retravel）",
+    "说明：CDP 渲染进程不处理浏览器级 F5，page.reload 等价刷新（经验与迭代/ROW-182 注释）；联机外观按设备存储记录（不写服务端档案）并写入 summary.limitations"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

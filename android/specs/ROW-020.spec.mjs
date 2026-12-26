@@ -1,0 +1,710 @@
+/*
+ * ROW-020 Android 原子 spec：RESET_LENNY → 直达火烈鸟礁起点 → 真实步行到莱尼停点
+ * → 面对面 → 真实触控打开莱尼对话并逐段推进 → 校验对话关闭、任务推进与无副作用。
+ *
+ * 业务对齐 PC test/specs/ROW-020.spec.mjs，移动端口径：
+ * - S0–S2b 复用 ROW-019 已通过的接口直达/走位/面向前置（同源契约、20+ gates）。
+ * - S3：hudMenu=inter:lenny 语义选项上真实触控 speak；对话按 QA 状态机推进
+ *   （typing/optionsVisible/open/guide.done + 答案语义 id/rect），固定等待已移除，
+ *   台词语义只作为 textInfo 记录，不比对显示文案；缺判据 fail closed。
+ * - S4：以 QA guide.done 含 lenny_talk 作为任务推进硬判据（产品 guide.ts:216：lenny_talk
+ *   done 等价于 guideFlag lennyStart>0）；当前 QA 包未暴露 guide.flags.lennyStart，
+ *   该字段显式记 oracle-invalid: lenny-start-unexposed，不猜测为 0/1；校验对话关闭、
+ *   无面板/载具副作用、莱尼菜单仍可用。
+ * - finally：清理 lease/QA+CDP forward/shell/touch；按 assert.json 合同派生 result.frontendDisplay。
+ */
+import {test} from '@playwright/test';
+import {readFileSync} from 'node:fs';
+import {appendFile, mkdir, stat, writeFile} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {acquireLease} from '../framework/lease.mjs';
+import {sanitizeError} from '../framework/error-evidence.mjs';
+import {waitForState} from '../framework/state-wait.mjs';
+import {ensureFrameworkShellSession} from '../framework/session-bootstrap.mjs';
+import {connectShell, SHELL_ACTIVITY, UNITY_ACTIVITY} from '../device/app.mjs';
+import {bindWalkDevice} from '../device/walk-motion.mjs';
+import {openWalkTouch} from '../device/walk-touch.mjs';
+import {androidAdminCredentialsFromSecrets, createAndroidAdminClient} from '../device/admin-api.mjs';
+import {readQaNavigationPlan} from '../device/qa-navigation.mjs';
+import {
+  createQaDiagChannel, projectQaEntities, projectQaStatus, projectQaUi, readQaSnapshot,
+} from '../device/qa-diag.mjs';
+import {openOwnedForward, QA_REMOTE_FORWARD, sceneDevtoolsSocket} from '../device/scene-leave-cdp.mjs';
+import {createBrokerUiSession, projectBrokerDomObservation} from '../device/broker-ui.mjs';
+import {evaluateForwardTable, evaluateSingleAuthorizedDevice} from '../device/scene-leave-ui.mjs';
+import {readAccountConfig, readIdentity, verifyBackend} from '../flows/account.mjs';
+import {enterMotelDirectly, normalizeRealmFromShell} from '../flows/direct-motel.mjs';
+import {resetLennyViaAdmin, verifyLennyResetReadback} from '../flows/reset-lenny.mjs';
+import {evaluateMotelStart} from '../flows/lenny-start.mjs';
+import {runQaWalkToTarget} from '../flows/qa-walk-run.mjs';
+import {alignLennyFacing, evaluateLennyFacing} from '../flows/face-lenny.mjs';
+import {advanceLennyDialogue, evaluateLennyMenu} from '../flows/lenny-dialogue.mjs';
+import {parsePngHeader, summarizeWalkEvents} from '../flows/row-012-014-preflight.mjs';
+
+const androidRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.dirname(androidRoot);
+const DEFAULT_PACKAGE = 'com.lqoasispteltd.redname.hybrid.dev';
+const TARGET_REALM = process.env.RN_ANDROID_REALM || '5';
+const LEASE_FILE = path.join(root, '.secrets', 'android-exclusive.lease');
+const CONTRACT = JSON.parse(readFileSync(
+  path.join(androidRoot, 'specs', 'ROW-020.assert.json'), 'utf8')).frontendDisplay;
+const SHOT_NAMES = ['01-start.png', '02b-face-aligned.png', '03-dialogue.png', '04-lenny-menu.png'];
+const LENNY_OPTION_IDS = new Set(['speak', 'talk', 'interact', 'use']);
+const FLAT_PLANE_Y = 2.08;
+const REASON_RE = /^(env-block|data-precondition|oracle-invalid|input-invalid|biz-fail|needs-human): [a-z0-9-]+$/;
+const DISPLAY_ENV_KEYS = {
+  w: 'RN_ANDROID_DISPLAY_W', h: 'RN_ANDROID_DISPLAY_H',
+  x: 'RN_ANDROID_STICK_X', y: 'RN_ANDROID_STICK_Y', radius: 'RN_ANDROID_STICK_RADIUS',
+};
+const GATE_EXPECTATIONS = Object.freeze({
+  device: 'verified', package: 'verified', forward: 'baseline-zero', lease: 'acquired',
+  account: 'verified', admin: 'verified', environment: 'verified', session: 'verified',
+  shell: 'verified', reset: 'verified', entry: 'verified', handoff: 'verified',
+  start: 'verified', guide: 'verified', walk: 'verified', face: 'verified', lenny: 'verified',
+  dialogue: 'verified', task: 'verified', sideEffects: 'verified', screenshots: 'verified', cleanup: 'verified',
+});
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+/** Classify a stage error into the framework reason vocabulary; never leak raw device text. */
+function classifyStageError(error) {
+  const message = typeof error?.message === 'string' ? error.message : '';
+  if (REASON_RE.test(message)) return {status: message.split(': ')[0], reason: message};
+  if (/^(?:walk-|motion-|qa-)[a-z0-9-]+$/.test(message)) return {status: 'biz-fail', reason: `biz-fail: ${message}`};
+  return {status: 'failed', reason: 'stage-failed'};
+}
+
+/** Derive PC-same-shape frontendDisplay from the ROW-020 contract + real gates and screenshots. */
+function buildRow020FrontendDisplay(contract, result) {
+  const gates = result.gates || {};
+  const entries = Array.isArray(result.screenshots?.entries) ? result.screenshots.entries : [];
+  const contractSteps = Array.isArray(contract?.steps) ? contract.steps : [];
+  const reason = String(result.reason || '').slice(0, 160);
+  const suffix = reason ? `（${reason}）` : '';
+  const hasFile = name => {
+    const stem = String(name || '').replace(/\.(?:png|jpe?g|webp)$/i, '');
+    return entries.some(entry => String(entry?.name || '').replace(/\.(?:png|jpe?g|webp)$/i, '') === stem
+      && Boolean(entry?.file) && Number(entry?.bytes) > 0);
+  };
+  const step = (index, status, message) => ({
+    index: index + 1, name: String(contractSteps[index]?.name || `步骤 ${index + 1}`),
+    status, durationMs: null, message,
+    evidenceRefs: Array.isArray(contractSteps[index]?.evidenceRefs) ? contractSteps[index].evidenceRefs : [],
+  });
+  const failureStatus = ['env-block', 'oracle-invalid'].includes(result.status) ? 'blocked' : 'failed';
+  const resetOk = gates.reset === 'verified' && gates.entry === 'verified' && gates.start === 'verified';
+  const startOk = gates.start === 'verified' && gates.guide === 'verified';
+  const walkOk = gates.walk === 'verified' && gates.face === 'verified' && gates.lenny === 'verified';
+  const dialogueOk = gates.dialogue === 'verified';
+  const outcomeOk = gates.task === 'verified' && gates.sideEffects === 'verified';
+  const steps = [
+    step(0, resetOk ? 'passed' : failureStatus,
+      resetOk ? '重置莱尼进度并直达火烈鸟礁，场景与起点已核验'
+        : `剧情前置未完成${suffix}`),
+    step(1, walkOk ? 'passed' : (startOk ? failureStatus : 'not-run'),
+      walkOk ? '真实步行到莱尼停点并面向莱尼，交互可达已核验'
+        : (startOk ? `步行或面向未完成${suffix}` : '起点未就绪，未执行步行')),
+    step(2, dialogueOk ? 'passed' : (walkOk ? failureStatus : 'not-run'),
+      dialogueOk ? '真实触控打开莱尼对话并逐段推进台词'
+        : (walkOk ? `对话未打开或推进失败${suffix}` : '尚未到达莱尼停点，未执行对话')),
+    step(3, outcomeOk ? 'passed' : (dialogueOk ? failureStatus : 'not-run'),
+      outcomeOk ? '对话关闭、莱尼任务推进且无面板/载具副作用'
+        : (dialogueOk ? `任务推进或零副作用校验未通过${suffix}` : '对话未推进，未核验终态')),
+  ];
+  const shots = (Array.isArray(contract?.shots) ? contract.shots : [])
+    .filter(shot => {
+      const requires = shot?.requires || {};
+      const satisfied = Object.entries(requires).every(([key, allowed]) =>
+        Array.isArray(allowed) ? allowed.includes(gates[key]) : gates[key] === allowed);
+      return shot?.name && shot?.label && satisfied && hasFile(shot.name);
+    })
+    .map(shot => ({name: String(shot.name), label: String(shot.label), requires: shot.requires || {}}));
+  return {schemaVersion: 1, steps, shots};
+}
+
+test('ROW-020 Android 莱尼对话逐段推进并校验任务状态', async ({}, info) => {
+  test.setTimeout(540_000);
+  const runId = process.env.RN_ANDROID_RUN_ID || 'local';
+  const adb = process.env.RN_ANDROID_ADB;
+  const serial = process.env.RN_ANDROID_SERIAL;
+  const packageName = process.env.RN_ANDROID_PACKAGE || DEFAULT_PACKAGE;
+  const resultPath = info.outputPath('result.json');
+  const artifactDir = path.dirname(resultPath);
+  const runDir = path.resolve(artifactDir, '../..');
+  const result = {
+    schemaVersion: 2,
+    runId,
+    caseId: 'ROW-020',
+    scope: 'reset-lenny-motel-start-walk-face-lenny-dialogue-advance',
+    status: 'env-block',
+    reason: 'stage-not-completed',
+    stageResult: {name: 'reset-lenny-lenny-dialogue-verified', status: 'not-run', observed: false, reason: null, gates: {}},
+    touchRequests: 0,
+    startedAt: new Date().toISOString(),
+    account: {tag: null, configuredScope: 'android-exclusive', expectedIdentityMatch: 'pending'},
+    admin: null,
+    realm: {realmId: TARGET_REALM, epoch: null},
+    foregroundBefore: null,
+    shellRecovery: null,
+    session: null,
+    reset: null,
+    entry: null,
+    handoff: null,
+    start: null,
+    guide: null,
+    walk: null,
+    face: null,
+    prompt: null,
+    dialogue: null,
+    sideEffects: null,
+    steps: [
+      {id: 'S0', name: 'environment-account', status: 'pending'},
+      {id: 'S1', name: 'motel-start-normalization', status: 'pending'},
+      {id: 'S2', name: 'walk-to-lenny', status: 'pending'},
+      {id: 'S2b', name: 'face-lenny', status: 'pending'},
+      {id: 'S3', name: 'lenny-dialogue-advance', status: 'pending'},
+      {id: 'S4', name: 'dialogue-outcome-and-side-effects', status: 'pending'},
+    ],
+    assertions: [
+      {id: 'A1', expected: 'RESET_LENNY 后 motel 起点归一且 guide 无 lenny_talk', status: 'not-run'},
+      {id: 'A2', expected: '真实触控步行并面向莱尼，交互可达', status: 'not-run'},
+      {id: 'A3', expected: '真实触控打开莱尼对话并逐段推进', status: 'not-run'},
+      {id: 'A4', expected: 'guide.done 含 lenny_talk、对话关闭且无副作用', status: 'not-run'},
+    ],
+    screenshots: {
+      status: 'missing',
+      policy: 'local-only unredacted game captures (>1KB PNG) for same-run frontend evidence; no external sharing',
+      gate: {ok: false, status: 'missing', reasons: ['screenshots-not-attempted']},
+      entries: [],
+    },
+    gates: {
+      device: 'pending', package: 'pending', forward: 'pending', lease: 'pending', account: 'pending',
+      admin: 'pending', environment: 'pending', session: 'pending', shell: 'pending', reset: 'pending',
+      entry: 'pending', handoff: 'pending', start: 'pending', guide: 'pending', walk: 'pending',
+      face: 'pending', lenny: 'pending', dialogue: 'pending', task: 'pending',
+      sideEffects: 'pending', screenshots: 'pending', cleanup: 'pending',
+    },
+    cleanup: {status: 'pending'},
+    finishedAt: null,
+  };
+  const persist = async () => {
+    const json = JSON.stringify(result, null, 2) + '\n';
+    await mkdir(artifactDir, {recursive: true});
+    await writeFile(resultPath, json);
+    await mkdir(runDir, {recursive: true});
+    await writeFile(path.join(runDir, 'result.json'), json);
+  };
+  await mkdir(runDir, {recursive: true});
+
+  let lease = null, leaseReleased = false, shellApp = null, shellClosed = true;
+  let admin = null, account = null, device = null, qaForward = null, cdpForward = null;
+  let cdpClosed = true;
+  let forwardsBefore = {ok: false, rows: []}, stageError = null;
+  const cleanupFailures = [];
+  const walkEvents = [];
+
+  const adbText = (args, timeout = 10000) => execFileSync(adb, ['-s', serial, ...args], {
+    encoding: 'utf8', timeout, stdio: ['ignore', 'pipe', 'ignore'],
+  }).trim();
+  const readForwards = () => {
+    if (!adb) return evaluateForwardTable({ok: false, reason: 'adb-not-configured'});
+    try {
+      return evaluateForwardTable({ok: true, raw: execFileSync(adb, ['forward', '--list'], {
+        encoding: 'utf8', timeout: 8000, stdio: ['ignore', 'pipe', 'ignore'],
+      })});
+    } catch { return evaluateForwardTable({ok: false, reason: 'forward-list-failed'}); }
+  };
+  const readForeground = () => {
+    if (!adb || !serial) return 'unknown';
+    try {
+      const dump = adbText(['shell', 'dumpsys', 'activity', 'activities'], 8000);
+      const top = dump.split(/\r?\n/).find(line => line.includes('topResumedActivity=')) ?? '';
+      if (top.includes(`${packageName}/${SHELL_ACTIVITY}`)) return 'shell';
+      if (top.includes(`${packageName}/${UNITY_ACTIVITY}`)) return 'unity';
+      return 'unknown';
+    } catch { return 'unknown'; }
+  };
+  const takeScreenshot = async (name, stepName, binding) => {
+    const entry = {
+      name, step: stepName, runId, capturedAt: new Date().toISOString(),
+      binding: {verified: binding?.verified === true, unityPid: binding?.unityPid ?? null,
+        sceneTokenBound: binding?.sceneTokenBound === true},
+      bytes: 0, dimensions: null, file: null, status: 'missing', reason: 'not-attempted',
+    };
+    try {
+      const buffer = execFileSync(adb, ['-s', serial, 'exec-out', 'screencap', '-p'], {
+        encoding: 'buffer', timeout: 12000, maxBuffer: 32 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'],
+      });
+      const png = parsePngHeader(buffer);
+      if (!png || buffer.length < 1024) {
+        entry.reason = 'invalid-png-or-too-small';
+      } else {
+        await writeFile(path.join(runDir, name), buffer);
+        entry.bytes = buffer.length;
+        entry.dimensions = png;
+        entry.file = name;
+        entry.status = 'captured';
+        entry.reason = null;
+      }
+    } catch (error) {
+      entry.reason = sanitizeError(error).message.slice(0, 80);
+    }
+    const index = result.screenshots.entries.findIndex(item => item.name === name);
+    if (index >= 0) result.screenshots.entries[index] = entry;
+    else result.screenshots.entries.push(entry);
+    await persist();
+    if (entry.status !== 'captured') throw new Error('env-block: screenshot-capture-failed');
+    return entry;
+  };
+  const openQaForward = async () => {
+    qaForward = await openOwnedForward({
+      adb, serial, remote: QA_REMOTE_FORWARD, name: 'row020-qa',
+    });
+    return createQaDiagChannel({base: qaForward.base, timeoutMs: 7000});
+  };
+  /** Open one run-owned PID-scoped scene WebView CDP forward for read-only DOM rects. */
+  const openSceneCdp = async () => {
+    cdpForward = await openOwnedForward({
+      adb, serial, remote: `localabstract:${sceneDevtoolsSocket(device.pid)}`, name: 'row020-cdp',
+    });
+    cdpClosed = false;
+    return createBrokerUiSession({base: cdpForward.base, packageName, timeoutMs: 5000});
+  };
+  const waitMotelQaReady = async qaChannel => {
+    const deadline = Date.now() + 90_000;
+    let attempts = 0, last = null;
+    while (Date.now() < deadline) {
+      attempts++;
+      try {
+        const qa = await readQaSnapshot({adb, serial, qaChannel});
+        last = qa.status;
+        if (qa.status?.ok === true && qa.status.scene?.locId === 'motel' && qa.status.connection?.routeReady === true) {
+          return {qa: qa.status, attempts, elapsedMs: 90_000 - (deadline - Date.now())};
+        }
+      } catch { /* transient QA read failure: retry until deadline */ }
+      await sleep(500);
+    }
+    const loc = last?.scene?.locId ? `-${String(last.scene.locId).replace(/[^a-z0-9]/gi, '-').toLowerCase()}` : '';
+    throw new Error(`data-precondition: motel-qa-not-ready${loc}`);
+  };
+  const recordWalk = async event => {
+    const safe = JSON.parse(JSON.stringify(event));
+    safe.at = new Date().toISOString();
+    walkEvents.push(safe);
+    try { await appendFile(path.join(runDir, 'walk-events.jsonl'), JSON.stringify(safe) + '\n'); } catch {}
+  };
+
+  try {
+    // S0：设备/forward 基线/租约/包/账号/Admin/框架会话 + 恢复 shell 前台。
+    if (!adb || !serial) throw new Error('env-block: device-not-configured');
+    const deviceRows = adbText(['devices']);
+    const deviceGate = evaluateSingleAuthorizedDevice(deviceRows, serial);
+    if (!deviceGate.ok) throw new Error(`env-block: ${deviceGate.reason}`);
+    result.gates.device = 'verified';
+    forwardsBefore = readForwards();
+    if (!forwardsBefore.ok) throw new Error(`env-block: ${forwardsBefore.reason}`);
+    if (forwardsBefore.rows.length !== 0) throw new Error('env-block: forward-present');
+    result.gates.forward = 'baseline-zero';
+
+    try { lease = await acquireLease(LEASE_FILE, {runId}); }
+    catch (error) {
+      const occupied = /lease-occupied/.test(String(error?.message ?? '')) || error?.code === 'EEXIST';
+      throw new Error(`env-block: ${occupied ? 'lease-occupied' : 'lease-acquire-failed'}`);
+    }
+    result.gates.lease = 'acquired';
+
+    const packageDump = adbText(['shell', 'dumpsys', 'package', packageName], 10000);
+    if (!packageDump.includes('versionName=')) throw new Error('env-block: package-not-installed');
+    if (!packageDump.includes('QaDiagMainProvider') || !packageDump.includes('QaDiagUnityProvider'))
+      throw new Error('env-block: qa-provider-missing');
+    result.gates.package = 'verified';
+
+    account = await readAccountConfig({scope: 'android-exclusive', exclusiveAccount: true});
+    result.account = {
+      tag: 'sha256:' + createHash('sha256').update(account.openid).digest('hex').slice(0, 12),
+      configuredScope: 'android-exclusive', expectedIdentityMatch: 'pending',
+    };
+    const creds = await androidAdminCredentialsFromSecrets(root);
+    if (!creds) throw new Error('env-block: admin-credentials-unavailable');
+    admin = createAndroidAdminClient({base: creds.base, username: creds.username, password: creds.password});
+    const adminLogin = await admin.login();
+    if (!adminLogin.ok) throw new Error('env-block: admin-login-unverified');
+    const adminMe = await admin.me();
+    if (!adminMe.ok) throw new Error('env-block: admin-permission-unverified');
+    result.admin = {login: 'verified', me: 'verified', permissionsCount: adminMe.permissions.length};
+    result.gates.admin = 'verified';
+    result.gates.account = 'verified';
+
+    const foregroundBefore = readForeground();
+    result.foregroundBefore = foregroundBefore;
+    if (foregroundBefore !== 'shell') {
+      try {
+        adbText(['shell', 'am', 'force-stop', packageName], 12000);
+        adbText(['shell', 'am', 'start', '--activity-clear-task', `${packageName}/${SHELL_ACTIVITY}`], 12000);
+      } catch { throw new Error('env-block: shell-recovery-adb-failed'); }
+      let foregroundAfter = readForeground(), attempts = 1;
+      const deadline = Date.now() + 30_000;
+      while (foregroundAfter !== 'shell' && Date.now() < deadline) {
+        await sleep(500); attempts++;
+        foregroundAfter = readForeground();
+      }
+      result.shellRecovery = {needed: true, method: 'force-stop+am-start--activity-clear-task',
+        foregroundBefore, foregroundAfter, attempts};
+      if (foregroundAfter !== 'shell') throw new Error('env-block: shell-foreground-recovery-failed');
+    } else {
+      result.shellRecovery = {needed: false, method: 'already-shell', foregroundBefore, foregroundAfter: 'shell', attempts: 0};
+    }
+    result.gates.shell = 'verified';
+
+    // After force-stop + clear-task the shell Activity is foreground before its
+    // Chromium page is discoverable over CDP. Retry a bounded number of times
+    // instead of failing on the first empty /json/list.
+    let shellConnectError = null;
+    for (let attempt = 1; attempt <= 12; attempt++) {
+      try {
+        shellApp = await connectShell({adb, serial, packageName});
+        shellConnectError = null;
+        break;
+      } catch (error) {
+        shellConnectError = error;
+        if (!/shell page absent|cdp discovery|shell is not foreground/.test(String(error?.message ?? ''))) break;
+        if (attempt === 12) break;
+        await sleep(750);
+      }
+    }
+    if (!shellApp) throw shellConnectError ?? new Error('env-block: shell-connect-failed');
+    shellClosed = false;
+    await verifyBackend(shellApp);
+    result.gates.environment = 'verified';
+    const auth = await ensureFrameworkShellSession({app: shellApp, account, allowLogin: true});
+    if (!auth.ok || !['reused', 'signed-in-api'].includes(auth.status))
+      throw new Error(`env-block: framework-session-${auth.reason ?? 'unverified'}`);
+    const identity = await readIdentity(shellApp, account.openid);
+    if (identity.status !== 'verified') throw new Error(`env-block: session-${identity.status}`);
+    result.session = {source: 'framework-precondition', status: auth.status,
+      loginRequests: auth.loginRequests ?? 0, identityStatus: identity.status, loginExecutedBySpec: false};
+    result.account.expectedIdentityMatch = 'verified';
+    result.gates.session = 'verified';
+    result.steps[0] = {id: 'S0', name: 'environment-account', status: 'executed',
+      authorizedDevices: 1, forwardsBefore: 0, lease: 'acquired', admin: 'verified',
+      shellRecovery: result.shellRecovery, session: result.session.status};
+    await persist();
+
+    // S1：权威 epoch → RESET_LENNY → 直达 motel → Unity handoff + QA ready + 起点回读。
+    const preReset = await normalizeRealmFromShell(shellApp, account, {targetRealm: TARGET_REALM});
+    const preEpoch = Number(preReset?.epoch) || 0;
+    if (!preReset?.ok || !preEpoch) throw new Error('env-block: authoritative-epoch-unavailable-before-reset');
+    result.realm = {realmId: TARGET_REALM, epoch: preEpoch, how: preReset.how};
+    const resetResult = await resetLennyViaAdmin({
+      admin, account, realmId: TARGET_REALM, cycleEpoch: preEpoch,
+    });
+    result.reset = resetResult;
+    if (!resetResult.ok) throw new Error(resetResult.reason);
+    result.gates.reset = 'verified';
+
+    const entry = await enterMotelDirectly({app: shellApp, account, targetRealm: TARGET_REALM});
+    result.entry = entry;
+    if (!entry.ok) throw new Error(entry.reason);
+    result.realm.epoch = entry.epoch;
+    result.gates.entry = 'verified';
+    await shellApp.close(); shellApp = null; shellClosed = true;
+
+    const handoff = await waitForState({
+      label: 'unity-handoff', heartbeatMs: 500, stallMs: 90_000,
+      read: () => ({foreground: readForeground()}),
+      evaluate: ({sample}) => {
+        const foreground = sample?.foreground ?? 'unknown';
+        return {ready: foreground === 'unity', progressKey: foreground, detail: {foreground}};
+      },
+    });
+    result.handoff = {ok: handoff.ok, ready: handoff.ready, stalled: handoff.stalled,
+      heartbeats: handoff.heartbeats, elapsedMs: Math.round(handoff.elapsedMs)};
+    if (!handoff.ready) throw new Error('env-block: unity-handoff-not-observed');
+    result.gates.handoff = 'verified';
+    device = await bindWalkDevice({adb, serial, packageName});
+
+    const qaChannel = await openQaForward();
+    const ready = await waitMotelQaReady(qaChannel);
+    const startEval = evaluateMotelStart(ready.qa, {realmId: TARGET_REALM, cycleEpoch: entry.epoch});
+    const guideEval = verifyLennyResetReadback({resetResult, qaStatus: ready.qa});
+    result.start = {attempts: ready.attempts, elapsedMs: ready.elapsedMs, ...startEval};
+    result.guide = guideEval;
+    result.gates.guide = guideEval.ok ? 'verified' : guideEval.status;
+    if (!guideEval.ok) throw new Error(`oracle-invalid: guide-readback-${guideEval.reasons[0]}`);
+    if (!startEval.ok) throw new Error(`data-precondition: motel-start-${startEval.reasons[0]}`);
+    const beforeGuideDone = startEval.evidence.guideDone;
+    await takeScreenshot('01-start.png', 'S1:motel-start-verified',
+      {verified: true, unityPid: Number(device.pid), sceneTokenBound: true});
+    result.gates.start = 'verified';
+    result.gates.motel = 'verified';
+    result.steps[1] = {id: 'S1', name: 'motel-start-normalization', status: 'executed',
+      locId: startEval.evidence.locId, realmScene: startEval.evidence.realmScene,
+      player: startEval.evidence.player, dist2d: startEval.evidence.dist2d,
+      guideDone: beforeGuideDone, attempts: ready.attempts};
+    await persist();
+
+    // S2：真实触控步行到莱尼停点（默认触控适配器 + 平坦平面假设 y=2.08）。
+    const serverJar = process.env.RN_ANDROID_SCRCPY_SERVER;
+    const jarReady = typeof serverJar === 'string' && serverJar
+      && await stat(serverJar).then(info => info.isFile(), () => false);
+    if (!jarReady) throw new Error('env-block: walk-touch-prerequisite-missing');
+    const calibration = {};
+    for (const [key, envName] of Object.entries(DISPLAY_ENV_KEYS)) {
+      const value = Number(process.env[envName]);
+      calibration[key] = Number.isSafeInteger(value) && value > 0 ? value : null;
+    }
+    if (Object.values(calibration).some(value => value === null)) throw new Error('env-block: stick-calibration-incomplete');
+    let touchOpened = false, touchClosed = true;
+    const walk = await runQaWalkToTarget({
+      adb, serial, packageName, account: {openid: account.openid}, device, targetId: 'lenny',
+      serverJar, calibration, assumeFlatPlane: true, flatPlaneY: FLAT_PLANE_Y,
+      expectedScene: 'motel', expectedRealmScene: 'tavern', record: recordWalk, qaChannel,
+      adapters: {
+        openTouch: async (boundDevice, options) => {
+          touchOpened = true; touchClosed = false;
+          const touch = await openWalkTouch(boundDevice, options);
+          return {...touch, close: async () => {
+            try { await touch.close(); touchClosed = true; }
+            catch (error) { touchClosed = false; throw error; }
+          }};
+        },
+      },
+    });
+    const livePlan = await readQaNavigationPlan({
+      adb, serial, targetId: 'lenny', expectedOpenid: account.openid,
+      verifyUnity: () => device.verify(), motionP0Verified: true, stickP1Verified: false,
+      qaChannel, expectedScene: 'motel', expectedRealmScene: 'tavern',
+    });
+    const walkOk = walk.status === 'arrived-at-stand-point'
+      && livePlan.target?.id === 'lenny' && livePlan.current?.canInteractNow === true
+      && livePlan.current?.grounded === true && touchClosed;
+    result.walk = {
+      status: walk.status, yPolicy: walk.yPolicy, p0Verified: walk.p0Verified,
+      replanCount: walk.replanCount, outcomeEnd: walk.outcome?.end ?? null,
+      routePoints: walk.route?.points?.length ?? 0,
+      livePlan: {
+        targetId: livePlan.target?.id ?? null, stand: livePlan.stand?.xyz ?? null,
+        current: livePlan.current?.xyz ?? null, canInteractNow: livePlan.current?.canInteractNow === true,
+        pathLength: livePlan.path?.pathLength ?? null, routeValid: livePlan.routeValid === true,
+        blockers: livePlan.blockers ?? [],
+      },
+      touch: {...summarizeWalkEvents(walkEvents), touchOpened, touchClosed},
+      eventsFile: walkEvents.length ? 'walk-events.jsonl' : null, eventsCount: walkEvents.length,
+    };
+    result.touchRequests = result.walk.touch.stickRequests;
+    if (!walkOk) throw new Error('data-precondition: walk-to-lenny-unverified');
+    result.gates.walk = 'verified';
+    result.steps[2] = {id: 'S2', name: 'walk-to-lenny', status: 'executed',
+      walkStatus: walk.status, outcomeEnd: result.walk.outcomeEnd, touchRequests: result.touchRequests,
+      eventsCount: result.walk.eventsCount};
+    await persist();
+
+    // S2b：真实拖拽把角色/镜头面向莱尼（用户口径：交互前必须面对面）。
+    // 复用 face-lenny 轻量 flow：QA 状态读 yaw，openWalkTouch 真实 drag，
+    // 只用 actorYaw/cameraYaw 判据，不比对显示文案。
+    const lennyTarget = {id:'lenny', x:livePlan.target?.xyz?.[0] ?? 110.8, z:livePlan.target?.xyz?.[2] ?? 279.4};
+    let faceTouchOpened = false, faceTouchClosed = true, faceTouch = null;
+    const faceEvents = [];
+    try {
+      faceTouch = await openWalkTouch(device, {serverJar, calibration});
+      faceTouchOpened = true; faceTouchClosed = false;
+      const face = await alignLennyFacing({
+        read: async () => {
+          const raw = await qaChannel.get('/__qa/status');
+          return {
+            ok: raw?.ok === true,
+            scene: {locId: raw?.scene?.locId ?? null},
+            connection: {routeReady: raw?.connection?.routeReady === true},
+            player: {x:raw?.player?.x, z:raw?.player?.z, camYaw:raw?.player?.camYaw, charYaw:raw?.player?.charYaw},
+            target: lennyTarget,
+          };
+        },
+        touch: {
+          drag: async (spec, opts) => { faceEvents.push({event:'face-drag-request', spec}); return faceTouch.drag(spec, opts); },
+          release: async () => { const r = await faceTouch.release(); faceTouchClosed = true; return r; },
+        },
+        targetId: 'lenny', screen: {widthPx:calibration.w, heightPx:calibration.h},
+        dragPoint: {x:Math.round(calibration.w*0.68), y:Math.round(calibration.h*0.55)},
+        record: async e => faceEvents.push(e),
+      });
+      faceTouch.release().catch(()=>{}); faceTouchClosed = true;
+      result.face = {...face, target:lennyTarget, events:faceEvents,
+        cleanup:{opened:faceTouchOpened, closed:faceTouchClosed}};
+      if (!face.ok) throw new Error(`${face.status}: ${face.reason}`);
+      // Independent post-drag verification from a fresh QA read.
+      const rawFace = await qaChannel.get('/__qa/status');
+      const faceCheck = evaluateLennyFacing({
+        status: {ok:rawFace?.ok === true, scene:{locId:rawFace?.scene?.locId},
+          connection:{routeReady:rawFace?.connection?.routeReady === true},
+          player:{x:rawFace?.player?.x, z:rawFace?.player?.z, camYaw:rawFace?.player?.camYaw, charYaw:rawFace?.player?.charYaw}},
+        stand: {target:lennyTarget}, targetId:'lenny', expectedScene:'motel'});
+      if (!faceCheck.ok || faceCheck.facing.actorAligned !== true)
+        throw new Error('data-precondition: face-lenny-actor-not-aligned');
+      result.face.verification = faceCheck;
+      await takeScreenshot('02b-face-aligned.png', 'S2b:face-aligned',
+        {verified:true, unityPid:Number(device.pid), sceneTokenBound:true});
+      result.gates.face = 'verified';
+      result.steps[3] = {id:'S2b', name:'face-lenny', status:'executed',
+        actorAligned:faceCheck.facing.actorAligned, actorErrorRad:faceCheck.facing.actorErrorRad,
+        drags:face.evidence.drags, totalDragPx:face.evidence.totalDragPx};
+      await persist();
+    } finally {
+      if (faceTouchOpened && faceTouch) {
+        // `release()` only sends the safety UP; `close()` removes the scrcpy
+        // forward + child process owned by openWalkTouch. Both are required.
+        try { await faceTouch.release(); } catch {}
+        try { await faceTouch.close(); } catch {}
+        faceTouchClosed = true;
+      }
+    }
+
+    // S3：实体/交互菜单语义判据 + 真实触控打开莱尼对话并逐段推进。
+    const entities = projectQaEntities(await qaChannel.get('/__qa/entities?includeInteractables=true&limit=64'));
+    if (entities.ok !== true) throw new Error('oracle-invalid: qa-entities-unexposed');
+    const lennyEntity = [...entities.interactables, ...entities.containers].find(item => item.id === 'lenny') || null;
+    if (!lennyEntity || lennyEntity.canInteractNow !== true)
+      throw new Error('data-precondition: lenny-not-interactable');
+    const ui = projectQaUi(await qaChannel.get('/__qa/ui'));
+    const menu = evaluateLennyMenu(ui);
+    if (!menu.ok) throw new Error(menu.reason);
+    result.prompt = {
+      entity: {id: lennyEntity.id, kind: lennyEntity.kind, canInteractNow: lennyEntity.canInteractNow,
+        xyz: [lennyEntity.x, lennyEntity.y, lennyEntity.z], dist2d: lennyEntity.dist2d,
+        blockReason: lennyEntity.blockReason},
+      hudMenuId: menu.menuId, optionId: menu.optionId, optionCount: menu.optionCount,
+    };
+    result.gates.lenny = 'verified';
+    result.steps[4] = {id: 'S3', name: 'lenny-dialogue-advance', status: 'in-progress'};
+    await persist();
+
+    const cdp = await openSceneCdp();
+    const dialogueEvents = [];
+    const dialogueFlow = await advanceLennyDialogue({
+      readUi: async () => projectQaUi(await qaChannel.get('/__qa/ui')),
+      readStatus: async () => projectQaStatus(await qaChannel.get('/__qa/status')),
+      readDom: async () => {
+        try { return projectBrokerDomObservation(await cdp.observe()); }
+        catch { return null; }
+      },
+      tap: async ({x, y}) => {
+        adbText(['shell', 'input', 'touchscreen', 'tap', String(x), String(y)], 5000);
+        return {delivered: true, released: true};
+      },
+      record: async event => {
+        const entry = {...event, at: new Date().toISOString()};
+        dialogueEvents.push(entry);
+        await appendFile(path.join(runDir, 'dialogue-events.jsonl'), JSON.stringify(entry) + '\n');
+      },
+      sleep,
+      onState: async name => {
+        if (name === 'dialogue-open') {
+          try { await takeScreenshot('03-dialogue.png', 'S3:dialogue-open',
+            {verified: true, unityPid: Number(device.pid), sceneTokenBound: true}); }
+          catch { /* screenshot gate reports the missing evidence */ }
+        }
+      },
+      options: {maxDialogueSteps: 6, pollMs: 150, maxPolls: 40, answerPolls: 40},
+    });
+    result.dialogue = {...dialogueFlow, eventsCount: dialogueEvents.length,
+      eventsFile: dialogueEvents.length ? 'dialogue-events.jsonl' : null};
+    result.touchRequests += Array.isArray(dialogueFlow.steps) ? dialogueFlow.steps.length + 1 : 0;
+    if (!dialogueFlow.ok) throw new Error(dialogueFlow.reason ?? 'biz-fail: lenny-dialogue-failed');
+    result.gates.dialogue = 'verified';
+    result.gates.task = 'verified';
+    result.steps[4] = {id: 'S3', name: 'lenny-dialogue-advance', status: 'executed',
+      terminal: dialogueFlow.terminal, steps: dialogueFlow.steps.length,
+      textInfoOnly: true, lennyStartOracle: dialogueFlow.taskState.lennyStartOracle};
+    await persist();
+
+    // S4：对话终态回读（对话关闭/无面板/无载具副作用）+ 莱尼菜单截图。
+    const ev = dialogueFlow.evidence;
+    const sideEffects = {
+      guideDoneBefore: ev.guideBefore, guideDoneAfter: ev.guideAfter,
+      lennyTalk: ev.lennyTalk, lennyStartOracle: ev.lennyStartOracle,
+      dialogueOpen: ev.dialogueOpen, panelsOpen: ev.panelsOpen, inVehicle: ev.inVehicle,
+      hudMenuId: ev.hudMenuId, optionCount: ev.optionCount,
+    };
+    sideEffects.ok = ev.lennyTalk === true && ev.dialogueOpen === false
+      && ev.panelsOpen === false && ev.inVehicle === false && ev.optionCount > 0;
+    result.sideEffects = sideEffects;
+    if (!sideEffects.ok) throw new Error('biz-fail: unexpected-side-effects');
+    result.gates.sideEffects = 'verified';
+    await takeScreenshot('04-lenny-menu.png', 'S4:lenny-menu-verified',
+      {verified: true, unityPid: Number(device.pid), sceneTokenBound: true});
+    result.steps[5] = {id: 'S4', name: 'dialogue-outcome-and-side-effects', status: 'executed', ...sideEffects};
+    await persist();
+  } catch (error) {
+    stageError = error;
+    const classified = classifyStageError(error);
+    result.status = classified.status;
+    result.reason = classified.reason;
+  } finally {
+    if (qaForward) {
+      try { await qaForward.close(); }
+      catch { cleanupFailures.push('qa-forward-close-failed'); }
+      qaForward = null;
+    }
+    if (cdpForward) {
+      try { const closed = await cdpForward.close(); cdpClosed = closed?.ok === true; }
+      catch { cleanupFailures.push('cdp-forward-close-failed'); }
+      if (!cdpClosed) cleanupFailures.push('cdp-forward-not-verified');
+      cdpForward = null;
+    }
+    if (shellApp) {
+      try { await shellApp.close(); shellApp = null; shellClosed = true; }
+      catch { cleanupFailures.push('shell-close-failed'); }
+    }
+    if (admin) { try { await admin.close(); } catch {} admin = null; }
+    if (lease) {
+      try { await lease.release(); leaseReleased = true; }
+      catch { cleanupFailures.push('lease-release-failed'); }
+      lease = null;
+    }
+    const forwardsAfter = readForwards();
+    const cleanupOk = forwardsAfter.ok && forwardsAfter.rows.length === 0
+      && shellClosed && leaseReleased && cdpClosed && cleanupFailures.length === 0;
+    result.gates.cleanup = cleanupOk ? 'verified' : 'failed';
+    result.cleanup = {status: cleanupOk ? 'passed' : 'failed', failures: cleanupFailures,
+      forwardsBefore: forwardsBefore.rows.length, forwardsAfter: forwardsAfter.rows.length,
+      leaseReleased, shellClosed, cdpClosed};
+
+    const shotsOk = SHOT_NAMES.every(name => result.screenshots.entries.some(entry =>
+      entry.name === name && entry.status === 'captured' && Boolean(entry.file) && entry.bytes >= 1024));
+    result.screenshots.gate = {
+      ok: shotsOk, status: shotsOk ? 'verified' : 'missing',
+      reasons: shotsOk ? [] : SHOT_NAMES.filter(name =>
+        !result.screenshots.entries.some(entry => entry.name === name && entry.status === 'captured')),
+    };
+    result.screenshots.status = shotsOk ? 'captured' : 'missing';
+    result.gates.screenshots = shotsOk ? 'verified' : 'failed';
+
+    const missingGate = Object.entries(GATE_EXPECTATIONS).find(([key, expected]) => result.gates[key] !== expected)?.[0] || null;
+    if (!stageError && missingGate) stageError = new Error(`data-precondition: gate-${missingGate}-unverified`);
+    if (!stageError) {
+      result.status = 'passed';
+      result.reason = null;
+    } else {
+      const classified = classifyStageError(stageError);
+      result.status = classified.status;
+      result.reason = classified.reason;
+    }
+    for (const entry of result.steps) if (entry.status === 'pending') entry.status = 'not-run';
+    result.stageResult = {
+      name: Object.values(result.gates).every(v => v === 'verified')
+        ? 'reset-lenny-lenny-dialogue-verified' : 'stage-unverified',
+      status: result.status === 'passed' ? 'observed' : result.status,
+      observed: result.status === 'passed', reason: result.reason, gates: {...result.gates},
+      detail: {start: result.start?.status ?? null, walk: result.walk?.status ?? null,
+        dialogue: result.dialogue?.terminal ?? null, lennyTalk: result.sideEffects?.lennyTalk === true},
+    };
+    const assertionGates = [['A1', 'guide'], ['A2', 'walk'], ['A3', 'dialogue'], ['A4', 'task']];
+    for (const [id, gate] of assertionGates) result.assertions.find(item => item.id === id).status =
+      result.gates[gate] === 'verified' ? 'passed' : 'failed';
+    result.frontendDisplay = buildRow020FrontendDisplay(CONTRACT, result);
+    result.finishedAt = new Date().toISOString();
+    await persist().catch(() => {});
+    if (stageError) throw stageError;
+  }
+});

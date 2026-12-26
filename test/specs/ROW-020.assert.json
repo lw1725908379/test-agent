@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-020",
+  "spec": "ROW-020.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-020/case.json",
+  "expectedSource": "expected+successCriteria",
+  "expected": [
+    "出现第一条对话文字与角色名（「莱尼:」+台词）",
+    "至少 3 段台词逐条推进",
+    "对话结束并关闭对话框",
+    "任务卡变「解锁并领取起步手枪」",
+    "对话结束停在「莱尼」菜单（含 data-action 选项），无暂停层",
+    "lennyStart=1 且 lenny_talk 完成"
+  ],
+  "skip": [
+    {
+      "when": "locId !== 'motel'",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "!hasInter('lenny')",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "guideFlags.lennyStart !== 0",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "guideDone.includes('lenny_talk')",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "quest 不匹配 /和莱尼谈谈/",
+      "reason": "data-precondition",
+      "kind": "ui"
+    },
+    {
+      "when": "ensureInput !ok（overlay/loading/焦点）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "ensureStart !ok（scene-not-ready/no-scene/teleport-fail/tp-rejected）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "!hasLiveInter 或 inReach ∈ {no-live-inter,eval-error,block-err,eval-err}",
+      "reason": "oracle-invalid",
+      "kind": "oracle"
+    }
+  ],
+  "debug": {
+    "skipAlreadyComplete": false,
+    "assertions": [
+      {
+        "id": "D1",
+        "oracle": "advances",
+        "kind": "soft"
+      },
+      {
+        "id": "D2",
+        "oracle": "dialog",
+        "kind": "hard"
+      },
+      {
+        "id": "D3",
+        "oracle": "menu.actions",
+        "kind": "soft"
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "hasLiveInter",
+      "op": "eq",
+      "value": true,
+      "timeoutMs": 5000,
+      "specLocation": "ROW-020.spec.mjs:200",
+      "evidence": "steps"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "advances",
+      "op": "gte",
+      "value": 3,
+      "specLocation": "ROW-020.spec.mjs:324",
+      "evidence": "steps"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "dialog",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-020.spec.mjs:325",
+      "evidence": "screenshot:end-menu.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "menu.actions",
+      "op": "gte",
+      "value": 1,
+      "specLocation": "ROW-020.spec.mjs:326",
+      "evidence": "screenshot:end-menu.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "notIncludes",
+      "value": "tone-system",
+      "specLocation": "ROW-020.spec.mjs:270",
+      "evidence": "steps"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "pausePanels",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-020.spec.mjs:327",
+      "evidence": "steps"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "guideFlags.lennyStart",
+      "op": "eq",
+      "value": 1,
+      "timeoutMs": 5000,
+      "specLocation": "ROW-020.spec.mjs:328",
+      "evidence": "steps"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "guideDone",
+      "op": "includes",
+      "value": "lenny_talk",
+      "timeoutMs": 5000,
+      "specLocation": "ROW-020.spec.mjs:329",
+      "evidence": "steps"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 0,
+      "kind": "soft",
+      "oracle": "talk",
+      "op": "match",
+      "value": "/莱尼/",
+      "specLocation": "ROW-020.spec.mjs:331",
+      "evidence": "screenshot:dialogue-1.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 1,
+      "kind": "soft",
+      "oracle": "line",
+      "op": "match",
+      "value": "/.+/",
+      "specLocation": "ROW-020.spec.mjs:332",
+      "evidence": "steps"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 3,
+      "kind": "soft",
+      "oracle": "quest",
+      "op": "match",
+      "value": "/解锁并领取起步手枪|驾车前往迈阿密|前往迈阿密/",
+      "specLocation": "ROW-020.spec.mjs:334",
+      "evidence": "steps"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 4,
+      "kind": "soft",
+      "oracle": "menu.options",
+      "op": "includes",
+      "value": "黑市",
+      "specLocation": "ROW-020.spec.mjs:336",
+      "evidence": "screenshot:end-menu.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 0,
+      "kind": "soft",
+      "oracle": "llm.verdict",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-020.spec.mjs:337",
+      "evidence": "llm-verdict"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "start.png",
+      "dialogue-1.png",
+      "dialogue-2.png",
+      "dialogue-3.png",
+      "end-menu.png"
+    ],
+    "logs": [
+      "llm-verdict"
+    ]
+  },
+  "oracleSources": [
+    "case-packs/red_name_rows-020/impl/ROW-020.mjs:52-68",
+    "case-packs/red_name_rows-020/points/ROW-020/verifier.md",
+    "game/src/core/systems/talks.ts:58-59,74,124-138",
+    "game/src/core/systems/guide.ts:209",
+    "game/src/core/locations/motel.ts:39",
+    "game/src/core/world/location.ts:2656-2690",
+    "game/src/ui/panels/dialogue.ts:65-94",
+    "game/src/ui/hud.ts:2304",
+    "tools/recorder/lumine2/gm-tp.mjs:19-36",
+    "packages/precise-interact/index.mjs:41-49",
+    "test/flows/llm-judge.mjs"
+  ]
+}

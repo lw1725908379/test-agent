@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-170",
+  "spec": "ROW-170.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "M 切换场景图与全局图：城市内按运行时 menu.map 键打开当前场景图（city-map-view 且 panel local-map，非 realm-map-view）；全局州地图仅 g.loc 为空时渲染，由 ROW-032/ROW-177 覆盖，本用例只记录 info",
+    "地图缩放与标点过滤可用：滚轮放大后缩放滑杆值增加、缩小后降低，放大后可见标点不减少且 >0；关闭某类型过滤后该类型标点隐藏、总数减少，恢复后回到基线",
+    "同一地点四个朝向逐一核对指向：北/东/南/西四向玩家箭头旋转角与角色朝向一致（无固定偏移，单点与增量误差均 <0.12 弧度）",
+    "证据截图完整：00-map-open/01-zoom-in/02-zoom-out/03-filter-before/04-filter-off/05-filter-restored/06–09 四朝向/99-restored 共 11 张存在且 >1KB（顺序与清单一致）"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(roam) 失败 / 不在城市场景（locId/场景未就绪）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput !ok / prepareOpenSpot 站位或菜单失败 / M 键 menu 未打开地图面板或面板/控件未就绪（input：overlay/loading 焦点未就绪）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "地图当前无可见标点过滤候选（option 前置不满足）或玩家非站立态（state：grounded/游泳/载具/身份前置不满足，无法核对朝向）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panels",
+      "op": "includes",
+      "value": "map",
+      "specLocation": "ROW-170.spec.mjs:528",
+      "evidence": "screenshot:00-map-open.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-170.spec.mjs:529",
+      "evidence": "screenshot:00-map-open.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-170.spec.mjs:530",
+      "evidence": "screenshot:00-map-open.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-170.spec.mjs:531",
+      "evidence": "screenshot:00-map-open.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-170.spec.mjs:534",
+      "evidence": "screenshot:01-zoom-in.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-170.spec.mjs:535",
+      "evidence": "screenshot:02-zoom-out.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "gte",
+      "value": 0,
+      "specLocation": "ROW-170.spec.mjs:536",
+      "evidence": "screenshot:01-zoom-in.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-170.spec.mjs:537",
+      "evidence": "screenshot:01-zoom-in.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-170.spec.mjs:540",
+      "evidence": "screenshot:04-filter-off.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-170.spec.mjs:541",
+      "evidence": "screenshot:04-filter-off.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-170.spec.mjs:542",
+      "evidence": "screenshot:05-filter-restored.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "unchanged",
+      "value": [
+        "filterBeforeState.markers.byFilter[filterTarget.group].visible"
+      ],
+      "specLocation": "ROW-170.spec.mjs:543",
+      "evidence": "screenshot:05-filter-restored.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-170.spec.mjs:544",
+      "evidence": "screenshot:04-filter-off.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 4,
+      "specLocation": "ROW-170.spec.mjs:547",
+      "evidence": "screenshots:06-heading-north.png,07-heading-east.png,08-heading-south.png,09-heading-west.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "near",
+      "value": {
+        "target": 0,
+        "tolerance": 0.12
+      },
+      "specLocation": "ROW-170.spec.mjs:548",
+      "evidence": "screenshots:06-heading-north.png,07-heading-east.png,08-heading-south.png,09-heading-west.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "near",
+      "value": {
+        "target": 0,
+        "tolerance": 0.12
+      },
+      "specLocation": "ROW-170.spec.mjs:549",
+      "evidence": "screenshots:06-heading-north.png,07-heading-east.png,08-heading-south.png,09-heading-west.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": [
+        "00-map-open.png",
+        "01-zoom-in.png",
+        "02-zoom-out.png",
+        "03-filter-before.png",
+        "04-filter-off.png",
+        "05-filter-restored.png",
+        "06-heading-north.png",
+        "07-heading-east.png",
+        "08-heading-south.png",
+        "09-heading-west.png",
+        "99-restored.png"
+      ],
+      "specLocation": "ROW-170.spec.mjs:552",
+      "evidence": "screenshot:99-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-map-open.png",
+      "01-zoom-in.png",
+      "02-zoom-out.png",
+      "03-filter-before.png",
+      "04-filter-off.png",
+      "05-filter-restored.png",
+      "06-heading-north.png",
+      "07-heading-east.png",
+      "08-heading-south.png",
+      "09-heading-west.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/ui/panels/map.ts:1942-1962（registerPanel map：g.loc→localMap，否则 realmScreen）、1132-1252（localMap/onToggleFilter/onViewportChange）、781-845（buildLocalMapSnapshot）",
+    "game/src/ui-components/web/navigation/city-map-view/index.ts:64-102,218-221,293-320；pubgmRail.ts:59-107（缩放 0..1000）；objectivesRail.ts:218-336（aria-expanded/aria-pressed/is-off）",
+    "game/src/ui-components/web/navigation/city-map-view/markers.ts:46-130,295-305,364-369（data-marker-id/is-f-*/is-lv-hidden/glyph rotate(-yaw)）",
+    "game/src/ui-shared/coralMapOverlay.ts:186-190,470-484,543-605,706-777（迈阿密珊瑚层正北朝上、rotate(-playerYaw)、滚轮 stepZoom）",
+    "game/src/ui/mapView.ts:17-53（MAP_ZOOM 1..5.5 step 0.1 start 0.5 / markerShown）；game/src/ui/localMap.ts:210-217（MAP_FILTERS 顺序）；game/src/ui/mapPrefs.ts:7-88（robrun.mapObjectives.v1）",
+    "game/src/core/data/controls.ts:103（menu.map 默认 KeyM）；game/src/ui/compass.ts:14-19（heading=-yaw）；game/src/ui-components/web/navigation/city-map-view/style.css:693,1244-1250（is-lv-hidden/is-hide-*）",
+    "test/flows/b01-dev-b01-04.mjs（地图状态/缩放滑杆/筛选/朝向/箭头读取 helper）；test/flows/action-prep.mjs#prepareOpenSpot"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-205",
+  "spec": "ROW-205.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127_coverage.csv",
+  "expected": [
+    "架设后进入 drilling 状态",
+    "架设消耗 1 台 minidrill",
+    "drilling 到期后保险箱 unlocked/opened=true",
+    "钻开后出现可用的搜索/打开选项",
+    "按 E 后出现架设钻机读条"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "loot.menuReady",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-205.spec.mjs:156",
+      "evidence": "readStudioInterState.drilling=true（架设钻机后）"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "inv.counts",
+      "op": "eq",
+      "value": "= before-1（运行时：架设消耗 1 台 minidrill）",
+      "specLocation": "ROW-205.spec.mjs:157",
+      "evidence": "背包 minidrill 数量减 1"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "loot.menuReady",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-205.spec.mjs:170",
+      "evidence": "unlocked/opened=true（tickStudioLootDrills 到时）"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-205.spec.mjs:175",
+      "evidence": "options 含未 blocked 的「搜索/打开」"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-205.spec.mjs:179",
+      "evidence": "截图完整（存在且 >1KB）"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "action.kind",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-205.spec.mjs:144",
+      "evidence": "按 E 后动作读条进行中（action.kind=drill）"
+    }
+  ],
+  "skip": [],
+  "oracleSources": [
+    "shared/dictionaries/loot-blueprints.json",
+    "game/src/core/systems/city/studioLootRules.ts:791-803,2114-2120"
+  ],
+  "evidence": {
+    "attach": "ROW-205-summary + result.json",
+    "screenshots": [
+      "00-env.png",
+      "205-drilling.png",
+      "205-open.png"
+    ],
+    "logs": [
+      "[chain]"
+    ]
+  },
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

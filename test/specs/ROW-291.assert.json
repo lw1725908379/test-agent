@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-291",
+  "spec": "ROW-291.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0435 无主据点认领：据点办公室处于 mode=buy 且据点契 verified；签契购入并命名后 owned 包含该据点、据点契减少 1",
+    "RN-1127-0436 租地界面取消：租用面板可打开且 CTA 可见；ESC 取消后面板关闭，地块/现值地块/地块契/现金/存款均不变",
+    "RN-1127-0437 地块租用/搬迁：租用面板 verifyState=verified（契租）或 free（业主免契）且 CTA 可用；重进同步后目标地块归属我方，契租扣 1 件地块契、业主免契不扣",
+    "三行业务均实际执行（skippedRows=[]）、证据截图完整"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(motel) 失败或前往目标据点 travel 失败（场景/剧情/travel 无法建立）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败或据点办公室/地块告示牌交互站位失败、settlement/rent 面板打不开（input：菜单/焦点）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "无无主据点、无自有据点/空地块、据点契/地块契无法准备（state：任务/身份/一次性前置未满足）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-291.spec.mjs:291",
+      "evidence": "screenshots:01-settlement-target.png,02-settlement-bought.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-291.spec.mjs:292",
+      "evidence": "screenshots:03-rent-open.png,04-rent-cancelled.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-291.spec.mjs:293",
+      "evidence": "screenshot:05-rent-claimed.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-291.spec.mjs:296",
+      "evidence": "screenshot:06-restored.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-291.spec.mjs:298",
+      "evidence": "screenshots:00-env.png,01-settlement-target.png,02-settlement-bought.png,03-rent-open.png,04-rent-cancelled.png,05-rent-claimed.png,06-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "01-settlement-target.png",
+      "02-settlement-bought.png",
+      "03-rent-open.png",
+      "04-rent-cancelled.png",
+      "05-rent-claimed.png",
+      "06-restored.png"
+    ],
+    "logs": ["run.log"]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/systems/pyramid.ts:58-77,159-162,241-250（buySettlement/claimSharedSettlement、settlementoffice 交互、pyramid.buySettlement）",
+    "game/src/ui/panels/pyramidSettlement.ts:213-300（无主据点 mode=buy、verifyState、签契购入→settlementName）",
+    "game/src/ui/panels/pyramid.ts:63-180（settlement/settlementName 面板与 purchaseNamedSettlement）",
+    "game/src/ui-shared/settlementPurchase.ts:20-26（purchaseNamedSettlement → backend.economy.buySettlement / pyramid.buySettlement）",
+    "game/src/core/systems/base/sharedSettlement.ts:36-112（sharedRentOffer 错误与 rentSharedPlot 校验、plotsign 6m、deed 扣减）",
+    "game/src/ui/panels/rentDossier.ts:294-304 & ui-components/web/base/rent-dossier-view/index.ts（rent 面板 verify=free/verified 与 CTA 口径）",
+    "game/src/ui-components/web/settlement/settlement-dossier-view/style.css:526,537-548（据点购买面板 verify 使用 .rn-pc-sdv-verify[data-state]）",
+    "game/src/net/realmClient.ts:326-333,833-836（travel.go 目的地 id=stN 但场景 def.id=settlement:stN；进入据点后同步权威 owner）",
+    "game/src/core/locations/settlement.ts:61-63,79（settlementoffice / taxvan / plotsign 交互点）"
+  ]
+}

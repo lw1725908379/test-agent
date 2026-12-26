@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-044",
+  "spec": "RN-044.spec.mjs",
+  "sourceSpec": "test/specs/ROW-219.spec.mjs",
+  "expected": [
+    "红名不能与前台交谈或入职；未执勤平民没有选择装备；无待领奖励时领取薪酬被拦截并给出提示"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "未执勤平民的前台菜单不渲染 equip 行",
+      "kind": "hard",
+      "oracle": "QA /__qa/ui hudMenu.options ids",
+      "op": "verified",
+      "evidence": "police/index.ts:2560-2565 deskOptions 仅 onDuty 返回 equip 行"
+    },
+    {
+      "id": "A2",
+      "expected": "无待领奖励时 salary blocked，真实触控不打开奖励箱",
+      "kind": "hard",
+      "oracle": "hudMenu.options.salary.blocked + scene-dom panelIds 差分",
+      "op": "verified",
+      "evidence": "police/index.ts:2552-2556 salary blocked=NO_SALARY_TEXT（copSalaryWaiting=false）；location.ts:3565-3570 blocked 选项不执行 done。若账号有待领奖励，先产品领完再断言 blocked"
+    },
+    {
+      "id": "A3",
+      "expected": "红名 speak blocked，真实触控不打开对话",
+      "kind": "hard",
+      "oracle": "hudMenu.options.speak.blocked + panelIds 差分",
+      "op": "verified",
+      "evidence": "police/index.ts:2559 speak.blocked=TALK_REFUSED_TEXT（masked）；data/police.ts:251"
+    },
+    {
+      "id": "A4",
+      "expected": "红名 duty blocked，真实触控不打开装备面板",
+      "kind": "hard",
+      "oracle": "hudMenu.options.duty.blocked + panelIds 差分",
+      "op": "verified",
+      "evidence": "police/index.ts:280-291 joinPoliceBlock：identity==='criminal' → 「戴着面具的人不能入职」；serviceFactionBlockNotice 亦参与"
+    },
+    {
+      "id": "A5",
+      "expected": "收尾恢复运行前身份基线",
+      "kind": "hard",
+      "oracle": "QA player.identity + Admin identity restore",
+      "op": "verified",
+      "evidence": "city-case-runtime restoreIdentityBaseline 回读；本用例不发放物品"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "用户 RN-044 原表 + PC ROW-219（罚没箱拦截与身份权限）。移动端真实触控每个被拦截行，判据是 blocked 存在与面板差分，不比对文案原文。",
+    "steps": [
+      {"name": "未执勤平民与前台交互读到菜单", "evidenceRefs": ["S1", "S2", "gates.civilianMenu"]},
+      {"name": "未执勤无选择装备且领薪被拦截", "evidenceRefs": ["S2", "S3", "gates.civilianNoEquip", "gates.civilianSalaryBlocked"]},
+      {"name": "红名劫匪前台菜单项被拦截", "evidenceRefs": ["S4", "gates.criminalMenu"]},
+      {"name": "红名无法交谈或入职", "evidenceRefs": ["S5", "gates.criminalTalkBlocked", "gates.criminalJoinBlocked"]}
+    ],
+    "shots": [
+      {"name": "01-civilian-menu.png", "label": "未执勤平民前台菜单", "requires": {"civilianMenu": "verified"}},
+      {"name": "02-civilian-salary-blocked.png", "label": "无奖励时领取薪酬被拦截", "requires": {"civilianSalaryBlocked": "verified"}},
+      {"name": "03-criminal-menu.png", "label": "红名劫匪前台菜单被拦截", "requires": {"criminalMenu": "verified"}}
+    ]
+  }
+}

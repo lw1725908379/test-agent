@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-247",
+  "spec": "ROW-247.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "免疫期内入水后 HP 仍按溺水规则下降",
+    "记录巡警 AI 救援实际表现（不预设必救）",
+    "证据截图完整且每张大于 1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "hp",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-247.spec.mjs:143",
+      "evidence": "screenshot:255-water.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "hp",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-247.spec.mjs:144",
+      "evidence": "screenshot:255-after.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "overlay",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-247.spec.mjs:147",
+      "evidence": "screenshot:256-after.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-247.spec.mjs:153",
+      "evidence": "screenshot:z-cleanup.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-247.spec.mjs:150",
+      "evidence": "两行 rows 均须 status=executed"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "255-water.png",
+      "255-after.png",
+      "256-downed.png",
+      "256-after.png",
+      "z-cleanup.png"
+    ],
+    "logs": []
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "test/flows/g1-dev-g1-12.mjs",
+    "D:\\codes\\redname\\game\\src\\core\\world\\movement.ts"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

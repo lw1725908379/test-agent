@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-331",
+  "spec": "ROW-331.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0552：按当前产品源码/实测口径真实执行「新浏览器恢复码入口 + 客户端格式校验 + 本地凭据守恒」：realm /online/ 无 rt_ 恢复码入口（servers.ts:689-742 recoveryVisible:!realmIdentity，rn-test 网关实测落地 portal）；legacy ?online&backend=local&desktop=1&pcUi=pc 经主菜单出发→onboard→点恢复码链接展开 [data-section=recovery]（链接含「存档恢复码」/placeholder 含 rt_/按钮含「恢复存档」）；真实 fill 格式不符字符串并点击后应为 client-format-error、恢复区仍在、未进入游戏且本地存储未覆盖（servers.ts:663-675、onlineSession.ts:11,42-44,98-114）；记 executed，不伪造恢复码或恢复成功",
+    "RN-1127-0553：按当前产品源码真实核对恢复前后本地身份/进度状态：readOnlineSlotStorage + compareStorage 的 robrun.online.* 键与摘要完全一致、无 local token/name、无 session recover（onlineSession.ts:98-114、main.ts:1413 allowOverwriteLocal=!recovering||inst.resumed）；realm 身份/背包/现金/教程进度由服务端州服档案权威保存（net/realmSession.ts:12、net/realmClient.ts），客户端无进度快照，不伪造角色快照；记 executed",
+    "RN-1127-0554：真实关闭旧隔离 context（旧窗口）→ 新隔离 context 重新打开 legacy 恢复码入口；新窗口不继承 robrun.online.* 凭据且恢复码区/输入仍可达（host.ts:2050-2160,2075-2076；main.ts:1413-1416 恢复失败 toast 与 allowOverwriteLocal=false）；跨窗口 compareStorage.same=true；当前部署态无 GM/Admin/产品接口铸造真实 rt_ 码与旧窗口在线席位（net/host.ts:1863-1866,2121、/game-ws 404），按源码记 executed，不伪造恢复成功",
+    "零 skip 与证据：三行均 executed 且口径差异/限制/源码事实落盘；skippedRows=[]、无 test.skip/data-precondition；5 张截图 00-realm-entry.png、01-legacy-recovery-ui.png、02-new-browser-recovery.png、03-after-old-window.png、99-restored.png 均 >1KB 且清单一致；全部隔离 context 在 finally 关闭，不触碰 lane 登录态"
+  ],
+  "skip": [],
+  "assertions": [
+    { "id": "A1", "expectedIndex": 0, "kind": "hard", "oracle": "steps", "op": "eq", "value": true, "specLocation": "ROW-331.spec.mjs:323", "evidence": "screenshot:00-realm-entry.png" },
+    { "id": "A2", "expectedIndex": 0, "kind": "hard", "oracle": "steps", "op": "eq", "value": true, "specLocation": "ROW-331.spec.mjs:327", "evidence": "screenshot:01-legacy-recovery-ui.png" },
+    { "id": "A3", "expectedIndex": 0, "kind": "hard", "oracle": "steps", "op": "eq", "value": "executed", "specLocation": "ROW-331.spec.mjs:328", "evidence": "steps" },
+    { "id": "A4", "expectedIndex": 0, "kind": "hard", "oracle": "steps", "op": "eq", "value": true, "specLocation": "ROW-331.spec.mjs:330", "evidence": "screenshot:02-new-browser-recovery.png" },
+    { "id": "A5", "expectedIndex": 0, "kind": "hard", "oracle": "steps", "op": "eq", "value": true, "specLocation": "ROW-331.spec.mjs:332", "evidence": "steps" },
+    { "id": "A6", "expectedIndex": 1, "kind": "hard", "oracle": "steps", "op": "eq", "value": "executed", "specLocation": "ROW-331.spec.mjs:333", "evidence": "steps" },
+    { "id": "A7", "expectedIndex": 1, "kind": "hard", "oracle": "steps", "op": "eq", "value": true, "specLocation": "ROW-331.spec.mjs:335", "evidence": "steps" },
+    { "id": "A8", "expectedIndex": 2, "kind": "hard", "oracle": "steps", "op": "eq", "value": "executed", "specLocation": "ROW-331.spec.mjs:336", "evidence": "steps" },
+    { "id": "A9", "expectedIndex": 2, "kind": "hard", "oracle": "steps", "op": "eq", "value": true, "specLocation": "ROW-331.spec.mjs:339", "evidence": "screenshot:03-after-old-window.png" },
+    { "id": "A10", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": 3, "specLocation": "ROW-331.spec.mjs:340", "evidence": "steps" },
+    { "id": "A11", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": [], "specLocation": "ROW-331.spec.mjs:341", "evidence": "steps" },
+    { "id": "A12", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": true, "specLocation": "ROW-331.spec.mjs:343", "evidence": "steps" },
+    { "id": "A13", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": [], "specLocation": "ROW-331.spec.mjs:348", "evidence": "steps" },
+    { "id": "A14", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": ["00-realm-entry.png", "01-legacy-recovery-ui.png", "02-new-browser-recovery.png", "03-after-old-window.png", "99-restored.png"], "specLocation": "ROW-331.spec.mjs:349", "evidence": "screenshot:99-restored.png" },
+    { "id": "A15", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": ["executed", "executed", "executed"], "specLocation": "ROW-331.spec.mjs:350", "evidence": "steps" },
+    { "id": "A16", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": true, "specLocation": "ROW-331.spec.mjs:351", "evidence": "steps" }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-realm-entry.png",
+      "01-legacy-recovery-ui.png",
+      "02-new-browser-recovery.png",
+      "03-after-old-window.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0552/0553/0554）",
+    "D:/codes/redname/game/src/ui-shared/onlineSession.ts:11,42-44,56-91,98-114,133-147（TOKEN_RE=/^rt_[0-9a-f]{16,64}$/i；readInitialOnlineAuth pending recover；recordOnlineConnected recovering&&!resumed 不覆写本地 token/name；switchOnlineTokenAndReload 格式错误文案）；net/realmSession.ts:12（realm 账密会话）",
+    "D:/codes/redname/game/src/ui/panels/servers.ts:663-675,689-742（submitRecover 格式不符 setRecoveryError 后 return；realmIdentity 时 recoveryVisible=false/recoveryLinkText=null；recovery label/placeholder/submit）；ui-components/web/launch/profile-onboard-view/index.ts:163-195（[data-section=recovery] input/.rn-pc-profile-onboard-err[role=alert]/恢复存档并进入 按钮）",
+    "D:/codes/redname/game/src/main.ts:1197-1230,1234-1417（legacy ?online&backend=local → 主菜单 → 出发 → onlineOnboard；room.send ready{token}；allowOverwriteLocal=!recovering||inst.resumed；恢复失败 toast「恢复失败：恢复码无效或角色在线」）；backend/factory.ts:14-23（backend=local）",
+    "D:/codes/redname/game/src/net/host.ts:1863-1866,2050-2160,2075-2076,2121（mintToken rt_+16 字节 hex 仅 legacy host；acct.token===reqToken→resumed；recoverOnly/holds→recoveryRejected；token=acct?.token??this.mintToken()）",
+    "D:/codes/redname/game/src/player.ts:13,19-21 与 pcUiScheme.ts:6,81-83（legacy 入口须 desktop=1 关闭 online-viewport iframe 包裹、pcUi=pc 渲染 PC 建角 DOM）",
+    "test/flows/g5-dev-g5-21.mjs（legacyOnlineUrl 补 desktop=1&pcUi=pc；openLegacyRecoveryUi/readRecoveryUi/readOnlineStorageSnapshot/compareStorage/recoverySourceFacts + 再导出 g5-01 入口 helpers）；test/flows/g5-dev-g5-22.mjs（fillRecoveryInputAndSubmit/classifyInvalidAttempt/readOnlineSlotStorage，复用真实恢复码输入与格式校验）；test/flows/g5-dev-g5-15.mjs（readSecondAccountCapability）"
+  ]
+}

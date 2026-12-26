@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-029",
+  "spec": "RN-029.spec.mjs",
+  "sourceSpec": "test/specs/ROW-330.spec.mjs",
+  "expected": [
+    "红名携带可售贵重物成交生成待领货款；现金区按住完成每步 15,000 取现；松手或移动输入中断后，已领金额保留、剩余待领款不变且不重复发放"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "通过本轮销赃成交产生至少 45,000 待领货款；实际按住现金区完成一步后，随身现金增加 15,000 且同一销赃面板待领款减少 15,000",
+      "kind": "hard",
+      "oracle": "Android 移动销赃面板现金卡前后金额 + currencyBalances[kind=cash] + city_cash hold/action QA",
+      "op": "verified",
+      "evidence": "PC ROW-330 RN-1127-0543 分步领取与守恒；PC ROW-190 RN-1127-0198 C2/C3 补充销赃到 cash-zone 业务链；city/index.ts:1691-1738 销赃成交将 deal.total 写入关联 cash zone；cashSettlement.ts:31-42、321-355 每步 CASH.step=15,000 并扣减待领 lot；Android QA 不返回服务端 lotId，使用同一 fence mobile cash card 的金额差及本地钱包增量交叉核验"
+    },
+    {
+      "id": "A2",
+      "expected": "第二次按住时记录到 0<progress<1 的 collect 动作；松手后动作归 idle，随身现金与同一销赃面板待领额均保持不变",
+      "kind": "hard",
+      "oracle": "cash-zone hold 真实触控 + QA action progress/idle + wallet cash + same-fence payout card",
+      "op": "verified",
+      "evidence": "cashSettlement.ts:417-449 hold=true、dur=0.75、canMove=false、breakOnInput=true；真实触控中途释放后不应执行 settle"
+    },
+    {
+      "id": "A3",
+      "expected": "第三次按住期间发送经校准的摇杆移动输入后，collect 动作归 idle；结果明确标记中断触发为移动输入",
+      "kind": "hard",
+      "oracle": "scrcpy 双 pointer 真触控 + QA action active/kind + /__qa/status 同会话玩家坐标",
+      "op": "verified",
+      "evidence": "cashSettlement.ts:417-449 将 collect 设为 canMove=false/breakOnInput=true；qaReadonlyDiag.ts:637 公布移动输入 world basis。移动中断结论以动作由 active 转 idle 为依据"
+    },
+    {
+      "id": "A4",
+      "expected": "动作中断后继续移动到与同一 cash-zone 目标水平距离至少 3 米；随身现金及待领款都与移动前基线一致，已取款不重复发放",
+      "kind": "hard",
+      "oracle": "QA /__qa/status player XYZ + 同一 city_fence cash card + currency bar cash",
+      "op": "verified",
+      "evidence": "cashSettlement.ts CASH.reach=3m；源码显示动作被移动输入打断，因此脚本将“移动触发中断”和“随后离开到 3 米”作为两个证据字段，不把 3 米说成中断触发条件"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "原始 RN-029 按住取现、松手或移动中断；PC ROW-330 RN-1127-0543 是分步取款和守恒的直接参考，ROW-190 RN-1127-0198 C2/C3 补充销赃到现金区链路。ROW-320 只覆盖跨刷新持久化。Android 通过移动 fence/cash-zone UI 真实触控，QA 与本地钱包读数对账；未读取服务端 cashLot id。",
+    "steps": [
+      {"name": "进入迈阿密并确认红名身份", "evidenceRefs": ["S1", "gates.entry", "gates.identity"]},
+      {"name": "准备本轮销赃物并生成独立待领货款", "evidenceRefs": ["S2", "S3", "gates.saleItemReady", "gates.sold", "gates.pending"]},
+      {"name": "按住现金区完成一步并核对 15,000 变动", "evidenceRefs": ["S4", "gates.firstStep"]},
+      {"name": "半程松手并核对读条与余额不变", "evidenceRefs": ["S5", "gates.partialReleased"]},
+      {"name": "移动输入打断取款并离开现金区至少 3 米", "evidenceRefs": ["S6", "gates.movementInterrupted", "gates.movementDistance", "gates.balanceStable"]}
+    ],
+    "shots": [
+      {"name": "01-city-ready.png", "label": "红名城内场景就绪", "requires": {"entry": "verified", "identity": "verified"}},
+      {"name": "02-cash-seed-item.png", "label": "本轮待售贵重物已就绪", "requires": {"saleItemReady": "verified"}},
+      {"name": "03-pending-cash-ready.png", "label": "销赃成交后现金区待领货款已就绪", "requires": {"sold": "verified", "pending": "verified", "cashZone": "verified"}},
+      {"name": "04-first-step-claimed.png", "label": "现金区一步取现已到账 15000", "requires": {"firstStep": "verified"}},
+      {"name": "05-partial-hold-released.png", "label": "半程松手后取现已中断且金额未变", "requires": {"partialReleased": "verified"}},
+      {"name": "06-movement-interrupted.png", "label": "移动输入中断取现并离开现金区至少 3 米", "requires": {"movementInterrupted": "verified", "movementDistance": "verified", "balanceStable": "verified"}}
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-154",
+  "spec": "ROW-154.spec.mjs",
+  "caseSource": "case-packs/red_name_RN-1127-0130-0136/plan.md",
+  "expected": [
+    "摄像头覆盖容器真实搜索完成",
+    "动作前 wanted 为可读数值",
+    "动作后 wanted 为可读数值",
+    "动作前后可读取 run 权威 wanted 来源",
+    "搜索后的通缉观察窗口完整无断档"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "security.searchResult",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-154.spec.mjs:59",
+      "evidence": "摄像头覆盖站位真实搜索完成（summary.ok=true）"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "wanted",
+      "op": "gte",
+      "value": 0,
+      "specLocation": "ROW-154.spec.mjs:60",
+      "evidence": "动作前 readGroupCounts 返回真实 run.wanted 数值"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "wanted",
+      "op": "gte",
+      "value": 0,
+      "specLocation": "ROW-154.spec.mjs:61",
+      "evidence": "动作后 run.wanted 为可读数值；只记录实际值，不以 points/level/警报替代"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "security.alarmStateReadable",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-154.spec.mjs:62",
+      "evidence": "动作前后 readGroupCounts 均返回 snapshot.run"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "security.observerComplete",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-154.spec.mjs:63",
+      "evidence": "搜索后 4s 通缉观察窗口无断档"
+    }
+  ],
+  "skip": [
+    {
+      "kind": "scene",
+      "when": "initTestEnv(roam) 失败或 ensureScene 当前 locId !== roam"
+    },
+    {
+      "kind": "state",
+      "when": "没有启用电箱+同店摄像头+新鲜容器的商店候选，或找不到摄像头覆盖的合法容器站位"
+    },
+    {
+      "kind": "input",
+      "when": "摄像头覆盖站位未就绪（stand/站位校验失败）"
+    },
+    {
+      "kind": "oracle",
+      "when": "observer 不可用或 run/alarmSources oracle-invalid"
+    }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/city/security.ts",
+    "game/src/core/systems/city/securityState.ts",
+    "game/src/core/systems/city/index.ts",
+    "game/src/core/systems/city/crime.ts",
+    "test/flows/security-case.mjs",
+    "test/flows/security-observe.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-154-summary + result.json",
+    "screenshots": [
+      "ROW-154-camera-wanted-before.png",
+      "ROW-154-camera-wanted-after.png",
+      "ROW-154-cleanup.png"
+    ],
+    "logs": [
+      "[chain]"
+    ]
+  }
+}

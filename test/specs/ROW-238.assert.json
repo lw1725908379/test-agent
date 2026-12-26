@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-238",
+  "spec": "ROW-238.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "移动开火：角色边移动边完成开火，目标出现命中反馈（有效生命/护甲下降），弹匣数减少 1",
+    "蹲伏开火：蹲姿下开火，目标出现命中反馈（有效生命/护甲下降），弹匣数减少 1",
+    "半匣换弹：弹匣补满至容量，备弹减少对应差额，合计仍为 28",
+    "证据截图完整且每张大于 1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "action.move.dist",
+      "op": "gt",
+      "value": 0.1,
+      "specLocation": "ROW-238.spec.mjs:271",
+      "evidence": "screenshot:226-after.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "weapon.lastShotT",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-238.spec.mjs:272",
+      "evidence": "screenshot:226-after.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "weapon.ammo",
+      "op": "eq",
+      "value": -1,
+      "specLocation": "ROW-238.spec.mjs:273",
+      "evidence": "screenshot:226-after.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "hp",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-238.spec.mjs:275",
+      "evidence": "目标出现命中反馈/有效生命(hp+护甲)下降；screenshot:226-after.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "action.crouch.crouched",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-238.spec.mjs:279",
+      "evidence": "screenshot:227-after.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "weapon.lastShotT",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-238.spec.mjs:280",
+      "evidence": "screenshot:227-after.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "weapon.ammo",
+      "op": "eq",
+      "value": -1,
+      "specLocation": "ROW-238.spec.mjs:281",
+      "evidence": "screenshot:227-after.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "hp",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-238.spec.mjs:283",
+      "evidence": "目标出现命中反馈/有效生命(hp+护甲)下降；screenshot:227-after.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "weapon.ammo",
+      "op": "eq",
+      "value": 14,
+      "specLocation": "ROW-238.spec.mjs:287",
+      "evidence": "screenshot:228-after.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "inv.pistol_ammo_1",
+      "op": "eq",
+      "value": 14,
+      "specLocation": "ROW-238.spec.mjs:288",
+      "evidence": "screenshot:228-after.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "pistol.total",
+      "op": "eq",
+      "value": 28,
+      "specLocation": "ROW-238.spec.mjs:289",
+      "evidence": "screenshot:228-after.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 2,
+      "kind": "info",
+      "oracle": "pistol.total",
+      "op": "eq",
+      "value": 28,
+      "specLocation": "ROW-238.spec.mjs:290",
+      "evidence": "screenshot:228-after.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-238.spec.mjs:294",
+      "evidence": "screenshot:z-cleanup.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "226-before.png",
+      "226-after.png",
+      "227-before.png",
+      "227-after.png",
+      "228-before.png",
+      "228-after.png",
+      "z-cleanup.png"
+    ],
+    "logs": []
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "test/flows/combat.mjs",
+    "test/flows/g1-dev-g1-03.mjs",
+    "D:\\codes\\redname\\game\\src\\core\\world\\combat.ts",
+    "D:\\codes\\redname\\game\\src\\core\\world\\movement.ts"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

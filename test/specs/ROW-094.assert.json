@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-094",
+  "spec": "ROW-094.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-094/case.json",
+  "expected": [
+    "出现「装备中...」动作且持续 ≥1.5s",
+    "完成后 identity=criminal、masked=true",
+    "完成后 action=null"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "action.kind",
+      "op": "eq",
+      "value": "maskUp",
+      "specLocation": "ROW-094.spec.mjs:206",
+      "evidence": "ch.action.kind（player.ts:883-889）"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "action.dur",
+      "op": "gte",
+      "value": 1.5,
+      "specLocation": "ROW-094.spec.mjs:207",
+      "evidence": "产品 action.dur（MASK_UP_SEC=3，entities.ts:525）"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "identity",
+      "op": "eq",
+      "value": "criminal",
+      "specLocation": "ROW-094.spec.mjs:217",
+      "evidence": "done 时 putOnMask→setIdentity（player.ts:848-862）"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "masked",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-094.spec.mjs:218",
+      "evidence": "ch.masked（location.ts:3202）"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "action.gone",
+      "op": "eq",
+      "value": null,
+      "specLocation": "ROW-094.spec.mjs:219",
+      "evidence": "动作结束后 ch.action=null"
+    }
+  ],
+  "skip": [
+    {
+      "kind": "scene",
+      "when": "环境初始化失败（剧情/场景/travel 无法建立）"
+    },
+    {
+      "kind": "scene",
+      "when": "当前不在目标场景（locId=roam，迈阿密）"
+    },
+    {
+      "kind": "state",
+      "when": "identity 复位普通游客失败 / 起始 identity 非 civilian"
+    },
+    {
+      "kind": "input",
+      "when": "开阔点/站位未命中（open-spot/tpToPoint）"
+    },
+    {
+      "kind": "input",
+      "when": "按 T 未进入 maskUp 动作（overlay/输入门禁）"
+    },
+    {
+      "kind": "input",
+      "when": "maskUp 未在超时内结束（overlay/输入门禁）"
+    }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/player.ts:883-889",
+    "game/src/core/world/entities.ts:525",
+    "game/src/core/world/location.ts:3202",
+    "test/flows/mask.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-094-summary + result.json",
+    "screenshots": [
+      "00-env.png",
+      "094-maskup.png",
+      "094-done.png"
+    ],
+    "logs": []
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-140",
+  "spec": "ROW-140.spec.mjs",
+  "caseSource": "case-packs/red_name_RN-1127-0130-0136/plan.md",
+  "expected": [
+    "目标楼外圈出现此前在圈外、非基线的新进警员",
+    "观察窗口完整无断档",
+    "存在可归于玩家目标的察觉信号",
+    "观察到巡警察觉（awarenessObserved）"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "security.officerArrival",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-140.spec.mjs:61",
+      "evidence": "firstOfficerEntry 返回此前在圈外、非基线的新进警员"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "security.observerComplete",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-140.spec.mjs:62",
+      "evidence": "观察窗口最大采样间隔不超过 maxGapMs"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "security.officerAwareness",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-140.spec.mjs:63",
+      "evidence": "awarenessEvidence 归因 attributed，或 aimed/shouted 且 targetAttribution 指向目标玩家 ID"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "security.officerAwarenessObserved",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-140.spec.mjs:64",
+      "evidence": "awarenessObserved=true 表明巡警在观察窗口内表现出可归因察觉"
+    }
+  ],
+  "skip": [
+    {
+      "kind": "scene",
+      "when": "initTestEnv(roam) 失败或 ensureScene 当前 locId !== roam"
+    },
+    {
+      "kind": "state",
+      "when": "没有启用电箱+同店摄像头+新鲜容器的商店候选，无法读取玩家 ID，或目标组未出现自然报警"
+    },
+    {
+      "kind": "input",
+      "when": "摄像头覆盖站位未就绪（stand/站位校验失败）"
+    },
+    {
+      "kind": "oracle",
+      "when": "observer 不可用或 alarmSources/officer/player ID oracle-invalid"
+    }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/city/security.ts",
+    "game/src/core/systems/city/ai.ts",
+    "test/flows/security-case.mjs",
+    "test/flows/security-observe.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-140-summary + result.json",
+    "screenshots": [
+      "ROW-140-awareness-before.png",
+      "ROW-140-awareness-event.png",
+      "ROW-140-cleanup.png"
+    ],
+    "logs": [
+      "[chain]"
+    ]
+  }
+}

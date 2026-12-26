@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-012-014",
+  "spec": "ROW-012-014.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-012-014/case.json",
+  "expectedSource": "desc",
+  "expected": [
+    "交谈完成（prison_talk）",
+    "餐盘踢翻（prison_spit stat）",
+    "回话完成（prison_spit）",
+    "乘艇突围（prison_escaped）",
+    "到达火烈鸟礁（motel）",
+    "交谈后任务卡=挑衅转播镜头",
+    "回话后 kol>=2"
+  ],
+  "skip": [
+    {
+      "when": "locId === 'motel' || guideDone.includes('prison_escape')",
+      "reason": "already-complete",
+      "kind": "state"
+    },
+    {
+      "when": "!hasInter('tattooist')",
+      "reason": "data-precondition",
+      "kind": "input"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "soft",
+      "oracle": "guideDone",
+      "op": "includes",
+      "value": "prison_talk",
+      "specLocation": "ROW-012-014.spec.mjs:313",
+      "evidence": "steps"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "soft",
+      "oracle": "opened",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-012-014.spec.mjs:314",
+      "evidence": "steps"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "soft",
+      "oracle": "stats.prison_spit",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-012-014.spec.mjs:315",
+      "evidence": "steps"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "soft",
+      "oracle": "guideDone",
+      "op": "includes",
+      "value": "prison_spit",
+      "specLocation": "ROW-012-014.spec.mjs:316",
+      "evidence": "steps"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "stats.prison_escaped",
+      "op": "gt",
+      "value": 0,
+      "timeoutMs": 5000,
+      "specLocation": "ROW-012-014.spec.mjs:317",
+      "evidence": "steps"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "motel",
+      "specLocation": "ROW-012-014.spec.mjs:318",
+      "evidence": "steps"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "guideDone",
+      "op": "includes",
+      "value": "prison_escape",
+      "timeoutMs": 5000,
+      "specLocation": "ROW-012-014.spec.mjs:319",
+      "evidence": "steps"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 5,
+      "kind": "info",
+      "oracle": "quest",
+      "op": "match",
+      "value": "/挑衅转播镜头/",
+      "specLocation": "ROW-012-014.spec.mjs:322",
+      "evidence": "text-check annotation quest-after-talk（文案随账号进度/版本变化，仅记录不判失败）"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 6,
+      "kind": "hard",
+      "oracle": "guideFlags.kol",
+      "op": "gte",
+      "value": 2,
+      "specLocation": "ROW-012-014.spec.mjs:324",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "logs": [
+      "recording/drive-lab/interact-tattooist.log",
+      "recording/drive-lab/interact-exit_e.log",
+      "recording/drive-lab/interact-prison_spit.log"
+    ],
+    "screenshots": [
+      "00-scene-ready.png",
+      "01-talk.png",
+      "02-spit.png",
+      "03-reply.png",
+      "04-boat.png",
+      "05-arrived.png"
+    ]
+  },
+  "oracleSources": [
+    "game/src/core/systems/guide.ts:197-208,335-345",
+    "game/src/core/locations/prison.ts:324,378",
+    "game/src/core/systems/talks.ts:70-71",
+    "game/src/core/systems/guide.ts:197-225"
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-180",
+  "spec": "ROW-180.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "缩放到底（最小 0 与悬停所需最大 100）且镜头稳定采样≥2",
+    "悬停湾区内地块出现地块描边：cell path d 非空且 stroke-width=4（源码口径，CSV 线宽 5 差异记 info）",
+    "湾区轮廓存在且悬停地块时 region opacity 由 1 降为 0.55（region path d 非空）",
+    "悬停不改变选中/卡片状态；退出悬停后清空记录；mismatches 为空"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(motel)/leaveScene/goto 全局地图/waitForReady(realm) 失败或 map 面板/realm-map-view 不可见（scene：场景/州地图未就绪）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput !ok 或缩放条聚焦/真实按键/鼠标移动被遮挡失败（input：焦点/交互失败）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "menu 缩放条无法到 0/100 或所有分区无可见可悬停地块/未出现描边（state：menu/分区/悬停状态前置）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-180.spec.mjs:305",
+      "evidence": "screenshot:0392-zoom-min.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gte",
+      "value": 2,
+      "specLocation": "ROW-180.spec.mjs:306",
+      "evidence": "screenshot:0392-zoom-min.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-180.spec.mjs:307",
+      "evidence": "screenshot:0392-hover-cell.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-180.spec.mjs:308",
+      "evidence": "screenshot:0392-hover-cell.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "4",
+      "specLocation": "ROW-180.spec.mjs:309",
+      "evidence": "screenshot:0392-hover-cell.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "4",
+      "specLocation": "ROW-180.spec.mjs:310",
+      "evidence": "screenshot:0392-hover-cell.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "0.55",
+      "specLocation": "ROW-180.spec.mjs:311",
+      "evidence": "screenshot:0392-hover-cell.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "unchanged",
+      "value": ["hover0392.pressedSectorBefore"],
+      "specLocation": "ROW-180.spec.mjs:312",
+      "evidence": "screenshot:0392-hover-cell.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "unchanged",
+      "value": ["hover0392.titleBefore"],
+      "specLocation": "ROW-180.spec.mjs:313",
+      "evidence": "screenshot:0392-leave-hover.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-180.spec.mjs:314",
+      "evidence": "screenshot:99-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-realm-map.png",
+      "0392-zoom-min.png",
+      "0392-hover-cell.png",
+      "0392-leave-hover.png",
+      "99-restored.png"
+    ],
+    "logs": ["run.log"]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/ui/realmHover.ts:8-16,20-21,43-48,49-59,78-115（outline(4)；svg 两 path；elementFromPoint overLayer；region/cell 命中；opacity 0.55/1）",
+    "game/src/ui-mobile/realmHover.ts:20-21（Mobile 同为 outline(4)）",
+    "game/src/ui/realmGeometry.ts:10-63（realmCellContains/realmRegionContains/realmBoundary/outerContour/realmCellHoverEnabled：goalZoom≈1 且实际 distance≤minDistance*1.001）",
+    "game/src/ui/panels/map.ts:1683-1742（RealmHover 挂载每帧 update）、1887-1891（缩放回调）；game/src/render/realmView.ts:502-530,644-700（focus/zoomLevel/viewDistance/相机平滑）",
+    "game/src/ui-components/web/navigation/realm-map-view/zoomBar.ts:11-52,60-92（Home 0/End 1/方向键±0.1/滚轮委托、aria-valuenow）、index.ts:229-236,272-275（wheel→realm.zoom）",
+    "总控 2026-12-18 裁决：CSV 预期线宽 5 与源码 stroke-width=4 差异以源码为准；record 中保留 info/oracleSources 说明",
+    "说明：assertions 复用 check-assertions.mjs 已注册 oracle（steps），真实 DOM 属性在 spec 断言消息与 result.json summary 中记录"
+  ]
+}

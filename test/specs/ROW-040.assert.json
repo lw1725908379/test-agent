@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-040",
+  "spec": "ROW-040.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-040/case.json",
+  "expectedSource": "expected+successCriteria",
+  "expected": [
+    "走/跑/跳操作生效",
+    "角色动作正常且回到地面",
+    "X 键切换越肩两次均生效（产品当前键位 shoulder=KeyX，__view.shoulder 翻转；CSV 旧逗号人称口径已失效）",
+    "点击画布取得指针锁后，鼠标横向移动使视角 yaw 变化"
+  ],
+  "skip": [
+    {
+      "when": "读不到动作状态（页面导航中或不在场景）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "场景未就绪（loading-visible / no-server / player-not-ready）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "环境初始化失败（剧情重置或 travel.go 场景无法建立）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "找不到开阔地点（场景/站位 open-spot 未命中；实时查 loc.def.spawns + 网格开阔度）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "起点 TP 失败（场景/起点归一 tpToPoint reason=...）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "遮挡未清（environment：layout-overlay / 世界菜单 / 面板栈）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "ensureInput !ok（输入被阻塞）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "输入未激活（environment：焦点/输入链路无响应，W 200ms 位移=0）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "指针锁与方向键都无法转动视角（environment：焦点/overlay 拦截）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "GM 持枪失败（equip./gear 未生效：activeWeapon=null）",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "姿态归一失败（environment：焦点/输入链路无响应，仍为蹲姿）",
+      "reason": "data-precondition",
+      "kind": "input"
+    }
+  ],
+  "debug": {
+    "skipAlreadyComplete": false,
+    "assertions": [
+      {
+        "id": "D1",
+        "oracle": "action.walk.dist",
+        "kind": "hard"
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "action.walk.dist",
+      "op": "gte",
+      "value": 1,
+      "specLocation": "ROW-040.spec.mjs:325",
+      "evidence": "screenshot:walk-after.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "action.walk.forward",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-040.spec.mjs:326",
+      "evidence": "steps"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "action.jump.rise",
+      "op": "gt",
+      "value": 0.05,
+      "specLocation": "ROW-040.spec.mjs:329",
+      "evidence": "screenshot:jump-after.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "action.jump.grounded",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-040.spec.mjs:330",
+      "evidence": "steps"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "view.shoulder",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-040.spec.mjs:331",
+      "evidence": "screenshot:comma-after.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "view.shoulder",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-040.spec.mjs:332",
+      "evidence": "screenshot:comma-after.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "action.look.yawDelta",
+      "op": "gt",
+      "value": 0.05,
+      "specLocation": "ROW-040.spec.mjs:333",
+      "evidence": "screenshot:look-after.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "action.sprint.sprinting",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-040.spec.mjs:327",
+      "evidence": "screenshot:sprint-after.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "action.sprint.ratio",
+      "op": "gt",
+      "value": 1.1,
+      "specLocation": "ROW-040.spec.mjs:328",
+      "evidence": "steps"
+    }
+  ],
+  "stateFields": [
+    "locId",
+    "pos",
+    "panels",
+    "pausePanels",
+    "quest",
+    "guideDone",
+    "vehicles",
+    "inCar"
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "walk-before.png",
+      "walk-after.png",
+      "sprint-before.png",
+      "sprint-after.png",
+      "jump-before.png",
+      "jump-after.png",
+      "comma-before.png",
+      "comma-after.png",
+      "look-before.png",
+      "look-after.png"
+    ],
+    "logs": []
+  },
+  "oracleSources": [
+    "case-packs/red_name_rows-040/case.json",
+    "case-packs/red_name_rows-040/points/ROW-040/verifier.md",
+    "case-packs/red_name_rows-040/points/ROW-040/success.md",
+    "tools/recorder/lumine2/input-checks.mjs",
+    "tools/recorder/lumine2/gun-setup.mjs",
+    "test/flows/open-spot.mjs",
+    "test/flows/input.mjs",
+    "test/flows/start.mjs",
+    "test/flows/identity.mjs",
+    "test/flows/action-prep.mjs",
+    "test/flows/mask.mjs",
+    "test/flows/god-guard.mjs"
+  ]
+}

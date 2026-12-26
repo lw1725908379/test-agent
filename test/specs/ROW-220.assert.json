@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-220",
+  "spec": "ROW-220.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0259：迈阿密海滨特区警局前台 live policedesk 名称与菜单标题均为「拉美西斯」；前台世界菜单可打开且含「开始执勤」选项（未 blocked、文案含「开始执勤」）；真实选择后打开 policeEquip 装备面板（视图可见、免费巡警 patrol 列 state=ready 且 picked、确认按钮可见未禁用）；真实点击确认后落地 identity=police、shift.preset=patrol、shift.stage 为整数，装备 5 槽与执勤背包计数与 PATROL_STAGES[stage] 精确一致，配车 defId=patrol 且 owner=police",
+    "证据截图完整且 >1KB：00-desk-rameses.png、01-equip-join.png、02-duty-joined.png"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(roam) 失败/无法进入 roam 城市场景（场景/剧情初始化失败）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败；preparePoliceDeskMenu 前台世界菜单/站位未就绪；选择开始执勤/点选列/点击确认失败（input：焦点/菜单/站位）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "初始身份非普通游客或已在执勤；初始罚没箱非空且产品领薪清零失败；duty 选项缺失/被 blocked/文案不符；patrol 列不可用/未选中/确认不可用；确认后未落库 identity=police/preset=patrol（state：identity/menu/装备面板不可用）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-220.spec.mjs:284",
+      "evidence": "screenshot:00-desk-rameses.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-220.spec.mjs:286",
+      "evidence": "screenshot:00-desk-rameses.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-220.spec.mjs:288",
+      "evidence": "screenshot:01-equip-join.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-220.spec.mjs:290",
+      "evidence": "screenshot:02-duty-joined.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-220.spec.mjs:292",
+      "evidence": "screenshot:02-duty-joined.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-220.spec.mjs:303",
+      "evidence": "steps"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-desk-rameses.png",
+        "01-equip-join.png",
+        "02-duty-joined.png"
+      ],
+      "specLocation": "ROW-220.spec.mjs:304",
+      "evidence": "screenshot:02-duty-joined.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-desk-rameses.png",
+      "01-equip-join.png",
+      "02-duty-joined.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/game/src/core/locations/miami-gameplay.gen.json（policedesk id=policedesk label=拉美西斯 zone=police）",
+    "D:/codes/redname/game/src/core/systems/police/index.ts:2432-2503,2525-2584,2773-2830（registerInteraction policedesk title=c.it.label、deskOptions duty→openPanel policeEquip、joinPolice/startDuty 配发+identity police）",
+    "D:/codes/redname/game/src/core/data/police.ts:239-249,291-340（DESK_ROWS、PATROL_STAGES）",
+    "D:/codes/redname/game/src/ui/panels/policeEquip.ts:178-310; ui-components/web/police/police-equip-view/*（rn-pc-pe-col[data-preset][data-state][data-picked]、button[data-role=confirm]）",
+    "test/flows/b04-dev-b04-05.mjs（readPoliceDeskInfo/runDeskDutyJoin）",
+    "test/flows/b04-dev-b04-01.mjs（readPoliceState/readDeskMenu/actDeskOption/readEquipPanel/expectedLoadout/equipMatchesGear/kitDiff/cleanupPoliceDuty）"
+  ]
+}

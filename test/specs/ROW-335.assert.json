@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-335",
+  "spec": "ROW-335.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "S0 联机火烈鸟礁 motel 前置就绪；共享据点总览可读（remote=true）并运行期选出 stN 目标据点；第二账号能力 available=false",
+    "RN-0595 场景内 M 打开本地地图（local-map/city-map-view，无 realm-map-view 目的地卡片）；场景内 travel.go 前往据点收到产品提示「请从全局地图前往据点」；离开场景→州地图 lobby→经全局地图同源 travel.go 进入 settlement:<st> 共享据点房间（office/taxvan 交互点存在）",
+    "RN-0596/0597 双号/两端口径前置不满足：行级 state skipped 且原因含「第二」（认领上限/租地建造装模块生产源码事实记录，不持久认领/租地/建造）",
+    "记录完整性：0595 executed、skippedRows=[RN-1127-0596,RN-1127-0597]、problems=[]、截图 00/01/02/03/99 齐全 >1KB"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(motel) 失败；离开场景/州地图就绪/进入共享据点房间失败（scene：场景/交互点/入口）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败；场景内 M 地图未打开/交互未触发（input：焦点/menu/option）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "联机 motel 未就绪；共享据点总览/目标据点不可读；0596/0597 缺第二账号或需两端口径（state：身份/一次性前置/联机 identity）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    { "id": "A1", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-335.spec.mjs:292", "evidence": "screenshot:00-motel-env.png" },
+    { "id": "A2", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-335.spec.mjs:293", "evidence": "screenshot:00-motel-env.png" },
+    { "id": "A3", "expectedIndex": 1, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-335.spec.mjs:294", "evidence": "screenshot:01-scene-local-map.png" },
+    { "id": "A4", "expectedIndex": 1, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-335.spec.mjs:295", "evidence": "screenshot:02-scene-travel-rejected.png" },
+    { "id": "A5", "expectedIndex": 1, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-335.spec.mjs:296", "evidence": "screenshot:03-settlement-entered.png" },
+    { "id": "A6", "expectedIndex": 1, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-335.spec.mjs:297", "evidence": "screenshot:03-settlement-entered.png" },
+    { "id": "A7", "expectedIndex": 1, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-335.spec.mjs:298", "evidence": "screenshot:03-settlement-entered.png" },
+    { "id": "A8", "expectedIndex": 1, "kind": "hard", "oracle": "steps", "op": "eq", "value": "executed", "specLocation": "ROW-335.spec.mjs:299", "evidence": "steps" },
+    { "id": "A9", "expectedIndex": 2, "kind": "hard", "oracle": "steps", "op": "eq", "value": ["skipped", "skipped"], "specLocation": "ROW-335.spec.mjs:300", "evidence": "steps" },
+    { "id": "A10", "expectedIndex": 2, "kind": "hard", "oracle": "steps", "op": "eq", "value": ["state", "state"], "specLocation": "ROW-335.spec.mjs:301", "evidence": "steps" },
+    { "id": "A11", "expectedIndex": 2, "kind": "hard", "oracle": "steps", "op": "eq", "value": true, "specLocation": "ROW-335.spec.mjs:302", "evidence": "steps" },
+    { "id": "A12", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": ["RN-1127-0596", "RN-1127-0597"], "specLocation": "ROW-335.spec.mjs:303", "evidence": "steps" },
+    { "id": "A13", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": [], "specLocation": "ROW-335.spec.mjs:304", "evidence": "steps" },
+    { "id": "A14", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": [], "specLocation": "ROW-335.spec.mjs:305", "evidence": "screenshot:99-restored.png" },
+    { "id": "A15", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": ["00-motel-env.png", "01-scene-local-map.png", "02-scene-travel-rejected.png", "03-settlement-entered.png", "99-restored.png"], "specLocation": "ROW-335.spec.mjs:306", "evidence": "steps" },
+    { "id": "A16", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": [], "specLocation": "ROW-335.spec.mjs:311", "evidence": "steps" }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-motel-env.png",
+      "01-scene-local-map.png",
+      "02-scene-travel-rejected.png",
+      "03-settlement-entered.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0595/0596/0597，excelRows 596-598）",
+    "game/src/core/systems/travel.ts:180-189（travel.go hosted seat + dest.kind==='settlement' → 「请从全局地图前往据点」；district →「请从全局地图前往销售中心」）；game/server/gamesvr/room.ts executeSyncGameplayCmd（命令错误 host.toast）",
+    "game/src/ui/panels/map.ts:1876-1888,1950-1969（onEnterDestination 调 travel.go；g.loc 时 localMap/.rn-pc-city-map-view，panel class local-map，仅 !g.loc 渲染 realmScreen/.rn-pc-realm-map-view）",
+    "game/src/net/realmClient.ts:326-333,1484-1494（sceneDestination stN→settlement; 地图页 travel.go enter('settlement',{location})）；game/src/core/systems/world.ts:145-161（ONLINE_SETTLEMENT_ID=st11）",
+    "game/src/core/systems/base/sharedSettlement.ts:68-101,92-131（claimSharedSettlement/claimBlock owned>=5「最多拥有五个据点」/缺据点契；rentSharedPlot 距告示牌≤6m、地块已有租户/据点尚无主人/州服地块已满、payPlotRent、toast）",
+    "game/src/ui/panels/pyramidSettlement.ts:74-170,226-270,288-330,451-454（共享据点签契购入→settlementName→buySettlement；underLimit/已达据点上限（x/5）；房产权/税）；game/src/ui-shared/settlementPurchase.ts:9-16（ownedCount）",
+    "redname-server services/economy/internal/service/estate/estate.go:171-200（applyBuySettlement 校验 owner/deed，未见显式 5 上限 → 源码备注）；game/server/gamesvr/desk.ts:98-103（buySettlement）",
+    "test/flows/g5-dev-g5-25.mjs；test/flows/g3-dev-g3-01.mjs（enterOwnSettlement）；test/flows/travel.mjs（leaveScene/ensureMap/readRoute/travelGo）",
+    "说明：0596/0597 为双账号/两端口径前置且会持久改写共享账号据点/地块，单账号按 state skip；0595 单账号真实执行本地 M 地图/拒绝提示/全局地图进入共享据点房间"
+  ]
+}

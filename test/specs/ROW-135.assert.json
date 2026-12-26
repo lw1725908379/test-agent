@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-135",
+  "spec": "ROW-135.spec.mjs",
+  "caseSource": "case-packs/red_name_RN-1127-0128/plan.md",
+  "expected": [
+    "初始通缉为 0（run.wanted===0，HUD 无 city_wanted chip）",
+    "只验证搜刮动作：按 E 完成 open_search 1.5s 搜索/打开容器（不取物），搜刮完成触发犯罪（run.points 增加，单人为 +5000；旧口径「通缉等级上升」已确认作废，以源码为准）",
+    "未停用安防（电箱 alarm=false）时出现电控警报倒计时：run.alarmPending>0、alarmPendingBypassPanel!==true、HUD 显示「电控警报倒计时」数字 1..10；搜刮后 wanted 保持 0",
+    "目标电箱安防未停用（data.alarm===false）且测试期间未被改动",
+    "RN-1127-0129（Excel 130）：同一待响电控警报在至少 3 秒的有效观察窗口内持续显示具体秒数，数字不回升且末值小于初值，并留首尾截图"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "wanted",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-135.spec.mjs:885",
+      "evidence": "初始 run.wanted===0（city/index.ts joinLocation wanted:0；cityCrime 不增加 wanted）"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "alarm.wantedChip",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-135.spec.mjs:886",
+      "evidence": "初始 HUD 无 [data-chip=\"city_wanted\"]（ui/panels/city.ts:155-163，wanted<=0 返回 null）"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "alarm.panelDisabled",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-135.spec.mjs:887",
+      "evidence": "目标 city_alarm panel.data.alarm===false（安防未停用；alarmPanels.ts alarmDisabled）"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "container.opened",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-135.spec.mjs:888",
+      "evidence": "按 E 完成 open_search 1.5s 搜索读条/容器面板打开（mirrorBox.key===city:<id> 或 lootOpen；city/index.ts:1088-1199）"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "notoriety.points",
+      "op": "gte",
+      "value": 5000,
+      "specLocation": "ROW-135.spec.mjs:889",
+      "evidence": "搜刮完成触发 cityCrime(kind=loot,action=search)→awardCrime('search')→run.points +5000×小队倍率（crime.ts:39-48；notoriety.ts:45-48；cityProgress.ts:56-80）"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "alarm.visible",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-135.spec.mjs:890",
+      "evidence": "HUD 警报条 [data-rn-component=\"alert-banner-stack\"] .rn-pc-alert-alarm（非 cam-heat、非 hidden）可见（ui/hudFeed.ts:106-118；alert-banner-stack/index.ts）"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "alarm.pending",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-135.spec.mjs:891",
+      "evidence": "run.alarmPending>0：摄像头 3.75s 蓄热→triggerSecurityAlarm pending 10s（security.ts:385-404；securityState.ts:168-213；index.ts:4375-4380）"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "alarm.bypassPanel",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-135.spec.mjs:892",
+      "evidence": "alarmPendingBypassPanel!==true：电控警报路径（非店员 bypassPanel=true；securityState.ts:168-177）"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "alarm.label",
+      "op": "eq",
+      "value": "电控警报倒计时",
+      "specLocation": "ROW-135.spec.mjs:893",
+      "evidence": "HUD .rn-pc-alert-alarm-label 为「电控警报倒计时」（ui/hudFeed.ts:115 bypassPanel?店员报警:电控警报倒计时）"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "alarm.time",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-135.spec.mjs:894",
+      "evidence": "HUD .rn-pc-alert-alarm-time 为 1..10 的数字（ui/hudFeed.ts:116 Math.ceil(left)；触发时 left≤10）"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "wanted",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-135.spec.mjs:895",
+      "evidence": "搜刮后 wanted 保持 0（已确认旧版口径「通缉等级上升」作废，以源码为准；wanted 仅袭击 +1/+2：city/index.ts:3654-3671）"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "alarm.panelDisabled",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-135.spec.mjs:896",
+      "evidence": "测试期间未操作电箱，收尾前回读 panel.data.alarm 仍为 false（安防未停用态未被改动）"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "alarm.countdownWindow",
+      "op": "eq",
+      "value": "passed",
+      "evidence": "同一次待响警报内取第一段连续采样 ≥3 秒、段内无超过 350ms 断档的窗口（断档只作废该段候选，同一警报后续样本可另起候选）；同一 alarmId+until、同一摄像头来源、同一健康会话；窗口内 HUD 持续可见且为整数 1..10、数字不回升、末值小于初值",
+      "specLocation": "ROW-135.spec.mjs:898"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "alarm.countdownDecrease",
+      "op": "gt",
+      "value": 0,
+      "evidence": "末值小于初值，不要求恰好减 3；整数取整允许相邻样本重复",
+      "specLocation": "ROW-135.spec.mjs:899"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "alarm.countdownScreenshots",
+      "op": "eq",
+      "value": true,
+      "evidence": "观察窗口首尾附近各有 >1KB 截图，具体数值以同一窗口时间线为准",
+      "specLocation": "ROW-135.spec.mjs:900"
+    }
+  ],
+  "skip": [
+    {
+      "kind": "scene",
+      "when": "环境初始化失败或当前不在目标场景（locId=roam，迈阿密）；候选池无启用电箱+摄像头覆盖+新鲜可搜容器的商店"
+    },
+    {
+      "kind": "state",
+      "when": "identity 无法建立 criminal/masked；联机 cityRun 不可用；初始已有未结束警报等待 12s 未清；初始通缉非 0 且归零失败；目标容器所在商店的电箱已停用（不满足容器安防未停用前置）"
+    },
+    {
+      "kind": "input",
+      "when": "站位 tpToPoint 落点校验失败；faceWithPrompt 未出现容器提示；readInReach 不在交互半径；按 E 未打开容器/未出现面板（overlay/输入门禁/站位）"
+    },
+    {
+      "kind": "oracle",
+      "when": "非联机或 readLootState 不可用（mirrorBox 不可用）；readAlarmSnapshot 读取失效（no-live-inter/eval-error）"
+    },
+    {
+      "kind": "state",
+      "when": "倒计时 clock 观察状态前置不足：原有硬断言通过，但同一次待响警报内找不到合格窗口（窗口起始权威剩余不超过 3.5 秒、到期/来源改变/会话变化、断档后余量不足或无法归属同一警报）；健康会话下 HUD 中途隐藏不跳过"
+    }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/city/index.ts:832-1005,1088-1199,3442-3460,3638-3677,4375-4380",
+    "game/src/core/systems/city/crime.ts:39-48",
+    "game/src/core/systems/city/notoriety.ts:23-48",
+    "game/src/core/systems/city/run.ts:33-57,101-108",
+    "game/src/core/systems/city/security.ts:135-225,385-404,582-730",
+    "game/src/core/systems/city/securityState.ts:168-213,334-380,509-518",
+    "game/src/core/systems/city/alarmPanels.ts:23-31",
+    "game/src/core/systems/city/studioLootRules.ts:1362-1379,1996-2200",
+    "game/src/core/data/security.ts:45-70",
+    "game/src/core/data/ai.ts:60-95",
+    "game/src/core/locations/miami-gameplay.gen.json",
+    "shared/dictionaries/loot-blueprints.json",
+    "game/src/net/host.ts:554-582,3755-3800",
+    "game/src/net/client.ts:1394-1404",
+    "game/src/ui/hud.ts:434-439",
+    "game/src/ui/hudFeed.ts:106-118",
+    "game/src/ui-components/web/hud/alert-banner-stack/index.ts:68-101,130-155",
+    "game/src/ui/panels/city.ts:142-164",
+    "game/src/core/systems/tools.ts:535-570",
+    "game/src/backend/remote/gm.ts:320-327",
+    "test/flows/container.mjs",
+    "test/flows/loot-state.mjs",
+    "test/flows/stand.mjs",
+    "test/flows/gm.mjs",
+    "test/flows/mask.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-135-summary + ROW-135-countdown + result.json",
+    "screenshots": [
+      "00-env.png",
+      "02-search-done.png",
+      "03-alarm-countdown.png",
+      "03-countdown-start.png",
+      "03-countdown-end.png",
+      "04-after-wanted.png",
+      "99-cleanup.png"
+    ],
+    "logs": [
+      "[chain]"
+    ]
+  }
+}

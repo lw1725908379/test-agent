@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-226",
+  "spec": "ROW-226.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0288 保险箱三身份权限对照（city_safe + bp_safe_lockpick，allowedFactions [\"criminal\"]、unlockMode lockpick、requiredItem lockpick）：普通游客菜单「开锁」blocked=「你必须先戴面具成为红名劫匪」且真实按 E/ctl.interact 无动作、箱未开；巡警（GM 切 police）菜单「开锁」blocked=「海湾巡警无法使用」且按 E/ctl.interact 无动作、箱未开，联机拒绝反馈（host.ts:3949-3961 异步 toast）含「海湾巡警无法使用」；红名（GM 切 criminal，GM setup 补 1 把开锁器至基线≥1、收尾按基线回收）菜单「开锁」blocked 为空，真实按 E 进入动作 kind=unlock/method=lockpick/label 操作中（dur≈2s），完成消耗 1 把开锁器并打开保险箱（box key=city:<id> / container-window-view）揭示物品",
+    "RN-1127-0289 寄存柜三身份权限对照（源码口径：无独立 city_locker，银行保管箱 city_deposit 全在锁闭 bank_vault_room 不可达；以 building 区可达 city_container + bp_cupboard「储物柜」承载并记 legacyCsvDiff）：游客菜单「搜索」blocked=「你必须先戴面具成为红名劫匪」且按 E 未打开；巡警（GM 切 police）普通货柜交互入口隐藏（studioStandardMenu:1736 返回 null，无菜单/无 prompt），真实按 E 无动作、ctl.interact 拒绝反馈（联机异步 toast）含「不可用」、容器未打开；红名（GM 切 criminal）菜单「搜索」blocked 为空，真实按 E 进入搜索动作，容器打开（box key=city:<id>）并揭示物品",
+    "RN-1127-0290 电脑三身份权限对照（city_computer，sec_usb_terminal allowedFactions [\"criminal\"]；GM setup 补 1 个 usb 至基线≥1、收尾按基线回收）：游客菜单「破解」blocked=「你必须先戴面具成为红名劫匪」且真实按 E 无动作；巡警菜单「破解」blocked=「海湾巡警无法使用」且按 E/ctl.interact 无动作，联机拒绝反馈（host.ts:3949-3961 异步 toast）含「海湾巡警无法使用」；红名菜单「破解」blocked 为空，真实按 E 进入破解进度动作 kind=hack / label「充能中...」（dur≈hackSec 3s），动作结束记录 usb 槽 fill 增量与个人×单台 600s 冷却写入（limitation）",
+    "证据截图完整且 >1KB：00-safe-civilian.png、01-safe-police.png、02-safe-criminal-menu.png、03-safe-unlock-progress.png、04-safe-opened.png、05-locker-police.png、06-locker-opened.png、07-pc-civilian.png、08-pc-police.png、09-pc-criminal-menu.png、10-pc-hack-progress.png"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(roam) 失败/无法进入 roam 城市场景（scene：场景/剧情初始化失败）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败；对象站位/菜单未就绪；真实 E 输入门禁失败；容器窗口/动作未在超时内出现（input：焦点/菜单/站位）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "初始身份非普通游客/被铐/已投降/拘留中；锁血守卫未就绪；GM 身份切换失败；GM 补开锁器/USB 失败或 pending 重进后状态不足；无 fresh 可达保险箱/寄存柜/电脑候选（房间锁闭/冷却/已消耗）；红名后菜单仍 blocked（缺开锁器/USB 缺失/USB 已充满/冷却中）；基线 USB 全满（state：identity/容器/工具/冷却前置不足）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-226.spec.mjs:546",
+      "evidence": "screenshot:01-safe-police.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-226.spec.mjs:552",
+      "evidence": "screenshot:04-safe-opened.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-226.spec.mjs:559",
+      "evidence": "screenshot:06-locker-opened.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-226.spec.mjs:565",
+      "evidence": "screenshot:05-locker-police.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-226.spec.mjs:572",
+      "evidence": "screenshot:06-locker-opened.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-226.spec.mjs:578",
+      "evidence": "screenshot:07-pc-civilian.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-226.spec.mjs:582",
+      "evidence": "screenshot:08-pc-police.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-226.spec.mjs:587",
+      "evidence": "screenshot:10-pc-hack-progress.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-226.spec.mjs:598",
+      "evidence": "steps"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-safe-civilian.png",
+        "01-safe-police.png",
+        "02-safe-criminal-menu.png",
+        "03-safe-unlock-progress.png",
+        "04-safe-opened.png",
+        "05-locker-police.png",
+        "06-locker-opened.png",
+        "07-pc-civilian.png",
+        "08-pc-police.png",
+        "09-pc-criminal-menu.png",
+        "10-pc-hack-progress.png"
+      ],
+      "specLocation": "ROW-226.spec.mjs:599",
+      "evidence": "screenshot:10-pc-hack-progress.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-226.spec.mjs:600",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-safe-civilian.png",
+      "01-safe-police.png",
+      "02-safe-criminal-menu.png",
+      "03-safe-unlock-progress.png",
+      "04-safe-opened.png",
+      "05-locker-police.png",
+      "06-locker-opened.png",
+      "07-pc-civilian.png",
+      "08-pc-police.png",
+      "09-pc-criminal-menu.png",
+      "10-pc-hack-progress.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/game/src/core/systems/city/index.ts:708-732（theftBlocked/lootBlocked）,1026（openBox key=city:<id>）,1342-1400（city_computer computerRoleBlock/usbChargeState/begin hack 充能中.../done fillAccumulator+setUsbCooldown 600s+cityCrime）",
+    "D:/codes/redname/game/src/core/systems/city/studioLootRules.ts:882-891（roleBlockFor）,1655-1760（studioStandardMenu：:1736 city_container+police 且蓝图不允许 police→null；:1832-1842 缺工具 blocked=missingToolMessage）,1893-2034（studioStandardBegin lockpick→label 操作中/kind unlock/method lockpick）,2072-2264（studioStandardDone consumeUnlockTool 消耗 lockpick→unlocked→settleStudioYield grid_search→openLoot safe）",
+    "D:/codes/redname/game/src/core/data/notices.ts:8,10,12,50,57,64（becomeCriminal「你必须先戴面具成为红名劫匪」、lockpickRequired「需要开锁器」、notForPolice「海湾巡警无法使用」、unavailable「不可用」、alarmDisabled）",
+    "D:/codes/redname/shared/dictionaries/loot-blueprints.json（unlock_search defaults allowedFactions [\"criminal\"]/unlockMode lockpick/requiredItem lockpick/castSec 5/lootPoints 4；bp_safe_lockpick castSec 2；bp_cupboard open_search defaults animKey search/castSec 1.5/runtimeKind city_container；bp_bank_deposit runtimeKind city_deposit bank_vault_room）",
+    "D:/codes/redname/game/src/core/data/security.ts:352-368；shared/dictionaries/security-blueprints.json sec_usb_terminal allowedFactions [\"criminal\"]（isSecurityFactionAllowed/securityFactionBlockNotice）",
+    "D:/codes/redname/game/src/core/world/location.ts:3544-3599（interact/interactAs：menu=null→不可用、blocked 返回文案、startAction）；core/systems/controls.ts:184-197 ctl.interact；core/game.ts:473-483 g.act；core/commands.ts:39-41,80-90（CommandResult/Link.send 预判、submit 异步确认）；net/host.ts:3949-3961（权威命令 err 经 ev/toast kind=warn 异步下发）；net/client.ts:1989-2148（Online.send 返回 null 并 sendRawCmd）",
+    "D:/codes/redname/game/src/core/systems/boxes.ts:120-200（openBox/boxView key/inv.slots/pending）；g.mirrorBox",
+    "test/flows/b04-dev-b04-11.mjs（listFreshTargets/findPreparedFreshTarget/observeBlockedAttempt/waitOpenAndReveal/runSafeThreeIdentity/runLockerThreeIdentity/runComputerThreeIdentity）",
+    "test/flows/b04-dev-b04-10.mjs（readPermState/listPermTargets/pressEAndObserve/commandInteract/waitPermMenu/waitPermContainerOpened/switchPermIdentity/observePoliceHiddenMenu/searchAndOpenContainer/cleanupPerm）",
+    "test/flows/gm.mjs（gmEnsureItemCount/gmCleanupItemToBaseline/gmReadInvCount/gmGiveItemWithClaim）；loot-interact.mjs（readUsbState/readRunState/prepareCityLootStand/waitForActionEnd）"
+  ]
+}

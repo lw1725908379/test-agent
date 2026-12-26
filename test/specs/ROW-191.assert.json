@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-191",
+  "spec": "ROW-191.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0199 迈阿密城内存在警局前台 policedesk 且 label=拉美西斯",
+    "RN-1127-0199 警局前台世界菜单标题为拉美西斯（loc.menuOf 产品模型）",
+    "RN-1127-0199 警局前台菜单出现「开始执勤」等选项（含 开始执勤 / 交谈，option id 含 duty / speak）",
+    "RN-1127-0199 对警局前台真实按 E 交互一次有产品回执（面板/toast/菜单/动作之一）",
+    "RN-1127-0199 免费诊所按当前源码口径：迈阿密（roam）无 clinic 交互点（clinics=0）、无诊所相关标签交互点（clinicByLabel=0）；旧 CSV 的免费诊所面板预期与源码冲突，记 legacyCsvDiff/info 不伪造交互",
+    "RN-1127-0199 城区局部地图位置证据打开并截图（扫描位置记录）",
+    "RN-1127-0199 行 status=executed、skippedRows=[]、证据截图齐全且 >1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "includes",
+      "value": "拉美西斯",
+      "specLocation": "ROW-191.spec.mjs:295",
+      "evidence": "steps"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "prompt.title",
+      "op": "includes",
+      "value": "拉美西斯",
+      "specLocation": "ROW-191.spec.mjs:297",
+      "evidence": "screenshot:01-police-menu.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "includes",
+      "value": "开始执勤",
+      "specLocation": "ROW-191.spec.mjs:299",
+      "evidence": "screenshot:01-police-menu.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "includes",
+      "value": "交谈",
+      "specLocation": "ROW-191.spec.mjs:300",
+      "evidence": "screenshot:01-police-menu.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "includes",
+      "value": "duty",
+      "specLocation": "ROW-191.spec.mjs:302",
+      "evidence": "steps"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "menu.options",
+      "op": "includes",
+      "value": "speak",
+      "specLocation": "ROW-191.spec.mjs:303",
+      "evidence": "steps"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-191.spec.mjs:304",
+      "evidence": "screenshot:02-police-interact.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-191.spec.mjs:305",
+      "evidence": "steps"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-191.spec.mjs:306",
+      "evidence": "steps"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-191.spec.mjs:307",
+      "evidence": "screenshot:03-miami-map.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 6,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-191.spec.mjs:308",
+      "evidence": "steps"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 6,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-191.spec.mjs:309",
+      "evidence": "steps"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 6,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-191.spec.mjs:310",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "01-police-menu.png",
+      "02-police-interact.png",
+      "03-miami-map.png",
+      "04-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/game/src/core/locations/miami-gameplay.gen.json",
+    "D:/codes/redname/game/src/core/locations/miami-buildings.gen.json",
+    "D:/codes/redname/game/src/core/data/miamiBuildings.ts:145",
+    "D:/codes/redname/game/src/core/data/mapBuildings.ts:349-353",
+    "D:/codes/redname/game/src/core/systems/police/index.ts:2432-2503",
+    "D:/codes/redname/game/src/core/data/police.ts:239-251",
+    "D:/codes/redname/game/src/core/locations/lootybay.ts:599-605",
+    "D:/codes/redname/game/src/core/locations/motel.ts:38-47",
+    "D:/codes/redname/game/src/core/locations/motelV2.ts",
+    "D:/codes/redname/game/src/core/systems/travel.ts:192",
+    "test/flows/b02-dev-b02-11.mjs",
+    "test/flows/b00-dev-b00-07.mjs",
+    "test/flows/loot-interact.mjs"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

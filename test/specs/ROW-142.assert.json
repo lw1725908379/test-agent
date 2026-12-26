@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-142",
+  "spec": "ROW-142.spec.mjs",
+  "caseSource": "case-packs/red_name_RN-1127-0130-0136/plan.md",
+  "expected": [
+    "动作前目标组处于 ringing",
+    "第二柜真实搜索完成",
+    "动作前后可读取权威 run 来源",
+    "动作后目标组来源计数可读"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "security.groupRinging",
+      "op": "gte",
+      "value": 1,
+      "specLocation": "ROW-142.spec.mjs:56",
+      "evidence": "waitGroupRinging 等到目标组 ringing>=1 后才发起第二柜搜索，现有 ringing 不计为 pending"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "security.searchResult",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-142.spec.mjs:57",
+      "evidence": "第二轮 ring 阶段真实搜索完成（summary.ok=true）"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "security.alarmStateReadable",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-142.spec.mjs:58",
+      "evidence": "动作前后 readGroupCounts 都返回 snapshot.run"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "security.alarmSourceList",
+      "op": "gte",
+      "value": 0,
+      "specLocation": "ROW-142.spec.mjs:59",
+      "evidence": "动作后目标组来源计数 total>=0 且来源列表可读"
+    }
+  ],
+  "skip": [
+    {
+      "kind": "scene",
+      "when": "initTestEnv(roam) 失败或 ensureScene 当前 locId !== roam"
+    },
+    {
+      "kind": "state",
+      "when": "没有启用电箱+同店摄像头+至少 2 个新鲜容器的商店，或首次搜索未建立目标组报警"
+    },
+    {
+      "kind": "oracle",
+      "when": "observer/alarmSources/run oracle-invalid 或未等到目标组进入 ringing"
+    }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/city/security.ts",
+    "game/src/core/systems/city/securityState.ts",
+    "test/flows/security-case.mjs",
+    "test/flows/security-observe.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-142-summary + result.json",
+    "screenshots": [
+      "ROW-142-ringing-count-before.png",
+      "ROW-142-ringing-count-after.png",
+      "ROW-142-cleanup.png"
+    ],
+    "logs": [
+      "[chain]"
+    ]
+  }
+}

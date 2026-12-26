@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-217",
+  "spec": "ROW-217.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0264：持有 2 枚 tier1 警徽加入免费巡警后，前台「选择装备」面板 sergeant_1/sergeant_2 列均 ready 且费用分别显示持有 2/需要 1 与持有 1/需要 1；选择 sergeant_1 确认（无付费警告）后落地 sergeant_1，装备/补给精确替换且 tier1 警徽 2→1；再选 sergeant_2 时付费→付费出现「当前装备和警徽将会丢失」两步确认警告，再次确认后落地 sergeant_2、装备/补给精确且 tier1 警徽 1→0",
+    "RN-1127-0263：对当前持有警徽为 0 的付费档，装备面板列 state=blocked、选择按钮 disabled、禁用原因可见且费用显示持有 0/需要 1；真实点击该禁用列不触发命令，面板/身份/shift/装备/背包/警徽均未变",
+    "RN-1127-0266：执勤中前台选择「结束执勤」弹出 policeDuty 确认框（ESC 取消 key-hint 按钮/结束执勤确认按钮可见且含装备丢失警告与统计文案）；点击「ESC 取消」后确认框关闭、仍执勤且装备/背包未变；再次选择并点击确认后下班（identity=civilian、shift=null），私人装备/背包恢复加入前基线（mask=null、配发品不残留）",
+    "证据截图完整且 >1KB：00-duty-patrol.png、01-paid-ser1.png、02-paid-warning.png、03-paid-blocked.png、04-end-dialog.png、05-after-cancel.png、06-after-confirm.png"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(roam) 失败/无法进入 roam 城市场景（场景/剧情初始化失败）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败；preparePoliceDeskMenu 前台世界菜单/站位未就绪；真实点击选择/确认/取消/确认按钮失败（input：焦点/菜单/站位）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "初始执勤奖励/罚没箱无法产品领薪清零；GM 发 2 枚 tier1 警徽失败或基线已持有 tier1 警徽（equip 档位不可用）；加入巡警未落库（identity/shift 不满足）；装备面板 menu 列不可用；无任何无警徽付费档；skipEndDuty=true 时确认框不出现",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-217.spec.mjs:549",
+      "evidence": "screenshot:01-paid-ser1.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-217.spec.mjs:550",
+      "evidence": "screenshot:01-paid-ser1.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-217.spec.mjs:551",
+      "evidence": "screenshot:02-paid-warning.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-217.spec.mjs:554",
+      "evidence": "screenshot:03-paid-blocked.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-217.spec.mjs:557",
+      "evidence": "screenshot:04-end-dialog.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-217.spec.mjs:558",
+      "evidence": "screenshot:05-after-cancel.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-217.spec.mjs:559",
+      "evidence": "screenshot:06-after-confirm.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-217.spec.mjs:570",
+      "evidence": "steps"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-duty-patrol.png",
+        "01-paid-ser1.png",
+        "02-paid-warning.png",
+        "03-paid-blocked.png",
+        "04-end-dialog.png",
+        "05-after-cancel.png",
+        "06-after-confirm.png"
+      ],
+      "specLocation": "ROW-217.spec.mjs:571",
+      "evidence": "screenshot:06-after-confirm.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-duty-patrol.png",
+      "01-paid-ser1.png",
+      "02-paid-warning.png",
+      "03-paid-blocked.png",
+      "04-end-dialog.png",
+      "05-after-cancel.png",
+      "06-after-confirm.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/core/systems/police/index.ts:294-350,618-742,2525-2584（presetBlock/presetOffer/selectPreset/payBadge、presetSwitchWarning 两步确认、endShiftBlock/endShift/finishShift/restore）",
+    "D:/codes/redname/core/data/police.ts:239-249,376-420（DESK_ROWS、PRESETS sergeant_1/sergeant_2 tier1 1 枚及 gear/kit）",
+    "D:/codes/redname/shared/dictionaries/police-identity-rules.json:85-87（badge_sergeant）",
+    "D:/codes/redname/ui/panels/policeEquip.ts:178-310; ui-components/web/police/police-equip-view/{index,column,controls}.ts（.rn-pc-pe-select-btn[data-state]、.rn-pc-pe-reason、.rn-pc-pe-cost-main/.cost-need、.rn-pc-pe-warn、[data-role=cancel-confirm]）",
+    "D:/codes/redname/ui/panels/policeDesk.ts:55-125; ui-components/web/police/police-duty-dialog/index.ts:84-88,187-220; ui-components/web/input/key-hint/index.ts:62-90（policeDuty 确认框 stats/copy、actionsRow 只挂 confirmField、取消入口为 .rn-pc-pduty-hotkeys 的 ESC 取消 key-hint 按钮 onCancel=close、confirm=police.endShift）; core/systems/guide.ts:347-350（endDutyNeedsConfirm=!hints.skipEndDuty）",
+    "test/flows/b04-dev-b04-01.mjs（readPoliceState/readEquipPanel/readDutyDialog/clickDutyButton/openEndDutyViaDesk/privateBaselineOf/comparePrivateBaseline/badgeOwned）；test/specs/ROW-217.spec.mjs（readDutyDialogFor217/clickDutyCancelFor217：按当前产品 ESC 取消 key-hint 补读 cancel 并真实点击）",
+    "test/flows/b04-dev-b04-02.mjs（selectPresetAndAwait/verifyBlockedPaidPreset/pickUnaffordablePaidPreset/presetTierOf）"
+  ]
+}

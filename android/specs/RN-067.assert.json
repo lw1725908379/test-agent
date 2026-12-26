@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-067",
+  "spec": "RN-067.spec.mjs",
+  "sourceSpec": "test/specs/ROW-295.spec.mjs",
+  "expected": [
+    "平民且未组队时满足资格进入 3v3/6v6/12v12，胜方获得对应奖金或领地"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "玩家为平民、未组队、所属帮派已入围时允许进入对应人数战场",
+      "kind": "hard",
+      "oracle": "QA identity + wars.ts warEntryStatus",
+      "op": "verified",
+      "evidence": "game/src/core/systems/gangs/wars.ts:37-57 拦截 criminal/police 与 partySize>1；WAR_SIZE [0,3,6,12]"
+    },
+    {
+      "id": "A2",
+      "expected": "结束后胜方获得对应奖金或领地控制权",
+      "kind": "hard",
+      "oracle": "战场结算后帮库/领地（无实时战场不得编造）",
+      "op": "verified",
+      "evidence": "wars.ts WAR_PRIZE [0,250000,500000,900000]。无入围战场时 data-precondition"
+    },
+    {
+      "id": "A3",
+      "expected": "收尾恢复运行前身份基线",
+      "kind": "hard",
+      "oracle": "QA /__qa/status player.identity",
+      "op": "verified",
+      "evidence": "android/flows/city-case-runtime.mjs restoreIdentityBaseline"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "冒烟 RN-067；PC ROW-295。入场资格按 wars.ts:37-57，人数按 WAR_SIZE。无实时战场不编造结算。",
+    "steps": [
+      {"name": "进入迈阿密并恢复平民且未组队", "evidenceRefs": ["S1", "S3", "gates.setup"]},
+      {"name": "满足资格进入对应人数战场", "evidenceRefs": ["S4", "gates.qualify"]},
+      {"name": "结束后胜方获得奖金或领地", "evidenceRefs": ["S4", "gates.settle"]},
+      {"name": "恢复测试前身份", "evidenceRefs": ["S4", "gates.restore"]}
+    ],
+    "shots": [
+      {"name": "01-war-entry-blocked.png", "label": "帮派战场入场资格", "requires": {"onFoot": "verified"}}
+    ]
+  }
+}

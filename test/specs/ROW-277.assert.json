@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-277",
+  "spec": "ROW-277.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0451 首次取出：薄膜沉积机投料 hard_crystal_1 后车辆刻蚀片消耗 1、批次生成（input=hard_crystal_1、初始 remaining>0），服务器时钟推进后批次完成（remaining→0）；首次点击「领取」后 job 清空，按 job.output 读取经济服权威投影（estate.storage freight+items + assets.view inventory）实际产物净增 1（客户端期望 drugs_bag_1 记 info）",
+    "RN-1127-0451 重复取出：真实二次点击尝试（job 已移除时旧 tile detached/无 tile 或仍在则再点）并发送过期 base.collect 负向探针后，实际产物的净增仍仅 1、经济服权威总件数不再变化、工作台台面无 job（无二次发放/无复制）",
+    "RN-1127-0452 离场前：光刻机投料 reagents_1 后车辆硅片盒消耗 1、批次生成（input=reagents_1、output=soft_crystal_*、初始 remaining>0），服务器时钟推进 120s 成功",
+    "RN-1127-0452 离场返回：经 motel 再返回自有据点成功且 locId=settlement:<st>；返回后仍仅有同 1 个 job（lane/input/output 一致、仍进行中），remaining 减少量与 adminClockGet 服务器时钟间隔一致（差 ≤15s）；建筑货仓/储物与离开前完全一致（无复制/无丢失/无提前产物）",
+    "证据截图齐全且 >1KB；两行均真实执行（skippedRows=[]）"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(motel)/进入自有聚落失败或离场到 motel/返回据点失败（scene：场景/站位）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput 失败或工作台面板/tile/主按钮/搬出/装车/车尾菜单未命中（input：菜单/按钮/option）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "自有地块/住宅无法准备（GM rent1 租地未同步）、芯片车间/薄膜沉积机/光刻机无法准备、无法获得自有车辆、红名切换失败、GM camp1 货物未入库、realm 时钟不可用或推进未反映、缺首料（state：一次性前置/租地）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-277.spec.mjs:638",
+      "evidence": "screenshot:00-repeat-before-start.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "hard_crystal_1",
+      "specLocation": "ROW-277.spec.mjs:639",
+      "evidence": "screenshot:00-repeat-before-start.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-277.spec.mjs:640",
+      "evidence": "screenshot:00-repeat-before-start.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-277.spec.mjs:641",
+      "evidence": "screenshot:00-repeat-before-start.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-277.spec.mjs:642",
+      "evidence": "screenshot:00-repeat-before-start.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-277.spec.mjs:643",
+      "evidence": "screenshot:01-repeat-batch-done.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-277.spec.mjs:644",
+      "evidence": "screenshot:01-repeat-batch-done.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-277.spec.mjs:645",
+      "evidence": "screenshot:02-repeat-collected.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-277.spec.mjs:646",
+      "evidence": "screenshot:02-repeat-collected.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-277.spec.mjs:647",
+      "evidence": "screenshot:02-repeat-collected.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-277.spec.mjs:648",
+      "evidence": "screenshot:03-repeat-second-attempt.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-277.spec.mjs:649",
+      "evidence": "screenshot:03-repeat-second-attempt.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-277.spec.mjs:650",
+      "evidence": "screenshot:03-repeat-second-attempt.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-277.spec.mjs:651",
+      "evidence": "screenshot:00-repeat-before-start.png,01-repeat-batch-done.png,02-repeat-collected.png,03-repeat-second-attempt.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-277.spec.mjs:653",
+      "evidence": "screenshot:04-inprogress-start.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "reagents_1",
+      "specLocation": "ROW-277.spec.mjs:654",
+      "evidence": "screenshot:04-inprogress-start.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-277.spec.mjs:655",
+      "evidence": "screenshot:04-inprogress-start.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-277.spec.mjs:656",
+      "evidence": "screenshot:04-inprogress-start.png"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-277.spec.mjs:657",
+      "evidence": "screenshot:04-inprogress-start.png"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-277.spec.mjs:658",
+      "evidence": "screenshot:04-inprogress-start.png"
+    },
+    {
+      "id": "A21",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-277.spec.mjs:659",
+      "evidence": "screenshot:05-inprogress-at-motel.png,06-inprogress-returned.png"
+    },
+    {
+      "id": "A22",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-277.spec.mjs:660",
+      "evidence": "screenshot:06-inprogress-returned.png"
+    },
+    {
+      "id": "A23",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-277.spec.mjs:661",
+      "evidence": "screenshot:06-inprogress-returned.png"
+    },
+    {
+      "id": "A24",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-277.spec.mjs:662",
+      "evidence": "screenshot:06-inprogress-returned.png"
+    },
+    {
+      "id": "A25",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-277.spec.mjs:663",
+      "evidence": "screenshot:06-inprogress-returned.png"
+    },
+    {
+      "id": "A26",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-277.spec.mjs:664",
+      "evidence": "screenshot:06-inprogress-returned.png"
+    },
+    {
+      "id": "A27",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-277.spec.mjs:665",
+      "evidence": "screenshot:04-inprogress-start.png,05-inprogress-at-motel.png,06-inprogress-returned.png"
+    },
+    {
+      "id": "A28",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-277.spec.mjs:666",
+      "evidence": "screenshots:00-repeat-before-start.png,01-repeat-batch-done.png,02-repeat-collected.png,03-repeat-second-attempt.png,04-inprogress-start.png,05-inprogress-at-motel.png,06-inprogress-returned.png,99-restored.png"
+    },
+    {
+      "id": "A29",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-277.spec.mjs:667",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-repeat-before-start.png",
+      "01-repeat-batch-done.png",
+      "02-repeat-collected.png",
+      "03-repeat-second-attempt.png",
+      "04-inprogress-start.png",
+      "05-inprogress-at-motel.png",
+      "06-inprogress-returned.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/ui/panels/baseBench.ts:274-346,363-440（sharedEstates workbench-view job:<lane>「领取」→ base.collect；job 领取后从 desk.jobs 移除，无二次可点 tile；未完成 toast「尚未完成」）",
+    "game/server/gamesvr/estateCommands.ts:78-115 & room.ts:4335-4507 & custody.ts:475-516,897-921（base.collect：按当前投影 job 取 lane，args.ledgerLane 不匹配提示「无法操作该工作台」不提交；work.collect → economy）",
+    "redname-server/services/economy/internal/service/estate/workshop.go:247-446（estateStartJob/estateCollectJob：now<DoneAt 拒绝；成功删除 job 并写产物到建筑 Freight；重复领取因 job 不存在被拒）",
+    "game/server/gamesvr/estates.ts:90-123,157-274（EstateSnapshot 投影：job done_at → remaining=(done_at-now_ms)/3.6e6；job 按 lane 重建）",
+    "redname-server/services/economy/internal/repo/clock/store.go:31-44 & test/flows/admin-api.mjs:263-272（realm 时钟偏移 world.clock.get/advance）",
+    "test/flows/g3-dev-g3-03.mjs:67-86（leaveToMotelAndReturn：enterScene(motel) + enterOwnSettlement，产品 travel.go）",
+    "game/src/core/systems/base/cargoBenches.ts:89-115（labtable hard_crystal_1..3 → drugs_bag（客户端 openH=0.05h=180s）；reactor batch.sec=750；estateWorkInputs 决定 input:<id> tiles）",
+    "shared/dictionaries/items-weapons.json（reagents_1/soft_crystal_*/hard_crystal_*/drugs_bag_* 名称与价格）",
+    "redname-server/services/economy/internal/service/estate/workshop.go:298-321,411-446 & estate/scene_estate.go:363-381,404-415,539-552 & game/server/gamesvr/custody.ts:35-37 & game/src/net/realmClient.ts:789-796（labtable hard_crystal_1→powder_common 10s；work.collect 非货物产物从 shelf.Items 自动转入 p.Inventory，客户端背包过滤退役档案物品，assets.view inventory 投影到 g.realm.mapInventory）",
+    "redname-server/services/economy/internal/service/estate/workshop.go:402 & scene/verdict.go:121-135 & scene/scene.go:205-234 & test/flows/g3-dev-g3-03.mjs:68-86（work.start 从 p.Freight 扣料；travel.go 离场/返回由经济服从当前车辆 Cargo 重建 p.Freight，构造 0452 投料前置）"
+  ]
+}

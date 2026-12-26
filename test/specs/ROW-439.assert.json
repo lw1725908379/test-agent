@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-439",
+  "spec": "ROW-439.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0592 语音依赖GVoice未测单列：联机火烈鸟礁(motel) 真实按 F6 记录语音 HUD 表现、按住 CapsLock 记录语音客户端/HUD/提示实际响应；GVoice 未配置时记语音未测单列（voiceTested=false），不写语音通过",
+    "RN-1127-0593 设置中选择540P并观察HUD：隔离单机档火烈鸟礁 按运行期键位打开设置→切「画面」记录分辨率选项（device/540P/720P/1080P/1.5K/2K/4K）→真实点击 540P→回读 aria-pressed 选中态与实际分辨率/画布尺寸/HUD 可见性→恢复原分辨率上限并关闭面板；不据此声称移动端支持",
+    "RN-1127-0594 顶栏合并后的布局与操作表现：单机与联机各读一档，记录 .graphics-bar 布局与高度（--game-dock-h）、#ui 起点、.build-tag 子项（画质预设/分辨率上限/实际分辨率/backend/版本）、小地图/罗盘/.hud-tr/.hud-tc/.hud-rm 布局与重叠、utility 入口与快捷键；记录型不预判通过",
+    "三行均 executed 且 skippedRows=[]；各行 problems=[]；0592 voiceTested=false 且 limitations 含 GVoice 未测；0593 selected=540p 且实际分辨率非空、HUD 可见；0594 两档顶栏高度>0 且记录完整；截图成对且 >1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-439.spec.mjs:529",
+      "evidence": "screenshot:03-voice-capslock.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-439.spec.mjs:530",
+      "evidence": "screenshot:02-voice-f6.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-439.spec.mjs:531",
+      "evidence": "screenshot:04-voice-reviewed.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-439.spec.mjs:534",
+      "evidence": "screenshot:07-settings-540p.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "540p",
+      "specLocation": "ROW-439.spec.mjs:535",
+      "evidence": "screenshot:07-settings-540p.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-439.spec.mjs:536",
+      "evidence": "screenshot:07-settings-540p.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-439.spec.mjs:537",
+      "evidence": "screenshot:07-settings-540p.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-439.spec.mjs:540",
+      "evidence": "screenshot:09-topbar-online.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-439.spec.mjs:541",
+      "evidence": "screenshot:08-topbar-solo.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-439.spec.mjs:542",
+      "evidence": "screenshot:08-topbar-solo.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-439.spec.mjs:543",
+      "evidence": "screenshot:09-topbar-online.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-439.spec.mjs:554",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-439.spec.mjs:555",
+      "evidence": "screenshot:03-voice-capslock.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-439.spec.mjs:556",
+      "evidence": "screenshot:07-settings-540p.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-439.spec.mjs:557",
+      "evidence": "screenshot:09-topbar-online.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-439.spec.mjs:558",
+      "evidence": "screenshot:99-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env-online.png",
+      "00-env-solo.png",
+      "01-voice-before.png",
+      "02-voice-f6.png",
+      "03-voice-capslock.png",
+      "04-voice-reviewed.png",
+      "05-settings-before.png",
+      "06-settings-graphics.png",
+      "07-settings-540p.png",
+      "08-topbar-solo.png",
+      "09-topbar-online.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0592/0593/0594，excelRow 593/594/595）",
+    "game/src/ui/voiceHud.ts:31,233-320；render/voice/index.ts:71-103（CapsLock=voiceTalk→ptt）；render/voice/client.ts:1027+ snapshot；main.ts:783 window.__voice；services/lobby/internal/service/social.go:793-833（GVoice 未配置 internal.dependency_unavailable）",
+    "game/src/ui-shared/prefs.ts:29-37,449（RESOLUTION_CAPS device/540p/720p/1080p/1.5k/2k/4k、540p→540P、pc-mobile 无 540p、画质仅会话内存）；ui/panels/settings.ts:49-72；ui/panels/settingsView.ts:60-77,265-290；ui-components/web/forms/segmented-control/index.ts:75-131；ui-components/web/forms/setting-row/index.ts:36-52",
+    "game/src/ui/graphicsBar.ts:53-130；main.ts:453-495；platform/pcHost.css:6-20,35-62,108（--game-dock-h:28px、.graphics-bar、#ui inset、.gm-dock）；ui/hud.ts:145-196；ui/ui.css:196-246；ui-components/web/hud/minimap/index.ts:100-120；utility/index.ts:65-120",
+    "game/src/core/data/controls.ts:113,132；ui-shared/keymap.ts:11,170-220（运行期键位 localStorage robrun.keymap.v1 + 默认）"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

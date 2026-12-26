@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-050",
+  "spec": "ROW-050.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-050/case.json",
+  "expectedSource": "expected+successCriteria（结合源码：Enter 开聊天 / focusChat / typing() 屏蔽 / 面板输入门禁）",
+  "expected": [
+    "Enter 打开聊天面板，面板内存在 .chat-input",
+    "输入框可用且面板首次打开时自动聚焦（social.ts:129-132 focusChat；复用页面不强制）",
+    "输入 wasd 后 value=wasd，且打字期间保持焦点（render/input.ts:471-479 typing 门禁）",
+    "输入 wasd 与关闭聊天前后，角色位移均 <0.1m（面板打开停用世界输入，input.ts:534）",
+    "未按 Enter 不发送消息；Escape 关闭聊天后不误开 .esc-menu"
+  ],
+  "skip": [
+    {
+      "when": "不在场景内（locId=null，场景/地图未就绪）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput !ok（overlay/loading/焦点）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "读不到玩家位置（no-scene / no-player）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "聊天输入 disabled=true（party<2，menu 公共聊天不可用，文本写入需组队后验证）",
+      "reason": "data-precondition",
+      "kind": "state"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "chat.open",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-050.spec.mjs:274",
+      "evidence": "opened.open"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "chat.input",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-050.spec.mjs:275",
+      "evidence": "opened.exists"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "chat.focused",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-050.spec.mjs:247",
+      "evidence": "focusState.focused（waitChatFocused 允许一帧延迟）"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "chat.value",
+      "op": "eq",
+      "value": "wasd",
+      "specLocation": "ROW-050.spec.mjs:276",
+      "evidence": "typed.value"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "chat.focused",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-050.spec.mjs:277",
+      "evidence": "typed.focused（打字期间 activeElement 仍为输入框）"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "chat.delta",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-050.spec.mjs:278",
+      "evidence": "0.1 - delta > 0（输入后位移）"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "chat.delta",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-050.spec.mjs:282",
+      "evidence": "0.1 - deltaAfter > 0（关闭后位移）"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "chat.sent",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-050.spec.mjs:279",
+      "evidence": "sentAfter - sentBefore === 0（未按 Enter）"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "chat.open",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-050.spec.mjs:280",
+      "evidence": "closed.open"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "chat.escMenu",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-050.spec.mjs:281",
+      "evidence": "closed.escMenu（ESC 语义陷阱检查）"
+    }
+  ]
+}

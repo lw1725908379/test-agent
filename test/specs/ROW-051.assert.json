@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-051",
+  "spec": "ROW-051.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-051/case.json",
+  "expectedSource": "expected+successCriteria（源码：render/input.ts window blur → release()，keys/fireHeld/intent 清零）",
+  "expected": [
+    "按住 W 时角色在移动（基线位移 >0.5 米，证明输入活性）",
+    "失焦（window blur → release()）期间 3 秒位移 <0.3 米",
+    "失焦后产品输入状态清零：按键 0 个、fireHeld=false、intent.mz=0",
+    "失焦期间不持续开火（lastShotT 不变；仅在建立开火基线时断言）",
+    "恢复焦点后重新按 W 能移动（轮询探测，输入链路未坏）"
+  ],
+  "skip": [
+    {
+      "when": "环境初始化失败（剧情/场景/travel 无法建立）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "找不到开阔地点（场景/站位 open-spot 未命中）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "恢复对照前回开阔点失败（场景/站位 tpToPoint 未命中）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "读不到玩家位置（no-scene/no-player）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "本通道无法制造 OS 级真实失焦（焦点仿真导致 hasFocus 恒 true，window blur 未触发）",
+      "reason": "data-precondition",
+      "kind": "input"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "action.move.dist",
+      "op": "gt",
+      "value": 0.5,
+      "specLocation": "ROW-051.spec.mjs:253",
+      "evidence": "movedBefore（按住 W 700ms）"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "focus.movedAway",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-051.spec.mjs:339",
+      "evidence": "0.3 - movedAway > 0（失焦 3 秒前后位移）"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "focus.input",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-051.spec.mjs:345",
+      "evidence": "readInputState.keyCount（__loop.input.keys）"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "focus.input",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-051.spec.mjs:346",
+      "evidence": "readInputState.fireHeld"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "focus.input",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-051.spec.mjs:348",
+      "evidence": "readInputState.intent.mz 的绝对值（归一化会产生 -0）"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "focus.shot",
+      "op": "unchanged",
+      "value": [],
+      "specLocation": "ROW-051.spec.mjs:354",
+      "evidence": "lastShotT 在失焦期间不变；仅在 fireBaseline=true（持枪且已取得指针锁）时断言"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "focus.recover",
+      "op": "gt",
+      "value": 0.3,
+      "specLocation": "ROW-051.spec.mjs:371",
+      "evidence": "probeMove 轮询（最多 6 次×600ms）后恢复焦点后的位移；探测前先 TP 回开阔点"
+    }
+  ],
+  "evidence": {
+    "attach": "ROW-051-summary + steps",
+    "screenshots": [
+      "00-env.png",
+      "051-baseline.png",
+      "051-away.png",
+      "051-recovered.png"
+    ],
+    "logs": []
+  },
+  "oracleSources": [
+    "case-packs/red_name_rows-051/case.json",
+    "case-packs/red_name_rows-051/points/ROW-051/verifier.md",
+    "test/flows/focus.mjs",
+    "test/flows/env-init.mjs",
+    "test/flows/action-prep.mjs",
+    "game/src/render/input.ts",
+    "test/flows/motion.mjs"
+  ]
+}

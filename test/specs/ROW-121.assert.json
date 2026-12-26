@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-121",
+  "spec": "ROW-121.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-121/case.json",
+  "expected": [
+    "出现搜索进度读条",
+    "物品逐件依次揭示而非一次性全部显示",
+    "揭示出的物品条目与容器实际数量一致"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "loot.scan",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-121.spec.mjs:261",
+      "evidence": "过程中出现 .bm-scan-bar（客户端推进，表现层证据）"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "loot.pending",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-121.spec.mjs:262",
+      "evidence": "存在 0<pending<max 的中间态（逐件下发，boxes.ts:100-127 / lootSession.ts:271-285）"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "loot.visible",
+      "op": "eq",
+      "value": "= initialTotal（运行时：首帧 visible+pending）",
+      "specLocation": "ROW-121.spec.mjs:263",
+      "evidence": "揭示条目 = 容器实际数量（守恒不变量）"
+    }
+  ],
+  "skip": [
+    {
+      "kind": "scene",
+      "when": "当前不在目标场景（locId=roam，迈阿密）"
+    },
+    {
+      "kind": "state",
+      "when": "identity 无法建立红名（container 搜刮需 criminal）"
+    },
+    {
+      "kind": "oracle",
+      "when": "非联机 / 联机背包副本不可用（mirrorBox / no-live-inter）"
+    },
+    {
+      "kind": "oracle",
+      "when": "readInReach 判据失效（eval-error / block-err）"
+    },
+    {
+      "kind": "input",
+      "when": "找不到可交互站位（resolveStand）"
+    },
+    {
+      "kind": "state",
+      "when": "无「件数≥2 且逐件揭示」的未开容器（container opened/looted 一次性）"
+    }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/boxes.ts:100-127",
+    "game/src/core/systems/city/lootSession.ts:205-218,271-285",
+    "game/src/net/client.ts:704-710"
+  ],
+  "evidence": {
+    "attach": "ROW-121-summary + result.json",
+    "screenshots": [
+      "00-env.png",
+      "121-scan.png",
+      "121-open.png"
+    ],
+    "logs": []
+  }
+}

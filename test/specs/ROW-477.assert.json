@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-477",
+  "spec": "ROW-477.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "装备中剩余约 0.2 秒时尝试开火：开火被拒、弹药与 lastShotT 不变，身份在 maskUp 完成后才变为 criminal",
+    "移动、中断或连按 T/X 时记录切换结果：切换完成前不提前获得红名权限，物品数量不变，记录实际身份/提示",
+    "警局范围内戴面具被允许：无「请离开警局后再戴面具」提示，maskUp 流程正常完成，身份变为 criminal"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "maskUp",
+      "evidence": "screenshot:477-097-maskup.png",
+      "specLocation": "ROW-477.spec.mjs:448"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "civilian",
+      "evidence": "screenshot:477-097-maskup.png",
+      "specLocation": "ROW-477.spec.mjs:449"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "evidence": "screenshot:477-097-maskup.png",
+      "specLocation": "ROW-477.spec.mjs:450"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "unchanged",
+      "value": [
+        "combat097BeforeState.player.lastShotT"
+      ],
+      "evidence": "screenshot:477-097-after-fire.png",
+      "specLocation": "ROW-477.spec.mjs:452"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "unchanged",
+      "value": [
+        "combat097BeforeState.player.lastShotT"
+      ],
+      "evidence": "screenshot:477-097-done.png",
+      "specLocation": "ROW-477.spec.mjs:453"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "unchanged",
+      "value": [
+        "ammo097Before"
+      ],
+      "evidence": "screenshot:477-097-after-fire.png",
+      "specLocation": "ROW-477.spec.mjs:457"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "unchanged",
+      "value": [
+        "ammo097Before"
+      ],
+      "evidence": "screenshot:477-097-done.png",
+      "specLocation": "ROW-477.spec.mjs:458"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "criminal",
+      "evidence": "screenshot:477-097-done.png",
+      "specLocation": "ROW-477.spec.mjs:459"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "evidence": "screenshot:477-097-done.png",
+      "specLocation": "ROW-477.spec.mjs:460"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": null,
+      "evidence": "screenshot:477-097-done.png",
+      "specLocation": "ROW-477.spec.mjs:461"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "gt",
+      "value": 0,
+      "evidence": "screenshot:477-099-maskup-inputs.png",
+      "specLocation": "ROW-477.spec.mjs:466"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": false,
+      "evidence": "screenshot:477-099-maskup-inputs.png",
+      "specLocation": "ROW-477.spec.mjs:467"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "unchanged",
+      "value": [
+        "bag099Before"
+      ],
+      "evidence": "screenshot:477-099-done.png",
+      "specLocation": "ROW-477.spec.mjs:468"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": null,
+      "evidence": "screenshot:477-099-done.png",
+      "specLocation": "ROW-477.spec.mjs:469"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "gt",
+      "value": 0,
+      "evidence": "screenshot:477-099-maskup-inputs.png",
+      "specLocation": "ROW-477.spec.mjs:470"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "evidence": "screenshot:477-101-police-maskup.png",
+      "specLocation": "ROW-477.spec.mjs:473"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": false,
+      "evidence": "screenshot:477-101-police-maskup.png",
+      "specLocation": "ROW-477.spec.mjs:474"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "maskUp",
+      "evidence": "screenshot:477-101-police-maskup.png",
+      "specLocation": "ROW-477.spec.mjs:475"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "criminal",
+      "evidence": "screenshot:477-101-done.png",
+      "specLocation": "ROW-477.spec.mjs:476"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "evidence": "screenshot:477-101-done.png",
+      "specLocation": "ROW-477.spec.mjs:477"
+    },
+    {
+      "id": "A21",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": null,
+      "evidence": "screenshot:477-101-done.png",
+      "specLocation": "ROW-477.spec.mjs:478"
+    },
+    {
+      "id": "A22",
+      "expectedIndex": 1,
+      "kind": "info",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "recorded",
+      "evidence": "steps",
+      "specLocation": "ROW-477.spec.mjs:479"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "477-097-maskup.png",
+      "477-097-after-fire.png",
+      "477-097-done.png",
+      "477-099-maskup-inputs.png",
+      "477-099-done.png",
+      "477-101-police-maskup.png",
+      "477-101-done.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/systems/player.ts:840-905（maskBlock/putOnMask/maskActionBlock/becomeCriminal；maskUp 3s done 才切身份）",
+    "game/src/core/world/entities.ts:574-619（MASK_UP_SEC=3、MASK_UP_MOVE_AT、maskUpClipU、actionCanMove）",
+    "game/src/core/world/combat.ts:1243-1258（fireBlock：civilian/busy 禁开火，不扣弹不改 lastShotT）",
+    "game/src/core/data/controls.ts:70,79-80（shoulder=KeyX；maskUp=KeyT；mask 备用键空）；game/src/ui/panels/city.ts:118-126（maskUp/mask 同调 becomeCriminal）",
+    "game/src/core/systems/police/index.ts:169-170,254-259（警局不再拦戴面具，仅 registerMaskBlock(cooldownBlock)）",
+    "game/src/core/systems/tools.ts:441-462（gmEquipWeapon 对 civilian 自动 putOnMask 并补弹药）；game/src/core/world/location.ts:3802-3838（civilian refreshLoadout active=-1 保留武器槽）"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

@@ -1,0 +1,101 @@
+{
+    "oracleSources":  [
+                          "game/src/core/systems/city/security.ts",
+                          "game/src/core/systems/city/securityState.ts",
+                          "game/src/core/systems/city/alarmPanels.ts",
+                          "test/flows/security-case.mjs",
+                          "test/flows/security-observe.mjs"
+                      ],
+    "evidence":  {
+                     "screenshots":  [
+                                         "ROW-159-repeat-alarm-before.png",
+                                         "ROW-159-repeat-alarm-after.png",
+                                         "ROW-159-cleanup.png"
+                                     ],
+                     "logs":  [
+                                  "[chain]"
+                              ],
+                     "attach":  "ROW-159-summary + result.json"
+                 },
+    "expected":  [
+                     "第二柜真实搜索完成",
+                     "动作前旧报警来源可读取并可区分",
+                     "第二次搜索后的报警观察窗口完整",
+                     "动作后目标组来源与 HUD 可读取",
+                     "旧报警基线可建立（用于区分本窗口新来源）"
+                 ],
+    "assertions":  [
+                       {
+                           "id":  "A1",
+                           "oracle":  "security.searchResult",
+                           "expectedIndex":  0,
+                           "value":  true,
+                           "kind":  "hard",
+                           "evidence":  "停用、首搜与巡警观察后对第二柜真实搜索完成（summary.ok=true）",
+                           "specLocation":  "ROW-159.spec.mjs:96",
+                           "op":  "eq"
+                       },
+                       {
+                           "id":  "A2",
+                           "oracle":  "security.baselineReadable",
+                           "expectedIndex":  1,
+                           "value":  true,
+                           "kind":  "hard",
+                           "evidence":  "动作前 readGroupCounts 返回 baseline.sources 数组",
+                           "specLocation":  "ROW-159.spec.mjs:97",
+                           "op":  "eq"
+                       },
+                       {
+                           "id":  "A3",
+                           "oracle":  "security.observerComplete",
+                           "expectedIndex":  2,
+                           "value":  true,
+                           "kind":  "hard",
+                           "evidence":  "第二次搜索前重新安装 observer，6s 报警观察窗口无断档",
+                           "specLocation":  "ROW-159.spec.mjs:98",
+                           "op":  "eq"
+                       },
+                       {
+                           "id":  "A4",
+                           "oracle":  "security.alarmAfterReadable",
+                           "expectedIndex":  3,
+                           "value":  true,
+                           "kind":  "hard",
+                           "evidence":  "动作后 readGroupCounts 返回 snapshot 与 sources，记录新 pending/ringing/HUD",
+                           "specLocation":  "ROW-159.spec.mjs:99",
+                           "op":  "eq"
+                       },
+                       {
+                           "id":  "A5",
+                           "oracle":  "security.newAlarmBaseline",
+                           "expectedIndex":  4,
+                           "value":  0,
+                           "kind":  "hard",
+                           "evidence":  "baselineKeys 集合建立，可排除动作前已有来源、只记录本窗口新来源",
+                           "specLocation":  "ROW-159.spec.mjs:100",
+                           "op":  "gte"
+                       }
+                   ],
+    "skip":  [
+                 {
+                     "kind":  "scene",
+                     "when":  "initTestEnv(roam) 失败或 ensureScene 当前 locId !== roam"
+                 },
+                 {
+                     "kind":  "state",
+                     "when":  "没有启用电箱+同店摄像头+至少 2 个新鲜容器的商店，或第二柜动作前不新鲜"
+                 },
+                 {
+                     "kind":  "input",
+                     "when":  "menu 未就绪、真实 E 停用未结算、首次搜索未完成或巡警观察窗口不完整"
+                 },
+                 {
+                     "kind":  "oracle",
+                     "when":  "observer 不可用或 alarmSources/run oracle-invalid"
+                 }
+             ],
+    "caseSource":  "case-packs/red_name_RN-1127-0130-0136/plan.md",
+    "spec":  "ROW-159.spec.mjs",
+    "schemaVersion":  1,
+    "caseId":  "ROW-159"
+}

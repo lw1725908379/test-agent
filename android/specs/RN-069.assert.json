@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-069",
+  "spec": "RN-069.spec.mjs",
+  "sourceSpec": "test/specs/ROW-294.spec.mjs",
+  "expected": [
+    "税款以现金形式发放并记录归属，权力面板显示当前层级及下一级条件"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "在据点税车或控制区领取税款，现金增加且归属记录到该据点",
+      "kind": "hard",
+      "oracle": "pyramid sites taxText + pyramid.collectSettlementTax + 现金差分",
+      "op": "verified",
+      "evidence": "game/src/core/systems/pyramid.ts:105-113 collectSettlementTax 在税车旁 spawnCashPiles。无据点/无税款 data-precondition"
+    },
+    {
+      "id": "A2",
+      "expected": "权力面板显示五个层级、当前层级与下一级条件",
+      "kind": "hard",
+      "oracle": "scene-dom pyramid-view data-tier-id / aria-current / data-row=next",
+      "op": "verified",
+      "evidence": "pyramid.ts:41-46 playerTier；ui-mobile/panels/pyramid.ts TIER_IDS 与 tierNext"
+    },
+    {
+      "id": "A3",
+      "expected": "收尾恢复运行前身份基线",
+      "kind": "hard",
+      "oracle": "QA /__qa/status player.identity",
+      "op": "verified",
+      "evidence": "android/flows/city-case-runtime.mjs restoreIdentityBaseline"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "冒烟 RN-069；PC 最近旁证 ROW-294。五层 id 不比对中文译名。无税款时权力步仍须通过、收税步 fail-closed。",
+    "steps": [
+      {"name": "进入迈阿密", "evidenceRefs": ["S1", "S2", "gates.entry", "gates.setup"]},
+      {"name": "打开权力面板查看五层进度", "evidenceRefs": ["S3", "gates.power"]},
+      {"name": "领取据点税款到现金", "evidenceRefs": ["S4", "gates.tax"]},
+      {"name": "恢复测试前身份", "evidenceRefs": ["S4", "gates.restore"]}
+    ],
+    "shots": [
+      {"name": "01-power-panel.png", "label": "权力五层进度", "requires": {"power": "verified"}}
+    ]
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-174",
+  "spec": "ROW-174.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0335 保留键限制：Esc/方向键/F6/F8–F10/反斜杠不可绑定，原键位保持不变并出现保留键提示",
+    "RN-1127-0335 冲突键提示后可恢复默认：取消不改键位，确认重置后 force 绑定生效并清空冲突动作，全部恢复默认后键位回归默认",
+    "RN-1127-0335 逗号/aimMode 未绑定与旧档冲突按当前产品实际记录（当前源码无 aimMode 动作，仅记录）",
+    "RN-1127-0336 键位映射与当前键位表一致（蹲下 C、邮件 O、帮派 L；无逗号视角动作，按源码记录）",
+    "RN-1127-0336 聊天输入内容显示在聊天框且保持焦点，关闭聊天不误开局内菜单",
+    "RN-1127-0336 输入焦点不触发场景动作（身份/蹲下/动作/开火/位移/面板不变）"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-174.spec.mjs:216",
+      "evidence": "screenshot:01-reserved-keys.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "toasts",
+      "op": "gt",
+      "value": 0,
+      "specLocation": "ROW-174.spec.mjs:217",
+      "evidence": "screenshot:01-reserved-keys.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-174.spec.mjs:289",
+      "evidence": "screenshots:02-conflict-dialog.png,03-conflict-confirmed.png,04-reset-default.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "info",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "recorded-only",
+      "specLocation": "ROW-174.spec.mjs:304",
+      "evidence": "screenshot:04-reset-default.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "panel.text",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-174.spec.mjs:346",
+      "evidence": "screenshot:05-keymap-other.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "chat.value",
+      "op": "eq",
+      "value": "ecvtmu",
+      "specLocation": "ROW-174.spec.mjs:414",
+      "evidence": "screenshot:07-chat-typed.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "chat.focused",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-174.spec.mjs:415",
+      "evidence": "screenshot:07-chat-typed.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "chat.open",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-174.spec.mjs:422",
+      "evidence": "screenshot:07-chat-typed.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "chat.escMenu",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-174.spec.mjs:423",
+      "evidence": "screenshot:07-chat-typed.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "identity",
+      "op": "unchanged",
+      "value": [
+        "identity"
+      ],
+      "specLocation": "ROW-174.spec.mjs:416",
+      "evidence": "screenshot:07-chat-typed.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "action.crouch.crouched",
+      "op": "unchanged",
+      "value": [
+        "crouched"
+      ],
+      "specLocation": "ROW-174.spec.mjs:417",
+      "evidence": "screenshot:07-chat-typed.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "action.kind",
+      "op": "unchanged",
+      "value": [
+        "actionKind"
+      ],
+      "specLocation": "ROW-174.spec.mjs:418",
+      "evidence": "screenshot:07-chat-typed.png"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "weapon.lastShotT",
+      "op": "unchanged",
+      "value": [
+        "lastShotT"
+      ],
+      "specLocation": "ROW-174.spec.mjs:419",
+      "evidence": "screenshot:07-chat-typed.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "pos",
+      "op": "near",
+      "value": {
+        "maxMeters": 0.1
+      },
+      "specLocation": "ROW-174.spec.mjs:420",
+      "evidence": "screenshot:07-chat-typed.png"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 5,
+      "kind": "hard",
+      "oracle": "panel.ids",
+      "op": "eq",
+      "value": [
+        "chat"
+      ],
+      "specLocation": "ROW-174.spec.mjs:421",
+      "evidence": "screenshot:07-chat-typed.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "chat.escMenu",
+      "op": "eq",
+      "value": false,
+      "specLocation": "ROW-174.spec.mjs:424",
+      "evidence": "screenshot:08-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-settings-before.png",
+      "01-reserved-keys.png",
+      "02-conflict-dialog.png",
+      "03-conflict-confirmed.png",
+      "04-reset-default.png",
+      "05-keymap-other.png",
+      "06-chat-open.png",
+      "07-chat-typed.png",
+      "08-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/core/data/controls.ts:37-116,128-134（默认键位表与 RESERVED_CODES）",
+    "game/src/ui-shared/keymap.ts:8,28-49,206-260,278-310,331-347（robrun.keymap.v1、resolveCapturedKeyCode、cap/codeOf、rebind/reset/resetAll）",
+    "game/src/ui-shared/controlBindings.ts:7-34（冲突 confirmDialog 与保留键 toast）",
+    "game/src/ui/panels/controls.ts:131-191（buildKeybindTableOptions 键帽/捕获/重置回调）",
+    "game/src/ui/panels/settings.ts:57-82 & settingsView.ts:426（U 打开设置默认 controls 页）",
+    "game/src/ui-components/web/forms/keybind-table/index.ts:113-175,248-275（键帽按钮 data-action-id/capturing/unbound、Escape 取消捕获、reset-all）",
+    "game/src/ui/panels/confirmDialog.ts:94,167-195 & duty-confirm-dialog/index.ts:243-244（confirm/cancel data-role）",
+    "game/src/ui/subtitles.ts & ui-components/web/hud/subtitles-bar（toast 文本节点 subtitles-bar）",
+    "game/src/ui/panels/social.ts:124-190 & socialChatData.ts:56-66,207（chat 面板与在线 global 频道输入可用）",
+    "game/src/render/input.ts:828-882（typing() 输入框聚焦屏蔽游戏输入与菜单键）",
+    "test/flows/chat.mjs（聊天双端解析：面板/输入框/焦点/value/sentText）"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

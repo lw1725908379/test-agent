@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-459",
+  "spec": "ROW-459.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0208 迷你钻机读条架设模型：读条进度出现（action.kind=drill、dur>0、HUD action-progress-bar 可见），ChannelToolView 挂载程序化模型 channelTool:minidrill（或 drilling 后 safeDrill:<id>），有网格、非兜底、位于保险箱附近（≤3m）、朝向有限",
+    "RN-1127-0209 劫案工具进行阶段模型：空闲阶段无工具模型（终端方块，phase=idle）；架设后进入 phase=attempt，HeistToolView 在劫案点挂载 heistTool:* 程序化模型（有网格、非兜底、位于目标附近≤4.5m）",
+    "RN-1127-0210 地面货物与手持货物模型对比：手持模型挂在 person.cargoMount（CargoParent）且非兜底/有网格；反引号放下后地面 GroundCargoView 模型与手持同模板同外观签名、中心对齐交互点、朝向=交互点 yaw（缺省 0），无模型缺失",
+    "三行业务均实际执行且无问题（problems 数组为空、skippedRows 为空）；截图完整性通过"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-459.spec.mjs:489",
+      "evidence": "screenshot:99-restored.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "action.kind",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-459.spec.mjs:490",
+      "evidence": "screenshot:459-0208-drill.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-459.spec.mjs:491",
+      "evidence": "screenshot:459-0209-attempt.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "cargo",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-459.spec.mjs:492",
+      "evidence": "screenshot:459-0210-ground.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-459.spec.mjs:493",
+      "evidence": "screenshot:00-env.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "459-0208-before.png",
+      "459-0208-drill.png",
+      "459-0209-idle.png",
+      "459-0209-attempt.png",
+      "459-0210-hand.png",
+      "459-0210-ground.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0208/0209/0210 excelRow 209/210/211）",
+    "game/src/render/channelTools.ts（ChannelToolView：placed()/activeSafeDrills()/rootOf() 测试接口；action.kind===\"drill\" 且 a.it 解析 minidrill → root.name=channelTool:minidrill；drilling 保险箱 → safeDrill:<id>）",
+    "game/src/core/data/heists.ts（HEISTS：egg→glasscutter/25s，buletti→jammer/45s，bank→drill/120s；liveHeistDef）",
+    "game/src/core/systems/city/heists.ts:240-315,628-706（city_heist menu option id=place、begin 读条 keep、done place() 消耗 1 件并置 phase=attempt；attempt 中菜单显示进行中）",
+    "game/src/render/heistTools.ts（HeistToolView：placed()/rootOf()/covers() 测试接口；仅 city_heist phase=attempt 且 item∈{drill,jammer,glasscutter} 时摆模型，root.name=heistTool:<model.name>；空闲/完成仍终端方块）",
+    "game/src/render/actors.ts:4614-4636（setCrate：loadCargoDisplay(id) 克隆挂到 person.cargoMount(CargoParent)，v.crate 指向模型）；cargoOriginal 兜底 fallback-cargo 棕黄方块",
+    "game/src/render/groundCargo.ts（GroundCargoView：placed()/rootOf(id) 测试接口；模型底面中心对交互点、root.rotation.y=it.yaw??0、root.name=groundCargo:<id>）",
+    "game/src/core/systems/drops.ts:586-602 / core/world/location.ts:3987-4020（putDownCargo → dropCargo/placeCargo；交互点不写 yaw）；core/data/controls.ts:71（dropCargo=Backquote）",
+    "test/flows/t1-safe-cargo.mjs（findMinidrillSafe/readStudioInterState/waitStudioActionEnd/tpAwayFromTarget/countGroundCargo）；test/flows/b00-dev-b00-12.mjs（prepareDrillSafeStand/drillOptionOf）；test/flows/b00-dev-b00-13.mjs（ensureMinidrillSupply/pickupCargoForCarry/dropHeldCargoByBackquote/tapBackquote）",
+    "说明：断言复用已注册 oracle（steps/action.kind/body/cargo），真实字段写入 result.json summary（模型节点名/网格数/材质色签名/位置/朝向/阶段）"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

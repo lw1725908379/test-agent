@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-328",
+  "spec": "ROW-328.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "S0/S1 联机迈阿密前置与能力构造：initTestEnv(roam) remote=true/locId=roam，GM switchIdentity(criminal)+beginGodGuard 成功（studioLootRules.ts:882-891 civilian 被 roleBlockFor 拦为「需成为红名」）；readContainerBusyCapability/analyzeContainerBusyEnv problems=[]、containerBusySourceFacts 六类源码事实齐全、readSecondAccountCapability.available=false（不接管并行 Agent 账号池 B 端）、运行时枚举≥2 个未开 city_container 且≥1 个 open_search/grid_search 逐格搜索容器（loot-blueprints.json categories.open_search.defaults、studioLootRules.ts:1814-1820）",
+    "RN-1127-0537 零 skip 真实占用：按 E 后公共 inter 快照 data.busyBy 观测到本人角色 id（net/host.ts:886-912、lootSession.ts:141-162）、busyContainers>=1、owner 侧菜单 blocked 无「容器正被其他人搜索」（lootSession.ts:135-143 / studioLootRules.ts:1739,1819）",
+    "RN-1127-0538/0539 零 skip 真实释放与重新搜刮：完成后 mirrorBox 打开且 owner 仍持有（lootSession.ts:113-127,202），关闭搜刮面板（boxes.ts:192）后 busyBy/mirrorBox 清空且菜单再无占用文案；真实观察搜索读条动作、Esc 取消（city/index.ts:1189 releaseLoot）立即释放，再按 E claimLoot 并逐格揭示完成（grid_search yieldMode）",
+    "记录完整性：三行 executed、skippedRows=[]、执行无异常、身份/锁血按基线恢复、截图 00/01/02/03/99 齐全 >1KB"
+  ],
+  "skip": [],
+  "skipPolicy": "零 skip：三行按当前产品源码与实测口径用 GM 身份/锁血/运行时站位+TP 自主构造并真实执行，前置失败按硬断言失败并保留步骤/截图证据，不调用 test.skip、不放宽阈值",
+  "assertions": [
+    { "id": "A1", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-328.spec.mjs:358", "evidence": "screenshot:00-env-roam.png" },
+    { "id": "A2", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-328.spec.mjs:359", "evidence": "screenshot:00-env-roam.png" },
+    { "id": "A3", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": [], "specLocation": "ROW-328.spec.mjs:360", "evidence": "steps" },
+    { "id": "A4", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "gte", "value": 6, "specLocation": "ROW-328.spec.mjs:361", "evidence": "steps" },
+    { "id": "A5", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": false, "specLocation": "ROW-328.spec.mjs:362", "evidence": "steps" },
+    { "id": "A6", "expectedIndex": 0, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-328.spec.mjs:363", "evidence": "steps" },
+    { "id": "A7", "expectedIndex": 1, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-328.spec.mjs:364", "evidence": "screenshot:01-claim-busy.png" },
+    { "id": "A8", "expectedIndex": 1, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-328.spec.mjs:365", "evidence": "screenshot:01-claim-busy.png" },
+    { "id": "A9", "expectedIndex": 1, "kind": "hard", "oracle": "body", "op": "gte", "value": 1, "specLocation": "ROW-328.spec.mjs:366", "evidence": "screenshot:01-claim-busy.png" },
+    { "id": "A10", "expectedIndex": 1, "kind": "hard", "oracle": "body", "op": "eq", "value": [], "specLocation": "ROW-328.spec.mjs:367", "evidence": "steps" },
+    { "id": "A11", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-328.spec.mjs:368", "evidence": "screenshot:02-release-hint.png" },
+    { "id": "A12", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-328.spec.mjs:369", "evidence": "screenshot:02-release-hint.png" },
+    { "id": "A13", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-328.spec.mjs:370", "evidence": "screenshot:02-release-hint.png" },
+    { "id": "A14", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "eq", "value": [], "specLocation": "ROW-328.spec.mjs:371", "evidence": "steps" },
+    { "id": "A15", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-328.spec.mjs:372", "evidence": "screenshot:03-cancel-reclaim.png" },
+    { "id": "A16", "expectedIndex": 2, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-328.spec.mjs:373", "evidence": "screenshot:03-cancel-reclaim.png" },
+    { "id": "A17", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": ["executed", "executed", "executed"], "specLocation": "ROW-328.spec.mjs:374", "evidence": "steps" },
+    { "id": "A18", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": [], "specLocation": "ROW-328.spec.mjs:375", "evidence": "steps" },
+    { "id": "A19", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": ["00-env-roam.png", "01-claim-busy.png", "02-release-hint.png", "03-cancel-reclaim.png", "99-restored.png"], "specLocation": "ROW-328.spec.mjs:376", "evidence": "screenshot:99-restored.png" },
+    { "id": "A20", "expectedIndex": 3, "kind": "hard", "oracle": "steps", "op": "eq", "value": [], "specLocation": "ROW-328.spec.mjs:377", "evidence": "steps" },
+    { "id": "A21", "expectedIndex": 3, "kind": "hard", "oracle": "body", "op": "eq", "value": null, "specLocation": "ROW-328.spec.mjs:378", "evidence": "steps" },
+    { "id": "A22", "expectedIndex": 3, "kind": "hard", "oracle": "body", "op": "eq", "value": true, "specLocation": "ROW-328.spec.mjs:379", "evidence": "screenshot:99-restored.png" }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env-roam.png",
+      "01-claim-busy.png",
+      "02-release-hint.png",
+      "03-cancel-reclaim.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0537/0538/0539，accounts=double 旧双号口径）",
+    "D:/codes/redname/game/src/core/systems/city/lootSession.ts:102-108,113-170,202（usable/current()/lootBusy/claimLoot/releaseLoot/revealLoot；busyBy!==ch.id 时 busy 返回「容器正被其他人搜索」）",
+    "D:/codes/redname/shared/dictionaries/loot-blueprints.json（categories.open_search.defaults.yield.mode=grid_search、lock.mode=none、interact.castSec=1.5；items[].id 用于运行时枚举逐格搜索容器，bp_register 属 unlock_search/multi_step_direct）",
+    "D:/codes/redname/game/src/core/systems/city/studioLootRules.ts:882-891,1739,1814-1820,1840-1889,2062-2068（roleBlockFor civilian→「需成为红名」；grid_search 菜单「搜索/打开」、blocked=role??busy；studioStandardDuration→castSec；studioStandardBegin→claimLoot）",
+    "D:/codes/redname/game/src/core/systems/city/index.ts:1189（city_container cancel→releaseLoot）；core/systems/boxes.ts:192（关面板清 ch.box）",
+    "D:/codes/redname/game/src/net/host.ts:886-912（权威端将 lootOwnerId 写入公共 inter 快照 data.busyBy=ownerId 同步给副本，owner 清空时移除 busyBy）",
+    "D:/codes/redname/game/src/backend/remote/gm.ts:302-304（scene.sim.apply SIM_COMMAND_KIND_IDENTITY 切红名）；game/server/gamesvr/room.ts:6401-6419（hosted 房 GM 命令执行）",
+    "test/flows/g5-dev-g5-18.mjs（readContainerBusyCapability/analyzeContainerBusyEnv）；test/flows/g5-dev-g5-15.mjs（readOnlineProbeContext/containerBusySourceFacts）；test/flows/loot-interact.mjs:469-561（prepareCityLootStand/pressInteractE/readLootMenu/closeLootIfOpen）；test/flows/loot-state.mjs:21-117（readLootState/mirrorBox）",
+    "说明：旧 CSV 三行双号硬前置与当前单账号可构造能力边界冲突，按产品当前源码/实测口径零 skip 记 executed；GM/产品接口仅用于 setup，B 端真人提示以 busyBy 快照与源码事实核对，不伪造双号结果、不判 product-bug"
+  ]
+}

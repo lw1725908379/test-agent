@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-152",
+  "spec": "ROW-152.spec.mjs",
+  "caseSource": "case-packs/red_name_RN-1127-0130-0136/plan.md",
+  "expected": [
+    "真实步行到目标视锥内合法站位",
+    "摄像头反馈观察窗口完整无断档",
+    "观察窗口内目标摄像头有可读采样",
+    "记录到实际摄像头反馈（heat/cameraHeat/detected/alerting/turned）"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "security.cameraGeometry",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-152.spec.mjs:85",
+      "evidence": "walk-coach 到达内站位后回读位置，cameraGeometry inCone=true"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "security.observerComplete",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-152.spec.mjs:86",
+      "evidence": "进入视锥后的摄像头反馈观察窗口无断档"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "security.cameraSampleCount",
+      "op": "gte",
+      "value": 1,
+      "specLocation": "ROW-152.spec.mjs:87",
+      "evidence": "目标摄像头在窗口内至少 1 个可读采样"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "security.cameraFeedback",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-152.spec.mjs:88",
+      "evidence": "analyzeCameraSamples 记录到实际反馈：feedbackObserved 或 turned=true；disabledDroop 不算转向"
+    }
+  ],
+  "skip": [
+    {
+      "kind": "scene",
+      "when": "initTestEnv(roam) 失败或 ensureScene 当前 locId !== roam"
+    },
+    {
+      "kind": "state",
+      "when": "没有 menu 启用电箱+同店可用摄像头的商店候选"
+    },
+    {
+      "kind": "input",
+      "when": "找不到碰撞安全的视锥内外站位对，视锥外站位不可达，或真实步行进入视锥失败"
+    },
+    {
+      "kind": "oracle",
+      "when": "observer 不可用或 oracle-invalid 基线中无法读取目标摄像头/摄像头顶部不能作为交互物"
+    }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/city/security.ts",
+    "game/src/core/systems/city/securityState.ts",
+    "game/src/core/systems/city/alarmPanels.ts",
+    "test/flows/security-case.mjs",
+    "test/flows/security-observe.mjs",
+    "test/flows/prologue.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-152-summary + result.json + ROW-152-enter-cone.log",
+    "screenshots": [
+      "ROW-152-camera-outside.png",
+      "ROW-152-camera-observation.png",
+      "ROW-152-cleanup.png"
+    ],
+    "logs": [
+      "[chain]",
+      "ROW-152-enter-cone.log"
+    ]
+  }
+}

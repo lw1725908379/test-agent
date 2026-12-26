@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-168",
+  "spec": "ROW-168.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "设置中四种语言选项（简体中文/English/ไทย/Bahasa Indonesia）均可选择并依次切换生效",
+    "每次切换后记录实际显示语言与缺译数（四语覆盖=4）",
+    "只记录四语走查，不写「四语通过」"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(motel) 失败（场景未就绪）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "ensureInput !ok 或设置面板「其他→语言」分段无法打开/选项不完整",
+      "reason": "data-precondition",
+      "kind": "input"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "i18n.switched",
+      "op": "eq",
+      "value": [
+        "zh",
+        "en",
+        "th",
+        "id"
+      ],
+      "specLocation": "ROW-168.spec.mjs:199",
+      "evidence": "screenshots:lang-zh.png,lang-en.png,lang-th.png,lang-id.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "i18n.coverage",
+      "op": "eq",
+      "value": 4,
+      "specLocation": "ROW-168.spec.mjs:200",
+      "evidence": "steps"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "info",
+      "oracle": "i18n.anomalies",
+      "op": "eq",
+      "value": "recorded-only",
+      "specLocation": "ROW-168.spec.mjs:201",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-start.png",
+      "01-language-options.png",
+      "lang-zh.png",
+      "lang-en.png",
+      "lang-th.png",
+      "lang-id.png",
+      "99-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "game/src/i18n/common/runtime.ts:43-57,241-265（LANGS；robrun.lang.v1；setLang 更新 documentElement.lang）",
+    "game/src/ui/panels/settingsView.ts:286-312（其他页签 → 语言 segmented 字段）",
+    "game/src/ui-components/web/forms/segmented-control/index.ts:60-95,127-185（data-option-id / aria-pressed）",
+    "game/src/ui-components/web/navigation/tab-bar/index.ts:50-78（role=tab / data-tab=other）"
+  ]
+}

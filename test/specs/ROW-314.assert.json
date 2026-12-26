@@ -1,0 +1,146 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "ROW-314",
+    "spec":  "ROW-314.spec.mjs",
+    "caseSource":  "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "expected":  [
+                     "RN-1127-0258 执勤后HUD显示巡警身份：联机 roam 经产品前台「开始执勤」→ policEquip 确认 patrol 落地 identity=police/shift.preset=patrol；HUD 身份标识断言 vitals 角色胶囊 .rn-pc-vitals-pill.is-police 可见、文案匹配 /海湾巡警|巡警|警察/（源码「警察」）、警用图标 src 非空；记录 police-order-hud 存在/可见与 HUD pills",
+                     "按 Tab 观察身份受限（2026-12-19 源码复核）：执勤巡警 bagOpenBlock(police)=NOTICE.bagRestricted「个人物品取用受限」（playerBagAccess.ts:36-56），真实按 Tab 后 toast「个人物品取用受限」且 inventory 面板不驻留（inventory.ts:682-694）；期间权威 identity=police 且 HUD 角色胶囊保持匹配",
+                     "观察 ESC 菜单可用项：真实 ESC 打开联机 ESC 菜单，条目 ids = authority,skins,mall,shipments,land,party,clan,mail,codex,worldMap,settings,exit（局内 buildExtraActions 追加 worldMap「返回州地图」）；city 场景 worldMap 置灰「请从城市出口或地图边缘撤离」（sceneExit.ts:31-46），其余 11 项可用（escMenu.ts:91 放行 authority/land，与 ROW-433 同口径）",
+                     "收尾产品结束执勤（cleanupPoliceDuty→GM 兜底）恢复 civilian 基线并回读；单行 executed、problems=[]；截图成对且 \u003e1KB"
+                 ],
+    "skip":  [
+
+             ],
+    "assertions":  [
+                       {
+                           "id":  "A0",
+                           "expectedIndex":  0,
+                           "kind":  "hard",
+                           "oracle":  "steps",
+                           "op":  "eq",
+                           "value":  [
+
+                                     ],
+                           "specLocation":  "ROW-314.spec.mjs:288",
+                           "evidence":  "screenshot:01-hud-police.png"
+                       },
+                       {
+                           "id":  "A1",
+                           "expectedIndex":  0,
+                           "kind":  "hard",
+                           "oracle":  "steps",
+                           "op":  "eq",
+                           "value":  "police",
+                           "specLocation":  "ROW-314.spec.mjs:289",
+                           "evidence":  "screenshot:01-hud-police.png"
+                       },
+                       {
+                           "id":  "A2",
+                           "expectedIndex":  0,
+                           "kind":  "hard",
+                           "oracle":  "steps",
+                           "op":  "eq",
+                           "value":  "patrol",
+                           "specLocation":  "ROW-314.spec.mjs:290",
+                           "evidence":  "screenshot:01-hud-police.png"
+                       },
+                       {
+                           "id":  "A3",
+                           "expectedIndex":  0,
+                           "kind":  "hard",
+                           "oracle":  "steps",
+                           "op":  "eq",
+                           "value":  true,
+                           "specLocation":  "ROW-314.spec.mjs:291",
+                           "evidence":  "screenshot:01-hud-police.png"
+                       },
+                       {
+                           "id":  "A4",
+                           "expectedIndex":  0,
+                           "kind":  "hard",
+                           "oracle":  "steps",
+                           "op":  "eq",
+                           "value":  true,
+                           "specLocation":  "ROW-314.spec.mjs:292",
+                           "evidence":  "screenshot:01-hud-police.png"
+                       },
+                       {
+                           "id":  "A5",
+                           "expectedIndex":  1,
+                           "kind":  "hard",
+                           "oracle":  "steps",
+                           "op":  "eq",
+                           "value":  "police",
+                           "specLocation":  "ROW-314.spec.mjs:293",
+                           "evidence":  "screenshot:02-tab-identity.png"
+                       },
+                       {
+                           "id":  "A6",
+                           "expectedIndex":  2,
+                           "kind":  "hard",
+                           "oracle":  "steps",
+                           "op":  "eq",
+                           "value":  "authority,skins,mall,shipments,land,party,clan,mail,codex,worldMap,settings,exit",
+                           "specLocation":  "ROW-314.spec.mjs:294",
+                           "evidence":  "screenshot:03-esc-menu.png"
+                       },
+                       {
+                           "id":  "A7",
+                           "expectedIndex":  3,
+                           "kind":  "hard",
+                           "oracle":  "steps",
+                           "op":  "eq",
+                           "value":  [
+
+                                     ],
+                           "specLocation":  "ROW-314.spec.mjs:303",
+                           "evidence":  "screenshot:99-restored.png"
+                       },
+                       {
+                           "id":  "A8",
+                           "expectedIndex":  3,
+                           "kind":  "hard",
+                           "oracle":  "steps",
+                           "op":  "eq",
+                           "value":  "executed",
+                           "specLocation":  "ROW-314.spec.mjs:304",
+                           "evidence":  "screenshot:01-hud-police.png"
+                       },
+                       {
+                           "id":  "A9",
+                           "expectedIndex":  3,
+                           "kind":  "hard",
+                           "oracle":  "steps",
+                           "op":  "eq",
+                           "value":  [
+
+                                     ],
+                           "specLocation":  "ROW-314.spec.mjs:305",
+                           "evidence":  "screenshot:99-restored.png"
+                       }
+                   ],
+    "evidence":  {
+                     "attach":  "steps",
+                     "screenshots":  [
+                                         "00-env-roam.png",
+                                         "01-hud-police.png",
+                                         "02-tab-identity.png",
+                                         "03-esc-menu.png",
+                                         "99-restored.png"
+                                     ],
+                     "logs":  [
+                                  "run.log"
+                              ]
+                 },
+    "oracleSources":  [
+                          "csv-cases/RedName_1127版本_主流程冒烟用例.json（RN-1127-0258，excelRow 259）",
+                          "game/src/core/systems/police/index.ts:2432-2503（registerInteraction policedesk）、:2525-2584（deskOptions duty「开始执勤」→policeEquip；chest 非空时 duty blocked「请先领完执勤奖励」）、:2773-2830（joinPolice/startDuty → identity=police/配车/装备）；ui/panels/policeEquip.ts；data/police.ts:291-420",
+                          "game/src/ui/hudStatus.ts:43-62（IDENTITY_BUFF.police={label:\"警察\", icon:\"icons:Cop_Buff\"} → buildSelfMetaPills tone=police）；ui-components/web/hud/vitals/index.ts:100-160（.rn-pc-vitals-pill.is-police / .rn-pc-vitals-pill-icon / .rn-pc-vitals-pill-text）；ui/policeOrderHud.ts:72-97（.hud-police-order / [data-rn-component=\"police-order-hud\"]）",
+                          "game/src/core/systems/playerBagAccess.ts:36-56（inventoryChangeBlock/bagOpenBlock：identity=police→NOTICE.bagRestricted「个人物品取用受限」）；ui/panels/inventory.ts:682-694（渲染时 locked→toast(locked,\"warn\")+close()，inventory 面板不驻留；同 ROW-229/ROW-219 口径）",
+                          "game/src/ui/panels/escMenu.ts:49-60,88-98,179-203（第 91 行 caps.realmWorldMap 覆盖 authority/land；局内 buildExtraActions 追加 worldMap「返回州地图」）；ui-shared/sceneExit.ts:31-46（city 场景 worldMapReturnReason=「请从城市出口或地图边缘撤离」）；backend/remote/index.ts:37（remote realmWorldMap=true）",
+                          "flows/b04-dev-b04-01.mjs（readPoliceState/cleanupPoliceDuty/clearSalaryChestViaDesk/pressTabOnDutyObserve）、b04-dev-b04-05.mjs（runDeskDutyJoin）、b02-dev-b02-11.mjs（preparePoliceDeskMenu）、b02-dev-b02-09.mjs（readIdentityHudSnapshot/closeTabInventory）、b09-dev-b09-06.mjs（openEscMenuByKey/readEscMenuDetailed/closeAllVisiblePanels）、g5-dev-g5-04.mjs（ensureOnDutyPolice 前置：duty blocked 罚没箱非空时先产品领薪清零）",
+                          "说明：CSV「巡警/执勤巡警」vs 源码 HUD 胶囊文案「警察」；旧 CSV「Tab 查看身份栏」vs 源码执勤巡警 Tab 受限不驻留；旧「ESC 11 项」vs 源码局内 12 项含置灰 worldMap；旧口径差异均写 limitations"
+                      ],
+    "skipPolicy":  "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP / 产品前台领薪与入职构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得 test.skip 落地"
+}

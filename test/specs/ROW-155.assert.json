@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-155",
+  "spec": "ROW-155.spec.mjs",
+  "caseSource": "case-packs/red_name_RN-1127-0130-0136/plan.md",
+  "expected": [
+    "摄像头覆盖容器真实搜索完成",
+    "巡警反馈观察窗口完整无断档",
+    "固定窗口内可读取警员 observation 采样",
+    "动作前可读取权威 run/来源基线"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "security.searchResult",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-155.spec.mjs:75",
+      "evidence": "摄像头覆盖站位真实搜索完成（summary.ok=true）"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "security.observerComplete",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-155.spec.mjs:76",
+      "evidence": "搜索后 15s 巡警反馈观察窗口无断档"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "security.observerSamples",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-155.spec.mjs:77",
+      "evidence": "observer 固定窗口内 samples.length>=1，可读警员 ID/位姿/决策/动作"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "security.baselineReadable",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-155.spec.mjs:78",
+      "evidence": "startObservation 返回 baseline 且 sources 为数组，可按既有巡逻/警报区分归因"
+    }
+  ],
+  "skip": [
+    {
+      "kind": "scene",
+      "when": "initTestEnv(roam) 失败或 ensureScene 当前 locId !== roam"
+    },
+    {
+      "kind": "state",
+      "when": "没有启用电箱+同店摄像头+新鲜容器的商店候选，或找不到摄像头覆盖的合法容器站位"
+    },
+    {
+      "kind": "input",
+      "when": "摄像头覆盖站位未就绪（stand/站位校验失败）"
+    },
+    {
+      "kind": "oracle",
+      "when": "observer 不可用或 officers/run 快照 oracle-invalid"
+    }
+  ],
+  "oracleSources": [
+    "game/src/core/systems/city/security.ts",
+    "game/src/core/systems/city/securityState.ts",
+    "game/src/core/systems/city/ai.ts",
+    "test/flows/security-case.mjs",
+    "test/flows/security-observe.mjs"
+  ],
+  "evidence": {
+    "attach": "ROW-155-summary + result.json",
+    "screenshots": [
+      "ROW-155-camera-patrol-before.png",
+      "ROW-155-camera-patrol-after.png",
+      "ROW-155-cleanup.png"
+    ],
+    "logs": [
+      "[chain]"
+    ]
+  }
+}

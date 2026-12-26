@@ -1,0 +1,366 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-350",
+  "spec": "ROW-350.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0423 展车控制台 attempt 进行中离开酒店大劫案区域触发清场清缴：返回案点后 phase=idle、left=0（rule=interrupted-reset），奖励 buletti_soltempra 未提前发放，菜单记录需重新开始；jammer 消耗 1 不返还",
+    "RN-1127-0422 持 jammer 破解展车控制台：phase attempt→ready（ready 时 buletti_soltempra=基线未入包）→真实按 E「拿取」后 phase=done、buletti_soltempra +1；jammer 消耗 1",
+    "RN-1127-0421 持 glasscutter 打开彩蛋作业：phase attempt→ready（ready 时 imperial_gold_crown=基线未入包）→真实按 E「拿取」后 phase=done、imperial_gold_crown +1；glasscutter 消耗 1",
+    "三行 RN-1127-0421/0422/0423 均 executed、skippedRows=[]、证据截图齐全 >1KB 且清单一致"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(roam) 失败/场景未就绪（scene：locId/场景）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "红名身份无法建立/buletti 或 egg 非 fresh idle（前次消耗/冷却不可复位）/0423 离开区域未清缴复位或未返回/0422 或 0421 作业中被巡警没收或区域清缴提前 idle/领取前阶段异常（state：身份/阶段/前置/menu/option）",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "GM 补齐 jammer/glasscutter 失败或未落袋（inventory：背包 工具 库存）",
+      "reason": "data-precondition",
+      "kind": "inventory"
+    },
+    {
+      "when": "ensureInput 失败；案点站位/菜单未就绪；按 E 未启动读条/放置；离开区域 TP 失败（input：overlay/焦点/站位/menu/option）",
+      "reason": "data-precondition",
+      "kind": "input"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "identity",
+      "op": "eq",
+      "value": "criminal",
+      "specLocation": "ROW-350.spec.mjs:488",
+      "evidence": "screenshot:00b-masked.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "masked",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-350.spec.mjs:489",
+      "evidence": "screenshot:00b-masked.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "attempt",
+      "specLocation": "ROW-350.spec.mjs:490",
+      "evidence": "screenshot:01-buletti-attempt.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-350.spec.mjs:491",
+      "evidence": "steps"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "interrupted-reset",
+      "specLocation": "ROW-350.spec.mjs:492",
+      "evidence": "screenshot:03-console-return-reset.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "idle",
+      "specLocation": "ROW-350.spec.mjs:493",
+      "evidence": "screenshot:03-console-return-reset.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-350.spec.mjs:494",
+      "evidence": "screenshot:03-console-return-reset.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-350.spec.mjs:495",
+      "evidence": "screenshot:03-console-return-reset.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-350.spec.mjs:496",
+      "evidence": "screenshot:03-console-return-reset.png"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-350.spec.mjs:497",
+      "evidence": "steps"
+    },
+    {
+      "id": "A11",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "attempt",
+      "specLocation": "ROW-350.spec.mjs:498",
+      "evidence": "screenshot:05-buletti-attempt.png"
+    },
+    {
+      "id": "A12",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-350.spec.mjs:499",
+      "evidence": "steps"
+    },
+    {
+      "id": "A13",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-350.spec.mjs:500",
+      "evidence": "screenshot:06-buletti-ready.png"
+    },
+    {
+      "id": "A14",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-350.spec.mjs:501",
+      "evidence": "screenshot:06-buletti-ready.png"
+    },
+    {
+      "id": "A15",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-350.spec.mjs:502",
+      "evidence": "screenshot:07-buletti-claimed.png"
+    },
+    {
+      "id": "A16",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "done",
+      "specLocation": "ROW-350.spec.mjs:503",
+      "evidence": "screenshot:07-buletti-claimed.png"
+    },
+    {
+      "id": "A17",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "attempt",
+      "specLocation": "ROW-350.spec.mjs:504",
+      "evidence": "screenshot:09-egg-attempt.png"
+    },
+    {
+      "id": "A18",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-350.spec.mjs:505",
+      "evidence": "steps"
+    },
+    {
+      "id": "A19",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-350.spec.mjs:506",
+      "evidence": "screenshot:10-egg-ready.png"
+    },
+    {
+      "id": "A20",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-350.spec.mjs:507",
+      "evidence": "screenshot:10-egg-ready.png"
+    },
+    {
+      "id": "A21",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 1,
+      "specLocation": "ROW-350.spec.mjs:508",
+      "evidence": "screenshot:11-egg-claimed.png"
+    },
+    {
+      "id": "A22",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": "done",
+      "specLocation": "ROW-350.spec.mjs:509",
+      "evidence": "screenshot:11-egg-claimed.png"
+    },
+    {
+      "id": "A23",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-350.spec.mjs:510",
+      "evidence": "steps"
+    },
+    {
+      "id": "A24",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-350.spec.mjs:511",
+      "evidence": "steps"
+    },
+    {
+      "id": "A25",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "executed",
+      "specLocation": "ROW-350.spec.mjs:512",
+      "evidence": "steps"
+    },
+    {
+      "id": "A26",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-350.spec.mjs:513",
+      "evidence": "steps"
+    },
+    {
+      "id": "A27",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-350.spec.mjs:514",
+      "evidence": "screenshot:12-restored.png"
+    },
+    {
+      "id": "A28",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [
+        "00-env.png",
+        "00b-masked.png",
+        "01-buletti-attempt.png",
+        "02-console-left.png",
+        "03-console-return-reset.png",
+        "04-buletti-menu.png",
+        "05-buletti-attempt.png",
+        "06-buletti-ready.png",
+        "07-buletti-claimed.png",
+        "08-egg-menu.png",
+        "09-egg-attempt.png",
+        "10-egg-ready.png",
+        "11-egg-claimed.png",
+        "12-restored.png"
+      ],
+      "specLocation": "ROW-350.spec.mjs:515",
+      "evidence": "steps"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "00b-masked.png",
+      "01-buletti-attempt.png",
+      "02-console-left.png",
+      "03-console-return-reset.png",
+      "04-buletti-menu.png",
+      "05-buletti-attempt.png",
+      "06-buletti-ready.png",
+      "07-buletti-claimed.png",
+      "08-egg-menu.png",
+      "09-egg-attempt.png",
+      "10-egg-ready.png",
+      "11-egg-claimed.png",
+      "12-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/game/src/core/systems/city/heists.ts:131-133,242-262,268-315,320-390,740-770,789-830",
+    "D:/codes/redname/game/src/core/data/heists.ts:114-170",
+    "D:/codes/redname/shared/dictionaries/heist-event-rules.json",
+    "D:/codes/redname/shared/dictionaries/loot-blueprints.json",
+    "D:/codes/redname/game/src/core/locations/miami-gameplay.gen.json",
+    "D:/codes/redname/game/src/core/systems/grandHeist/regions.ts",
+    "D:/codes/redname/game/src/core/systems/grandHeist/lifecycle.ts:21-44,298-365",
+    "D:/codes/redname/game/src/core/systems/grandHeist/loot.ts:32-47,76-115",
+    "test/flows/g6-dev-g6-10.mjs",
+    "test/flows/g6-dev-g6-07.mjs"
+  ]
+}

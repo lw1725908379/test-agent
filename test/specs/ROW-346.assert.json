@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-346",
+  "spec": "ROW-346.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "RN-1127-0315 单账号可构造乘客能力判定已记录：passengerConstructible=false 及源码原因（无第二真人玩家、GM bot 无入座接口、canShareVehicle 同队限制），不伪造乘客",
+    "RN-1127-0315 真实 driver-only 驾车撤离：出发前玩家在驾驶位且乘客为空（0 人）→ 读条开始 → 转场观测（loading/导航）→ 到达火烈鸟礁（locId=motel、loading 隐藏）",
+    "RN-1127-0315 到达新场景后核对：乘员总数 0（无乘客残留）、同 uid 车辆实体不重复（duplicateUids=[]）、自有 uid 车实体 ≤1（未复制车）",
+    "RN-1127-0315 因单账号无法构造车辆乘客（且 GM 运行时车无 uid 不随行，CSV 车辆数量 1 需自有 uid 车带乘客），行记 data-precondition(state) skipped 而非 executed（skip≠passed），真实观测写入 result.json",
+    "证据截图齐全 >1KB"
+  ],
+  "skip": [
+    {
+      "when": "initTestEnv(roam) 失败或场景未就绪（scene：locId/场景）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "单账号无法构造车辆乘客（无第二真人玩家/GM bot 无入座接口/canShareVehicle 同队限制）且 GM 运行时车无 uid 不随行（state：车辆乘员/前置不满足）",
+      "reason": "data-precondition",
+      "kind": "state"
+    },
+    {
+      "when": "ensureInput 失败；findExitStand/findCarSpawnStandNearExit 无合法点或 TP 失败；GM 车辆未出现/上车失败；驾车菜单无 exit 选项/滚轮选不中；按住交互键未启动读条（input：overlay/焦点/站位/menu/exit/option）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "GM 运行时车辆不消耗背包物品（inventory：背包 无消耗）",
+      "reason": "data-precondition",
+      "kind": "inventory"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-346.spec.mjs:272",
+      "evidence": "steps"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-346.spec.mjs:273",
+      "evidence": "screenshot:02-car-near-exit.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "action.kind",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-346.spec.mjs:274",
+      "evidence": "screenshot:03-cast.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-346.spec.mjs:275",
+      "evidence": "screenshot:03-cast.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "locId",
+      "op": "eq",
+      "value": "motel",
+      "specLocation": "ROW-346.spec.mjs:276",
+      "evidence": "screenshot:04-arrived-motel.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "vehicle.passengers",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-346.spec.mjs:277",
+      "evidence": "screenshot:05-arrived-counts.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": 0,
+      "specLocation": "ROW-346.spec.mjs:278",
+      "evidence": "screenshot:05-arrived-counts.png"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "body",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-346.spec.mjs:279",
+      "evidence": "screenshot:05-arrived-counts.png"
+    },
+    {
+      "id": "A9",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": "skipped",
+      "specLocation": "ROW-346.spec.mjs:280",
+      "evidence": "steps"
+    },
+    {
+      "id": "A10",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-346.spec.mjs:281",
+      "evidence": "screenshot:06-restored.png"
+    }
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "00-env.png",
+      "01-drive-city-exit-menu.png",
+      "02-car-near-exit.png",
+      "03-cast.png",
+      "04-arrived-motel.png",
+      "05-arrived-counts.png",
+      "06-restored.png"
+    ],
+    "logs": [
+      "run.log"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "D:/codes/redname/game/src/core/world/vehicle.ts:748-790,857-870",
+    "D:/codes/redname/game/src/core/systems/boarding.ts:43-113",
+    "D:/codes/redname/game/src/core/systems/garage.ts:1297-1305,1318-1442,1444-1521",
+    "D:/codes/redname/game/src/core/systems/tools.ts:386-401,999-1073",
+    "D:/codes/redname/game/src/core/systems/drops.ts:852-889",
+    "D:/codes/redname/game/src/net/host.ts:1408-1419,1560-1600",
+    "test/flows/g6-dev-g6-06.mjs",
+    "test/flows/g6-dev-g6-02.mjs",
+    "test/flows/g2-dev-g2-04.mjs"
+  ]
+}

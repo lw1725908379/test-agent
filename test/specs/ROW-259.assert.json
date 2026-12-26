@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-259",
+  "spec": "ROW-259.spec.mjs",
+  "caseSource": "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+  "expected": [
+    "车壳中弹后车辆仍在场景内且后方目标未受伤",
+    "部件开关关闭时射击后 panel/shot 掩码不变（单端无缺件记录）",
+    "名录未毁车召回后实车移除、hp≥20 且 shotDamage 保持一致",
+    "三行业务均执行（无行跳过）",
+    "证据截图完整且每张大于 1KB"
+  ],
+  "skip": [],
+  "assertions": [
+    {
+      "id": "A1",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "vehicle.count",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-259.spec.mjs:173",
+      "evidence": "screenshot:346-after.png"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "stats",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-259.spec.mjs:174",
+      "evidence": "screenshot:349-after.png"
+    },
+    {
+      "id": "A3",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "stats",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-259.spec.mjs:175",
+      "evidence": "screenshot:349-after.png"
+    },
+    {
+      "id": "A4",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "vehicle.recall",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-259.spec.mjs:176",
+      "evidence": "screenshot:347-after.png"
+    },
+    {
+      "id": "A5",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "vehicle.hp",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-259.spec.mjs:177",
+      "evidence": "screenshot:347-after.png"
+    },
+    {
+      "id": "A6",
+      "expectedIndex": 2,
+      "kind": "hard",
+      "oracle": "vehicle.hp",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-259.spec.mjs:178",
+      "evidence": "screenshot:347-after.png"
+    },
+    {
+      "id": "A7",
+      "expectedIndex": 3,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-259.spec.mjs:180",
+      "evidence": "三行 rows 均 executed"
+    },
+    {
+      "id": "A8",
+      "expectedIndex": 4,
+      "kind": "hard",
+      "oracle": "steps",
+      "op": "eq",
+      "value": [],
+      "specLocation": "ROW-259.spec.mjs:183",
+      "evidence": "z-cleanup.png"
+    }
+  ],
+  "evidence": {
+    "attach": "ROW-259-summary + result.json",
+    "screenshots": [
+      "00-env.png",
+      "346-after.png",
+      "349-after.png",
+      "347-after.png",
+      "z-cleanup.png"
+    ],
+    "logs": [
+      "[chain]",
+      "[poll]"
+    ]
+  },
+  "oracleSources": [
+    "csv-cases/RedName_1127版本_主流程冒烟用例.json",
+    "test/flows/g2-dev-g2-09.mjs",
+    "D:\\codes\\redname\\game\\src\\core\\systems\\garage.ts"
+  ],
+  "skipPolicy": "零 skip：所有前置由 GM 接口 / travel.go / 运行时 TP 构造；构造失败按硬断言或抛错失败并保留截图/步骤证据，不得跳过用例"
+}

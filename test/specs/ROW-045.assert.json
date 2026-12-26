@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ROW-045",
+  "spec": "ROW-045.spec.mjs",
+  "caseSource": "case-packs/red_name_rows-045/case.json",
+  "expectedSource": "expected+successCriteria",
+  "expected": [
+    "向自身左侧移动",
+    "位移方向与镜头左方一致"
+  ],
+  "skip": [
+    {
+      "when": "地图加载中/pending（场景/地图未就绪）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "找不到开阔地点（场景/站位 open-spot 未命中）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "起点 TP 失败（场景/起点归一 tpToPoint reason=...）",
+      "reason": "data-precondition",
+      "kind": "scene"
+    },
+    {
+      "when": "遮挡未清（environment：layout-overlay / 世界菜单 / 面板栈）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "ensureInput !ok（输入被阻塞）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "输入未激活（environment：焦点/输入链路无响应）",
+      "reason": "data-precondition",
+      "kind": "input"
+    },
+    {
+      "when": "姿态归一失败（environment：焦点/输入链路无响应，仍为蹲姿）",
+      "reason": "data-precondition",
+      "kind": "input"
+    }
+  ],
+  "debug": {
+    "skipAlreadyComplete": false,
+    "assertions": [
+      {
+        "id": "D1",
+        "oracle": "action.move.dist",
+        "kind": "hard"
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "id": "A0",
+      "expectedIndex": 0,
+      "kind": "hard",
+      "oracle": "action.move.dist",
+      "op": "gt",
+      "value": 1,
+      "specLocation": "ROW-045.spec.mjs:74",
+      "evidence": "screenshot:move-after.png"
+    },
+    {
+      "id": "A1",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "action.move.leftRatio",
+      "op": "gt",
+      "value": 0.75,
+      "specLocation": "ROW-045.spec.mjs:75",
+      "evidence": "steps"
+    },
+    {
+      "id": "A2",
+      "expectedIndex": 1,
+      "kind": "hard",
+      "oracle": "action.move.camStable",
+      "op": "eq",
+      "value": true,
+      "specLocation": "ROW-045.spec.mjs:76",
+      "evidence": "steps"
+    }
+  ],
+  "stateFields": [
+    "locId",
+    "pos",
+    "panels",
+    "pausePanels",
+    "quest",
+    "guideDone",
+    "vehicles",
+    "inCar"
+  ],
+  "evidence": {
+    "attach": "steps",
+    "screenshots": [
+      "move-before.png",
+      "move-after.png"
+    ],
+    "logs": []
+  },
+  "oracleSources": [
+    "case-packs/red_name_rows-045/case.json",
+    "case-packs/red_name_rows-045/points/ROW-045/verifier.md",
+    "tools/recorder/lumine2/input-checks.mjs",
+    "test/flows/action-prep.mjs",
+    "test/flows/input.mjs",
+    "test/flows/guard.mjs"
+  ]
+}

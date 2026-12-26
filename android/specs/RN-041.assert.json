@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "caseId": "RN-041",
+  "spec": "RN-041.spec.mjs",
+  "sourceSpec": "test/specs/ROW-224.spec.mjs",
+  "research": {
+    "experienceRefs": [
+      "docs/redname-workflow/经验与迭代.md:81",
+      "docs/redname-workflow/经验与迭代.md:1172",
+      "docs/redname-workflow/经验与迭代.md:2005",
+      "docs/redname-workflow/经验与迭代.md:2177"
+    ],
+    "productSources": [
+      "game/src/core/systems/police/custodyState.ts:189-207",
+      "game/src/core/systems/police/human.ts:189-209",
+      "game/src/core/systems/police/human.ts:309-356",
+      "game/src/core/systems/police/index.ts:906-924",
+      "game/src/ui-mobile/panels/police.ts:302-315",
+      "game/src/platform/qaReadonlyDiag.ts:665-685"
+    ],
+    "pcSpec": "test/specs/ROW-224.spec.mjs:4-15",
+    "pcPractices": [
+      {"source": "test/flows/b04-dev-b04-06.mjs:40", "adopted": "用 readWalletSnapshot 读取产品状态并保留存款前后值，无法读取时停止。"},
+      {"source": "test/flows/b04-dev-b04-06.mjs:244", "adopted": "waitAiArrest 刷出不冻结的警察，先投降再等待权威 cuffed 状态。"},
+      {"source": "test/flows/b04-dev-b04-08.mjs:184", "adopted": "受贿后核对目标消失、报价面板关闭及执勤收入增加，Android 优先产品状态，缺投影时读取产品收入面板。"}
+    ],
+    "oracle": "QA 拘捕状态、行贿结算 cause 和产品状态存款前后差额；缺存款判 oracle-invalid。",
+    "actionChannel": "真实触控或产品允许的交互命令，GM 仅用于允许的场景和目标构造。",
+    "fallbackPolicy": "存款优先产品状态，缺失时依用户口径读取货币栏；QA 无执勤收入投影时读取产品执勤面板的数值，仅以面板关闭或目标消失不得判定到账。",
+    "primaryChannel": "qa-or-product-state",
+    "knownPitfalls": ["禁止 GM 增加存款；不足时保留真实前置失败。", "AI 自动收监不能误判成行贿放行；上铐后报价面板可能遮挡后续操作。"]
+  },
+  "expected": [
+    "被铐罪犯先出价，警察拒绝一次不扣款且仍被铐；再次出价后警察接受，罪犯获释且警察获得收入"
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "expected": "警察端被铐目标菜单出现未 blocked 的 bribe（处理行贿），真实拒绝后目标仍被铐",
+      "kind": "hard",
+      "oracle": "QA /__qa/entities(kind=police_cuffed) hudMenu.options.id=bribe + scene-dom bribeOffers",
+      "op": "verified",
+      "evidence": "police/index.ts:2657-2688 police_cuffed bribe 仅主办警员可见；human.ts:366-379 refuseBribe 记录 rejected 并重开逮捕令，不解铐"
+    },
+    {
+      "id": "A2",
+      "expected": "罪犯端被 AI 巡警上铐后产品出价被接受并解除被铐",
+      "kind": "hard",
+      "oracle": "QA player.cuffed + scene-dom panelIds + 真实命令回执",
+      "op": "verified",
+      "evidence": "custodyState.ts:190-207 bribeBlock（仅 bankOpen+deposit、整档或押上全部）；human.ts:594-605 finishBribe 先解铐再显示结算"
+    },
+    {
+      "id": "A3",
+      "expected": "接受后从罪犯银行存款扣款并放人",
+      "kind": "hard",
+      "oracle": "QA player.cuffed=false + downed-overlay cause=bribe + product-state/currency-bar deposit 减少",
+      "op": "verified",
+      "evidence": "offerBribe bankTransact action=bribe（police/index.ts:802-813）；finishBribe 清 cuffed 并显示结算屏（human.ts:594-605）。存款不可读时 oracle-invalid，不把解铐单独记成扣款"
+    },
+    {
+      "id": "A4",
+      "expected": "警察端接受被铐目标的报价，目标离开且执勤收入增加报价金额",
+      "kind": "hard",
+      "oracle": "QA 目标离开 + 报价面板关闭 + 产品执勤收入前后差额等于报价",
+      "op": "verified",
+      "evidence": "police/index.ts:906-924 takeBotBribe 扣 AI 财富、pay bribe 后移除目标；移动端无 QA 收入投影时读取执勤面板数值"
+    }
+  ],
+  "frontendDisplay": {
+    "schemaVersion": 1,
+    "basis": "用户 RN-041 原表 + PC ROW-224。单账号只能分两段真实执行（警察端拒绝、罪犯端出价被接受），双真人同帧对账为 limitation。罪犯端先投降再等 AI 上铐；行贿只扣银行存款，存款优先 product-state，其次货币栏，读不到则失败。",
+    "steps": [
+      {"name": "警察端铐住红名目标", "evidenceRefs": ["S1", "S2", "gates.copDuty", "gates.copCuff"]},
+      {"name": "警察端拒绝行贿后目标仍被铐", "evidenceRefs": ["S3", "gates.copReject"]},
+      {"name": "警察端接受行贿并核对收入", "evidenceRefs": ["S3B", "gates.copAccept"]},
+      {"name": "罪犯端被上铐后再次出价", "evidenceRefs": ["S4", "gates.robberCuffed", "gates.robberBribe"]},
+      {"name": "接受后解除被铐并放行", "evidenceRefs": ["S5", "gates.bankDebited"]}
+    ],
+    "shots": [
+      {"name": "01-cop-cuff.png", "label": "警察端已铐住目标", "requires": {"copDuty": "verified", "copCuff": "verified"}},
+      {"name": "02-cop-reject.png", "label": "拒绝行贿后目标仍被铐", "requires": {"copReject": "verified"}},
+      {"name": "03-robber-bribe.png", "label": "罪犯端被 AI 巡警上铐", "requires": {"robberCuffed": "verified"}},
+      {"name": "04-cop-income.png", "label": "警察端受贿收入核对", "requires": {"copAccept": "verified"}}
+    ]
+  }
+}
